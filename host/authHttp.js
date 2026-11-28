@@ -71,6 +71,9 @@ const {
 const {
   createServiceSupabaseClient,
 } = require('../packages/core/src/supabase/createServiceClient');
+const {
+  resolveJournalStore,
+} = require('../packages/core/src/journals/composeJournalStore');
 
 /** @type {{ supabaseUrl: string, supabaseKey: string, bearerSecret: string }} */
 const PRODUCTION_AUTH_KEY_MAP = {
@@ -515,6 +518,7 @@ function resolveMembershipInviteStores(config, opts = {}) {
  *   membershipStore?: import('../packages/core/src/membership/MembershipStore'),
  *   inviteStore?: import('../packages/core/src/invite/InviteStore'),
  *   verifiedProofStore?: object,
+ *   journalStore?: object|null,
  *   keyMap?: typeof PRODUCTION_AUTH_KEY_MAP,
  *   nowMs?: number
  * }} [opts]
@@ -529,6 +533,14 @@ function createAuthRuntime(env = process.env, opts = {}) {
   }
 
   const stores = resolveMembershipInviteStores(config, opts);
+  // Soft≠Live JCUT-02: same Auth createClient → PostgresJournalStore; else FailClosed
+  // when durable membership path (not memory-inject Soft unit).
+  const requireDurableJournal = stores.storeKind !== 'memory-inject';
+  const journal = resolveJournalStore(config, {
+    createClient: opts.createClient,
+    journalStore: opts.journalStore,
+    requireDurableJournal,
+  });
 
   return {
     env,
@@ -542,6 +554,9 @@ function createAuthRuntime(env = process.env, opts = {}) {
     verifiedProofStore: stores.verifiedProofStore,
     /** @type {'postgres' | 'fail-closed' | 'memory-inject'} */
     storeKind: stores.storeKind,
+    journalStore: journal.journalStore,
+    /** @type {string} */
+    journalStoreKind: journal.journalStoreKind,
     nowMs: opts.nowMs,
   };
 }
@@ -1066,6 +1081,7 @@ module.exports = {
   sanitizePublicAuthMessage,
   createAuthRuntime,
   resolveMembershipInviteStores,
+  resolveJournalStore,
   tryLoadSupabaseCreateClient,
   requireRuntimeConfig,
   resolveBootstrapAddresses,

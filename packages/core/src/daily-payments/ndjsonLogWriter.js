@@ -39,6 +39,7 @@ async function ensureLogDir(logDir = DEFAULT_LOG_DIR) {
  *   }|null,
  *   logDir?: string,
  *   mode?: 'mock'|'gfl_reality',
+ *   journalStore?: { appendActivity: Function }|null,
  * }} params
  * @returns {Promise<string>} file path written
  */
@@ -49,62 +50,79 @@ async function appendDailyPaymentsLog(params) {
     payment = null,
     logDir = DEFAULT_LOG_DIR,
     mode = 'gfl_reality',
+    journalStore = null,
   } = params;
 
-  const targetLogDir = resolveLogDirForMode(logDir, mode);
-  await ensureLogDir(targetLogDir);
-  const filePath = getWalletLogPath(wallet, targetLogDir);
-  const existingDates = await readExistingDayDates(wallet, targetLogDir);
+  const dayRows = breakdown.map((day) => ({
+    type: 'day',
+    date: day.date,
+    expected: day.expected.toString(),
+    actual: day.actual.toString(),
+    match: day.match,
+    owed: day.owed.toString(),
+    wallet: String(wallet).toLowerCase().trim(),
+  }));
 
-  const lines = breakdown
-    .filter((day) => !existingDates.has(day.date))
-    .map((day) =>
-      JSON.stringify({
-        type: 'day',
-        date: day.date,
-        expected: day.expected.toString(),
-        actual: day.actual.toString(),
-        match: day.match,
-        owed: day.owed.toString(),
-      })
-    );
-
+  let paymentRow = null;
   if (payment) {
-    const paymentRow = {
+    paymentRow = {
       type: 'payment',
       paid_total: payment.paidTotal.toString(),
       date: payment.date ?? payment.period?.to ?? null,
       txHash: payment.txHash,
       confirmed: payment.confirmed,
       mock: Boolean(payment.mock),
+      wallet: String(wallet).toLowerCase().trim(),
     };
+    if (payment.period) paymentRow.period = payment.period;
+    if (payment.days) paymentRow.days = payment.days;
+    if (payment.from) paymentRow.from = payment.from;
+    if (payment.to) paymentRow.to = payment.to;
+    if (payment.block !== undefined) paymentRow.block = payment.block;
+    if (payment.timestamp) paymentRow.timestamp = payment.timestamp;
+    if (payment.launched_by) paymentRow.launched_by = payment.launched_by;
+    if (payment.mode) paymentRow.mode = payment.mode;
+  }
 
-    if (payment.period) {
-      paymentRow.period = payment.period;
+  // Soft≠Live JCUT-02 / AC-J03: store Present → NDJSON not primary Soft.
+  if (journalStore && typeof journalStore.appendActivity === 'function') {
+    const journalMode = assertJournalMode(mode);
+    for (const row of dayRows) {
+      await Promise.resolve(
+        journalStore.appendActivity({
+          id: `day:${row.wallet}:${row.date}`,
+          mode: journalMode,
+          payload: row,
+        }),
+      );
     }
-    if (payment.days) {
-      paymentRow.days = payment.days;
+    if (paymentRow) {
+      await Promise.resolve(
+        journalStore.appendActivity({
+          id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
+          mode: journalMode,
+          payload: paymentRow,
+        }),
+      );
     }
-    if (payment.from) {
-      paymentRow.from = payment.from;
-    }
-    if (payment.to) {
-      paymentRow.to = payment.to;
-    }
-    if (payment.block !== undefined) {
-      paymentRow.block = payment.block;
-    }
-    if (payment.timestamp) {
-      paymentRow.timestamp = payment.timestamp;
-    }
-    if (payment.launched_by) {
-      paymentRow.launched_by = payment.launched_by;
-    }
-    if (payment.mode) {
-      paymentRow.mode = payment.mode;
-    }
+    return `postgres:activity_journal_entries:${wallet}:daily`;
+  }
 
-    lines.push(JSON.stringify(paymentRow));
+  const targetLogDir = resolveLogDirForMode(logDir, mode);
+  await ensureLogDir(targetLogDir);
+  const filePath = getWalletLogPath(wallet, targetLogDir);
+  const existingDates = await readExistingDayDates(wallet, targetLogDir);
+
+  const lines = dayRows
+    .filter((day) => !existingDates.has(day.date))
+    .map((day) => {
+      const { wallet: _w, ...rest } = day;
+      return JSON.stringify(rest);
+    });
+
+  if (paymentRow) {
+    const { wallet: _w, ...rest } = paymentRow;
+    lines.push(JSON.stringify(rest));
   }
 
   await fs.appendFile(filePath, lines.length > 0 ? `${lines.join('\n')}\n` : '', 'utf8');

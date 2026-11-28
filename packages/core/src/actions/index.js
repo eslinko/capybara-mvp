@@ -79,7 +79,12 @@ class CapybaraActionsManager {
     const walletName = process.env.CAPYBARA_WALLET;
     const from = process.env.CAPYBARA_FROM;
     const to = process.env.CAPYBARA_TO;
-    const daily = new DailyPaymentsAction(this.router, { walletName, from, to });
+    const daily = new DailyPaymentsAction(this.router, {
+      walletName,
+      from,
+      to,
+      journalStore: this.router.journalStore ?? null,
+    });
     return daily.execute();
   }
 
@@ -166,7 +171,9 @@ class CapybaraActionsManager {
    */
   async action6DebtLedger() {
     this._warnGflRealityBeforeWrite();
-    const action = new DebtLedgerAction(this.router);
+    const action = new DebtLedgerAction(this.router, {
+      journalStore: this.router.journalStore ?? null,
+    });
     return action.execute();
   }
 
@@ -203,7 +210,9 @@ class CapybaraActionsManager {
    */
   async action7AdvanceLedger() {
     this._warnGflRealityBeforeWrite();
-    const action = new AdvanceLedgerAction(this.router);
+    const action = new AdvanceLedgerAction(this.router, {
+      journalStore: this.router.journalStore ?? null,
+    });
     return action.execute();
   }
 

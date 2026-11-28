@@ -150,6 +150,7 @@ function resolveConfirmTokenArg(args) {
  *   limitsPath?: string,
  *   decimals?: number,
  *   now?: Date,
+ *   journalStore?: object|null,
  * }} input
  * @returns {{ kind: 'health' } | { kind: 'action', instance: { execute: () => Promise<object> } }}
  */
@@ -165,7 +166,10 @@ function createFamilyActionInstance(input) {
     limitsPath,
     decimals,
     now,
+    journalStore = null,
   } = input;
+  // Soft≠Live JCUT-02: MCP Action ctors receive store when Present Soft.
+  const store = journalStore ?? router?.journalStore ?? null;
 
   if (tool.action === 0) {
     return { kind: 'health' };
@@ -190,6 +194,7 @@ function createFamilyActionInstance(input) {
         to: isolatedEnv.CAPYBARA_TO ?? null,
         confirmFn,
         isTty,
+        journalStore: store,
       }),
     };
   }
@@ -240,6 +245,7 @@ function createFamilyActionInstance(input) {
         limitsPath,
         decimals,
         now,
+        journalStore: store,
       }),
     };
   }
@@ -254,6 +260,7 @@ function createFamilyActionInstance(input) {
         advanceRoot,
         limitsPath,
         decimals,
+        journalStore: store,
       }),
     };
   }
@@ -416,6 +423,10 @@ async function executeFamilyAction(input) {
     };
   }
 
+  if (input.journalStore && !router.journalStore) {
+    router.journalStore = input.journalStore;
+  }
+
   const built = createFamilyActionInstance({
     tool,
     isolatedEnv,
@@ -427,6 +438,7 @@ async function executeFamilyAction(input) {
     limitsPath: input.limitsPath,
     decimals: input.decimals,
     now: input.now,
+    journalStore: input.journalStore ?? router.journalStore ?? null,
   });
 
   let result;

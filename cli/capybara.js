@@ -64,6 +64,7 @@ async function main() {
   }
 
   const router = new CapybaraRouter();
+  // Soft≠Live JCUT-02: Actions 2/6/7 receive journalStore via router compose Soft.
   try {
     const result = await router.route(action);
     if (action === 6 && result && (result.op === 'summary' || result.op === 'show')) {

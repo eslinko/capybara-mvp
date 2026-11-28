@@ -16,6 +16,8 @@ class CapybaraRouter {
     this.walletRegistry = null;
     this.capyToken = null;
     this.actionsManager = null;
+    /** Soft≠Live JCUT-02: optional journalStore inject for Actions 2/6/7 */
+    this.journalStore = null;
     this.initialized = false;
   }
 
@@ -46,6 +48,17 @@ class CapybaraRouter {
     } else {
       this.capyToken = null;
       this.logger.info('[CAPY] CapyToken skipped: CAPY_TOKEN_ADDRESS empty (action 51)');
+    }
+
+    // Soft≠Live JCUT-02: CLI Actions 2/6/7 — compose journalStore from env Soft.
+    if (this.journalStore == null) {
+      const {
+        resolveJournalStoreFromEnv,
+      } = require('./journals/composeJournalStore');
+      const journal = resolveJournalStoreFromEnv(process.env, {
+        mode: this.config?.mode,
+      });
+      this.journalStore = journal.journalStore;
     }
 
     this.actionsManager = new CapybaraActionsManager(this);

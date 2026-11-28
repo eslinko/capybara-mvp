@@ -80,6 +80,7 @@ class DailyPaymentsAction {
    *   isTty?: boolean,
    *   todayFn?: () => string,
    *   logDir?: string,
+   *   journalStore?: { appendActivity?: Function, listActivityPayloads?: Function }|null,
    * }} options
    */
   constructor(router, options) {
@@ -91,6 +92,7 @@ class DailyPaymentsAction {
     this.isTty = options.isTty;
     this.todayFn = options.todayFn ?? utcToday;
     this.logDir = options.logDir;
+    this.journalStore = options.journalStore ?? null;
     this.logger = router.logger;
   }
 
@@ -151,7 +153,10 @@ class DailyPaymentsAction {
 
     // L3 (intentional): period anchor reads prod journal only — mock dry-runs reconcile
     // against real payment history while writing to logs/capybara/mock/ (see ndjsonLogReader.readLastLogDate).
-    const lastLogDate = await readLastLogDate(walletKey, this.logDir);
+    const lastLogDate = await readLastLogDate(walletKey, this.logDir, {
+      journalStore: this.journalStore,
+      mode: config.mode,
+    });
     const period = resolvePeriod({
       from: this.from,
       to: this.to,
@@ -193,6 +198,8 @@ class DailyPaymentsAction {
       actualSource: config.actualSource,
       wallet: walletKey,
       logDir: this.logDir,
+      journalStore: this.journalStore,
+      journalMode: config.mode,
     };
     if (config.actualSource !== 'journal') {
       reconcileParams.polygonscanApiKey = config.polygonscanApiKey ?? null;
@@ -233,6 +240,7 @@ class DailyPaymentsAction {
         payment: null,
         logDir: this.logDir,
         mode: capyMode,
+        journalStore: this.journalStore,
       });
       return {
         ok: true,
@@ -304,6 +312,7 @@ class DailyPaymentsAction {
         }),
         logDir: this.logDir,
         mode: 'mock',
+        journalStore: this.journalStore,
       });
       return {
         ok: true,
@@ -351,6 +360,7 @@ class DailyPaymentsAction {
       }),
       logDir: this.logDir,
       mode: 'gfl_reality',
+      journalStore: this.journalStore,
     });
 
     return {

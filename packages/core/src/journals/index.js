@@ -16,6 +16,11 @@ const {
   matchJournalListFilter,
   payloadFromRow,
 } = require('./journalListFilter');
+const { FailClosedJournalStore } = require('./FailClosedJournalStore');
+const {
+  resolveJournalStore,
+  resolveJournalStoreFromEnv,
+} = require('./composeJournalStore');
 
 module.exports = {
   JOURNAL_MODES,
@@ -25,4 +30,7 @@ module.exports = {
   JOURNAL_TABLES,
   matchJournalListFilter,
   payloadFromRow,
+  FailClosedJournalStore,
+  resolveJournalStore,
+  resolveJournalStoreFromEnv,
 };

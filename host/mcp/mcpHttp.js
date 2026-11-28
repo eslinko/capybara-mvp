@@ -214,6 +214,11 @@ function createCapybaraMcpServer(opts = {}) {
             isTty: opts.isTty,
             baseEnv: opts.baseEnv,
             executeHook: opts.executeHook,
+            // Soft≠Live JCUT-02: host Auth runtime journalStore → MCP Actions Soft.
+            journalStore:
+              opts.journalStore ??
+              (runtime && runtime.journalStore) ??
+              null,
           });
           return {
             content: [
