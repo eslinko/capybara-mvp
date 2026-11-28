@@ -42,6 +42,13 @@ const CATALOG_ALIAS_SEED = Object.freeze({
   'cashout.view_family': CAPABILITIES.CASHOUT_REQUEST,
   'history.family': CAPABILITIES.FAMILY_JOURNAL,
   'history.self': CAPABILITIES.FAMILY_JOURNAL,
+
+  // advance → coarse family.journal (MHARD-02 · AC-H04 · Q4)
+  // Do **not** invent CAPABILITIES.ADVANCE Soft≠Live
+  'advance.view': CAPABILITIES.FAMILY_JOURNAL,
+  'advance.create': CAPABILITIES.FAMILY_JOURNAL,
+  'advance.forgive': CAPABILITIES.FAMILY_JOURNAL,
+  'advance.settle_ops': CAPABILITIES.FAMILY_JOURNAL,
 });
 
 /**
@@ -70,14 +77,21 @@ const CATALOG_UNMAPPED_EXPLICIT = Object.freeze(
 );
 
 /**
+ * Fail-closed for advance leftovers not in CATALOG_ALIAS_SEED.
+ * Mapped advance.* ids are **not** unmapped (MHARD-02 · AC-H04 · Q4).
+ *
  * @param {string} capabilityId
  * @returns {boolean}
  */
 function isAdvanceUnmapped(capabilityId) {
-  return (
-    typeof capabilityId === 'string' &&
-    (capabilityId === 'advance' || capabilityId.startsWith('advance.'))
-  );
+  if (typeof capabilityId !== 'string') return false;
+  if (!(capabilityId === 'advance' || capabilityId.startsWith('advance.'))) {
+    return false;
+  }
+  if (Object.prototype.hasOwnProperty.call(CATALOG_ALIAS_SEED, capabilityId)) {
+    return false;
+  }
+  return true;
 }
 
 module.exports = {

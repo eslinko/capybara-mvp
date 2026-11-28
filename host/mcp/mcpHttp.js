@@ -154,8 +154,9 @@ function createCapybaraMcpServer(opts = {}) {
     }
   }
 
+  // MHARD-02 Soft: PARENT_ONLY_MCP_TOOLS retired from callable list (AC-H05 · Q5).
+  // Empty freeze Soft Present Soft — loop is no-op Soft≠Live.
   for (const tool of PARENT_ONLY_MCP_TOOLS) {
-    // Soft: family MCP-04 tools with real invoke win over MCP-02 gate-only stubs.
     if (familyToolNames.has(tool.name)) continue;
     server.registerTool(
       tool.name,

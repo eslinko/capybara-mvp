@@ -39,16 +39,17 @@ function resolveCatalogAlias(capabilityId) {
     return { kind: 'non-aliased', inputId: id };
   }
 
-  if (CATALOG_UNMAPPED_EXPLICIT.has(id) || isAdvanceUnmapped(id)) {
-    return { kind: 'unmapped', inputId: id };
-  }
-
+  // Seed mapped advance.* before isAdvanceUnmapped (MHARD-02 · AC-H04)
   if (Object.prototype.hasOwnProperty.call(CATALOG_ALIAS_SEED, id)) {
     const coarseId = CATALOG_ALIAS_SEED[id];
     if (coarseId === id && isKnownCapability(id)) {
       return { kind: 'passthrough', coarseId, inputId: id };
     }
     return { kind: 'mapped', coarseId, inputId: id };
+  }
+
+  if (CATALOG_UNMAPPED_EXPLICIT.has(id) || isAdvanceUnmapped(id)) {
+    return { kind: 'unmapped', inputId: id };
   }
 
   // Coarse id already in CAPABILITIES → passthrough

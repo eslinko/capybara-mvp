@@ -7,30 +7,12 @@
  */
 
 /**
- * Soft parent-only stubs — capability aliases from catalogAliasSeed Soft Present.
- * Names are MCP tool_id; capabilityId feeds CatalogAlias→RoleGate.
+ * Soft parent-only stubs — **retired** from callable MCP list (MHARD-02 · AC-H05 · Q5).
+ * Action family tools (`FAMILY_MCP_TOOLS`) remain SSOT. Soft≠Live · ≠ invent child MCP grants.
  *
  * @type {ReadonlyArray<{ name: string, capabilityId: string, description: string }>}
  */
-const PARENT_ONLY_MCP_TOOLS = Object.freeze([
-  {
-    name: 'debt.view',
-    capabilityId: 'debt.view',
-    description:
-      'Soft MCP-02 gate probe (debt.view) — Action invoke OOS MCP-03/04',
-  },
-  {
-    name: 'family.invite_member',
-    capabilityId: 'family.invite_member',
-    description:
-      'Soft MCP-02 gate probe (family.invite_member) — Action invoke OOS',
-  },
-  {
-    name: 'pool.view',
-    capabilityId: 'pool.view',
-    description: 'Soft MCP-02 gate probe (pool.view) — Action invoke OOS',
-  },
-]);
+const PARENT_ONLY_MCP_TOOLS = Object.freeze([]);
 
 /**
  * @returns {ReadonlyArray<string>}
