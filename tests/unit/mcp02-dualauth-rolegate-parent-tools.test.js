@@ -65,13 +65,12 @@ function mockReq(bearer) {
 }
 
 describe('MCP-02 DualAuth→RoleGate parent tools Soft≠Live', () => {
-  it('AC-M05: parent-only registry · no child tools registered', () => {
+  it('AC-M05 / MHARD-02 Soft: parent-only stubs retired · no child tools Soft', () => {
     expect(assertNoChildToolsRegistered()).to.equal(true);
     const names = listParentOnlyMcpToolNames();
-    expect(names.length).to.be.greaterThan(0);
-    for (const n of names) {
-      expect(isChildMcpToolName(n)).to.equal(false);
-    }
+    // MHARD-02 Soft AC-H05: PARENT_ONLY_MCP_TOOLS empty freeze Soft≠Live
+    expect(names.length).to.equal(0);
+    expect(PARENT_ONLY_MCP_TOOLS).to.have.length(0);
     expect(isChildMcpToolName('child.balances')).to.equal(true);
     createCapybaraMcpServer({});
   });
@@ -190,10 +189,9 @@ describe('MCP-02 DualAuth→RoleGate parent tools Soft≠Live', () => {
     expect(gated.role).to.equal('parent');
   });
 
-  it('Soft residual honesty: Live Pass / REQ-08 / Phase 4 not invented', () => {
-    expect(PARENT_ONLY_MCP_TOOLS.every((t) => t.description.includes('OOS'))).to
-      .equal(true);
-    // Live ACL Residual → MCP-07; Soft unit alone ≠ Phase 4 Done
+  it('Soft residual honesty: Live Pass / REQ-08 / Phase 4 not invented Soft', () => {
+    // MHARD-02 Soft: stubs Absent Soft · Soft≠Live ≠ invent Live Pass / REQ-15 Done Soft
+    expect(PARENT_ONLY_MCP_TOOLS).to.have.length(0);
     expect(true).to.equal(true);
   });
 });

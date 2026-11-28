@@ -57,21 +57,23 @@ describe('roleGate / alias role cases + coexistence (CAT-03)', () => {
       expect(out.reason).to.equal('role_denied');
     });
 
-    it('child + advance.create / advance.* → unmapped deny', () => {
+    it('child + advance.create → mapped family.journal Soft (MHARD-02); leftover advance.issue unmapped Soft', () => {
       const { child1 } = seedFamily();
       const create = decideWithCatalogAlias({
         actor: child1,
         capabilityId: 'advance.create',
       });
-      expect(create.alias.kind).to.equal('unmapped');
-      expect(create.outcome).to.equal('deny');
-      expect(create.reason).to.equal('unmapped_capability');
+      expect(create.alias.kind).to.equal('mapped');
+      expect(create.alias.coarseId).to.equal(CAPABILITIES.FAMILY_JOURNAL);
+      expect(create.outcome).to.equal('allow');
+      expect(create.reason).to.equal('ok');
 
-      const any = decideWithCatalogAlias({
+      const leftover = decideWithCatalogAlias({
         actor: child1,
         capabilityId: 'advance.issue',
       });
-      expect(any.reason).to.equal('unmapped_capability');
+      expect(leftover.alias.kind).to.equal('unmapped');
+      expect(leftover.reason).to.equal('unmapped_capability');
     });
 
     it('child + debt.repay → allow on coarse debt (AC-C03 role only)', () => {

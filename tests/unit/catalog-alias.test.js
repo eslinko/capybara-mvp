@@ -96,10 +96,15 @@ describe('roleGate / CatalogAlias seed map (CAT-01)', () => {
       expect(journal.coarseId).to.equal(CAPABILITIES.FAMILY_JOURNAL);
     });
 
-    it('unmapped family.overview / advance.* → deny fail-closed', () => {
+    it('unmapped family.overview / advance leftovers → deny fail-closed Soft', () => {
       expect(resolveCatalogAlias('family.overview').kind).to.equal('unmapped');
       expect(resolveCoarseCapabilityId('family.overview')).to.equal(null);
-      expect(resolveCatalogAlias('advance.create').kind).to.equal('unmapped');
+      // MHARD-02 Soft: in-scope advance.* mapped → FAMILY_JOURNAL Soft
+      expect(resolveCatalogAlias('advance.create').kind).to.equal('mapped');
+      expect(resolveCatalogAlias('advance.create').coarseId).to.equal(
+        CAPABILITIES.FAMILY_JOURNAL,
+      );
+      // leftover settle (≠ settle_ops) still unmapped Soft≠Live
       expect(resolveCatalogAlias('advance.settle').kind).to.equal('unmapped');
 
       const decision = decide({
