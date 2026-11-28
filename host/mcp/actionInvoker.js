@@ -89,19 +89,75 @@ function resetSharedRouterForTests() {
   sharedRouter = null;
 }
 
+/** Soft read-only debt/advance ops — no confirm_token Soft (MHARD-01 Q1 · AC-H03). */
+const READ_ONLY_DEBT_OPS = new Set(['summary', 'show']);
+const READ_ONLY_ADVANCE_OPS = new Set(['summary', 'show']);
+
 /**
- * Soft: which USER-MANUAL actions need confirm_token two-phase Soft.
- * Actions 2/3/6: always (even mock headless). Actions 4/7: only gfl_reality.
- * Action 0/1: no confirmPayment Soft.
+ * Soft: which USER-MANUAL tools need confirm_token two-phase Soft.
+ * Money Soft Present MCP-05: actions 2/3 always; 4 only gfl_reality.
+ * Debt/advance Soft MHARD-01: keyed off `debtOp`/`advanceOp` —
+ *   `summary`|`show` → no token Soft; mutators → yes Soft.
+ * Legacy number call Soft: action 6 → true Soft; action 7 → mode gate Soft (no op metadata).
+ * Action 0/1: no confirm Soft.
  *
- * @param {number} action
+ * @param {number|{ action: number, debtOp?: string, advanceOp?: string }} actionOrTool
  * @param {string} mode
  * @returns {boolean}
  */
-function actionNeedsConfirmToken(action, mode) {
+function actionNeedsConfirmToken(actionOrTool, mode) {
+  const tool =
+    actionOrTool && typeof actionOrTool === 'object' ? actionOrTool : null;
+  const action = tool ? Number(tool.action) : Number(actionOrTool);
+  const debtOp = tool && typeof tool.debtOp === 'string' ? tool.debtOp : '';
+  const advanceOp =
+    tool && typeof tool.advanceOp === 'string' ? tool.advanceOp : '';
+
+  if (action === 0 || action === 1) return false;
+
+  // Soft MHARD-01 carve-out Soft≠Live
+  if (action === 6 && debtOp) {
+    return !READ_ONLY_DEBT_OPS.has(debtOp);
+  }
+  if (action === 7 && advanceOp) {
+    return !READ_ONLY_ADVANCE_OPS.has(advanceOp);
+  }
+
+  // Soft money Soft Present MCP-05 + legacy number Soft
   if (action === 2 || action === 3 || action === 6) return true;
   if ((action === 4 || action === 7) && mode === 'gfl_reality') return true;
   return false;
+}
+
+/**
+ * Soft U2 preview Soft — lite args Soft · no full isolatedEnv Soft.
+ *
+ * @param {{ name: string, action: number, debtOp?: string, advanceOp?: string }} tool
+ * @param {Record<string, string>} isolatedEnv
+ * @param {string} previewHash
+ * @returns {{ toolId: string, action: number, previewHash: string, argsLite: Record<string, string> }}
+ */
+function buildPhaseAPreview(tool, isolatedEnv, previewHash) {
+  /** @type {Record<string, string>} */
+  const argsLite = {};
+  if (isolatedEnv.CAPYBARA_WALLET) argsLite.wallet = isolatedEnv.CAPYBARA_WALLET;
+  if (tool.debtOp) argsLite.debtOp = tool.debtOp;
+  if (tool.advanceOp) argsLite.advanceOp = tool.advanceOp;
+  const amount =
+    isolatedEnv.CAPYBARA_AMOUNT ||
+    isolatedEnv.CAPYBARA_DEBT_AMOUNT ||
+    isolatedEnv.CAPYBARA_ADVANCE_AMOUNT;
+  if (amount) argsLite.amount = amount;
+  if (isolatedEnv.CAPYBARA_DEBT_ID) argsLite.debtId = isolatedEnv.CAPYBARA_DEBT_ID;
+  if (isolatedEnv.CAPYBARA_ADVANCE_ID) {
+    argsLite.advanceId = isolatedEnv.CAPYBARA_ADVANCE_ID;
+  }
+  return {
+    toolId: tool.name,
+    action: tool.action,
+    previewHash,
+    argsLite,
+  };
 }
 
 /**
@@ -335,7 +391,7 @@ async function executeFamilyAction(input) {
 
   const mode = String(router.config?.mode ?? 'mock');
   const needsToken =
-    !input.skipConfirmGate && actionNeedsConfirmToken(tool.action, mode);
+    !input.skipConfirmGate && actionNeedsConfirmToken(tool, mode);
   const store = input.confirmTokenStore || defaultConfirmTokenStore;
   const actorMembershipId = resolveActorMembershipId(input.args);
   const confirmToken = resolveConfirmTokenArg(input.args);
@@ -370,14 +426,8 @@ async function executeFamilyAction(input) {
       toolId: tool.name,
       action: tool.action,
       mode,
-      preview: {
-        toolId: tool.name,
-        action: tool.action,
-        isolatedEnv,
-        previewHash,
-        actorMembershipId,
-        mode,
-      },
+      preview: buildPhaseAPreview(tool, isolatedEnv, previewHash),
+      // Soft residual: keep isolatedEnv Soft for harness Soft · mcpHttp must not dump Soft
       isolatedEnv,
     };
   }
@@ -474,6 +524,7 @@ module.exports = {
   executeHealthCheck,
   executeFamilyAction,
   actionNeedsConfirmToken,
+  buildPhaseAPreview,
   resolveActorMembershipId,
   resolveConfirmTokenArg,
   loadAndValidateConfigLazy(env) {

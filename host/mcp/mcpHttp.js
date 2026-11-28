@@ -220,6 +220,31 @@ function createCapybaraMcpServer(opts = {}) {
               (runtime && runtime.journalStore) ??
               null,
           });
+          // Soft MHARD-01 Q2: Phase A top-level Soft — do not drop confirm fields Soft
+          if (invoked && invoked.needs_confirm) {
+            return {
+              content: [
+                {
+                  type: 'text',
+                  text: JSON.stringify({
+                    ok: true,
+                    gated: true,
+                    soft: true,
+                    actionInvoke: true,
+                    ...gate.gated,
+                    needs_confirm: true,
+                    confirm_token: invoked.confirm_token,
+                    preview: invoked.preview,
+                    invoke: {
+                      toolId: invoked.toolId,
+                      action: invoked.action,
+                      result: null,
+                    },
+                  }),
+                },
+              ],
+            };
+          }
           return {
             content: [
               {

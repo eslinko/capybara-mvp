@@ -25,8 +25,15 @@ const GATE_ARGS = {
   role: z.string().optional(),
 };
 
+/** Soft MHARD-01 Q3: optional confirm_token Soft on mutators Soft · read-only omit Soft. */
+const CONFIRM_TOKEN_ARGS = {
+  confirm_token: z.string().optional(),
+  confirmToken: z.string().optional(),
+};
+
 const DEBT_COMMON_ARGS = {
   ...GATE_ARGS,
+  ...CONFIRM_TOKEN_ARGS,
   wallet: z.string(),
   debtId: z.string().optional(),
   amount: z.string().optional(),
@@ -47,6 +54,7 @@ const DEBT_COMMON_ARGS = {
 
 const ADVANCE_COMMON_ARGS = {
   ...GATE_ARGS,
+  ...CONFIRM_TOKEN_ARGS,
   wallet: z.string(),
   advanceId: z.string().optional(),
   amount: z.string().optional(),
@@ -94,6 +102,7 @@ const FAMILY_MCP_TOOLS = Object.freeze([
     description: 'USER-MANUAL action 2 — daily payments reconcile + payout',
     inputSchema: {
       ...GATE_ARGS,
+      ...CONFIRM_TOKEN_ARGS,
       wallet: z.string(),
       from: z.string().optional(),
       to: z.string().optional(),
@@ -106,6 +115,7 @@ const FAMILY_MCP_TOOLS = Object.freeze([
     description: 'USER-MANUAL action 3 — charge child/all into pool',
     inputSchema: {
       ...GATE_ARGS,
+      ...CONFIRM_TOKEN_ARGS,
       wallet: z.string(),
       amount: z.string(),
       split: z.string().optional(),
@@ -119,6 +129,7 @@ const FAMILY_MCP_TOOLS = Object.freeze([
       'USER-MANUAL action 4 — activity validate + optional $CAPY payout',
     inputSchema: {
       ...GATE_ARGS,
+      ...CONFIRM_TOKEN_ARGS,
       wallet: z.string(),
       system: z.string(),
       level: z.string(),
