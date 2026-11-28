@@ -21,6 +21,18 @@ const {
   resolveJournalStore,
   resolveJournalStoreFromEnv,
 } = require('./composeJournalStore');
+const {
+  resolveIdempotentJournalId,
+  canonicalJson,
+  keyFieldsMaterial,
+} = require('./importJournalId');
+const {
+  discoverImportSources,
+  runImportJournals,
+  readNdjsonLines,
+  inferMode,
+  isDuplicateError,
+} = require('./importJournalsRunner');
 
 module.exports = {
   JOURNAL_MODES,
@@ -33,4 +45,12 @@ module.exports = {
   FailClosedJournalStore,
   resolveJournalStore,
   resolveJournalStoreFromEnv,
+  resolveIdempotentJournalId,
+  canonicalJson,
+  keyFieldsMaterial,
+  discoverImportSources,
+  runImportJournals,
+  readNdjsonLines,
+  inferMode,
+  isDuplicateError,
 };

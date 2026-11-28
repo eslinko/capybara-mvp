@@ -141,7 +141,17 @@ class PostgresJournalStore {
       .single();
 
     if (error) {
-      const err = new Error(error.message || `${table} insert failed`);
+      const msg = error.message || `${table} insert failed`;
+      const pgCode = error.code || error.details || '';
+      if (
+        pgCode === '23505' ||
+        /duplicate|unique|already exists/i.test(String(msg))
+      ) {
+        const dup = new Error(`journal id already exists: ${id}`);
+        dup.code = 'EJOURNAL_DUPLICATE';
+        throw dup;
+      }
+      const err = new Error(msg);
       err.code = 'EJOURNAL_PERSIST_FAILED';
       throw err;
     }
