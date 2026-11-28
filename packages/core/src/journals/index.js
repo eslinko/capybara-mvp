@@ -12,6 +12,10 @@ const {
   PostgresJournalStore,
   JOURNAL_TABLES,
 } = require('./PostgresJournalStore');
+const {
+  matchJournalListFilter,
+  payloadFromRow,
+} = require('./journalListFilter');
 
 module.exports = {
   JOURNAL_MODES,
@@ -19,4 +23,6 @@ module.exports = {
   MemoryJournalStore,
   PostgresJournalStore,
   JOURNAL_TABLES,
+  matchJournalListFilter,
+  payloadFromRow,
 };

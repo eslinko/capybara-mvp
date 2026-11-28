@@ -158,12 +158,17 @@ async function reconcileDailyPayments(params) {
     actualSource = null,
     wallet = null,
     logDir,
+    journalStore = null,
+    journalMode = 'gfl_reality',
   } = params;
 
   const expectedRaw = ethers.parseUnits(dailyRateHuman, decimals);
 
   if (actualSource === 'journal') {
-    const actualByDay = await actualByDayFromJournal(wallet, periodDays, logDir);
+    const actualByDay = await actualByDayFromJournal(wallet, periodDays, logDir, {
+      journalStore,
+      mode: journalMode,
+    });
     const { breakdown, owedTotal } = buildOwedBreakdown(periodDays, actualByDay, expectedRaw);
     return {
       breakdown,

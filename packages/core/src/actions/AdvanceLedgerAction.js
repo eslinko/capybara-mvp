@@ -94,6 +94,7 @@ class AdvanceLedgerAction {
    *   transferFn?: (child: string, amountRaw: bigint) => Promise<{ hash?: string, txHash?: string, wait?: () => Promise<unknown> }>,
    *   balanceFn?: (child: string) => Promise<bigint>|bigint,
    *   readReceiptFn?: (txHash: string) => Promise<unknown>,
+   *   journalStore?: { appendAdvance?: Function, listAdvancePayloads?: Function }|null,
    * }} [options]
    */
   constructor(router, options = {}) {
@@ -107,6 +108,8 @@ class AdvanceLedgerAction {
     this.transferFn = options.transferFn;
     this.balanceFn = options.balanceFn;
     this.readReceiptFn = options.readReceiptFn;
+    /** Soft≠Live JCUT-01 — store-first when Present; Absent → file Soft coexistence */
+    this.journalStore = options.journalStore ?? null;
   }
 
   /**
@@ -169,11 +172,34 @@ class AdvanceLedgerAction {
   }
 
   /**
+   * Soft≠Live JCUT-01: store-first when journalStore Present; else file Soft coexistence.
    * @param {string} child
    * @returns {Promise<Array<Record<string, unknown>>>}
    */
   async eventsFor(child) {
+    if (
+      this.journalStore &&
+      typeof this.journalStore.listAdvancePayloads === 'function'
+    ) {
+      return Promise.resolve(
+        this.journalStore.listAdvancePayloads({
+          mode: this.scope().mode,
+          child: String(child).trim().toLowerCase(),
+        }),
+      );
+    }
     return readAdvanceEvents(this.journalFile(child));
+  }
+
+  /**
+   * @param {Record<string, unknown>} params
+   * @returns {Promise<{ filePath?: string, event?: Record<string, unknown>, backend?: string }>}
+   */
+  appendAdvance(params) {
+    return appendAdvanceEvent({
+      ...params,
+      ...(this.journalStore ? { journalStore: this.journalStore } : {}),
+    });
   }
 
   /**
@@ -403,7 +429,7 @@ class AdvanceLedgerAction {
       : await this.transferPoolToChild(child, amountRaw);
     const system = String(this.env.CAPYBARA_SYSTEM ?? '').trim();
     const subject = String(this.env.CAPYBARA_SUBJECT ?? '').trim();
-    const written = await appendAdvanceEvent({
+    const written = await this.appendAdvance({
       child,
       scope: this.scope(),
       advanceRoot: this.advanceRoot,
@@ -480,7 +506,7 @@ class AdvanceLedgerAction {
    * @returns {Promise<{ filePath: string, event: Record<string, unknown> }>}
    */
   appendSettle(child, advanceId, type, amount, operationId, txHash, comment) {
-    return appendAdvanceEvent({
+    return this.appendAdvance({
       child,
       scope: this.scope(),
       advanceRoot: this.advanceRoot,
@@ -906,7 +932,7 @@ class AdvanceLedgerAction {
     }
     const display = formatRawAmount(projectAdvanceRemainder(events, advanceId), await this.tokenDecimals());
     await this.confirmMutation(child, display);
-    const written = await appendAdvanceEvent({
+    const written = await this.appendAdvance({
       child,
       scope: this.scope(),
       advanceRoot: this.advanceRoot,

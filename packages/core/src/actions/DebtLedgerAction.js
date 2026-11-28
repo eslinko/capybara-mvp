@@ -104,6 +104,7 @@ class DebtLedgerAction {
    *   transferFn?: (child: string, pool: string, amount: bigint) => Promise<{ hash: string, wait: () => Promise<{ status?: number, transactionHash?: string }> }>,
    *   receiptFn?: (txHash: string) => Promise<{ status?: number }|null>,
    *   afterPending?: () => Promise<void>,
+   *   journalStore?: { appendDebt?: Function, listDebtPayloads?: Function }|null,
    * }} [options]
    */
   constructor(router, options = {}) {
@@ -119,6 +120,8 @@ class DebtLedgerAction {
     this.receiptFn = options.receiptFn;
     this.afterPending = options.afterPending;
     this.decimals = options.decimals ?? null;
+    /** Soft≠Live JCUT-01 — store-first when Present; Absent → file Soft coexistence */
+    this.journalStore = options.journalStore ?? null;
   }
 
   /**
@@ -165,6 +168,9 @@ class DebtLedgerAction {
    * @returns {Promise<void>}
    */
   async prepareJournal(child) {
+    if (this.journalStore) {
+      return;
+    }
     const filePath = getChildDebtPath({
       child,
       scope: this.scope(),
@@ -172,6 +178,17 @@ class DebtLedgerAction {
       mode: this.scope().mode,
     });
     await migrateHumanWholeJournal(filePath, await this.tokenDecimals());
+  }
+
+  /**
+   * @param {Record<string, unknown>} params
+   * @returns {Promise<{ filePath: string, event: Record<string, unknown>, backend?: string }>}
+   */
+  appendDebt(params) {
+    return appendDebtEvent({
+      ...params,
+      ...(this.journalStore ? { journalStore: this.journalStore } : {}),
+    });
   }
 
   /**
@@ -233,10 +250,22 @@ class DebtLedgerAction {
   }
 
   /**
+   * Soft≠Live JCUT-01: store-first when journalStore Present; else file Soft coexistence.
    * @param {string} child
    * @returns {Promise<Array<Record<string, unknown>>>}
    */
   async eventsFor(child) {
+    if (
+      this.journalStore &&
+      typeof this.journalStore.listDebtPayloads === 'function'
+    ) {
+      return Promise.resolve(
+        this.journalStore.listDebtPayloads({
+          mode: this.scope().mode,
+          child: String(child).trim().toLowerCase(),
+        }),
+      );
+    }
     const filePath = getChildDebtPath({
       child,
       scope: this.scope(),
@@ -518,7 +547,7 @@ class DebtLedgerAction {
     if (useOverride && !overrideReason) {
       throw validationError(`create denied: ${again.reasons.map((item) => item.code).join(', ')}`);
     }
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -572,7 +601,7 @@ class DebtLedgerAction {
     } else {
       await this.confirmMutation(`Простить ${portion} по ${debtId} (${reason})`);
     }
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -664,7 +693,7 @@ class DebtLedgerAction {
       throw validationError('closed debt cannot be fined');
     }
     await this.confirmMutation(`Штраф ${shown} по ${debtId} (${reason})`);
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -720,7 +749,7 @@ class DebtLedgerAction {
     }
     const amount = String(events[fineIndex].amounts.amount);
     await this.confirmMutation(`Отменить штраф ${fineId} на ${amount} (${reason})`);
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -819,7 +848,7 @@ class DebtLedgerAction {
    * @returns {Promise<Record<string, unknown>>}
    */
   async appendRepay(child, debtId, amount, operationId, type, txHash, comment) {
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -1158,7 +1187,7 @@ class DebtLedgerAction {
    */
   async writeClosure(child, debtId, decisions) {
     const reason = this.cancelReason();
-    await appendDebtEvent({
+    await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -1172,7 +1201,7 @@ class DebtLedgerAction {
       if (item.decision !== 'cancel') {
         continue;
       }
-      await appendDebtEvent({
+      await this.appendDebt({
         child,
         scope: this.scope(),
         debtRoot: this.debtRoot,
@@ -1228,7 +1257,7 @@ class DebtLedgerAction {
     const limits = resolveChildLimits(loaded, child, this.env);
     const sanctionId = String(this.env.CAPYBARA_DEBT_SANCTION_ID ?? '').trim() || crypto.randomUUID();
     await this.confirmMutation(`Назначить ${sanctionType} ${sanctionId} по ${debtId} (${reason})`);
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,
@@ -1269,7 +1298,7 @@ class DebtLedgerAction {
       throw validationError(`active sanction not found: ${sanctionId}`);
     }
     await this.confirmMutation(`Снять санкцию ${sanctionId} (${reason})`);
-    const written = await appendDebtEvent({
+    const written = await this.appendDebt({
       child,
       scope: this.scope(),
       debtRoot: this.debtRoot,

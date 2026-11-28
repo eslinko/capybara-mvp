@@ -2,6 +2,10 @@
 
 const crypto = require('crypto');
 const { assertJournalMode } = require('./journalMode');
+const {
+  matchJournalListFilter,
+  payloadFromRow,
+} = require('./journalListFilter');
 
 const TABLES = Object.freeze({
   activity: 'activity_journal_entries',
@@ -11,7 +15,8 @@ const TABLES = Object.freeze({
 
 /**
  * Postgres-backed journal store — primary SoT for activity/advance/debt.
- * Soft≠Live: adapter Present ≠ invent REQ-12 Done / Live Pass (→ PGDUR-05).
+ * Soft≠Live: adapter Present ≠ invent REQ-12 Done / Live Pass / REQ-14 Done.
+ * Soft residual JCUT-01: filter after select('*') (not Postgres pushdown).
  */
 class PostgresJournalStore {
   /**
@@ -53,35 +58,57 @@ class PostgresJournalStore {
   }
 
   /**
+   * Soft≠Live JCUT-01: optional filter by mode + child/wallet Soft.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
    * @returns {Promise<object[]>}
    */
-  async listAdvancePayloads() {
-    const { data, error } = await this._client
-      .from(TABLES.advance)
-      .select('*');
-    if (error) {
-      const err = new Error(error.message || 'advance journal list failed');
-      err.code = 'EJOURNAL_READ_FAILED';
-      throw err;
-    }
-    return (data || []).map((r) =>
-      typeof r.payload === 'object' && r.payload ? { ...r.payload } : r.payload,
+  listAdvancePayloads(filter = null) {
+    return this._listPayloads(TABLES.advance, 'advance journal list failed', filter);
+  }
+
+  /**
+   * Soft≠Live JCUT-01: optional filter by mode + child/wallet Soft.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * @returns {Promise<object[]>}
+   */
+  listDebtPayloads(filter = null) {
+    return this._listPayloads(TABLES.debt, 'debt journal list failed', filter);
+  }
+
+  /**
+   * Soft≠Live JCUT-01: activity payloads filtered by mode + wallet/child Soft.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * @returns {Promise<object[]>}
+   */
+  listActivityPayloads(filter = null) {
+    return this._listPayloads(
+      TABLES.activity,
+      'activity journal list failed',
+      filter,
     );
   }
 
   /**
+   * @param {string} table
+   * @param {string} failMsg
+   * @param {{ mode?: unknown, child?: unknown }|null} filter
    * @returns {Promise<object[]>}
    */
-  async listDebtPayloads() {
-    const { data, error } = await this._client.from(TABLES.debt).select('*');
+  async _listPayloads(table, failMsg, filter) {
+    const { data, error } = await this._client.from(table).select('*');
     if (error) {
-      const err = new Error(error.message || 'debt journal list failed');
+      const err = new Error(error.message || failMsg);
       err.code = 'EJOURNAL_READ_FAILED';
       throw err;
     }
-    return (data || []).map((r) =>
-      typeof r.payload === 'object' && r.payload ? { ...r.payload } : r.payload,
-    );
+    const out = [];
+    for (const row of data || []) {
+      if (!matchJournalListFilter(row.mode, row.payload, filter)) {
+        continue;
+      }
+      out.push(payloadFromRow(row));
+    }
+    return out;
   }
 
   /**

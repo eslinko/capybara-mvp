@@ -2,11 +2,15 @@
 
 const crypto = require('crypto');
 const { assertJournalMode } = require('./journalMode');
+const {
+  matchJournalListFilter,
+  payloadFromRow,
+} = require('./journalListFilter');
 
 /**
  * In-memory journal store for unit inject Soft≠Live.
  * Same method surface as PostgresJournalStore.
- * Soft≠Live: memory ≠ invent Live Pass / REQ-12 Done.
+ * Soft≠Live: memory ≠ invent Live Pass / REQ-12 Done / REQ-14 Done.
  */
 class MemoryJournalStore {
   constructor() {
@@ -45,17 +49,30 @@ class MemoryJournalStore {
   }
 
   /**
+   * Soft≠Live JCUT-01: optional filter by mode + child/wallet.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
    * @returns {object[]}
    */
-  listAdvancePayloads() {
-    return [...this._advance.values()].map((r) => ({ ...r.payload }));
+  listAdvancePayloads(filter = null) {
+    return this._listPayloads(this._advance, filter);
   }
 
   /**
+   * Soft≠Live JCUT-01: optional filter by mode + child/wallet.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
    * @returns {object[]}
    */
-  listDebtPayloads() {
-    return [...this._debt.values()].map((r) => ({ ...r.payload }));
+  listDebtPayloads(filter = null) {
+    return this._listPayloads(this._debt, filter);
+  }
+
+  /**
+   * Soft≠Live JCUT-01: activity payloads filtered by mode + wallet/child.
+   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * @returns {object[]}
+   */
+  listActivityPayloads(filter = null) {
+    return this._listPayloads(this._activity, filter);
   }
 
   /**
@@ -63,6 +80,22 @@ class MemoryJournalStore {
    */
   listActivityRows() {
     return [...this._activity.values()].map((r) => ({ ...r }));
+  }
+
+  /**
+   * @param {Map<string, object>} map
+   * @param {{ mode?: unknown, child?: unknown }|null} filter
+   * @returns {object[]}
+   */
+  _listPayloads(map, filter) {
+    const out = [];
+    for (const row of map.values()) {
+      if (!matchJournalListFilter(row.mode, row.payload, filter)) {
+        continue;
+      }
+      out.push(payloadFromRow(row));
+    }
+    return out;
   }
 
   /**
