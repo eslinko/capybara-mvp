@@ -217,7 +217,15 @@ describe('Capybara config', () => {
   });
 
   it('loadAndValidateConfig throws when exitOnError=false and keys missing', () => {
-    expect(() => loadAndValidateConfig({}, { exitOnError: false })).to.throw(/required/i);
+    let thrown;
+    try {
+      loadAndValidateConfig({}, { exitOnError: false });
+    } catch (err) {
+      thrown = err;
+    }
+    expect(thrown).to.be.an('Error');
+    expect(thrown.code).to.equal('EMCP_CONFIG_MONEY');
+    expect(String(thrown.message)).to.match(/required|missing class/i);
   });
 
   it('loadAndValidateConfig throws on invalid CAPY_CHAIN_ID when exitOnError=false', () => {

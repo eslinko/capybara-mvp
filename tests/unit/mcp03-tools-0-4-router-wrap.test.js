@@ -157,7 +157,13 @@ describe('MCP-03 tools 0–4 router wrap Soft≠Live', () => {
     const config = loadAndValidateConfigLazy(FIXTURE_CAPY_ENV);
     expect(config.mode).to.equal('mock');
     expect(config.chainId).to.equal(31337);
-    expect(() => loadAndValidateConfigLazy({})).to.throw(/required/i);
+    try {
+      loadAndValidateConfigLazy({});
+      expect.fail('expected money-miss throw Soft');
+    } catch (err) {
+      expect(err.code).to.equal('EMCP_CONFIG_MONEY');
+      expect(String(err.message)).to.match(/required|missing class/i);
+    }
   });
 
   it('Soft family.check (action 0) via Action path · not router.route', async () => {
