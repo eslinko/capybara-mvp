@@ -14,6 +14,25 @@ const REQUIRED_KEYS = [
   'CAPY_CHAIN_ID',
 ];
 
+/** Soft operator-facing class labels Soft — not secret values Soft≠Live (MHARD-03 · AC-H06). */
+const MONEY_KEY_CLASS_BY_KEY = Object.freeze({
+  TRISTAN_PRIVATE_KEY: 'wallet',
+  TRISTAN_ADDRESS: 'wallet',
+  BASTIAN_PRIVATE_KEY: 'wallet',
+  BASTIAN_ADDRESS: 'wallet',
+  PARENT_ADDRESS: 'wallet',
+  PARENT_PRIVATE_KEY: 'wallet',
+  DEPLOYER_ADDRESS: 'wallet',
+  DEPLOYER_PRIVATE_KEY: 'wallet',
+  CAPY_TOKEN_ADDRESS: 'token',
+  CAPY_DAILY_TRISTAN: 'daily',
+  CAPY_DAILY_BASTIAN: 'daily',
+  CAPY_RPC_URL: 'rpc',
+  CAPY_CHAIN_ID: 'rpc',
+});
+
+const EMCP_CONFIG_MONEY = 'EMCP_CONFIG_MONEY';
+
 const DAILY_RATE_KEYS = ['CAPY_DAILY_TRISTAN', 'CAPY_DAILY_BASTIAN'];
 
 const ALLOWED_CAPY_MODES = new Set(['mock', 'gfl_reality']);
@@ -417,12 +436,68 @@ function buildConfigFromEnv(env) {
 }
 
 /**
+ * Missing money/RPC/wallet/daily keys from Soft Present REQUIRED_KEYS SSOT Soft≠Live.
+ *
+ * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
+ * @returns {{ missingKeys: string[], missingClasses: string[] }}
+ */
+function listMissingMoneyConfigGaps(env) {
+  const missingKeys = [];
+  const classSet = new Set();
+  for (const key of keysRequiredForEnv(env)) {
+    const value = env?.[key];
+    if (value === undefined || value === null || String(value).trim() === '') {
+      missingKeys.push(key);
+      const cls = MONEY_KEY_CLASS_BY_KEY[key];
+      if (cls) classSet.add(cls);
+    }
+  }
+  return {
+    missingKeys,
+    missingClasses: [...classSet].sort(),
+  };
+}
+
+/**
+ * Typed Soft money-config error Soft — operator hint = class Soft, not secrets Soft≠Live.
+ *
+ * @param {{ missingKeys: string[], missingClasses: string[] }} gaps
+ * @returns {Error & { code: string, missingKeys: string[], missingClasses: string[] }}
+ */
+function createMoneyConfigError(gaps) {
+  const classHint =
+    gaps.missingClasses.length > 0 ? gaps.missingClasses.join(', ') : 'money';
+  return Object.assign(
+    new Error(
+      `incomplete CAPY money config (missing class: ${classHint}); required keys absent`,
+    ),
+    {
+      code: EMCP_CONFIG_MONEY,
+      missingKeys: gaps.missingKeys,
+      missingClasses: gaps.missingClasses,
+    },
+  );
+}
+
+/**
  * @param {NodeJS.ProcessEnv} env
  * @param {{ exitOnError?: boolean }} [options]
  * @returns {object}
  */
 function loadAndValidateConfig(env, options = {}) {
   const { exitOnError = true } = options;
+  const moneyGaps = listMissingMoneyConfigGaps(env);
+  if (moneyGaps.missingKeys.length > 0) {
+    const err = createMoneyConfigError(moneyGaps);
+    console.error('❌ Capybara configuration validation failed:');
+    moneyGaps.missingKeys.forEach((key) =>
+      console.error(`  - ${key} is required`),
+    );
+    if (exitOnError) {
+      process.exit(1);
+    }
+    throw err;
+  }
   const errors = validateCapybaraEnv(env);
   if (errors.length > 0) {
     console.error('❌ Capybara configuration validation failed:');
@@ -437,6 +512,8 @@ function loadAndValidateConfig(env, options = {}) {
 
 module.exports = {
   REQUIRED_KEYS,
+  MONEY_KEY_CLASS_BY_KEY,
+  EMCP_CONFIG_MONEY,
   DAILY_RATE_KEYS,
   ALLOWED_CAPY_MODES,
   ALLOWED_RECONCILE_MODES,
@@ -453,6 +530,8 @@ module.exports = {
   DEFAULT_POLYGONSCAN_CHAIN_ID,
   isValidPolygonscanApiKeyShape,
   validateCapybaraEnv,
+  listMissingMoneyConfigGaps,
+  createMoneyConfigError,
   resolveNetworkScanner,
   buildConfigFromEnv,
   loadAndValidateConfig,

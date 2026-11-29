@@ -267,6 +267,7 @@ function createCapybaraMcpServer(opts = {}) {
             ],
           };
         } catch (err) {
+          // MHARD-03 Soft: prefer typed err.code (e.g. EMCP_CONFIG_MONEY) Soft≠Live
           return {
             isError: true,
             content: [

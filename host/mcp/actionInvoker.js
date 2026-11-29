@@ -43,6 +43,7 @@ async function bootstrapCapybaraRouter(baseEnv = process.env) {
     ...baseEnv,
     CAPYBARA_LAZY_CONFIG: '1',
   };
+  // MHARD-03 Soft: loadAndValidateConfig throws EMCP_CONFIG_MONEY Soft on money-miss Soft≠Live
   const config = loadAndValidateConfig(env, { exitOnError: false });
   const CapybaraRouter = require('../../packages/core/src/CapybaraRouter');
   const router = new CapybaraRouter();
