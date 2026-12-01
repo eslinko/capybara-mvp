@@ -14,7 +14,7 @@
 | JCUT-03 | Operator NDJSON import idempotent | 🟢 Done Soft (pkg-000115 · Soft residual) | Soft PGDUR-01 schema |
 | JCUT-04 | Journal tables RLS service-role | 🟢 Done Soft (pkg-000116 · Soft residual) | Soft PGDUR-01 |
 | JCUT-05 | Live cutover evidence + redeploy | 🟡 Soft Residual (pkg-000117 · Live Pass Absent Soft) | JCUT-01 · JCUT-02 · JCUT-03 · soft JCUT-04 |
-| JCUT-06 | Postgres journal list pagination (PostgREST cap) | 🟢 Done Soft (P3 2026-12-01T14:55:46Z · pkg-000122 · Soft residual Live Soft≠Live) | Soft JCUT-01 |
+| JCUT-06 | Postgres journal list pagination (PostgREST cap) | 🔵 Todo (pkg-000122 · Soft deepened Soft≠Live · Soft Execute rolled back Soft await OP) | Soft JCUT-01 |
 
 **Порядок:** `(01 ∥ 03 ∥ 04) → 02` → **05** · **06** (JCUT-01 Soft residual close; Soft gate before Live Tristan re-payout).
 

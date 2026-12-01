@@ -13,14 +13,10 @@ const TABLES = Object.freeze({
   debt: 'debt_journal_entries',
 });
 
-/** PostgREST default page cap Soft — JCUT-06 must page ≤1000 Soft≠Live. */
-const LIST_PAGE_SIZE = 1000;
-
 /**
  * Postgres-backed journal store — primary SoT for activity/advance/debt.
  * Soft≠Live: adapter Present ≠ invent REQ-12 Done / Live Pass / REQ-14 Done.
- * Soft residual JCUT-01: filter after select (not Postgres pushdown).
- * Soft JCUT-06: `_listPayloads` pages via `.range` Soft — Soft Done ≠ invent Live Pass.
+ * Soft residual JCUT-01: filter after select('*') (not Postgres pushdown).
  */
 class PostgresJournalStore {
   /**
@@ -93,39 +89,20 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft JCUT-06: page `.range` until short page Soft (PostgREST ~1000 cap).
-   * Soft residual: in-process filter after fetch Soft (not `.eq` pushdown).
-   * Soft≠Live · Soft Done ≠ invent Live Pass / REQ-14 Done.
    * @param {string} table
    * @param {string} failMsg
    * @param {{ mode?: unknown, child?: unknown }|null} filter
    * @returns {Promise<object[]>}
    */
   async _listPayloads(table, failMsg, filter) {
-    /** @type {object[]} */
-    const pages = [];
-    let offset = 0;
-    for (;;) {
-      const from = offset;
-      const to = offset + LIST_PAGE_SIZE - 1;
-      const { data, error } = await this._client
-        .from(table)
-        .select('*')
-        .range(from, to);
-      if (error) {
-        const err = new Error(error.message || failMsg);
-        err.code = 'EJOURNAL_READ_FAILED';
-        throw err;
-      }
-      const chunk = data || [];
-      pages.push(...chunk);
-      if (chunk.length < LIST_PAGE_SIZE) {
-        break;
-      }
-      offset += LIST_PAGE_SIZE;
+    const { data, error } = await this._client.from(table).select('*');
+    if (error) {
+      const err = new Error(error.message || failMsg);
+      err.code = 'EJOURNAL_READ_FAILED';
+      throw err;
     }
     const out = [];
-    for (const row of pages) {
+    for (const row of data || []) {
       if (!matchJournalListFilter(row.mode, row.payload, filter)) {
         continue;
       }
@@ -190,5 +167,4 @@ class PostgresJournalStore {
 module.exports = {
   PostgresJournalStore,
   JOURNAL_TABLES: TABLES,
-  LIST_PAGE_SIZE,
 };

@@ -22,7 +22,7 @@ Import operator-local NDJSON into Supabase journal tables; inject `journalStore`
 | 03 | [JCUT-03 — Operator NDJSON import idempotent](stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent.md) | Soft PGDUR-01 | pkg-000115 Done Soft | 🟢 Done Soft (P3 2026-11-28T10:01:45Z · Soft≠Live · Soft residual · await OP P4) |
 | 04 | [JCUT-04 — Journal tables RLS service-role](stories/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role.md) | Soft PGDUR-01 | pkg-000116 Done Soft | 🟢 Done Soft (P3 2026-11-28T10:06:52Z · Soft≠Live · Soft residual · await OP P4) |
 | 05 | [JCUT-05 — Live cutover evidence + redeploy](stories/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy.md) | JCUT-01…03 · soft JCUT-04 | pkg-000117 Soft Residual | 🟡 Soft Residual (P3 2026-11-28T10:12:55Z · Soft AC-J08 PASS Soft · Live Pass Absent Soft · Soft≠Live · await OP P4) |
-| 06 | [JCUT-06 — Postgres journal list pagination (PostgREST cap)](stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md) | Soft JCUT-01 | pkg-000122 Done Soft | 🟢 Done Soft (P3 `2026-12-01T14:55:46Z` Soft≠Live · Soft residual Live redeploy Soft) |
+| 06 | [JCUT-06 — Postgres journal list pagination (PostgREST cap)](stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md) | Soft JCUT-01 | pkg-000122 Todo Soft | 🔵 Todo (scaffolded+deepened Soft · Soft Execute rolled back Soft `2026-12-01T15:23:13Z` Soft≠Live · await OP P3) |
 
 ## Epic Goal
 
@@ -31,7 +31,7 @@ Import operator-local NDJSON into Supabase journal tables; inject `journalStore`
 - [ ] Operator NDJSON import idempotent (JCUT-03)
 - [x] Journal tables RLS service-role (JCUT-04) Soft Done Soft≠Live
 - [ ] Live cutover evidence + redeploy (JCUT-05)
-- [x] Postgres journal list pagination (JCUT-06) Soft Done Soft≠Live Soft residual Live
+- [ ] Postgres journal list pagination (JCUT-06)
 
 ## Operator locks
 

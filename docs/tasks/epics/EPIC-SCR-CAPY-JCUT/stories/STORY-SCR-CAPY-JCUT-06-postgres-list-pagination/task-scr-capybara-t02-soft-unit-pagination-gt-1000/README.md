@@ -5,8 +5,7 @@
 ---
 **Приоритет:** P0  
 **Сложность:** M  
-**Статус:** 🟢 Done Soft
-**Closed:** 2026-12-01T14:55:46Z  
+**Статус:** 🔵 Todo
 **Wave:** `pkg-000122-20261201-capy-jcut-06-postgres-list-pagination`  
 **Skill declared:** javascript-pro  
 **Decision Ref:** backlog JCUT-06 · `task-scr-capybara-t02-soft-unit-pagination-gt-1000`  
@@ -23,10 +22,10 @@ Soft unit file `tests/unit/jcut06-postgres-list-pagination.test.js` Present Soft
 - Soft jcut06 unit: **Absent**
 
 ### AC/DoD
-- [x] Soft unit jcut06 Present Soft
-- [x] Soft >1000 mock rows → full length Soft
-- [x] Soft filter mode+child Soft
-- [x] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
+- [ ] Soft unit jcut06 Present Soft
+- [ ] Soft >1000 mock rows → full length Soft
+- [ ] Soft filter mode+child Soft
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
 
 ### Где менять
 - `tests/unit/jcut06-postgres-list-pagination.test.js` (create Soft)

@@ -47,15 +47,8 @@ function createMemoryTableClient() {
     }
     let pendingInsert = null;
     let mode = 'select';
-    let rangeFrom = 0;
-    let rangeTo = Number.POSITIVE_INFINITY;
     const api = {
       select() {
-        return api;
-      },
-      range(fromIdx, toIdx) {
-        rangeFrom = fromIdx;
-        rangeTo = toIdx;
         return api;
       },
       insert(row) {
@@ -77,10 +70,7 @@ function createMemoryTableClient() {
         return { data: null, error: { message: 'unexpected' } };
       },
       then(resolve, reject) {
-        const rows = [...tables[tableName].values()].slice(
-          rangeFrom,
-          Number.isFinite(rangeTo) ? rangeTo + 1 : undefined,
-        );
+        const rows = [...tables[tableName].values()];
         return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
       },
     };

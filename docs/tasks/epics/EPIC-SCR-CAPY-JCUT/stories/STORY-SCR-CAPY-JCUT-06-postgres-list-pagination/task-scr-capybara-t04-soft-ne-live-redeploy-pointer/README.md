@@ -5,8 +5,7 @@
 ---
 **Приоритет:** P1  
 **Сложность:** S  
-**Статус:** 🟢 Done Soft
-**Closed:** 2026-12-01T14:55:46Z  
+**Статус:** 🔵 Todo
 **Wave:** `pkg-000122-20261201-capy-jcut-06-postgres-list-pagination`  
 **Skill declared:** javascript-pro  
 **Decision Ref:** backlog JCUT-06 · `task-scr-capybara-t04-soft-ne-live-redeploy-pointer`  
@@ -23,8 +22,8 @@ Soft story/gate residual explicit Soft: Soft Done JCUT-06 **≠** Live Pass Soft
 - Soft MHARD-04 Live Pass Soft Residual Soft≠Live
 
 ### AC/DoD
-- [x] Soft gate / backlog Validation Gate names Live redeploy + incident Tristan re-payout Soft as Soft residual Soft≠Live
-- [x] Soft≠Live · ≠ invent Live Pass / REQ-14 Done / Phase 3 Done Soft
+- [ ] Soft gate / backlog Validation Gate names Live redeploy + incident Tristan re-payout Soft as Soft residual Soft≠Live
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-14 Done / Phase 3 Done Soft
 
 ### Где менять
 - Pipeline gate + backlog Validation Gate Soft (docs-only Soft)

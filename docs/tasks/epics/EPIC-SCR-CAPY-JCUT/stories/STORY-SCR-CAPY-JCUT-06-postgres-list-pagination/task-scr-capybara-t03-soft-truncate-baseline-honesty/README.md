@@ -5,8 +5,7 @@
 ---
 **Приоритет:** P1  
 **Сложность:** S  
-**Статус:** 🟢 Done Soft
-**Closed:** 2026-12-01T14:55:46Z  
+**Статус:** 🔵 Todo
 **Wave:** `pkg-000122-20261201-capy-jcut-06-postgres-list-pagination`  
 **Skill declared:** javascript-pro  
 **Decision Ref:** backlog JCUT-06 · `task-scr-capybara-t03-soft-truncate-baseline-honesty`  
@@ -23,9 +22,9 @@ Close JCUT-01 Soft residual honesty Soft: Soft unit (same jcut06 file or sibling
 - Soft incident: SQL sim `LIMIT 1000` Tristan last day `2026-07-18` vs full `2026-11-11` Soft evidence for plan Soft≠Live
 
 ### AC/DoD
-- [x] Soft unit asserts truncated baseline length/max-date ≠ paged Soft when >1000 Soft
-- [x] Soft comment/doc pointer to JCUT-01 residual + incident Soft≠Live
-- [x] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
+- [ ] Soft unit asserts truncated baseline length/max-date ≠ paged Soft when >1000 Soft
+- [ ] Soft comment/doc pointer to JCUT-01 residual + incident Soft≠Live
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
 
 ### Где менять
 - `tests/unit/jcut06-postgres-list-pagination.test.js` Soft
