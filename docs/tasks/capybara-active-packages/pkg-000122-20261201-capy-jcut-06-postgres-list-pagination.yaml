@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 122
+created_at: "2026-12-01T14:35:05Z"
+label: capy-jcut-06-postgres-list-pagination
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-06-postgres-list-pagination
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t01-page-range-list-payloads/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t02-soft-unit-pagination-gt-1000/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t03-soft-truncate-baseline-honesty/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t04-soft-ne-live-redeploy-pointer/README.md
+activation: active
