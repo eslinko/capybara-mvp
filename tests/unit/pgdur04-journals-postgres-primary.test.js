@@ -47,8 +47,16 @@ function createMemoryTableClient() {
     }
     let pendingInsert = null;
     let mode = 'select';
+    let rangeFrom = null;
+    let rangeTo = null;
     const api = {
       select() {
+        return api;
+      },
+      // Soft JCUT-06 coexistence: list path uses `.range` Soft≠Live
+      range(fromIdx, toIdx) {
+        rangeFrom = fromIdx;
+        rangeTo = toIdx;
         return api;
       },
       insert(row) {
@@ -70,7 +78,10 @@ function createMemoryTableClient() {
         return { data: null, error: { message: 'unexpected' } };
       },
       then(resolve, reject) {
-        const rows = [...tables[tableName].values()];
+        let rows = [...tables[tableName].values()];
+        if (rangeFrom != null && rangeTo != null) {
+          rows = rows.slice(rangeFrom, rangeTo + 1);
+        }
         return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
       },
     };
