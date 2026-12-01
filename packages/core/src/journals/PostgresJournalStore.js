@@ -17,6 +17,7 @@ const TABLES = Object.freeze({
  * Postgres-backed journal store — primary SoT for activity/advance/debt.
  * Soft≠Live: adapter Present ≠ invent REQ-12 Done / Live Pass / REQ-14 Done.
  * Soft residual JCUT-01: filter after select('*') (not Postgres pushdown).
+ * Soft JCUT-06: page `.range` Soft — Soft≠Live ≠ invent Live Pass / REQ-14 Done.
  */
 class PostgresJournalStore {
   /**
@@ -89,20 +90,38 @@ class PostgresJournalStore {
   }
 
   /**
+   * Soft≠Live JCUT-06: page PostgREST default ~1000 via `.range` Soft.
+   * Soft residual close JCUT-01 silent truncate Soft≠Live · ≠ invent Live Pass / REQ-14 Done.
    * @param {string} table
    * @param {string} failMsg
    * @param {{ mode?: unknown, child?: unknown }|null} filter
    * @returns {Promise<object[]>}
    */
   async _listPayloads(table, failMsg, filter) {
-    const { data, error } = await this._client.from(table).select('*');
-    if (error) {
-      const err = new Error(error.message || failMsg);
-      err.code = 'EJOURNAL_READ_FAILED';
-      throw err;
+    const PAGE = PostgresJournalStore.LIST_PAGE_SIZE;
+    const allRows = [];
+    let offset = 0;
+    for (;;) {
+      const { data, error } = await this._client
+        .from(table)
+        .select('*')
+        .range(offset, offset + PAGE - 1);
+      if (error) {
+        const err = new Error(error.message || failMsg);
+        err.code = 'EJOURNAL_READ_FAILED';
+        throw err;
+      }
+      const page = data || [];
+      for (const row of page) {
+        allRows.push(row);
+      }
+      if (page.length < PAGE) {
+        break;
+      }
+      offset += PAGE;
     }
     const out = [];
-    for (const row of data || []) {
+    for (const row of allRows) {
       if (!matchJournalListFilter(row.mode, row.payload, filter)) {
         continue;
       }
@@ -163,6 +182,9 @@ class PostgresJournalStore {
     };
   }
 }
+
+/** Soft PostgREST page cap Soft≠Live JCUT-06 (≤1000). */
+PostgresJournalStore.LIST_PAGE_SIZE = 1000;
 
 module.exports = {
   PostgresJournalStore,
