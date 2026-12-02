@@ -170,6 +170,7 @@ class ActivityPayoutAction {
    *     familyId?: string,
    *     userId?: string
    *   }|null,
+   *   journalStore?: { appendActivity?: Function }|null,
    * }} [options]
    */
   constructor(router, options = {}) {
@@ -177,6 +178,11 @@ class ActivityPayoutAction {
     this.logger = router.logger;
     const fromEnv = parseActivityPayoutEnv();
     this.actor = options.actor !== undefined ? options.actor : null;
+    /** Soft≠Live JCUT-02 consume: Present → Postgres primary Soft (no /app/logs mkdir Soft). */
+    this.journalStore =
+      options.journalStore !== undefined
+        ? options.journalStore
+        : router?.journalStore ?? null;
     this.walletName = options.walletName ?? fromEnv.walletName;
     this.system = options.system ?? fromEnv.system;
     this.level = options.level ?? fromEnv.level;
@@ -390,6 +396,7 @@ class ActivityPayoutAction {
       transferFn,
       logDir: this.logDir,
       mode: capyMode,
+      journalStore: this.journalStore,
     });
 
     if (journalResult.rolledBack) {

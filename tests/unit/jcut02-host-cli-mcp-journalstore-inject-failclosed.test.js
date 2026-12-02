@@ -19,6 +19,7 @@ const {
 const { DebtLedgerAction } = require('../../packages/core/src/actions/DebtLedgerAction');
 const { AdvanceLedgerAction } = require('../../packages/core/src/actions/AdvanceLedgerAction');
 const DailyPaymentsAction = require('../../packages/core/src/actions/DailyPaymentsAction');
+const ActivityPayoutAction = require('../../packages/core/src/actions/ActivityPayoutAction');
 const { appendDebtEvent } = require('../../packages/core/src/debt/debtWriter');
 const {
   createFamilyActionInstance,
@@ -158,6 +159,23 @@ describe('JCUT-02 host/CLI/MCP journalStore inject FailClosed Soft≠Live', () =
     });
     expect(daily.instance).to.be.instanceOf(DailyPaymentsAction);
     expect(daily.instance.journalStore).to.equal(store);
+
+    const activity = createFamilyActionInstance({
+      tool: { action: 4, name: 'activity.validate_payout' },
+      isolatedEnv: {
+        CAPYBARA_WALLET: 'bastian',
+        CAPYBARA_SYSTEM: 'ru',
+        CAPYBARA_LEVEL: 'grade-6',
+        CAPYBARA_SUBJECT: 'matematika',
+        CAPYBARA_ACTIVITY_TYPE: 'control',
+        CAPYBARA_METRIC_VALUE: '90',
+        CAPYBARA_AMOUNT: '540',
+      },
+      router,
+      journalStore: store,
+    });
+    expect(activity.instance).to.be.instanceOf(ActivityPayoutAction);
+    expect(activity.instance.journalStore).to.equal(store);
   });
 
   it('t04 FailClosed prod path without store Soft (no silent NDJSON)', async () => {

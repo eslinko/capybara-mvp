@@ -287,6 +287,7 @@ function createFamilyActionInstance(input) {
         advanceId: isolatedEnv.CAPYBARA_ADVANCE_ID,
         confirmFn,
         isTty,
+        journalStore: store,
       }),
     };
   }
