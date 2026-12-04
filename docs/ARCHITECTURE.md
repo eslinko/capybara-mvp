@@ -2,7 +2,7 @@
 
 Рабочая документация инструмента **Capybara** — семейный $CAPY-эксченж на архитектуре
 `deploy_full`. Всё описанное подтверждено по коду (ссылки вида `file:line` кликабельны).
-Юзер-инструкция по запуску — рядом в [USER-MANUAL.md](USER-MANUAL.md).
+Юзер-инструкция по запуску — в [USER-MANUAL.md](manuals/USER-MANUAL.md).
 
 > Статус: `EPIC-SCR-01-capybara` активен (CAPY-00/01/02/03/04/05 🟢). Аудиты — в
 > [`../analysis/`](../analysis/). Логирование операций — в [LOGGING.md](LOGGING.md).
@@ -11,7 +11,9 @@
 
 Родитель (я) выступает обменником «$CAPY → фиат» и общим пулом для детей (Tristan, Bastian).
 Инструмент — операторский CLI в пакете `capybara/` (core + `cli/`), работающий **только** со
-стандартным ERC20-токеном **$CAPY**. Compat-shim: `scripts/capybara.js` → `capybara/cli/capybara.js`.
+стандартным ERC20-токеном **$CAPY**. Канонический entry: `node capybara/cli/capybara.js` из корня
+DOGEstonia. Compat-shim `scripts/capybara.js` → `capybara/cli/capybara.js` существует, но **не** для
+новых примеров (см. [USER-MANUAL](manuals/USER-MANUAL.md)).
 Действия: проверка связи (0), вывод баланса ребёнка родителю (1), расчёт+сверка+выплата
 дневного «карманного» долга (2), списание с ребёнка(детей) в пул со сплитом (3). Каждое денежное
 действие пишется в единый журнал операций (см. [LOGGING.md](LOGGING.md)).
@@ -37,8 +39,11 @@ README redirect (не home исходников).
 ## 3. Точка входа и диспетчер действий
 
 ```
-node scripts/capybara.js   или   cd capybara && npm run cli
-        │  (shim → capybara/cli/capybara.js)
+# cwd = корень DOGEstonia
+node capybara/cli/capybara.js
+   или:  cd capybara && npm run cli
+   (legacy shim, не для новых примеров: node scripts/capybara.js)
+        │
         ▼
    cli/capybara.js  ── CAPYBARA_ACTION, LOG_LEVEL, wallet checks
         │
@@ -161,7 +166,7 @@ identity runtime / Phase 2). Do not leave two forever worlds (ungated CLI vs gat
 
 ### Action 6 — журнал долга
 
-Отдельный NDJSON обязательств, не журнал выплат. Контракт и подоперации: [docs/architecture/01-child-debt-accounting/](architecture/01-child-debt-accounting/00-overview.md). Путь файла — [debtPath.js](../packages/core/src/debt/debtPath.js): `logs/capybara/debt/` для `gfl_reality` и `logs/capybara/debt/mock/` для остальных режимов, дальше `mode--chainId--token--pool/<ребёнок>.ndjson`. Погашение идёт через `CapyToken` в пул родителя и в mock не вызывает `contract.transfer`. Действия 2 и 3 этот журнал не пишут.
+Отдельный NDJSON обязательств, не журнал выплат. Контракт и подоперации: [docs/architecture/01-child-debt-accounting/](architecture/01-child-debt-accounting/00-overview.md). Путь файла — [debtPath.js](../packages/core/src/debt/debtPath.js): `logs/capybara/debt/` для `gfl_reality` и `logs/capybara/debt/mock/` для остальных режимов, дальше `mode--chainId--token--pool/<ребёнок>.ndjson`. Погашение идёт через `CapyToken` в пул родителя и в mock не вызывает `contract.transfer`. Действия 2 и 3 этот журнал не пишут. Read-ops `summary` / `show` считают остаток через `projectDebtRemainder` и после успеха печатают один JSON в stdout ([`cli/capybara.js`](../cli/capybara.js); DEBT-08).
 
 ### Action 7 — аванс
 

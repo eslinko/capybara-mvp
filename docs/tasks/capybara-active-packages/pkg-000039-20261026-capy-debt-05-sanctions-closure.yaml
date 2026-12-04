@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 39
+created_at: "2026-10-26T21:25:01Z"
+label: capy-debt-05-sanctions-closure
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-05-sanctions-closure.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-05-sanctions-closure
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t01-sanction-add-cancel-gadgets/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t02-manual-vs-overdue-block/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t03-resolve-closure/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t04-interrupt-noninteractive/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t05-wire-close-remainder-zero/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t06-unit-sanctions/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-05-sanctions-closure/task-scr-capybara-t07-story-acceptance-verification/README.md
+activation: active

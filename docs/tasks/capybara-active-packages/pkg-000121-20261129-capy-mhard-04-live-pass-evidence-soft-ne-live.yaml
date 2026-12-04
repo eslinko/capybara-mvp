@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 121
+created_at: "2026-11-29T12:33:40Z"
+label: capy-mhard-04-live-pass-evidence-soft-ne-live
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/task-scr-capybara-t01-soft-prep-checklist-blockers/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/task-scr-capybara-t02-live-pass-matrix-execute/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/task-scr-capybara-t03-journal-sot-consume-jcut/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/task-scr-capybara-t04-bearer-residual-honesty/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/task-scr-capybara-t05-evidence-u3-write-after-pass/README.md
+activation: active

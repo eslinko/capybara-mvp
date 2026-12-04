@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 54
+created_at: "2026-11-20T08:41:55Z"
+label: capy-auth-01-challenge-address-proof
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/EPIC-SCR-CAPY-AUTH.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-dual-auth/STORY-SCR-CAPY-AUTH-01-challenge-address-proof.md
+story_groups:
+- story_key: STORY-SCR-CAPY-AUTH-01-challenge-address-proof
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t01-challenge-store-inmemory/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t02-issue-challenge/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t03-siwe-class-message-builder/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t04-verify-address-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t05-reject-paths-failclosed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-01-challenge-address-proof/task-scr-capybara-t06-unit-fixtures-challenge-verify/README.md
+activation: active

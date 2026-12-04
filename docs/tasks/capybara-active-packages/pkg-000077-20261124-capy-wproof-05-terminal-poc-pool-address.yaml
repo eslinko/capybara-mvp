@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 77
+created_at: "2026-11-24T08:37:41Z"
+label: capy-wproof-05-terminal-poc-pool-address
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-05-terminal-poc-pool-address.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-05-terminal-poc-pool-address
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-05-terminal-poc-pool-address/task-scr-capybara-t01-poc-entry/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-05-terminal-poc-pool-address/task-scr-capybara-t02-poll-result-only/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-05-terminal-poc-pool-address/task-scr-capybara-t03-safe-ok-print/README.md
+activation: active

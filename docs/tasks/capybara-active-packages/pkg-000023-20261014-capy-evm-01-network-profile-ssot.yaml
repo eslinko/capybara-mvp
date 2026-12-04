@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 23
+created_at: "2026-10-14T11:57:27Z"
+label: capy-evm-01-network-profile-ssot
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/EPIC-SCR-CAPY-EVM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-evm/STORY-SCR-CAPY-EVM-01-network-profile-ssot.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EVM-01-network-profile-ssot
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-01-network-profile-ssot/task-scr-capybara-t01-resolve-network-scanner/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-01-network-profile-ssot/task-scr-capybara-t02-alias-scanner/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-01-network-profile-ssot/task-scr-capybara-t03-build-config-field/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-01-network-profile-ssot/task-scr-capybara-t04-env-example-multi-evm/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-01-network-profile-ssot/task-scr-capybara-t05-unit-tests-explorer-url/README.md
+activation: active

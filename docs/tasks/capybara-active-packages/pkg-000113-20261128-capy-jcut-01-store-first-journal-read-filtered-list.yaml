@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 113
+created_at: "2026-11-28T09:13:48Z"
+label: capy-jcut-01-store-first-journal-read-filtered-list
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list/task-scr-capybara-t01-filtered-list-api-mode-child/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list/task-scr-capybara-t02-debt-ledger-store-first-read/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list/task-scr-capybara-t03-advance-ledger-store-first-read/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list/task-scr-capybara-t04-daily-reader-store-first-projection/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-01-store-first-journal-read-filtered-list/task-scr-capybara-t05-soft-unit-store-first-coexistence/README.md
+activation: active

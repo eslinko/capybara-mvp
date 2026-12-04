@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 87
+created_at: "2026-11-25T15:16:55Z"
+label: capy-wproof-07-sign-manual-address-entry
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry/task-scr-capybara-t01-manual-address-ux/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry/task-scr-capybara-t02-challenge-bound-to-entered-address/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry/task-scr-capybara-t03-encoding-dual-channel-intact/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-07-sign-manual-address-entry/task-scr-capybara-t04-operator-note-invitees/README.md
+activation: active

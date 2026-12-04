@@ -12,8 +12,8 @@
 | Bulk historical NDJSON import | **Not** Accept gate (OOS) |
 | Dual-write-as-goal | **Not** required |
 | Docs / `npm test` alone | ≠ invent REQ-12 Done / Live Pass |
-| Live journal read / redeploy evidence | → **PGDUR-05** |
+| Live journal read / redeploy evidence | PGDUR-05 · this wave **Residual** — [`evidence/pgdur-live-redeploy-journal-residual.md`](evidence/pgdur-live-redeploy-journal-residual.md) |
 
 ## Soft≠Live
 
-Unit harness + this note ≠ invent Live Pass. Operator live read proof remains PGDUR-05.
+Unit harness + this note ≠ invent Live Pass. Operator live read / redeploy Pass **Absent** this wave (Residual · Soft≠Live).

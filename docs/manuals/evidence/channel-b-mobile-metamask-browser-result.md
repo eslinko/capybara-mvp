@@ -12,27 +12,26 @@
 | Field | Value |
 |-------|-------|
 | Documented procedure | **PASS** (artifact Present) |
-| Evidence checklist | **PASS** (artifact Present) |
-| Live MetaMask in-app browser prove (AC-W01) | **RESIDUAL — NOT RUN** this session · **do not invent PASS** |
-| AC-W08 B (Channel B documented + executable) | **PASS** (procedure executable; live cell Residual until operator run) |
-| Matrix input for WPROOF-06 | Channel B row = **documented / live Residual** |
+| Evidence checklist | **PASS** (operator-filled 2026-11-24) |
+| Live MetaMask in-app browser prove (AC-W01) | **PASS** — Railway host · operator run 2026-11-24 |
+| AC-W08 B (Channel B documented + executable) | **PASS** |
+| Matrix input for WPROOF-06 | Channel B row = **live PASS** |
 
-## Operator fill-in (when live run happens)
+## Operator fill-in (live run)
 
 | Field | Value |
 |-------|-------|
-| Date (UTC) | |
-| Host under test | |
-| MetaMask app / OS | |
-| Address used | |
-| Mint `challengeId` / token (no secrets) | |
-| Reject+retry exercised? | |
-| `/result` after reject / after success | |
-| Checklist rows 1–10 | |
+| Date (UTC) | `2026-11-24T12:43:34Z`–`12:43:44Z` |
+| Host under test | `https://capybara-mvp.up.railway.app` |
+| MetaMask app / OS | MetaMask Mobile in-app browser (screenshot evidence · UI Verified) |
+| Address used | `0xbd9a51792c36d21dc203320d7055ed8e305e41ef` |
+| Mint `challengeId` / token (no secrets) | signToken `30c7a69f99b3188b29160b18018b6a07` · page + `/sign/client.js` → 200 |
+| Reject+retry exercised? | **Residual** — not exercised this run |
+| `/result` after reject / after success | Operator/POC poll `GET /sign/…/result` → 200 before/after · `POST /auth/verify` → **200** (`12:43:44Z`) |
+| Checklist rows 1–10 | 1–5,8–10 **Pass** · 6–7 (reject+retry) **Residual** |
 
 ## Non-claims
 
 - Phase 2 Done — **not** claimed from this story alone.  
-- Full dual-channel matrix (WPROOF-06) — **not** closed here.  
-- Channel A live (WPROOF-03) — separate Residual record.  
-- MCP / ChatGPT-only opener — OOS.
+- REQ-09 live Supabase bind — **not** claimed.  
+- MCP / ChatGPT-only opener — OOS (Phase 4).

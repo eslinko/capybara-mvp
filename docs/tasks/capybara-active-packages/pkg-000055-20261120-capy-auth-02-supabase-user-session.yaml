@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 55
+created_at: "2026-11-20T08:48:26Z"
+label: capy-auth-02-supabase-user-session
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/EPIC-SCR-CAPY-AUTH.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-dual-auth/STORY-SCR-CAPY-AUTH-02-supabase-user-session.md
+story_groups:
+- story_key: STORY-SCR-CAPY-AUTH-02-supabase-user-session
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t01-env-config-failclosed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t02-supabase-auth-port/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t03-auth-double-sinon/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t04-bind-address-user/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t05-bearer-session-issue/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t06-validate-bearer-logout/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-02-supabase-user-session/task-scr-capybara-t07-unit-aca02-aca04-failclosed/README.md
+activation: active

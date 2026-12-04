@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 51
+created_at: "2026-11-19T21:57:01Z"
+label: capy-role-02-rolegate-enforcement
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/EPIC-SCR-CAPY-ROLE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-roles/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ROLE-02-rolegate-enforcement
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t01-capability-allow-table-req03/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t02-rolegate-allow-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t03-missing-actor-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t04-scope-check-allowed-resources/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t05-deny-role-mutation-capability/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t06-equal-parent-matrix/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t07-thin-harness-one-action/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-02-rolegate-enforcement/task-scr-capybara-t08-unit-matrix-scope-denial/README.md
+activation: active

@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 91
+created_at: "2026-11-25T15:49:37Z"
+label: capy-edge-09-live-acl-profile-self-proof
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/EPIC-SCR-CAPY-EDGE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-identity-http-edge/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/task-scr-capybara-t01-live-unauth-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/task-scr-capybara-t02-live-founder-allow/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/task-scr-capybara-t03-optional-cast-roles/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/task-scr-capybara-t04-ac-i06-evidence-path/README.md
+activation: active

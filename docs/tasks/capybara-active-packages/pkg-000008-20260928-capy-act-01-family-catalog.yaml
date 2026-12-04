@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 8
+created_at: "2026-09-28T13:37:21Z"
+label: capy-act-01-family-catalog
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/EPIC-SCR-CAPY-ACT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ACT-01-family-catalog
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t01-systems-json-seed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t02-family-catalog-loader/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t03-cascade-resolve/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t04-score-digit-scale/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t05-family-catalog-unit-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-01-family-catalog/task-scr-capybara-t06-story-acceptance-verification/README.md
+activation: active

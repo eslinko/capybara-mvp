@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 108
+created_at: "2026-11-27T21:56:23Z"
+label: capy-mcp-03-tools-0-4-router-wrap
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/EPIC-SCR-CAPY-MCP.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap/task-scr-capybara-t01-tool-registry-0-4/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap/task-scr-capybara-t02-action-invoker-isolated-env/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap/task-scr-capybara-t03-lazy-config-bootstrap/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap/task-scr-capybara-t04-arg-capybara-env-map/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap/task-scr-capybara-t05-soft-units-0-4-exclude-51-52/README.md
+activation: active

@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 92
+created_at: "2026-11-26T10:36:19Z"
+label: capy-wproof-08-sign-poc-debug-statuses-and-copy
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t01-ordered-status-steps/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t02-userid-address-on-success/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t03-copy-proof-bearer-verify-json/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t04-fail-closed-status-error/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t05-poc-residual-banner/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-08-sign-poc-debug-statuses-and-copy/task-scr-capybara-t06-unit-host-status-copy-harness/README.md
+activation: active

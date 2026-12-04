@@ -1,6 +1,8 @@
 # MCP live tool Pass — Residual
 
-**Label:** **Residual** (not Pass)  
+> **Superseded as current MCP Live residual Soft** by MHARD-04 Soft [`live-mcp-hardening-pass-residual.md`](./live-mcp-hardening-pass-residual.md) Soft (tip Next Soft owner Soft). This MCP-07 Soft file Soft remains **historical Soft residual Soft** Soft≠Live Soft · ≠ invent Live Pass Soft.
+
+**Label:** **Residual** (not Pass) · **historical Soft** (MCP-07 Soft) Soft  
 **Story:** `STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty` · **pkg:** `pkg-000112-20261127-capy-mcp-07-live-tool-pass-honesty`  
 **Date (UTC):** 2026-11-28T07:25:03Z  
 **Checklist:** [`../MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`](../MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md)  

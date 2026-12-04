@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 116
+created_at: "2026-11-28T10:04:58Z"
+label: capy-jcut-04-journal-tables-rls-service-role
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role/task-scr-capybara-t01-migration-rls-journal-tables/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role/task-scr-capybara-t02-deny-anon-authenticated/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role/task-scr-capybara-t03-service-role-host-path-verify/README.md
+activation: active

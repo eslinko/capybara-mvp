@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 10
+created_at: "2026-09-28T14:10:16Z"
+label: capy-act-03-action4
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/EPIC-SCR-CAPY-ACT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ACT-03-action4-payouts-cli
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t01-action4-registry-handler-scaffold/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t02-env-catalog-amount-resolve/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t03-journal-transfer-rollback-wire/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t04-tty-confirm-mock-gates/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t05-cli-wallet-precheck-action4/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t06-action4-unit-mock-e2e/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t07-user-manual-logging-docs/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-03-action4-payouts-cli/task-scr-capybara-t08-story-acceptance-verification/README.md
+activation: active

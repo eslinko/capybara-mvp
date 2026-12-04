@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 107
+created_at: "2026-11-27T21:49:19Z"
+label: capy-mcp-02-dualauth-rolegate-parent-tools
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/EPIC-SCR-CAPY-MCP.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools/task-scr-capybara-t01-bearer-dualauth-tool-entry/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools/task-scr-capybara-t02-parent-assert-catalog-rolegate/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools/task-scr-capybara-t03-ignore-client-claimed-role/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools/task-scr-capybara-t04-child-empty-deny-units/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools/task-scr-capybara-t05-error-map-401-403-503/README.md
+activation: active

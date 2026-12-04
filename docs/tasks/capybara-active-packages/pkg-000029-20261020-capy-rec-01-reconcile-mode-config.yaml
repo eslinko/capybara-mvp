@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 29
+created_at: "2026-10-20T11:36:35Z"
+label: capy-rec-01-reconcile-mode-config
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/EPIC-SCR-CAPY-REC.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-rec/STORY-SCR-CAPY-REC-01-reconcile-mode-config.md
+story_groups:
+- story_key: STORY-SCR-CAPY-REC-01-reconcile-mode-config
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-01-reconcile-mode-config/task-scr-capybara-t01-env-parse-capy-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-01-reconcile-mode-config/task-scr-capybara-t02-derive-effective-source/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-01-reconcile-mode-config/task-scr-capybara-t03-export-config-fields/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-01-reconcile-mode-config/task-scr-capybara-t04-env-example/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-01-reconcile-mode-config/task-scr-capybara-t05-unit-matrix/README.md
+activation: active

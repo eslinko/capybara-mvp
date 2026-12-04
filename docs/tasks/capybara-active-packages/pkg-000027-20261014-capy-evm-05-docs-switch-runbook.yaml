@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 27
+created_at: "2026-10-14T14:13:00Z"
+label: capy-evm-05-docs-switch-runbook
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/EPIC-SCR-CAPY-EVM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-evm/STORY-SCR-CAPY-EVM-05-docs-switch-runbook.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EVM-05-docs-switch-runbook
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t01-env-table-refresh/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t02-switch-network-runbook/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t03-action2-warn-wording/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t04-architecture-indexer/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t05-mint-out-of-scope-note/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-05-docs-switch-runbook/task-scr-capybara-t06-cross-links/README.md
+activation: active

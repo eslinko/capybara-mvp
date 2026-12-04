@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 94
+created_at: "2026-11-26T10:51:18Z"
+label: capy-inv-07-api-test-family-cast-completion
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-07-api-test-family-cast-completion
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion/task-scr-capybara-t01-operator-api-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion/task-scr-capybara-t02-harness-invite-child-coparent/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion/task-scr-capybara-t03-harness-verify-accept-invitee/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion/task-scr-capybara-t04-wire-wproof-capture-artifacts/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-07-api-test-family-cast-completion/task-scr-capybara-t05-honesty-manual-scenario/README.md
+activation: active

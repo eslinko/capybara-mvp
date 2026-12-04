@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 2
+created_at: "2026-06-30T20:51:40Z"
+label: capy-01-sweep
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-01-capybara/EPIC-SCR-01-capybara.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara/STORY-SCR-CAPY-01-sweep-balance-to-parent.md
+story_groups:
+- story_key: STORY-SCR-CAPY-01-sweep-balance-to-parent
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t01-action1-cli-wallet-args/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t02-sweep-amount-resolution/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t03-sweep-transfer-receipt/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t04-sweep-structured-logging/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t05-action1-offline-unit-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-01-sweep-balance-to-parent/task-scr-capybara-t06-story-acceptance-verification/README.md
+activation: active

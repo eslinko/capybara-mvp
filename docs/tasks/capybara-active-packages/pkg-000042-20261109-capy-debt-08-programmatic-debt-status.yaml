@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 42
+created_at: "2026-11-09T12:08:24Z"
+label: capy-debt-08-programmatic-debt-status
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-08-programmatic-debt-status
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status/task-scr-capybara-t01-cli-emit-json/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status/task-scr-capybara-t02-enrich-card/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status/task-scr-capybara-t03-enrich-summary/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status/task-scr-capybara-t04-docs-remainder-canon/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-08-programmatic-debt-status/task-scr-capybara-t05-tests-and-story-gate/README.md
+activation: active

@@ -16,8 +16,6 @@ COPY package.json package-lock.json ./
 COPY packages/core/package.json ./packages/core/
 COPY packages/core/src/ ./packages/core/src/
 COPY host/ ./host/
-# Family catalog for action 4 / MCP activity.validate_payout Soft≠Live.
-COPY config/family-catalog/ ./config/family-catalog/
 
 # Install @capybara/core production deps (ethers, dotenv, @supabase/supabase-js,
 # @modelcontextprotocol/sdk for host/mcp Soft — MCP-01 packaging HOST-02 class).

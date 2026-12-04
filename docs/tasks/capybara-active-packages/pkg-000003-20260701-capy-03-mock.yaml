@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 3
+created_at: "2026-07-01T06:51:46Z"
+label: capy-03-mock
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-01-capybara/EPIC-SCR-01-capybara.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara/STORY-SCR-CAPY-03-mock-dry-run-mode.md
+story_groups:
+- story_key: STORY-SCR-CAPY-03-mock-dry-run-mode
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t01-capy-mode-config-validation/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t02-mode-router-wire/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t03-capy-token-transfer-mock-gate/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t04-sweep-mock-receipt-shortcut/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t05-health-check-mode-banner/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t06-capy-mode-offline-unit-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-03-mock-dry-run-mode/task-scr-capybara-t07-story-acceptance-verification/README.md
+activation: active

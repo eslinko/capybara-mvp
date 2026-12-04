@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 49
+created_at: "2026-11-10T17:47:58Z"
+label: capy-adv-06-tests-and-manual
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/EPIC-SCR-CAPY-ADV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-advance/STORY-SCR-CAPY-ADV-06-tests-and-manual.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ADV-06-tests-and-manual
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t01-offline-suite-mock-fixtures/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t02-regression-debt-action4-without-id/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t03-user-manual/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t04-logging-advance-paths/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t05-architecture-pointer/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-06-tests-and-manual/task-scr-capybara-t06-npm-test-gate/README.md
+activation: active

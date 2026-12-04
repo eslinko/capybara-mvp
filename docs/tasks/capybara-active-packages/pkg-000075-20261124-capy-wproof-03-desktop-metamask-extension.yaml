@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 75
+created_at: "2026-11-24T08:26:05Z"
+label: capy-wproof-03-desktop-metamask-extension
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-03-desktop-metamask-extension.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-03-desktop-metamask-extension
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-03-desktop-metamask-extension/task-scr-capybara-t01-desktop-test-procedure/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-03-desktop-metamask-extension/task-scr-capybara-t02-evidence-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-03-desktop-metamask-extension/task-scr-capybara-t03-record-result/README.md
+activation: active

@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 99
+created_at: "2026-11-27T18:00:07Z"
+label: capy-pgdur-02-membership-invite-postgres-adapters
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/EPIC-SCR-CAPY-PGDUR.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters.md
+story_groups:
+- story_key: STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters/task-scr-capybara-t01-membership-postgres-adapter/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters/task-scr-capybara-t02-invite-postgres-adapter/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters/task-scr-capybara-t03-host-wiring-fail-closed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters/task-scr-capybara-t04-unit-inject-doubles/README.md
+activation: active

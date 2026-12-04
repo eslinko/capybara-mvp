@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 58
+created_at: "2026-11-20T11:29:48Z"
+label: capy-inv-01-create-invite
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-01-create-invite.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-01-create-invite
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t01-invite-store-inmemory/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t02-normalize-from-to-addresses/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t03-create-invite-core/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t04-preconditions-dualauth-bootstrapped/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t05-address-role-conflict-check/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-01-create-invite/task-scr-capybara-t06-unit-fixtures-create-invite/README.md
+activation: active

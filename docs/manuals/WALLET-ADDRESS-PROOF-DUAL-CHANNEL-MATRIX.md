@@ -5,7 +5,7 @@
 **Umbrella:** [`WALLET-ADDRESS-PROOF-OPERATOR.md`](./WALLET-ADDRESS-PROOF-OPERATOR.md)  
 **Story:** WPROOF-06
 
-> **Honesty:** Cells cite Present evidence. Live MetaMask A/B = **RESIDUAL — NOT RUN**. Do **not** invent Pass.
+> **Honesty:** Cells cite Present evidence. Live MetaMask A/B on Railway recorded **PASS** `2026-11-24` (operator). Reject/retry rows remain Residual where not exercised. Phase 2 Done ≠ this matrix alone (REQ-08/09).
 
 ---
 
@@ -13,8 +13,8 @@
 
 | Channel | Surface | Procedure | Checklist | Evidence record | Documented procedure | Live AC-W01 |
 |---------|---------|-----------|-----------|-----------------|----------------------|-------------|
-| **A** | Desktop MetaMask **extension** | [`WALLET-ADDRESS-PROOF-CHANNEL-A-DESKTOP.md`](./WALLET-ADDRESS-PROOF-CHANNEL-A-DESKTOP.md) | [`…-CHANNEL-A-EVIDENCE-CHECKLIST.md`](./WALLET-ADDRESS-PROOF-CHANNEL-A-EVIDENCE-CHECKLIST.md) | [`evidence/channel-a-desktop-metamask-extension-result.md`](./evidence/channel-a-desktop-metamask-extension-result.md) | **PASS** (Present) | **RESIDUAL — NOT RUN** |
-| **B** | Mobile MetaMask **in-app browser** | [`WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md`](./WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md) | [`…-CHANNEL-B-EVIDENCE-CHECKLIST.md`](./WALLET-ADDRESS-PROOF-CHANNEL-B-EVIDENCE-CHECKLIST.md) | [`evidence/channel-b-mobile-metamask-browser-result.md`](./evidence/channel-b-mobile-metamask-browser-result.md) | **PASS** (Present) | **RESIDUAL — NOT RUN** |
+| **A** | Desktop MetaMask **extension** | [`WALLET-ADDRESS-PROOF-CHANNEL-A-DESKTOP.md`](./WALLET-ADDRESS-PROOF-CHANNEL-A-DESKTOP.md) | [`…-CHANNEL-A-EVIDENCE-CHECKLIST.md`](./WALLET-ADDRESS-PROOF-CHANNEL-A-EVIDENCE-CHECKLIST.md) | [`evidence/channel-a-desktop-metamask-extension-result.md`](./evidence/channel-a-desktop-metamask-extension-result.md) | **PASS** (Present) | **PASS** (`2026-11-24` Railway) |
+| **B** | Mobile MetaMask **in-app browser** | [`WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md`](./WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md) | [`…-CHANNEL-B-EVIDENCE-CHECKLIST.md`](./WALLET-ADDRESS-PROOF-CHANNEL-B-EVIDENCE-CHECKLIST.md) | [`evidence/channel-b-mobile-metamask-browser-result.md`](./evidence/channel-b-mobile-metamask-browser-result.md) | **PASS** (Present) | **PASS** (`2026-11-24` Railway) |
 
 Encoding fork A↔B: **None** (same WPROOF-01 page JS).
 
@@ -36,7 +36,7 @@ Encoding fork A↔B: **None** (same WPROOF-01 page JS).
 
 | Scenario | Expected `/result` / HTML | A | B | Evidence cite |
 |----------|---------------------------|---|---|---------------|
-| Happy path Sign → verify | → `ok`; HTML re-open fail-closed | Residual live | Residual live | Channel A/B procedures Present |
+| Happy path Sign → verify | → `ok`; HTML re-open fail-closed | **PASS** live | **PASS** live | Evidence A/B `2026-11-24` · HTML re-open Residual |
 | Reject / cancel Sign | stays `pending` (non-terminal) | Documented | Documented | A checklist #9 · B checklist #6 |
 | Reject + **retry same mint URL** | pending → later `ok` | Documented | Documented | arch-03 · B procedure §2 |
 | Bad signature verify | stays `pending`; token usable until TTL | Documented | Documented | arch-02 |
@@ -56,7 +56,7 @@ Encoding fork A↔B: **None** (same WPROOF-01 page JS).
 |-------|--------|
 | `npm run wallet-proof-poc` Present | **PASS** (`cli/wallet-address-proof-poc.js`) |
 | Poll `/result` only · no auto-sign | **PASS** (CLI contract) |
-| Live human MetaMask via POC | **RESIDUAL** (WPROOF-05 honesty) |
+| Live human MetaMask via POC | **PASS** (operator · Railway `2026-11-24` · `/result` poll + verify 200; same host as Channel B) |
 
 ---
 
@@ -66,4 +66,4 @@ Encoding fork A↔B: **None** (same WPROOF-01 page JS).
 - Login ≠ money.  
 - Phase 4: MCP URL handoff — pointer only ([`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md)).  
 - REQ-08 AC-I07: contribute via [`WALLET-ADDRESS-PROOF-OPERATOR.md`](./WALLET-ADDRESS-PROOF-OPERATOR.md) + IDENTITY manual.  
-- This matrix documents both channels (AC-W08); live cells stay Residual until operator runs.
+- This matrix documents both channels (AC-W08); live A/B AC-W01 **PASS** `2026-11-24`. Reject/retry Residual where not exercised.

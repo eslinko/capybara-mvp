@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 52
+created_at: "2026-11-19T22:03:34Z"
+label: capy-role-03-actor-attribution
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/EPIC-SCR-CAPY-ROLE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-roles/STORY-SCR-CAPY-ROLE-03-actor-attribution.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ROLE-03-actor-attribution
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-03-actor-attribution/task-scr-capybara-t01-attribution-payload-shape/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-03-actor-attribution/task-scr-capybara-t02-thread-actor-into-activity-payout/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-03-actor-attribution/task-scr-capybara-t03-replace-literal-validatedby-parent/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-03-actor-attribution/task-scr-capybara-t04-unit-two-parents-distinct-actors/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-03-actor-attribution/task-scr-capybara-t05-guard-no-role-escalation/README.md
+activation: active

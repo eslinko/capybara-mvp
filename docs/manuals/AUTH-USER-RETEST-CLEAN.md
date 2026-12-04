@@ -21,7 +21,8 @@ Retest family onboarding with leftover Auth rows for the same wallet/synthetic e
 | Address | Known retest wallet (typically `PARENT_ADDRESS` / founder) |
 | Synthetic email | `{normalizeAddress(address)}@capybara.local` (lowercase hex + `@capybara.local`) |
 | Metadata | `user_metadata.address` / `app_metadata.address` = same hex |
-| Example (SBPORT-05 Pass evidence — **not** auto-deleted) | `0xbd9a51792c36d21dc203320d7055ed8e305e41ef@capybara.local` — see [`evidence/live-supabase-auth-bind-result.md`](evidence/live-supabase-auth-bind-result.md) |
+| Example (SBPORT-05 Pass evidence — historically created) | `0xbd9a51792c36d21dc203320d7055ed8e305e41ef@capybara.local` — see [`evidence/live-supabase-auth-bind-result.md`](evidence/live-supabase-auth-bind-result.md) |
+| Clean Pass `2026-11-27` | Same email **absent** after Admin delete — [`evidence/auth-user-retest-clean-result-2026-11-27.md`](evidence/auth-user-retest-clean-result-2026-11-27.md) · RU guide [`СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md`](СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md) Step 0 |
 
 ---
 

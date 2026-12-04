@@ -1,0 +1,18 @@
+builder_project: capybara
+op_chat_title: OP-capybara
+builder_chat_title: BLD-capybara
+validator_chat_title: VAL-capybara
+builder_agent_id: 054a297e-b535-4c95-999a-414e53adb971
+validator_agent_id: 2bc574f8-57c6-4577-bb94-e2974efd4e77
+bind_mode: task
+delivery: subagent
+process_file: capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md
+working_plan: .cursor/plans/OP-capybara-jcut06-20261201.plan.md
+overnight: on
+pause_after_story: false
+auto_approve_plan: true
+stop_only_on: explicit operator стоп|stop|pause|halt
+status: queue_exhausted
+queue: STORY-SCR-CAPY-JCUT-06-postgres-list-pagination
+Updated: 2026-12-01T15:35:00Z
+status_note: wave jcut06 exhausted; DONE Soft=1 BLOCKED=0 remaining=0; tip pkg-000122; agents live; P8 local no-push

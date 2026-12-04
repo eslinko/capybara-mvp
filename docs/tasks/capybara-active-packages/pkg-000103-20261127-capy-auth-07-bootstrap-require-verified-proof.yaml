@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 103
+created_at: "2026-11-27T20:07:14Z"
+label: capy-auth-07-bootstrap-require-verified-proof
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/EPIC-SCR-CAPY-AUTH.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-dual-auth/STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof.md
+story_groups:
+- story_key: STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof/task-scr-capybara-t01-host-bootstrap-gate-verified-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof/task-scr-capybara-t02-thin-assert-verified-row/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof/task-scr-capybara-t03-unit-soft-forge-reject-happy/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof/task-scr-capybara-t04-docs-req04-arch04-extend/README.md
+activation: active

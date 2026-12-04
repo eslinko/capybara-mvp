@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 53
+created_at: "2026-11-19T22:08:54Z"
+label: capy-role-04-wallet-registry-adapter
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/EPIC-SCR-CAPY-ROLE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-roles/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t01-seed-memberships-from-wallet-names/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t02-actor-context-from-adapter/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t03-prefer-membership-backed-actor/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t04-keep-walletregistry-resolve/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t05-wire-adapter-rolegate-unit-path/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t06-doc-note-tech-debt/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-04-wallet-registry-adapter/task-scr-capybara-t07-unit-adapter-rolegate-acr02/README.md
+activation: active

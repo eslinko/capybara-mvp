@@ -1,0 +1,21 @@
+schema_version: 1
+package_sequence: 7
+created_at: "2026-07-02T09:27:48Z"
+label: capy-05-charge
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-01-capybara/EPIC-SCR-01-capybara.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara/STORY-SCR-CAPY-05-charge-child-to-pool-with-split.md
+story_groups:
+- story_key: STORY-SCR-CAPY-05-charge-child-to-pool-with-split
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t01-wallet-registry-list-children/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t02-unified-typed-ndjson-writer/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t03-split-allocation-engine/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t04-action3-dispatch-and-env/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t05-charge-to-pool-action-single/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t06-charge-to-pool-action-all-batch/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t07-sweep-action1-journal-retrofit/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t08-charge-pool-offline-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-05-charge-child-to-pool-with-split/task-scr-capybara-t09-story-acceptance-verification/README.md
+activation: active

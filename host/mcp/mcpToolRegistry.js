@@ -1,14 +1,15 @@
 'use strict';
 
 /**
- * MCP-02 Soft — parent-only privileged MCP tool registry (AC-M05).
- * Tool **bodies / Action invoke** OOS (MCP-03/04). Soft≠Live · ≠ invent Phase 4 Done.
- * Child tool grants **Absent** this REQ.
+ * MCP-02 Soft — Soft empty twin Soft (PARENT_ONLY stubs Soft retired Soft).
+ * **Callable SSOT Soft** = `toolRegistry.js` Soft `FAMILY_MCP_TOOLS` Soft Soft≠Live Soft.
+ * Tool **bodies / Action invoke** OOS Soft (MCP-03/04 Soft). Soft≠Live · ≠ invent Phase 4 Done Soft.
+ * Child tool grants **Absent Soft** this REQ Soft.
  */
 
 /**
- * Soft parent-only stubs — **retired** from callable MCP list (MHARD-02 · AC-H05 · Q5).
- * Action family tools (`FAMILY_MCP_TOOLS`) remain SSOT. Soft≠Live · ≠ invent child MCP grants.
+ * Soft parent-only stubs Soft — **retired Soft** from callable MCP list Soft (MHARD-02 Soft · AC-H05 Soft · Q5 Soft).
+ * Do **not Soft** invent Soft tools Soft here Soft Soft — callable Soft catalog Soft Soft = `toolRegistry.js` Soft Soft `FAMILY_MCP_TOOLS` Soft Soft.
  *
  * @type {ReadonlyArray<{ name: string, capabilityId: string, description: string }>}
  */

@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 33
+created_at: "2026-10-20T11:52:10Z"
+label: capy-rec-03-action2-wire-warn
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/EPIC-SCR-CAPY-REC.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-rec/STORY-SCR-CAPY-REC-03-action2-wire-warn.md
+story_groups:
+- story_key: STORY-SCR-CAPY-REC-03-action2-wire-warn
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-03-action2-wire-warn/task-scr-capybara-t01-pass-mode-into-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-03-action2-wire-warn/task-scr-capybara-t02-format-journal-source-line/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-03-action2-wire-warn/task-scr-capybara-t03-no-extra-journal-tty/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-03-action2-wire-warn/task-scr-capybara-t04-unit-journal-warn/README.md
+activation: active

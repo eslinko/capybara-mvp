@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 59
+created_at: "2026-11-20T11:40:07Z"
+label: capy-inv-02-bind-invitee
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-02-bind-invitee.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-02-bind-invitee
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t01-find-open-invite-by-to/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t02-bind-hook-after-auth-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t03-accept-invite-membership/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t04-pre-accept-deny-family-caps/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t05-actor-context-after-accept/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-02-bind-invitee/task-scr-capybara-t06-unit-fixtures-bind-invitee/README.md
+activation: active

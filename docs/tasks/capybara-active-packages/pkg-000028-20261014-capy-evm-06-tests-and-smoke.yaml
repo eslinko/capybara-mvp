@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 28
+created_at: "2026-10-14T14:38:12Z"
+label: capy-evm-06-tests-and-smoke
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/EPIC-SCR-CAPY-EVM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-evm/STORY-SCR-CAPY-EVM-06-tests-and-smoke.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EVM-06-tests-and-smoke
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-06-tests-and-smoke/task-scr-capybara-t01-gap-unit-sweep/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-06-tests-and-smoke/task-scr-capybara-t02-polygon-regression-suite/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-06-tests-and-smoke/task-scr-capybara-t03-smoke-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-06-tests-and-smoke/task-scr-capybara-t04-epic-goal-closeout/README.md
+activation: active

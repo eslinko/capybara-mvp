@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 86
+created_at: "2026-11-25T15:05:20Z"
+label: capy-inv-04-host-http-create-invite
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-04-host-http-create-invite.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-04-host-http-create-invite
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-04-host-http-create-invite/task-scr-capybara-t01-mount-invite-store-host-runtime/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-04-host-http-create-invite/task-scr-capybara-t02-http-create-invite-surface/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-04-host-http-create-invite/task-scr-capybara-t03-wire-core-create-invite/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-04-host-http-create-invite/task-scr-capybara-t04-fail-closed-cases/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-04-host-http-create-invite/task-scr-capybara-t05-unit-host-harness/README.md
+activation: active

@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 80
+created_at: "2026-11-24T14:29:45Z"
+label: capy-sbport-02-host-live-port-wiring
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/EPIC-SCR-CAPY-SBPORT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-supabase-auth-port/STORY-SCR-CAPY-SBPORT-02-host-live-port-wiring.md
+story_groups:
+- story_key: STORY-SCR-CAPY-SBPORT-02-host-live-port-wiring
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-02-host-live-port-wiring/task-scr-capybara-t01-selection-rule-create-auth-runtime/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-02-host-live-port-wiring/task-scr-capybara-t02-fail-closed-paths/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-02-host-live-port-wiring/task-scr-capybara-t03-secret-hygiene-checks/README.md
+activation: active

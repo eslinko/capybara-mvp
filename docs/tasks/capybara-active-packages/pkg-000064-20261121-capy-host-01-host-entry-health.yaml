@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 64
+created_at: "2026-11-21T12:54:29Z"
+label: capy-host-01-host-entry-health
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/EPIC-SCR-CAPY-HOST.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-railway-host/STORY-SCR-CAPY-HOST-01-host-entry-health.md
+story_groups:
+- story_key: STORY-SCR-CAPY-HOST-01-host-entry-health
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t01-host-entry-module/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t02-get-health/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t03-fail-closed-missing-port/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t04-npm-run-start/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t05-phase2-boundary-note/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-01-host-entry-health/task-scr-capybara-t06-unit-thin-harness/README.md
+activation: active

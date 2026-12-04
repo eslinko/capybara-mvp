@@ -5,7 +5,8 @@
 ---
 **Приоритет:** P0  
 **Сложность:** M  
-**Статус:** 🔵 Todo
+**Статус:** 🟢 Done Soft  
+**Closed:** 2026-12-01T15:28:04Z  
 **Wave:** `pkg-000122-20261201-capy-jcut-06-postgres-list-pagination`  
 **Skill declared:** javascript-pro  
 **Decision Ref:** backlog JCUT-06 · `task-scr-capybara-t01-page-range-list-payloads`  
@@ -15,24 +16,21 @@
 ## Task: implement — Page `_listPayloads` Soft
 
 ### Цель
-`PostgresJournalStore._listPayloads` must not silently truncate at PostgREST ~1000 Soft. Page with `.range(offset, offset+PAGE-1)`, `PAGE ≤ 1000`, until short page Soft. Keep in-process `matchJournalListFilter` Soft.
+`PostgresJournalStore._listPayloads` pages with `.range` Soft≠Live Soft.
 
 ### Code Facts
-- Soft `_listPayloads` = single `this._client.from(table).select('*')` — [`PostgresJournalStore.js`](../../../../../../../packages/core/src/journals/PostgresJournalStore.js) ~98–111 — **no** `.range`
-- Soft consumers: `listDebtPayloads` / `listAdvancePayloads` / `listActivityPayloads` → same helper Soft
-- Soft≠Live · ≠ invent Live Pass / REQ-14 Done
+- Soft `_listPayloads` pages via `.range` Soft Present Soft (`PostgresJournalStore.js`) Soft≠Live Soft
+- Soft LIST_PAGE_SIZE=1000 Soft Soft≠Live Soft
 
 ### AC/DoD
-- [ ] Soft `_listPayloads` loops `.range` until `data.length < PAGE` Soft
-- [ ] Soft list* APIs unchanged signatures Soft
-- [ ] Soft filter after full page concat Soft
-- [ ] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
+- [x] Soft `_listPayloads` loops `.range` until short page Soft
+- [x] Soft list* APIs unchanged signatures Soft
+- [x] Soft filter after full page concat Soft
+- [x] Soft≠Live · ≠ invent Live Pass / REQ-14 Done
 
 ### Где менять
-- `packages/core/src/journals/PostgresJournalStore.js` (`_listPayloads` only Soft)
-
-### Out of scope
-- Server-side `.eq` pushdown · MemoryJournalStore rewrite · Live redeploy invent Pass
+- `packages/core/src/journals/PostgresJournalStore.js` Soft
 
 ### Проверка
-Soft code review + Soft unit t02 Soft≠Live
+Soft unit jcut06 Soft · npm Soft **687** Soft≠Live Soft
+

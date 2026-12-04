@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 30
+created_at: "2026-10-20T11:45:31Z"
+label: capy-rec-02-journal-actual-engine
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/EPIC-SCR-CAPY-REC.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-rec/STORY-SCR-CAPY-REC-02-journal-actual-engine.md
+story_groups:
+- story_key: STORY-SCR-CAPY-REC-02-journal-actual-engine
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-02-journal-actual-engine/task-scr-capybara-t01-actual-by-day-from-journal/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-02-journal-actual-engine/task-scr-capybara-t02-export-journal-actual-helper/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-02-journal-actual-engine/task-scr-capybara-t03-engine-branch-journal/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-02-journal-actual-engine/task-scr-capybara-t04-preserve-indexer-blockscan/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-REC/stories/STORY-SCR-CAPY-REC-02-journal-actual-engine/task-scr-capybara-t05-unit-gap-and-overlap/README.md
+activation: active

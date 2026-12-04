@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 40
+created_at: "2026-10-26T21:40:41Z"
+label: capy-debt-06-tests-and-manual
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-06-tests-and-manual.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-06-tests-and-manual
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t01-offline-suite-mock-fixtures/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t02-regression-action-2-3/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t03-user-manual-action-6/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t04-logging-debt-journal/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t05-architecture-pointer/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t06-npm-test-gate/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-06-tests-and-manual/task-scr-capybara-t07-story-acceptance-verification/README.md
+activation: active

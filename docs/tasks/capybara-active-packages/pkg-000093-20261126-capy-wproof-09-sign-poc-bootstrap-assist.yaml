@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 93
+created_at: "2026-11-26T10:44:52Z"
+label: capy-wproof-09-sign-poc-bootstrap-assist
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist/task-scr-capybara-t01-build-bootstrap-body/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist/task-scr-capybara-t02-copy-bootstrap-json/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist/task-scr-capybara-t03-optional-post-bootstrap/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist/task-scr-capybara-t04-bootstrap-replay-fail-closed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-09-sign-poc-bootstrap-assist/task-scr-capybara-t05-unit-host-bootstrap-assist-harness/README.md
+activation: active

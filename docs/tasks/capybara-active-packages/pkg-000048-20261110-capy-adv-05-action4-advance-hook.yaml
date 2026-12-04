@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 48
+created_at: "2026-11-10T17:17:56Z"
+label: capy-adv-05-action4-advance-hook
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/EPIC-SCR-CAPY-ADV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-advance/STORY-SCR-CAPY-ADV-05-action4-advance-hook.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ADV-05-action4-advance-hook
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t01-read-optional-advance-id/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t02-preflight-formula/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t03-combined-preview-confirm/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t04-payout-then-settle/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t05-fail-closed-preflight/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ADV/stories/STORY-SCR-CAPY-ADV-05-action4-advance-hook/task-scr-capybara-t06-unit-hook-matrix/README.md
+activation: active

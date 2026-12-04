@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 6
+created_at: "2026-07-01T19:51:35Z"
+label: capy-04-ledger
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-01-capybara/EPIC-SCR-01-capybara.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md
+story_groups:
+- story_key: STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t01-polygonscan-config/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t02-polygonscan-indexer-client/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t03-reconcile-indexer-fallback/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t04-ndjson-rich-payment-schema/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t05-mock-prod-log-separation/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t06-action2-metadata-and-source-presentation/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t07-indexer-ledger-offline-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile/task-scr-capybara-t08-story-acceptance-verification/README.md
+activation: active

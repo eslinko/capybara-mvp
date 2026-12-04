@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 68
+created_at: "2026-11-22T11:30:22Z"
+label: capy-edge-02-bootstrap-http-pool-parent
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/EPIC-SCR-CAPY-EDGE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-identity-http-edge/STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent/task-scr-capybara-t01-bootstrap-http-handler/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent/task-scr-capybara-t02-env-pool-parent-defaults/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent/task-scr-capybara-t03-wire-core-bootstrap/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-02-bootstrap-http-pool-parent/task-scr-capybara-t04-unit-ac-i04/README.md
+activation: active

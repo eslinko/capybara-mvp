@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 13
+created_at: "2026-10-12T10:15:39Z"
+label: capy-mint-02-extract
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/EPIC-SCR-CAPY-MINT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mint/STORY-SCR-CAPY-MINT-02-extract-mint-module.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MINT-02-extract-mint-module
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-02-extract-mint-module/task-scr-capybara-t01-scaffold-mint-js-config/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-02-extract-mint-module/task-scr-capybara-t02-mint-validation-helpers/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-02-extract-mint-module/task-scr-capybara-t03-provider-wallet-contract-mint/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-02-extract-mint-module/task-scr-capybara-t04-status-error-entry/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-02-extract-mint-module/task-scr-capybara-t05-boundary-vs-deploy-scripts/README.md
+activation: active

@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 79
+created_at: "2026-11-24T13:59:25Z"
+label: capy-sbport-01-live-auth-port-create-link
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/EPIC-SCR-CAPY-SBPORT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-supabase-auth-port/STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link.md
+story_groups:
+- story_key: STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link/task-scr-capybara-t01-live-factory-admin-client/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link/task-scr-capybara-t02-synthetic-email-metadata/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link/task-scr-capybara-t03-idempotent-duplicate-link/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-01-live-auth-port-create-link/task-scr-capybara-t04-unit-admin-mock-double/README.md
+activation: active

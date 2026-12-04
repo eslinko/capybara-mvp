@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 73
+created_at: "2026-11-24T08:07:50Z"
+label: capy-wproof-01-sign-page-personal-sign
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign/task-scr-capybara-t01-sign-page-shell/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign/task-scr-capybara-t02-eip1193-personal-sign/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign/task-scr-capybara-t03-verify-reject-ux/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign/task-scr-capybara-t04-golden-vector-unit/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-01-sign-page-personal-sign/task-scr-capybara-t05-account-switch-abort/README.md
+activation: active

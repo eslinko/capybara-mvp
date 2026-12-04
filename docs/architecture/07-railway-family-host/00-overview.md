@@ -55,7 +55,7 @@ Siblings: [01-host-entry-and-health.md](./01-host-entry-and-health.md) · [02-pa
 | Image | Railway build from Git — host entry + runtime deps; no baked secrets |
 | Secrets / env | Railway variables (external); Phase 1 required: `PORT` |
 | Topology | One project + one service MVP; per-family fleet later |
-| Auth live | Phase 2 on **same** entry (REQ-04 residual) |
+| Auth live | Phase 2 on **same** entry — see [`../08-identity-http-edge-on-host/00-overview.md`](../08-identity-http-edge-on-host/00-overview.md) (REQ-08) |
 | Money keys | Not in browser/ChatGPT (AC-H05) |
 
 ## Runtime / packaging / verify / env / deploy-residual

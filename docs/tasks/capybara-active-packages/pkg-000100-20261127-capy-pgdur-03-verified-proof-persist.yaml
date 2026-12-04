@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 100
+created_at: "2026-11-27T18:28:13Z"
+label: capy-pgdur-03-verified-proof-persist
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/EPIC-SCR-CAPY-PGDUR.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-03-verified-proof-persist.md
+story_groups:
+- story_key: STORY-SCR-CAPY-PGDUR-03-verified-proof-persist
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-03-verified-proof-persist/task-scr-capybara-t01-proof-writer-after-verify/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-03-verified-proof-persist/task-scr-capybara-t02-optional-family-id/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-PGDUR/stories/STORY-SCR-CAPY-PGDUR-03-verified-proof-persist/task-scr-capybara-t03-unit-verify-row-ephemeral-challenge/README.md
+activation: active

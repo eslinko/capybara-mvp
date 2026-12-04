@@ -113,4 +113,6 @@ ChatGPT in-app browser alone = OOS (REQ-10). MCP returns URL = Phase 4.
 ## 7. Residual / next
 
 - Architect package: [`../architecture/10-wallet-address-proof-client/`](../architecture/10-wallet-address-proof-client/00-overview.md)  
-- Phase 3: story **proposal** + coverage matrix vs this register — **OP approve before materialize**
+- Stories: [`../tasks/backlog-stories/capybara-wallet-address-proof/`](../tasks/backlog-stories/capybara-wallet-address-proof/) WPROOF-01…06 **materialized** (`2026-11-24`); INDEX notes **live Residual** on dual-channel/POC/manual evidence  
+- Deep REQ + standards analysis: [`analysis-req-10-requirements-crypto-deep-2026-11-24.md`](./analysis-req-10-requirements-crypto-deep-2026-11-24.md)  
+- Residual harden (not Phase 2 Done blockers): Origin-header bind (C8); Chain ID / full EIP-4361; ERC-1271; REQ §0 Absent wording stale vs disk

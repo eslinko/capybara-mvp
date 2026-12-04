@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 21
+created_at: "2026-10-13T12:54:47Z"
+label: capy-tkn-04-action52-mint
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/EPIC-SCR-CAPY-TKN.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-tkn/STORY-SCR-CAPY-TKN-04-action52-mint.md
+story_groups:
+- story_key: STORY-SCR-CAPY-TKN-04-action52-mint
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-04-action52-mint/task-scr-capybara-t01-action52-class-map/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-04-action52-mint/task-scr-capybara-t02-resolve-amount-to/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-04-action52-mint/task-scr-capybara-t03-mock-would-mint/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-04-action52-mint/task-scr-capybara-t04-gfl-mint-receipt-log/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-04-action52-mint/task-scr-capybara-t05-unit-tests-action52/README.md
+activation: active

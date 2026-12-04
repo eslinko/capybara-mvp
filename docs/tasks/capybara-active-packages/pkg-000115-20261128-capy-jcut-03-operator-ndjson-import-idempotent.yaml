@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 115
+created_at: "2026-11-28T09:57:11Z"
+label: capy-jcut-03-operator-ndjson-import-idempotent
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/task-scr-capybara-t01-import-script-scaffold/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/task-scr-capybara-t02-source-map-three-tables/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/task-scr-capybara-t03-idempotent-id-hash/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/task-scr-capybara-t04-dry-run-apply-loop/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent/task-scr-capybara-t05-soft-idempotency-check/README.md
+activation: active

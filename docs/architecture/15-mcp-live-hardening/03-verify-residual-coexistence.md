@@ -1,0 +1,46 @@
+# Verify, residual, coexistence
+
+**UTC:** `2026-11-28T09:16:42Z` · slug `15-mcp-live-hardening` · Soft≠Live
+
+## Journals depend (Q7 · H7 · AC-H07)
+
+REQ-15 **consumes** REQ-14 / JCUT journal SoT. Hardening Pass for debt/daily that asserts journal durability is **Blocked** until JCUT Accept (or equivalent Live inject Present).
+
+| Layer | Owner |
+|-------|-------|
+| Import NDJSON → PG · host inject · no file SoT | REQ-14 / arch-14 / JCUT-01…05 |
+| MCP confirm / alias / stubs / money code | REQ-15 / this package |
+| Evidence Pass after both | Operator (U3) |
+
+Do **not** re-implement journalStore inject in MCP hardening stories.
+
+## Bearer wipe residual (Q8)
+
+Honesty residual: if operator/session wipes Bearer mid-pass, DualAuth fails — **not** an MCP confirm bug. Checklist / evidence must record auth state separately from Phase A/B.
+
+## Evidence path (Q9 · U3)
+
+| Item | Path |
+|------|------|
+| Target evidence (name) | `capybara/docs/manuals/evidence/live-mcp-hardening-pass-result.md` |
+| Status until Pass | **Absent** (name ≠ create) |
+| Checklist | [`../../manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`](../../manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md) |
+
+Pass matrix (minimum): family.check · debt.summary (no token) · debt mutate Phase A→B · advance.summary · money miss → `EMCP_CONFIG_MONEY` · (post-JCUT) journal row visible via store.
+
+## Packaging (Q10)
+
+**N/A** — no new runtime image dependency; Soft MCP SDK already on host. Deploy = Soft code ship + Live redeploy only.
+
+## Soft≠Live coexistence
+
+| Concern | Rule |
+|---------|------|
+| Soft Git | Wire/alias/stub/money code land Soft first |
+| Live | Pass only after redeploy; Soft MCP stubs ≠ Live product |
+| Journals | Local NDJSON Soft residual until JCUT Live cutover |
+| Confirm store | Soft RAM TTL — Live multi-instance residual unchanged (MCP-05) |
+
+## Explicit not Done
+
+Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package

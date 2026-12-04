@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 74
+created_at: "2026-11-24T08:16:57Z"
+label: capy-wproof-02-sign-token-mint-result
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result/task-scr-capybara-t01-sign-token-store-mint/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result/task-scr-capybara-t02-html-bootstrap-gate/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result/task-scr-capybara-t03-result-transitions/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result/task-scr-capybara-t04-public-base-url-domain/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-02-sign-token-mint-result/task-scr-capybara-t05-accept-write-fail-parallel/README.md
+activation: active

@@ -2,13 +2,14 @@
 
 ## Актуальная точка (Builder Queue)
 
-- **Last closed story:** `STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live` 🟡 Soft Residual · P3 Soft · gate Soft Residual Soft · npm 683 Soft · Soft!=Live · Live Pass Absent Soft · ≠ invent Live Pass Soft
-- **Last closed wave:** P3 Execute STORY-SCR-CAPY-MHARD-04 Soft Residual · tip pkg-000121 Soft
-- **Next:** Await OP Soft — P4 Audit Soft Residual Soft · Live Pass Absent Soft · Soft!=Live Soft
-- **Active wave:** P3 Soft Residual MHARD-04 Soft · tip **pkg-000121** · Soft!=Live · Live Pass Absent Soft
+- **Last closed story:** `STORY-SCR-CAPY-JCUT-06-postgres-list-pagination` 🟢 Done Soft · P3 Soft · gate PASS Soft Soft≠Live Soft · npm Soft **687** Soft · Live Pass Absent Soft → JCUT-05 Soft · ≠ invent Live Pass / REQ-14 Done Soft
+- **Last closed wave:** P6 Soft `run_mode=capyjcut06_audit_followup` Soft Soft≠Live Soft · F-DOC-01 CLOSED Soft · t05 Done Soft · tip pkg-000122 Soft
+- **Next:** Await OP Soft — P7 Soft Soft≠Live Soft (gap wave Soft) · Live Pass residual Soft → JCUT-05 Soft · ≠ invent Live Pass Soft
+- **Active wave:** P6 Soft Done Soft JCUT-06 F-DOC-01 Soft · OPEN TASKED=empty Soft · tip **pkg-000122** Soft · Soft≠Live Soft · Live Pass Absent Soft
 - **Post-audit (MHARD-03):** [`audit-STORY-SCR-CAPY-MHARD-03-money-config-emcp-config-money-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-MHARD-03-money-config-emcp-config-money-2026-11-28.md) — OPEN=0 · Soft PASS Soft · Soft≠Live · Live→MHARD-04 Soft
 - **Post-audit (MHARD-02):** [`audit-STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire-2026-11-28.md) — OPEN=0 · Soft PASS Soft · Soft≠Live · Live→MHARD-04 Soft
 - **Post-audit (MHARD-01):** [`audit-STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout-2026-11-28.md) — OPEN=0 · Soft PASS Soft · Soft≠Live · Live→MHARD-04 Soft
+- **Post-audit (JCUT-06):** [`audit-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination-2026-12-01.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination-2026-12-01.md) — Soft PASS Soft≠Live Soft · OPEN invent=0 Soft · F-DOC-01 **CLOSED Soft** (P6 t05 `2026-12-01T15:32:32Z`) Soft · OPEN TASKED=empty Soft · Live residual → JCUT-05 Soft
 - **Post-audit (JCUT-05):** [`audit-STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy-2026-11-28.md) — OPEN invent=0 · Soft Residual · Soft AC-J08 PASS Soft · Soft≠Live
 - **Post-audit (JCUT-04):** [`audit-STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-04-journal-tables-rls-service-role-2026-11-28.md) — OPEN=0 · Soft residual · Soft≠Live
 - **Post-audit (JCUT-03):** [`audit-STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-03-operator-ndjson-import-idempotent-2026-11-28.md) — OPEN=0 · Soft residual · Soft≠Live
@@ -32,12 +33,13 @@
 - **Post-audit (TKN-05):** [`audit-STORY-SCR-CAPY-TKN-05-2026-10-13.md`](../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-TKN-05-2026-10-13.md) — L1 closed (t06); Story Done stays yes
 - **Post-audit (EVM-03):** [`audit-STORY-SCR-CAPY-EVM-03-2026-10-14.md`](../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-03-2026-10-14.md) — L1 closed (t07); L2 closed (t08); Story Done stays yes
 - **Post-audit (EVM-04):** [`audit-STORY-SCR-CAPY-EVM-04-2026-10-14.md`](../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-04-2026-10-14.md) — L1 closed (t05); Story Done stays yes
-- **Active pkg:** [`capybara-active-packages/pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live.yaml`](capybara-active-packages/pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live.yaml) · pointer → pkg-000121
-- **Verify:** `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project capybara --verify` → tip pkg-000121
+- **Active pkg:** [`capybara-active-packages/pkg-000122-20261201-capy-jcut-06-postgres-list-pagination.yaml`](capybara-active-packages/pkg-000122-20261201-capy-jcut-06-postgres-list-pagination.yaml) · pointer → pkg-000122
+- **Verify:** `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project capybara --verify` → tip pkg-000122
 - **Intake source (shaping):** [`scripts/docs/runtime-infrastructure/README.md`](../../../scripts/docs/runtime-infrastructure/README.md)
 - **Runtime SSOT:** [`.cursor/plans/Capybara_builder.plan.md`](../../../.cursor/plans/Capybara_builder.plan.md) · pipeline: [capybara-story-execution-pipeline.md](capybara-story-execution-pipeline.md)
 - **Cross-profile:** tooling (`EPIC-SCR-02`) → `builder_project: scripts`
-- **Handoff:** MHARD-04 Soft Residual P3 Soft · tip pkg-000121 Soft · Live Pass Absent Soft · Soft!=Live Soft · await OP P4 Soft.
+- **Handoff:** P6 Soft F-DOC-01 CLOSED Soft Soft≠Live Soft · t05 Done Soft · OPEN TASKED=empty Soft · tip pkg-000122 Soft · Live Pass Absent Soft → JCUT-05 Soft · await OP P7 Soft · ≠ invent Live Pass Soft.
+- **Safe-override (closed):** `run_mode=capyjcut06_audit_followup` · closed 2026-12-01T15:32:32Z · t05 Soft · OPEN TASKED = empty Soft · Soft≠Live Soft · [`Capybara_builder.plan.md`](../../../.cursor/plans/Capybara_builder.plan.md)
 - **Safe-override (closed):** `run_mode=capyinv04_audit_followup` · closed 2026-11-25T15:14:24Z · t06 · OPEN TASKED = empty · [`Capybara_builder.plan.md`](../../../.cursor/plans/Capybara_builder.plan.md)
 - **Safe-override (closed):** `run_mode=capysbport04_audit_followup` · closed 2026-11-24T14:55:02Z · t04 · OPEN TASKED = empty · [`Capybara_builder.plan.md`](../../../.cursor/plans/Capybara_builder.plan.md)
 - **Safe-override (closed):** `run_mode=capyadv05_audit_followup` · closed 2026-11-10T17:37:10Z · t07 · OPEN TASKED = empty
@@ -80,7 +82,7 @@
 | EPIC-SCR-CAPY-PGDUR | Postgres family identity + journals (Phase 3) | Active (PGDUR-01…06 Done Soft≠Live · Residual live) | pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert |
 | EPIC-SCR-CAPY-SBPORT | Live Supabase Auth port (Phase 2) | Done (SBPORT-01..05 · REQ-09 Accepted 2026-11-25) | pkg-000082-20261124-capy-sbport-04-live-proof-honesty |
 | EPIC-SCR-CAPY-MCP | MCP family tools + thin Skill (Phase 4) | Active (MCP-01…06 Done Soft≠Live · ≠ Phase 4 Done) | pkg-000111-20261127-capy-mcp-06-thin-skill-bearer-no-keys |
-| EPIC-SCR-CAPY-JCUT | Live journals Supabase cutover (Phase 3) | Active (JCUT-01…04 Done Soft · JCUT-05 Soft Residual · JCUT-06 Todo Soft Soft≠Live) | pkg-000122-20261201-capy-jcut-06-postgres-list-pagination (JCUT-06) · pkg-000117 Soft Residual (JCUT-05) |
+| EPIC-SCR-CAPY-JCUT | Live journals Supabase cutover (Phase 3) | Active (JCUT-01…04 Done Soft · JCUT-05 Soft Residual · **JCUT-06 Done Soft Soft≠Live Soft**) | pkg-000122-20261201-capy-jcut-06-postgres-list-pagination (JCUT-06) · pkg-000117 Soft Residual (JCUT-05) |
 | EPIC-SCR-CAPY-MHARD | MCP Live hardening (Phase 4 wire) | Active (MHARD-01…03 Done Soft · MHARD-04 Soft Residual Soft≠Live) | pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live |
 
 ## Story / Task Backlog
@@ -361,6 +363,10 @@
 | 2026-11-28 | P4 Audit STORY-SCR-CAPY-MHARD-01 | Audit | PASS Soft · OPEN=0 · Soft residual Live→MHARD-04 Soft · Soft≠Live · [`audit-…MHARD-01-…-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout-2026-11-28.md) · await OP next |
 | 2026-11-28T10:24:33Z | P3 Execute STORY-SCR-CAPY-MHARD-01 | Execute | pkg-000118 · gate PASS Soft · npm 674 · Phase A wire + carve-out Soft · Soft≠Live · await OP P4 |
 | 2026-11-28T10:19:33Z | P1.3 PLAN_APPLY STORY-SCR-CAPY-MHARD-01 | Plan | pkg-000118-20261128-capy-mhard-01-confirm-wire-readonly-carveout · NEW EPIC-SCR-CAPY-MHARD · 5 tasks · gate PENDING · Soft≠Live · await OP P2 |
+| 2026-12-01T15:32:32Z | P6 Soft `run_mode=capyjcut06_audit_followup` Soft Soft≠Live Soft | Execute | F-DOC-01 CLOSED Soft · t05 bullrun SSOT sync Soft Done Soft · OPEN TASKED=empty Soft · tip pkg-000122 Soft · ≠ invent Live Pass Soft · await OP P7 Soft |
+| 2026-12-01T15:28:04Z | P4 Audit Soft STORY-SCR-CAPY-JCUT-06 Soft Soft≠Live Soft | Audit | Soft PASS Soft≠Live Soft · OPEN invent=0 Soft · F-DOC-01 later CLOSED Soft P6 Soft · Live residual Soft → JCUT-05 Soft · [`audit-…-2026-12-01.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination-2026-12-01.md) Soft |
+| 2026-12-01T15:28:04Z | P3 Execute Soft Done Soft STORY-SCR-CAPY-JCUT-06 Soft Soft≠Live Soft | Execute | `_listPayloads` `.range` Soft Present Soft · jcut06 Soft unit Soft · npm Soft **687** Soft · gate PASS Soft Soft≠Live Soft · ≠ invent Live Pass Soft |
+| 2026-12-01T15:31:08Z | P5 PLAN_APPLY STORY-SCR-CAPY-JCUT-06 Soft Soft≠Live Soft | Plan | t05 bullrun SSOT sync Soft scaffold Soft · `run_mode=capyjcut06_audit_followup` Soft · F-DOC-01 TASKED Soft · tip pkg-000122 Soft · ≠ invent Live Pass Soft · await OP P6 Soft |
 | 2026-12-01T15:23:13Z | Soft Execute ROLLBACK STORY-SCR-CAPY-JCUT-06 | Ops | Soft code+Done statuses reverted Soft · story stays Todo Soft deepened Soft · Soft≠Live · await OP proper P3 Soft |
 | 2026-12-01T14:35:05Z | P1.3 PLAN_APPLY STORY-SCR-CAPY-JCUT-06 | Plan | pkg-000122-20261201-capy-jcut-06-postgres-list-pagination · REUSE EPIC-SCR-CAPY-JCUT · 4 tasks deepened Soft · gate OPEN Soft · Soft≠Live · tip stays pkg-000121 MHARD-04 Soft · await OP Execute Soft |
 | 2026-11-28 | P4 Audit STORY-SCR-CAPY-JCUT-05 | Audit | Soft Residual PASS Soft · OPEN invent=0 · Soft AC-J08 PASS Soft · Live Pass Absent Soft residual OK · Soft≠Live · [`audit-…JCUT-05-…-2026-11-28.md`](../analysis/audit-STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy-2026-11-28.md) · await OP next |
@@ -1128,11 +1134,12 @@
 
 | Key | Type | Path | Status | Input package | Notes |
 |---|---|---|---|---|---|
-| STORY-SCR-CAPY-JCUT-06 | postgres list pagination | [epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/) | 🔵 Todo Soft · scaffolded+deepened Soft · Soft Execute rolled back Soft | pkg-000122-20261201-capy-jcut-06-postgres-list-pagination | [gate](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/story-acceptance-gate-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md) OPEN Soft · Soft≠Live · ≠ invent Live Pass · await OP Execute Soft |
-| t01 | task | […/task-scr-capybara-t01-page-range-list-payloads/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t01-page-range-list-payloads/) | Todo Soft | pkg-000122 | `_listPayloads` `.range` loop Soft |
-| t02 | task | […/task-scr-capybara-t02-soft-unit-pagination-gt-1000/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t02-soft-unit-pagination-gt-1000/) | Todo Soft | pkg-000122 | Soft unit >1000 Soft≠Live |
-| t03 | task | […/task-scr-capybara-t03-soft-truncate-baseline-honesty/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t03-soft-truncate-baseline-honesty/) | Todo Soft | pkg-000122 | Truncate baseline ≠ paged Soft honesty |
-| t04 | task | […/task-scr-capybara-t04-soft-ne-live-redeploy-pointer/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t04-soft-ne-live-redeploy-pointer/) | Todo Soft | pkg-000122 | Soft≠Live Live redeploy pointer Soft |
+| STORY-SCR-CAPY-JCUT-06 | postgres list pagination | [epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/) | 🟢 done Soft · P4 Confirm Soft Soft≠Live Soft | pkg-000122-20261201-capy-jcut-06-postgres-list-pagination | [gate](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/story-acceptance-gate-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md) PASS Soft Soft≠Live Soft · [audit](../analysis/audit-STORY-SCR-CAPY-JCUT-06-postgres-list-pagination-2026-12-01.md) Soft PASS Soft · F-DOC-01 CLOSED Soft (P6 t05) Soft · Live Pass Absent Soft → JCUT-05 Soft · ≠ invent Live Pass Soft |
+| t01 | task | […/task-scr-capybara-t01-page-range-list-payloads/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t01-page-range-list-payloads/) | done Soft · P4 Confirm Soft | pkg-000122 | `_listPayloads` `.range` loop Soft Soft≠Live Soft |
+| t02 | task | […/task-scr-capybara-t02-soft-unit-pagination-gt-1000/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t02-soft-unit-pagination-gt-1000/) | done Soft · P4 Confirm Soft | pkg-000122 | Soft unit >1000 Soft≠Live Soft |
+| t03 | task | […/task-scr-capybara-t03-soft-truncate-baseline-honesty/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t03-soft-truncate-baseline-honesty/) | done Soft · P4 Confirm Soft | pkg-000122 | Truncate baseline ≠ paged Soft honesty Soft≠Live Soft |
+| t04 | task | […/task-scr-capybara-t04-soft-ne-live-redeploy-pointer/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t04-soft-ne-live-redeploy-pointer/) | done Soft · P4 Confirm Soft | pkg-000122 | Soft≠Live Live redeploy pointer Soft |
+| t05 | task | […/task-scr-capybara-t05-bullrun-jcut06-ssot-sync/](epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-06-postgres-list-pagination/task-scr-capybara-t05-bullrun-jcut06-ssot-sync/) | done Soft · P6 Soft Soft≠Live Soft | pkg-000122 · `run_mode=capyjcut06_audit_followup` Soft | F-DOC-01 bullrun SSOT sync Soft Soft≠Live Soft |
 
 ## STORY-SCR-CAPY-JCUT-05 — Live cutover evidence + redeploy Soft≠Live
 

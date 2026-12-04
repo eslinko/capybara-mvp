@@ -5,7 +5,7 @@
 **Stories:** WPROOF-01 (page) · WPROOF-02 (mint/`/result`) · **WPROOF-03** (this procedure)  
 **Encoding:** same host page JS as WPROOF-01 — **no** separate encoding fork vs Channel B.
 
-> **Honesty:** This document is the **executable procedure**. A live MetaMask extension pass against a host-under-test is **operator-run**; do not treat unit-green alone as AC-W01 live PASS.
+> **Honesty:** Live AC-W01 Channel A recorded **PASS** Railway `2026-11-24` — see [`evidence/channel-a-desktop-metamask-extension-result.md`](./evidence/channel-a-desktop-metamask-extension-result.md). Do not treat unit-green alone as Pass for other hosts.
 
 ---
 

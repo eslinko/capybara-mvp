@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 66
+created_at: "2026-11-21T13:06:55Z"
+label: capy-host-03-railway-live-health
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/EPIC-SCR-CAPY-HOST.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-railway-host/STORY-SCR-CAPY-HOST-03-railway-live-health.md
+story_groups:
+- story_key: STORY-SCR-CAPY-HOST-03-railway-live-health
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-03-railway-live-health/task-scr-capybara-t01-topology-note/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-03-railway-live-health/task-scr-capybara-t02-deploy-via-packaging/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-03-railway-live-health/task-scr-capybara-t03-remote-health-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-03-railway-live-health/task-scr-capybara-t04-residual-honesty/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HOST/stories/STORY-SCR-CAPY-HOST-03-railway-live-health/task-scr-capybara-t05-coexistence-note/README.md
+activation: active

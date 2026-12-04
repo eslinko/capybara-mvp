@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 24
+created_at: "2026-10-14T12:39:39Z"
+label: capy-evm-02-indexer-chainid-align
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/EPIC-SCR-CAPY-EVM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-evm/STORY-SCR-CAPY-EVM-02-indexer-chainid-align.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EVM-02-indexer-chainid-align
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-02-indexer-chainid-align/task-scr-capybara-t01-indexer-chainid-capy/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-02-indexer-chainid-align/task-scr-capybara-t02-deprecate-polygonscan-chain-id/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-02-indexer-chainid-align/task-scr-capybara-t03-wire-client-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-02-indexer-chainid-align/task-scr-capybara-t04-drop-silent-default-137/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EVM/stories/STORY-SCR-CAPY-EVM-02-indexer-chainid-align/task-scr-capybara-t05-unit-non-137-url/README.md
+activation: active

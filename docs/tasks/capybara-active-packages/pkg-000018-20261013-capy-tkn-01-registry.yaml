@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 18
+created_at: "2026-10-13T11:02:37Z"
+label: capy-tkn-01-registry
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/EPIC-SCR-CAPY-TKN.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-tkn/STORY-SCR-CAPY-TKN-01-config-registry-5x.md
+story_groups:
+- story_key: STORY-SCR-CAPY-TKN-01-config-registry-5x
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-01-config-registry-5x/task-scr-capybara-t01-deployer-env-normalize/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-01-config-registry-5x/task-scr-capybara-t02-token-optional-action-51/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-01-config-registry-5x/task-scr-capybara-t03-register-51-52-reject-bare-5/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-01-config-registry-5x/task-scr-capybara-t04-cli-parse-precheck/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-01-config-registry-5x/task-scr-capybara-t05-unit-tests-config-registry/README.md
+activation: active

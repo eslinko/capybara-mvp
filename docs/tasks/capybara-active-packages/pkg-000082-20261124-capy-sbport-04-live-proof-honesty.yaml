@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 82
+created_at: "2026-11-24T14:44:58Z"
+label: capy-sbport-04-live-proof-honesty
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/EPIC-SCR-CAPY-SBPORT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-supabase-auth-port/STORY-SCR-CAPY-SBPORT-04-live-proof-honesty.md
+story_groups:
+- story_key: STORY-SCR-CAPY-SBPORT-04-live-proof-honesty
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-04-live-proof-honesty/task-scr-capybara-t01-operator-live-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-04-live-proof-honesty/task-scr-capybara-t02-honesty-residual-template/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-SBPORT/stories/STORY-SCR-CAPY-SBPORT-04-live-proof-honesty/task-scr-capybara-t03-cross-link-req09-identity-manual/README.md
+activation: active

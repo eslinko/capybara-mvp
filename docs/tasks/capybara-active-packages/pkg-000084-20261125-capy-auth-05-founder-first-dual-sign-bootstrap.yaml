@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 84
+created_at: "2026-11-25T14:53:20Z"
+label: capy-auth-05-founder-first-dual-sign-bootstrap
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/EPIC-SCR-CAPY-AUTH.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-dual-auth/STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap.md
+story_groups:
+- story_key: STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap/task-scr-capybara-t01-dual-proof-one-bootstrap/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap/task-scr-capybara-t02-sign-alone-not-founder/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap/task-scr-capybara-t03-align-scenario-identity/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-AUTH/stories/STORY-SCR-CAPY-AUTH-05-founder-first-dual-sign-bootstrap/task-scr-capybara-t04-nonclaim-split-bootstrap/README.md
+activation: active

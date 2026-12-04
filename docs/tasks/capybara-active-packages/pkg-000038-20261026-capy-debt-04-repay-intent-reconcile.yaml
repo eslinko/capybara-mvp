@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 38
+created_at: "2026-10-26T20:58:09Z"
+label: capy-debt-04-repay-intent-reconcile
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t01-repay-intent-before-send/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t02-capytoken-transfer-path/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t03-no-payment-charge-row/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t04-settle-failed-pending/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t05-reconcile-op/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t06-insufficient-balance/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t07-unit-repay-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-04-repay-intent-reconcile/task-scr-capybara-t08-story-acceptance-verification/README.md
+activation: active

@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 110
+created_at: "2026-11-27T22:12:40Z"
+label: capy-mcp-05-mode-confirm-token-ram
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/EPIC-SCR-CAPY-MCP.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram/task-scr-capybara-t01-confirm-token-store-ram-ttl/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram/task-scr-capybara-t02-preview-token-execute-wire/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram/task-scr-capybara-t03-mock-vs-reality-ac-m06/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram/task-scr-capybara-t04-deny-units-token/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MCP/stories/STORY-SCR-CAPY-MCP-05-mode-confirm-token-ram/task-scr-capybara-t05-no-durable-invent/README.md
+activation: active

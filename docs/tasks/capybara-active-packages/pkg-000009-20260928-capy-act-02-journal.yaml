@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 9
+created_at: "2026-09-28T13:57:06Z"
+label: capy-act-02-journal
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/EPIC-SCR-CAPY-ACT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-02-journal-activity-events.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ACT-02-journal-activity-events
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t01-activity-payout-event-schemas/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t02-journal-staging-commit-api/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t03-journal-rollback-on-transfer-fail/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t04-readLastLogDate-day-compat/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t05-journal-activity-unit-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ACT/stories/STORY-SCR-CAPY-ACT-02-journal-activity-events/task-scr-capybara-t06-story-acceptance-verification/README.md
+activation: active

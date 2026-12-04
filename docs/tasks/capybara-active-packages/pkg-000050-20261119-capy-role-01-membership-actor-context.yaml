@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 50
+created_at: "2026-11-19T21:44:36Z"
+label: capy-role-01-membership-actor-context
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/EPIC-SCR-CAPY-ROLE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-roles/STORY-SCR-CAPY-ROLE-01-membership-actor-context.md
+story_groups:
+- story_key: STORY-SCR-CAPY-ROLE-01-membership-actor-context
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t01-family-membership-store/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t02-membership-invariants/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t03-multi-family-memberships/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t04-actor-context-builder/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t05-allowed-resource-set/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-ROLE/stories/STORY-SCR-CAPY-ROLE-01-membership-actor-context/task-scr-capybara-t06-unit-fixtures-ac/README.md
+activation: active

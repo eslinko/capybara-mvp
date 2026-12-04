@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 118
+created_at: "2026-11-28T10:19:33Z"
+label: capy-mhard-01-confirm-wire-readonly-carveout
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout/task-scr-capybara-t01-carveout-debtop-advanceop/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout/task-scr-capybara-t02-mcphttp-phase-a-toplevel-fields/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout/task-scr-capybara-t03-mutating-schemas-confirm-token/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout/task-scr-capybara-t04-preview-u2-trim/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-01-confirm-wire-readonly-carveout/task-scr-capybara-t05-soft-units-phase-ab-readonly/README.md
+activation: active

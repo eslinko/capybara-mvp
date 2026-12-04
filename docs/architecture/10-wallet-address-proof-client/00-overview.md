@@ -102,7 +102,8 @@ Mint fail (`CAPY_PUBLIC_BASE_URL` / mint secret / bad address) → exit ≠ 0 be
 | Channels + token URL | [`02-channels-and-sign-token.md`](./02-channels-and-sign-token.md) |
 | Story coverage gate | [`03-story-coverage-gate.md`](./03-story-coverage-gate.md) |
 | POC debug + bootstrap assist (REQ-11) | [`04-poc-debug-surface-and-bootstrap-assist.md`](./04-poc-debug-surface-and-bootstrap-assist.md) |
+| Connector launch + Sign retire (WPROOF-10) | [`05-connector-launch-and-sign-retire.md`](./05-connector-launch-and-sign-retire.md) |
 
 ## Explicit OOS
 
-MCP/Skill URL handoff **body** (ROADMAP Phase 4) · ChatGPT in-app browser as sole channel · server `personal_sign` · ERC-1271 · invent new SIWE from scratch · EDGE package stories · requiring `signToken` inside `/auth/verify` body · alternate POC result channels (callback/paste).
+MCP/Skill URL handoff **body** (ROADMAP Phase 4) · ChatGPT in-app browser as sole channel · server `personal_sign` · ERC-1271 · invent new SIWE from scratch · requiring `signToken` inside `/auth/verify` body · alternate POC result channels (callback/paste) · invent parallel auth (keep `/auth/*`). Soft: Sign primary UX → Connector via WPROOF-10; Soft≠Live until implement.

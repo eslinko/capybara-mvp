@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 19
+created_at: "2026-10-13T11:41:27Z"
+label: capy-tkn-02-contract-ops
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/EPIC-SCR-CAPY-TKN.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-tkn/STORY-SCR-CAPY-TKN-02-contract-ops-shared.md
+story_groups:
+- story_key: STORY-SCR-CAPY-TKN-02-contract-ops-shared
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-02-contract-ops-shared/task-scr-capybara-t01-artifact-loader/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-02-contract-ops-shared/task-scr-capybara-t02-deployer-wallet-helper/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-02-contract-ops-shared/task-scr-capybara-t03-mock-gfl-tty-helpers/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-02-contract-ops-shared/task-scr-capybara-t04-unit-tests-contract-ops/README.md
+activation: active

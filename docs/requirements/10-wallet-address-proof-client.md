@@ -1,12 +1,12 @@
 # 10 — Wallet address-proof client (Phase 2)
 
-Дата: 2026-11-21 · locks refresh `2026-11-23`  
+Дата: 2026-11-21 · locks refresh `2026-11-23` · **Accepted** `2026-11-24` (live dual-channel Railway)  
 Источник: Target ROADMAP Phase 2 · REQ-04 wallet UI residual · arch-04 host-primary hybrid  
-Status: Draft — ready for tech planning / Architect Studio (wallet proof client **Absent**)  
+Status: **Accepted** — WPROOF-01…06 Done · live Channel A+B PASS on Railway `2026-11-24` · Phase 2 Done **not** claimed (REQ-08 ACL; REQ-09 Accepted `2026-11-25`)  
 Profile: `capybara` · focus `capybara/`  
-Related: [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md) Phase 2 · parent [`04-dual-auth-wallet-supabase-user.md`](04-dual-auth-wallet-supabase-user.md) · HTTP edge [`08-identity-http-edge-on-host.md`](08-identity-http-edge-on-host.md) · Supabase [`09-live-supabase-auth-port.md`](09-live-supabase-auth-port.md) · host [`07-railway-family-host.md`](07-railway-family-host.md) · challenge [`../../packages/core/src/auth/`](../../packages/core/src/auth/) · gap note [`../analysis/analysis-wallet-personal-sign-client-gap-2026-11-23.md`](../analysis/analysis-wallet-personal-sign-client-gap-2026-11-23.md) · method map [`../analysis/analysis-wallet-poc-vs-zeya888-methodology-2026-11-23.md`](../analysis/analysis-wallet-poc-vs-zeya888-methodology-2026-11-23.md)  
-Architecture: [`../architecture/10-wallet-address-proof-client/00-overview.md`](../architecture/10-wallet-address-proof-client/00-overview.md) · parent dual-auth [`../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../architecture/04-dual-auth-wallet-supabase-user/00-overview.md) · crypto [`../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md`](../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md) · story proposal (OP gate) [`../analysis/proposal-wproof-stories-2026-11-23.md`](../analysis/proposal-wproof-stories-2026-11-23.md)  
-Interview: Phase 0 locks 2026-11-19 (non-custodial MetaMask/SIWE-class) · Phase 2 REQ materialize `2026-11-21T13:43:45Z` · operator lock terminal POC + `CAPY_POOL_ADDRESS` `2026-11-21T14:34:00Z` · operator lock **dual Sign channels + unique-token URL** `2026-11-23`
+Related: [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md) Phase 2 · parent [`04-dual-auth-wallet-supabase-user.md`](04-dual-auth-wallet-supabase-user.md) · HTTP edge [`08-identity-http-edge-on-host.md`](08-identity-http-edge-on-host.md) · Supabase [`09-live-supabase-auth-port.md`](09-live-supabase-auth-port.md) · host [`07-railway-family-host.md`](07-railway-family-host.md) · challenge [`../../packages/core/src/auth/`](../../packages/core/src/auth/) · backlog [`../tasks/backlog-stories/capybara-wallet-address-proof/`](../tasks/backlog-stories/capybara-wallet-address-proof/) · manuals [`../manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`](../manuals/WALLET-ADDRESS-PROOF-OPERATOR.md) · gap note [`../analysis/analysis-wallet-personal-sign-client-gap-2026-11-23.md`](../analysis/analysis-wallet-personal-sign-client-gap-2026-11-23.md) · method map [`../analysis/analysis-wallet-poc-vs-zeya888-methodology-2026-11-23.md`](../analysis/analysis-wallet-poc-vs-zeya888-methodology-2026-11-23.md) · **child POC debug** [`11-sign-poc-debug-and-family-api-path.md`](11-sign-poc-debug-and-family-api-path.md) · Connector contract [`../../../doge-connector/docs/ops-platform-adapter-contract.md`](../../../doge-connector/docs/ops-platform-adapter-contract.md) · integrator [`../../../doge-connector/docs/manuals/platform-integrator-guide.md`](../../../doge-connector/docs/manuals/platform-integrator-guide.md)  
+Architecture: [`../architecture/10-wallet-address-proof-client/00-overview.md`](../architecture/10-wallet-address-proof-client/00-overview.md) · siblings [`04` POC debug](../architecture/10-wallet-address-proof-client/04-poc-debug-surface-and-bootstrap-assist.md) · [`05` Connector launch + Sign retire](../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md) · parent dual-auth [`../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../architecture/04-dual-auth-wallet-supabase-user/00-overview.md) · crypto [`../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md`](../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md) · story proposal (OP gate) [`../analysis/proposal-wproof-stories-2026-11-23.md`](../analysis/proposal-wproof-stories-2026-11-23.md)  
+Interview: Phase 0 locks 2026-11-19 (non-custodial MetaMask/SIWE-class) · Phase 2 REQ materialize `2026-11-21T13:43:45Z` · operator lock terminal POC + `CAPY_POOL_ADDRESS` `2026-11-21T14:34:00Z` · operator lock **dual Sign channels + unique-token URL** `2026-11-23` · operator accept live A+B `2026-11-24` · Connector target UX + Sign retire lock `2026-11-27` (WPROOF-10 · option A)
 
 Пометка: **минимальный** non-custodial proof client — достаточно, чтобы человек завершил challenge→подпись→bind против live host (REQ-08). Не полный family SPA, не CAPYUI revival, не MCP Skill. Login-подпись ≠ on-chain money signature. Derivative stories must ship **terminal-driven POC**, **dual-channel test matrix**, и contribute to **operator manual** (REQ-08 AC-I07). Crypto encoding / token semantics — **Architect + early crypto note before stories** (не invent в этом REQ). **name ≠ create** until implement wave.
 
@@ -17,12 +17,19 @@ Interview: Phase 0 locks 2026-11-19 (non-custodial MetaMask/SIWE-class) · Phase
 | Seam | Fact |
 |------|------|
 | SIWE-class challenge/verify in core | Present (`issueChallenge`, `verifyAddressProof`, `buildSiweClassMessage`) |
-| Host HTTP auth for client | **Present** — REQ-08 / EDGE-01…04 (`/auth/challenge`, `/auth/verify`, …); live remote identity residual honesty per EDGE manual |
-| MetaMask / wallet UI / proof page / POC | **Absent** under `capybara/` |
+| Host HTTP auth for client | **Present** — REQ-08 / EDGE (`/auth/challenge`, `/auth/verify`, …) on Railway host |
+| MetaMask / wallet UI / proof page / POC | **Present** — `/sign/{signToken}` + `/sign/client.js` · mint/`/result` · `npm run wallet-proof-poc` · dual-channel manuals |
+| Live Channel A (desktop extension) | **PASS** Railway `2026-11-24` — evidence [`../manuals/evidence/channel-a-desktop-metamask-extension-result.md`](../manuals/evidence/channel-a-desktop-metamask-extension-result.md) |
+| Live Channel B (MetaMask in-app browser) | **PASS** Railway `2026-11-24` — evidence [`../manuals/evidence/channel-b-mobile-metamask-browser-result.md`](../manuals/evidence/channel-b-mobile-metamask-browser-result.md) |
+| SignTokenStore | In-memory residual (TTL / redeploy clears tokens) — documented honesty |
+| Live Supabase bind (REQ-09) | **Accepted** `2026-11-25` — [`../manuals/evidence/live-supabase-auth-bind-result.md`](../manuals/evidence/live-supabase-auth-bind-result.md) |
 | Product money keys in browser | Forbidden (REQ-07 AC-H05; ROADMAP invariant) |
 | Server-side `personal_sign` / custody login keys | Forbidden (gap note §1; REQ-04) |
 | Superseded CAPYUI / Express SPA tracks | Not Target Path (ROADMAP superseded) |
 | Sign model | Host issues `challengeId` + exact UTF-8 `message`; wallet signs **`message`** (not bare `challengeId`); client submits `challengeId` + `signature` — see gap note |
+| Target wallet UX | **DOGEstonia Connector** `platform-auth` (Soft lock) — same-host Sign = residual until **WPROOF-10** |
+| `DOGESTONIA_CONNECTOR_URL` | Soft key name **Present** in operator `.env` (local); Live wire / redirect in host code — **Absent** (WPROOF-10) |
+| Sign `/sign/*` mint + POC page | **Present** residual — retire owned by **WPROOF-10** (keep `/auth/challenge|verify`) |
 
 ---
 
@@ -50,6 +57,8 @@ Interview: Phase 0 locks 2026-11-19 (non-custodial MetaMask/SIWE-class) · Phase
 | MCP URL handoff | MCP/Skill may later return signing URL + “open in MetaMask browser” instruction to the consumer — **Phase 4 consume**; **not** a Phase 2 Done blocker (AC-W05) |
 | Operator manual | Stories document both channels + MetaMask steps (feeds REQ-08 AC-I07) |
 | Not required for Phase 2 Done | Full family dashboard, payouts UI, MCP Skill chrome, Express CRUD screens, ChatGPT in-app browser as sole channel |
+| Target UX (Connector) | Primary address-proof UX = Connector `?mode=platform-auth&platform=capybara` launched via **`DOGESTONIA_CONNECTOR_URL`**. Same-host Sign page/mint = **residual → retire** (WPROOF-10). Do **not** invent parallel auth server — keep REQ-08 `/auth/*` |
+| Sign retire (option A) | Remove experimental Sign UI (`/sign/*`, mint, POC copy/bootstrap-on-page). **Keep** `POST /auth/challenge|verify`, Bearer session, bootstrap, invite. Detail AC in **WPROOF-10** |
 
 ### Test process (operator lock — automate what can be automated)
 
@@ -83,29 +92,27 @@ Crypto encoding (`personal_sign` params, UTF-8 vs hex, domain/origin vs SIWE-cla
 
 ## 4. Acceptance
 
-| ID | Результат |
-|---|---|
-| AC-W01 | Operator/participant can complete address proof against live host using a non-custodial wallet (or documented equivalent wallet bridge) |
-| AC-W02 | Client never requires product money / pool private keys for login proof |
-| AC-W03 | Successful proof yields usable dual-auth session for REQ-08 gated calls (with REQ-09 live bind when configured) |
-| AC-W04 | Failure paths (reject / cancel / bad signature) do not grant family capabilities |
-| AC-W05 | Minimal client only — Phase 2 Done does **not** require full family SPA or MCP Skill |
-| AC-W06 | Terminal-started POC Present (via stories): reads **`CAPY_POOL_ADDRESS`**, drives host challenge, requires MetaMask Sign for that address, completes verify against live host |
-| AC-W07 | Operator manual section for the POC Present after derivative stories (commands + MetaMask steps for **both** channels); name ≠ create in this REQ file alone |
-| AC-W08 | Documented + executable **test matrix** covers **both** desktop MetaMask **extension** and mobile **MetaMask-browser** unique-token URL flows |
-| AC-W09 | Signing page URL uses a **unique one-time token**; token fail-closed (replay / expiry / unknown) per Architect crypto note — requirement class here; exact wire format TBD arch |
+| ID | Результат | Operator `2026-11-24` |
+|---|---|---|
+| AC-W01 | Operator/participant can complete address proof against live host using a non-custodial wallet (or documented equivalent wallet bridge) | **Accepted** — live A+B Railway |
+| AC-W02 | Client never requires product money / pool private keys for login proof | **Accepted** |
+| AC-W03 | Successful proof yields usable dual-auth session for REQ-08 gated calls (with REQ-09 live bind when configured) | **Accepted** with honesty: bearer/session path Present; **REQ-09 live bind residual** |
+| AC-W04 | Failure paths (reject / cancel / bad signature) do not grant family capabilities | **Accepted** (unit + documented; live reject Residual) |
+| AC-W05 | Minimal client only — Phase 2 Done does **not** require full family SPA or MCP Skill | **Accepted** |
+| AC-W06 | Terminal-started POC Present (via stories): reads **`CAPY_POOL_ADDRESS`**, drives host challenge, requires MetaMask Sign for that address, completes verify against live host | **Accepted** — `npm run wallet-proof-poc` + live Railway `/result`+verify |
+| AC-W07 | Operator manual section for the POC Present after derivative stories (commands + MetaMask steps for **both** channels) | **Accepted** — [`../manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`](../manuals/WALLET-ADDRESS-PROOF-OPERATOR.md) |
+| AC-W08 | Documented + executable **test matrix** covers **both** desktop MetaMask **extension** and mobile **MetaMask-browser** unique-token URL flows | **Accepted** — matrix + live A/B PASS |
+| AC-W09 | Signing page URL uses a **unique one-time token**; token fail-closed (replay / expiry / unknown) per Architect crypto note | **Accepted** — mint/`/sign/{token}` Present · in-memory TTL residual honesty |
 
 ---
 
-## 5. Named future paths (acceptance targets — not present until implement)
+## 5. Delivered paths (Accepted)
 
-Logical targets only (form TBD Architect / stories after crypto note + OP story-list approve):
+- Host sign page + unique-token routes: `/sign/mint`, `/sign/{signToken}`, `/sign/client.js`, `/sign/{signToken}/result`  
+- Terminal POC: `cli/wallet-address-proof-poc.js` · `npm run wallet-proof-poc`  
+- Dual-channel operator manual / matrix / evidence (AC-W07/W08)  
+- Backlog package [`../tasks/backlog-stories/capybara-wallet-address-proof/`](../tasks/backlog-stories/capybara-wallet-address-proof/) WPROOF-01…06 Done  
+- Explicit login≠money in manuals  
+- Phase 4: MCP tool returns signing URL — **still OOS** (consume later)
 
-- Minimal signing page + unique-token route on host (path TBD)  
-- Terminal POC entry under `capybara/` (path TBD)  
-- Dual-channel operator manual / test matrix section (shared with REQ-08 AC-I07)  
-- Backlog package `capybara-wallet-address-proof` (or agreed name) — **name ≠ create** until OP-approved story list  
-- Explicit login≠money note in client/operator docs  
-- Phase 4: MCP tool returns signing URL + open-in-MetaMask instruction (consume)
-
-**Verified state until implement:** wallet proof client Absent; POC Absent; dual-channel manual Absent (EDGE manual pointer only); unique-token URL Absent (see §0).
+**Verified state after accept:** wallet proof client **Present** + live dual-channel **PASS** on Railway. REQ-09 Accepted. Soft next: Connector adapter wave (EDGE-11/12 + **WPROOF-10** Sign retire) — Soft≠Live; Live Connector Pass not claimed here.

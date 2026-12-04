@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 16
+created_at: "2026-10-12T11:01:52Z"
+label: capy-mint-05-brief
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/EPIC-SCR-CAPY-MINT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mint/STORY-SCR-CAPY-MINT-05-matrix-terminal-brief.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MINT-05-matrix-terminal-brief
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-05-matrix-terminal-brief/task-scr-capybara-t01-failure-scenarios/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-05-matrix-terminal-brief/task-scr-capybara-t02-matrix-ux-contract/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-05-matrix-terminal-brief/task-scr-capybara-t03-blockchain-event-catalog/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-05-matrix-terminal-brief/task-scr-capybara-t04-brief-handoff-tech/README.md
+activation: active

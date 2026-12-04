@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 97
+created_at: "2026-11-27T13:33:47Z"
+label: capy-wproof-10-connector-url-retire-sign-poc
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/EPIC-SCR-CAPY-WPROOF.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-wallet-address-proof/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc.md
+story_groups:
+- story_key: STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc/task-scr-capybara-t01-env-keymap-connector-url/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc/task-scr-capybara-t02-launch-url-platform-auth/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc/task-scr-capybara-t03-retire-sign-http-compose/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc/task-scr-capybara-t04-docs-soft-live-honesty/README.md
+activation: active

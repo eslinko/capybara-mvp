@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 61
+created_at: "2026-11-20T14:16:56Z"
+label: capy-cat-01-catalog-alias
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/EPIC-SCR-CAPY-CAT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-capability-catalog/STORY-SCR-CAPY-CAT-01-catalog-alias.md
+story_groups:
+- story_key: STORY-SCR-CAPY-CAT-01-catalog-alias
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t01-catalog-alias-resolve-api/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t02-seed-map-table/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t03-coarse-passthrough/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t04-family-aliases/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t05-pool-ledger-bridges/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t06-debt-cashout-history-bridges/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t07-non-aliased-unmapped/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-01-catalog-alias/task-scr-capybara-t08-unit-ac-c01-ac-c06/README.md
+activation: active

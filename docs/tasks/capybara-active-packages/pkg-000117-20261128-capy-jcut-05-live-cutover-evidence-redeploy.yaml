@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 117
+created_at: "2026-11-28T10:09:54Z"
+label: capy-jcut-05-live-cutover-evidence-redeploy
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy/task-scr-capybara-t01-live-import-pre-post-counts/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy/task-scr-capybara-t02-live-store-first-read-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy/task-scr-capybara-t03-redeploy-no-volume-proof/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-05-live-cutover-evidence-redeploy/task-scr-capybara-t04-evidence-file-honesty/README.md
+activation: active

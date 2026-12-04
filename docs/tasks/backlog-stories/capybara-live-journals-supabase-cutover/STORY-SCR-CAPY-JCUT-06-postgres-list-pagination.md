@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-JCUT-06-postgres-list-pagination`
 - **Epic:** `EPIC-SCR-CAPY-JCUT`
-- **Status:** 🔵 Todo (deepened Soft · Soft≠Live · Soft Execute **not** done — premature Soft Done rolled back Soft `2026-12-01T15:23:00Z` · await OP P3 as proper · ≠ invent Live Pass / REQ-14 Done)
+- **Status:** 🟢 Done Soft (P3 `2026-12-01T15:28:04Z`) · Soft≠Live Soft · Live Pass Absent Soft → JCUT-05 / OP Live Soft · tip pkg-000122 Soft · ≠ invent Live Pass / REQ-14 Done Soft
 - **Parent REQ:** [`../../requirements/14-live-journals-supabase-cutover.md`](../../requirements/14-live-journals-supabase-cutover.md) FR-J03 · AC-J04 (store-first list completeness)
 - **Architecture:** [`../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md`](../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md) (Q1 · U2 residual: not download-all forever / not silent truncate)
 - **Incident evidence (input):** Tristan Live `payout.daily` `period_from=2026-07-19` while local NDJSON last day = `2026-11-11` — root cause Soft residual of JCUT-01 `_listPayloads` `select('*')` without page loop (PostgREST ~1000)
@@ -31,17 +31,17 @@
 - Premature Soft Execute outside OP Builder Queue
 
 ## Verified current state
-- Soft `_listPayloads`: [`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js) `select('*')` **без** `.range` / loop — PostgREST default page ~1000 truncates silently (**Soft Execute Absent** after rollback Soft)
+- Soft `_listPayloads`: [`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js) pages via `.range` Soft Present Soft Soft≠Live Soft
 - Soft filter after fetch: [`journalListFilter.js`](../../../../packages/core/src/journals/journalListFilter.js) — JCUT-01 Soft residual documented
 - Soft daily last date: [`ndjsonLogReader.js`](../../../../packages/core/src/daily-payments/ndjsonLogReader.js) `readLastLogDate` → max `type===day'` from `listActivityPayloads({mode,child})`
 - Soft local files Tristan/Bastian last day **2026-11-11** Present (`logs/capybara/*.ndjson`) — incomplete import **не** причина Live Jul-19 period
-- Soft unit pagination for `_listPayloads`: **Absent** Soft
+- Soft unit pagination Soft `tests/unit/jcut06-postgres-list-pagination.test.js` Soft **Present Soft** Soft≠Live Soft
 
 ## Acceptance Criteria
-- [ ] `_listPayloads` pages with `.range` until short page Soft; debt/advance/activity lists complete Soft
-- [ ] Soft unit: >1000 mock rows → full return Soft; filtered child/mode Soft coexistence
-- [ ] Soft unit documents / asserts truncated single-page baseline ≠ paged result Soft (honesty for JCUT-01 residual close)
-- [ ] Soft≠Live · Soft unit green · ≠ invent Live Pass / REQ-14 Done · Live redeploy evidence → JCUT-05 / OP Live
+- [x] `_listPayloads` pages with `.range` until short page Soft; debt/advance/activity lists complete Soft
+- [x] Soft unit: >1000 mock rows → full return Soft; filtered child/mode Soft coexistence
+- [x] Soft unit documents / asserts truncated single-page baseline ≠ paged result Soft (honesty for JCUT-01 residual close)
+- [x] Soft≠Live · Soft unit green Soft (Live residual Soft) · ≠ invent Live Pass / REQ-14 Done · Live redeploy evidence → JCUT-05 / OP Live
 
 ## Technical solution
 
@@ -63,11 +63,11 @@ Soft: JCUT-01. Hard: —
 
 | ID | Название | Кратко | Status |
 |----|----------|--------|--------|
-| t01 | page-range-list-payloads | `_listPayloads` `.range` loop Soft. **Arch:** [`01-…`](../../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md) Q1/U2 | 🔵 Todo |
-| t02 | soft-unit-pagination-gt-1000 | Unit >1000 pages + filter Soft≠Live | 🔵 Todo |
-| t03 | soft-truncate-baseline-honesty | Soft assert single-page truncate ≠ paged Soft (JCUT-01 residual) | 🔵 Todo |
-| t04 | soft-ne-live-redeploy-pointer | Soft gate residual: Live redeploy/Pass → JCUT-05 · ≠ invent | 🔵 Todo |
+| t01 | page-range-list-payloads | `_listPayloads` `.range` loop Soft. **Arch:** [`01-…`](../../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md) Q1/U2 | 🟢 Done Soft |
+| t02 | soft-unit-pagination-gt-1000 | Unit >1000 pages + filter Soft≠Live | 🟢 Done Soft |
+| t03 | soft-truncate-baseline-honesty | Soft assert single-page truncate ≠ paged Soft (JCUT-01 residual) | 🟢 Done Soft |
+| t04 | soft-ne-live-redeploy-pointer | Soft gate residual: Live redeploy/Pass → JCUT-05 · ≠ invent | 🟢 Done Soft |
 
 ## Validation Gate
-- Soft unit jcut06 Present · Soft AC pagination complete Soft≠Live — **await OP Execute Soft**
-- Live Pass → OP Live / JCUT-05 Soft≠Live · ≠ invent REQ-14 Done
+- Soft unit jcut06 Present Soft · Soft AC pagination complete Soft Soft≠Live Soft · Closed P3 `2026-12-01T15:28:04Z` Soft
+- Live Pass → OP Live / JCUT-05 Soft≠Live Soft · ≠ invent REQ-14 Done Soft · Soft Done Soft ≠ invent Live Pass Soft

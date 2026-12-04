@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 60
+created_at: "2026-11-20T11:46:54Z"
+label: capy-inv-03-gates-refusals
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-03-gates-refusals.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-03-gates-refusals
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t01-non-parent-create-invite-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t02-conflict-duplicate-open-invite/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t03-open-invite-capability-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t04-role-mutation-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t05-cli-residual-jsdoc-note/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-03-gates-refusals/task-scr-capybara-t06-unit-refusal-matrix/README.md
+activation: active

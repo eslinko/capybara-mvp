@@ -5,7 +5,7 @@
 **Stories:** WPROOF-01 (same page JS) · WPROOF-02 (mint/`/result`) · **WPROOF-04** (this procedure)  
 **Encoding:** **same** host page JS as Channel A / WPROOF-01 — **no** encoding fork.
 
-> **Honesty:** Executable procedure only. Live MetaMask **in-app browser** prove against host-under-test is **operator-run**; do not invent AC-W01 live PASS from docs/unit alone.
+> **Honesty:** Live AC-W01 Channel B recorded **PASS** Railway `2026-11-24` — see [`evidence/channel-b-mobile-metamask-browser-result.md`](./evidence/channel-b-mobile-metamask-browser-result.md). Do not invent Pass for other hosts from docs alone.
 
 ---
 

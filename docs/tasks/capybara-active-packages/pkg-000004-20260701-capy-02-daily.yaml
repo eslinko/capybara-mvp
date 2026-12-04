@@ -1,0 +1,21 @@
+schema_version: 1
+package_sequence: 4
+created_at: "2026-07-01T07:18:40Z"
+label: capy-02-daily
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-01-capybara/EPIC-SCR-01-capybara.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara/STORY-SCR-CAPY-02-daily-payments-reconcile.md
+story_groups:
+- story_key: STORY-SCR-CAPY-02-daily-payments-reconcile
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t01-parent-key-daily-rates-config/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t02-action2-cli-dispatch/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t03-period-and-ndjson-log-reader/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t04-reconcile-engine/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t05-daily-payments-presentation/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t06-tty-confirmation/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t07-transfer-receipt-ndjson-write/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t08-daily-payments-offline-unit-tests/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-01-capybara/stories/STORY-SCR-CAPY-02-daily-payments-reconcile/task-scr-capybara-t09-story-acceptance-verification/README.md
+activation: active

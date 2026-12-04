@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 35
+created_at: "2026-10-26T19:57:41Z"
+label: capy-debt-01-journal-and-projection
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-01-journal-and-projection.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-01-journal-and-projection
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t01-debt-path-scope/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t02-debt-append-writer/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t03-debt-mkdir-lock/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t04-debt-remainder-projection/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t05-debt-corrupt-line-fail/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t06-debt-unit-fixtures/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-01-journal-and-projection/task-scr-capybara-t07-story-acceptance-verification/README.md
+activation: active

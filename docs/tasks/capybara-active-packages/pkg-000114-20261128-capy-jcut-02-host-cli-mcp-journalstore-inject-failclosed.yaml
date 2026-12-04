@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 114
+created_at: "2026-11-28T09:46:38Z"
+label: capy-jcut-02-host-cli-mcp-journalstore-inject-failclosed
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/EPIC-SCR-CAPY-JCUT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-live-journals-supabase-cutover/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed/task-scr-capybara-t01-host-compose-journalstore/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed/task-scr-capybara-t02-cli-action-bootstrap-inject/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed/task-scr-capybara-t03-mcp-actioninvoker-inject/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed/task-scr-capybara-t04-failclosed-prod-no-store/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JCUT/stories/STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed/task-scr-capybara-t05-soft-unit-inject-failclosed/README.md
+activation: active

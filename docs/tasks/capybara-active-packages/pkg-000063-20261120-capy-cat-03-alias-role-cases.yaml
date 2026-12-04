@@ -1,0 +1,20 @@
+schema_version: 1
+package_sequence: 63
+created_at: "2026-11-20T14:39:10Z"
+label: capy-cat-03-alias-role-cases
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/EPIC-SCR-CAPY-CAT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-capability-catalog/STORY-SCR-CAPY-CAT-03-alias-role-cases.md
+story_groups:
+- story_key: STORY-SCR-CAPY-CAT-03-alias-role-cases
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t01-harness-invite-member-child-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t02-harness-advance-unmapped-deny/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t03-harness-debt-repay-child-allow/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t04-harness-history-self-child-allow/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t05-harness-parent-pool-payout-out/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t06-honesty-residual-ac-c02/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t07-coexistence-callers/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-03-alias-role-cases/task-scr-capybara-t08-verify-surfaces-note/README.md
+activation: active

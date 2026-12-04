@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 119
+created_at: "2026-11-28T10:30:48Z"
+label: capy-mhard-02-advance-alias-stub-retire
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire/task-scr-capybara-t01-seed-advance-family-journal/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire/task-scr-capybara-t02-narrow-is-advance-unmapped/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire/task-scr-capybara-t03-retire-parent-only-mcp-stubs/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire/task-scr-capybara-t04-soft-units-alias-stubs-absent/README.md
+activation: active

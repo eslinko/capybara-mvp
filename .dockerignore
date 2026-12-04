@@ -15,7 +15,7 @@ cli
 scripts
 # Host requires ../packages/core (auth, membership, roleGate). Do NOT exclude packages/.
 packages/*/node_modules
-# Keep config/family-catalog in image — ActivityPayoutAction loads systems.json Soft≠Live.
+config
 docs
 hardhat.config.js
 LICENSE

@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 62
+created_at: "2026-11-20T14:28:33Z"
+label: capy-cat-02-deny-always-bind
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/EPIC-SCR-CAPY-CAT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-capability-catalog/STORY-SCR-CAPY-CAT-02-deny-always-bind.md
+story_groups:
+- story_key: STORY-SCR-CAPY-CAT-02-deny-always-bind
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t01-deny-always-mint-deploy/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t02-alias-deny-always-kind/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t03-run-with-catalog-alias-helper/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t04-pre-map-unknown-guard/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t05-preserve-mutation-scope/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t06-barrel-reexport/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-CAT/stories/STORY-SCR-CAPY-CAT-02-deny-always-bind/task-scr-capybara-t07-unit-ac-c05/README.md
+activation: active

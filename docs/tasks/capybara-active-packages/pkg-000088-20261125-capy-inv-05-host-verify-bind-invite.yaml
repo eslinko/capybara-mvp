@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 88
+created_at: "2026-11-25T15:28:35Z"
+label: capy-inv-05-host-verify-bind-invite
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/EPIC-SCR-CAPY-INV.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-family-invite/STORY-SCR-CAPY-INV-05-host-verify-bind-invite.md
+story_groups:
+- story_key: STORY-SCR-CAPY-INV-05-host-verify-bind-invite
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-05-host-verify-bind-invite/task-scr-capybara-t01-resolve-open-invite-by-to/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-05-host-verify-bind-invite/task-scr-capybara-t02-wire-bind-invitee-and-accept/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-05-host-verify-bind-invite/task-scr-capybara-t03-no-invite-auth-only-path/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-05-host-verify-bind-invite/task-scr-capybara-t04-ac-m06-pre-accept/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-INV/stories/STORY-SCR-CAPY-INV-05-host-verify-bind-invite/task-scr-capybara-t05-unit-host-harness/README.md
+activation: active

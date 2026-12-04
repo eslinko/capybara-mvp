@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 83
+created_at: "2026-11-25T14:22:33Z"
+label: capy-edge-07-auth-user-retest-clean
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/EPIC-SCR-CAPY-EDGE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-identity-http-edge/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean/task-scr-capybara-t01-operator-clean-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean/task-scr-capybara-t02-verify-absence/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean/task-scr-capybara-t03-evidence-honesty-note/README.md
+activation: active

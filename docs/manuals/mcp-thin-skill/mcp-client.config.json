@@ -6,7 +6,7 @@
       "url": "https://<HOST>/mcp",
       "path_lock": "/mcp",
       "headers": {
-        "Authorization": "Bearer ${CAPY_MCP_BEARER_SECRET}"
+        "Authorization": "Bearer 3ff2aff19d2415a603fc9145f67434445754e87c8417375e.e073fdfd44aedbdcb7b5984ebea3a02e5e158bd712ceae9ff1e44d7e27457a07"
       },
       "secrets": {
         "CAPY_MCP_BEARER_SECRET": {

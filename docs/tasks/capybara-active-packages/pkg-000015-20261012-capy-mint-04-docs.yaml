@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 15
+created_at: "2026-10-12T10:31:58Z"
+label: capy-mint-04-docs
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/EPIC-SCR-CAPY-MINT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mint/STORY-SCR-CAPY-MINT-04-operator-docs.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MINT-04-operator-docs
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-04-operator-docs/task-scr-capybara-t01-choose-canonical-doc-path/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-04-operator-docs/task-scr-capybara-t02-write-open-constants-warnings/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-04-operator-docs/task-scr-capybara-t03-artifact-map-g8/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-04-operator-docs/task-scr-capybara-t04-cross-link-epic/README.md
+activation: active

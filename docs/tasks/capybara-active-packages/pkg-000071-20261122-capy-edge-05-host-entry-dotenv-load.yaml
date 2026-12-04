@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 71
+created_at: "2026-11-22T12:59:24Z"
+label: capy-edge-05-host-entry-dotenv-load
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/EPIC-SCR-CAPY-EDGE.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-identity-http-edge/STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load.md
+story_groups:
+- story_key: STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load/task-scr-capybara-t01-entry-loader/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load/task-scr-capybara-t02-path-ssot/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load/task-scr-capybara-t03-unit-wire/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-05-host-entry-dotenv-load/task-scr-capybara-t04-honesty/README.md
+activation: active

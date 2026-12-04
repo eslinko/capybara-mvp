@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 17
+created_at: "2026-10-12T11:08:40Z"
+label: capy-mint-06-impl
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/EPIC-SCR-CAPY-MINT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mint/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MINT-06-matrix-terminal-impl
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t01-dom-css-matrix-terminal/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t02-logger-api/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t03-instrument-run-capy-mint/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t04-status-visibility/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t05-smoke-zero-matic/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MINT/stories/STORY-SCR-CAPY-MINT-06-matrix-terminal-impl/task-scr-capybara-t06-readme-debug-terminal/README.md
+activation: active

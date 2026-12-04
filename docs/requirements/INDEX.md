@@ -1,6 +1,6 @@
 # Capybara requirements index
 
-**Updated:** `2026-11-27` (REQ-12 Draft · Postgres identity+journals+verified proofs) · prior `2026-11-24` (REQ-10 Accepted) · `2026-11-23` · `2026-11-21T13:43:45Z`  
+**Updated:** `2026-11-28T08:49:00Z` (REQ-14/15 Draft · journals cutover + MCP Live hardening) · prior REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
 **Profile:** `capybara` · focus `capybara/`  
 **Target roadmap:** [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md)  
 **Parent product:** [`../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)  
@@ -27,7 +27,10 @@
 | REQ-09 | [`09-live-supabase-auth-port.md`](09-live-supabase-auth-port.md) | **Accepted** `2026-11-25` — SBPORT-01…05 · live bind Pass | **Phase 2** |
 | REQ-10 | [`10-wallet-address-proof-client.md`](10-wallet-address-proof-client.md) | **Accepted** `2026-11-24` — live A+B; Connector target + Sign retire → WPROOF-10 Soft≠Live | **Phase 2** |
 | REQ-11 | [`11-sign-poc-debug-and-family-api-path.md`](11-sign-poc-debug-and-family-api-path.md) | **Draft** — Sign POC residual until WPROOF-10 / Connector adapter wave | **Phase 2 residual POC** |
-| REQ-12 | [`12-postgres-family-identity-and-journals.md`](12-postgres-family-identity-and-journals.md) | **Draft** — arch-12 Present · PGDUR-01…05 Todo · proposal Approved `2026-11-27` | **Phase 3** |
+| REQ-12 | [`12-postgres-family-identity-and-journals.md`](12-postgres-family-identity-and-journals.md) | **Draft** — arch-12 Present · PGDUR Soft≠Live · Live Residual | **Phase 3** |
+| REQ-13 | [`13-mcp-family-tools-and-skill.md`](13-mcp-family-tools-and-skill.md) | **Draft** — USER-MANUAL 0–4/6/7 parent tools · 51/52 forbid · child deferred · Soft MCP Present Soft≠Live | **Phase 4** |
+| REQ-14 | [`14-live-journals-supabase-cutover.md`](14-live-journals-supabase-cutover.md) | **Draft** — arch-14 Present · JCUT-01…05 Todo · implement Absent | **Phase 3** |
+| REQ-15 | [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) | **Draft** — Live MCP confirm/schema/alias/env retrospective · after REQ-14 · implement Absent | **Phase 4** |
 
 ---
 
@@ -67,10 +70,11 @@
 | REQ-09 Live Supabase Auth port | **Accepted** `2026-11-25` — SBPORT-01…05 Done · Pass [`../manuals/evidence/live-supabase-auth-bind-result.md`](../manuals/evidence/live-supabase-auth-bind-result.md) |
 | REQ-10 Wallet address-proof client | **Accepted** `2026-11-24` — dual-channel live PASS; manuals/matrix/evidence Present |
 | Architect / wallet-proof crypto + stories | Crypto+arch Present; backlog [`../tasks/backlog-stories/capybara-wallet-address-proof/`](../tasks/backlog-stories/capybara-wallet-address-proof/) WPROOF-01…06 **Done** + live A/B |
-| Live unauth deny + role ACL (gate) | Pending (REQ-08) |
+| Live unauth deny + role ACL (gate) | Pending (REQ-08) — unauth **Pass**; founder/child allow **Residual** · deferred backlog [`../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`](../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md) |
 | Operator accept REQ-08…10 AC | REQ-09/10 **Accepted**; REQ-08 Pending |
+| Catalog fine / AC-C02 expand | Still Absent / residual — same deferred doc §2 · Soft≠Live |
 
-**Phase 2 Done** when AC-I* / AC-S* / AC-W* accepted and ROADMAP Phase 2 → Done (unauth denied; role ACL live on host). REQ-09/10 Accepted ≠ Phase 2 Done — next **REQ-08** ACL.
+**Phase 2 Done** when AC-I* / AC-S* / AC-W* accepted and ROADMAP Phase 2 → Done (unauth denied; role ACL live on host). REQ-09/10 Accepted ≠ Phase 2 Done — next **REQ-08** ACL (прогон evidence отложен оператором).
 
 ---
 
@@ -78,11 +82,27 @@
 
 | Item | Status |
 |------|--------|
-| REQ-12 Postgres family identity + journals + verified proofs | **Draft** Present — arch-12 Present · PGDUR backlog Todo |
-| PGDUR-01…05 stories | Present Todo — [`../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/`](../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/) |
-| Family / Membership / Invite durable across redeploy | Absent (EDGE-08 Residual → PGDUR-02/05) |
-| Verified AddressProof durable (pending challenge ephemeral) | Absent → PGDUR-03 |
-| Activity / advance / debt journals Postgres primary | Absent (NDJSON Present) → PGDUR-04 |
-| Operator accept REQ-12 AC + live redeploy/journal evidence | Pending → PGDUR-05 |
+| REQ-12 Postgres family identity + journals + verified proofs | **Draft** Present — arch-12 Present · PGDUR Soft≠Live · Live Residual |
+| REQ-14 Live journals Supabase cutover (import + inject) | **Draft** Present — arch-14 · [`../tasks/backlog-stories/capybara-live-journals-supabase-cutover/`](../tasks/backlog-stories/capybara-live-journals-supabase-cutover/) JCUT-01…05 Todo |
+| PGDUR-01…06 stories | Soft Done Soft≠Live Residual — [`../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/`](../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/) |
+| Family / Membership / Invite durable across redeploy | Soft Present · Live Residual (EDGE-08 / PGDUR-05) |
+| Verified AddressProof durable (pending challenge ephemeral) | Soft Present Soft≠Live |
+| Activity / advance / debt journals Postgres primary | Soft adapters Present · Live NDJSON SoT + PG 0 rows → **REQ-14** |
+| Operator accept REQ-12/14 AC + live redeploy/journal evidence | Pending |
 
-**Phase 3 Done** when AC-P01…P09 accepted and ROADMAP Phase 3 → Done. REQ Draft alone ≠ Done.
+**Phase 3 Done** when AC-P01…P09 and REQ-14 AC-J* accepted and ROADMAP Phase 3 → Done. REQ Draft alone ≠ Done.
+
+---
+
+## Phase 4 checklist
+
+| Item | Status |
+|------|--------|
+| REQ-13 MCP family tools + thin Skill | **Draft** Present — Soft MCP Soft≠Live · Live Pass Residual |
+| REQ-15 MCP Live hardening | **Draft** Present — [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) · after REQ-14 · implement Absent |
+| MCP server Soft on host | **Present** Soft≠Live (`host/mcp/*`) |
+| Live MCP confirm/schema/alias Pass | **Absent** → REQ-15 |
+| Live MCP tool Pass evidence (full) | **Absent** / partial smoke Residual |
+| Operator accept REQ-13/15 AC | Pending |
+
+**Phase 4 Done** when AC-M01…M10 and REQ-15 AC-H* accepted and ROADMAP Phase 4 → Done. REQ Draft alone ≠ Done. Soft≠Live.

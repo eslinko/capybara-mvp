@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 20
+created_at: "2026-10-13T12:33:09Z"
+label: capy-tkn-03-action51-deploy
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/EPIC-SCR-CAPY-TKN.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-tkn/STORY-SCR-CAPY-TKN-03-action51-deploy.md
+story_groups:
+- story_key: STORY-SCR-CAPY-TKN-03-action51-deploy
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-03-action51-deploy/task-scr-capybara-t01-action51-class-map/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-03-action51-deploy/task-scr-capybara-t02-mock-simulate-path/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-03-action51-deploy/task-scr-capybara-t03-gfl-deploy-address-log/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-03-action51-deploy/task-scr-capybara-t04-tty-confirm-gate/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-TKN/stories/STORY-SCR-CAPY-TKN-03-action51-deploy/task-scr-capybara-t05-unit-tests-action51/README.md
+activation: active

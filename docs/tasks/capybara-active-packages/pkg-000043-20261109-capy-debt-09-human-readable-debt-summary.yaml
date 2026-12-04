@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 43
+created_at: "2026-11-09T13:22:39Z"
+label: capy-debt-09-human-readable-debt-summary
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-debt/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t01-card-human-amounts/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t02-format-human-block/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t03-cli-stderr-emit/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t04-docs-stderr-stdout/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t05-tests-and-story-gate/README.md
+activation: active

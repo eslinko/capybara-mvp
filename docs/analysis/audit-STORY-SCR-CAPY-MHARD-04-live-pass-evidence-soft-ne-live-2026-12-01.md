@@ -1,15 +1,17 @@
 # P4 Audit — STORY-SCR-CAPY-MHARD-04 (Live pass evidence Soft≠Live) · post-P3
 
+> **SUPERSEDED tip claim Soft (as-of 2026-12-03):** header tip/pkg-000121 Soft below Soft = **historical Soft** (state at audit Soft 2026-12-01 Soft). **Current tip Soft** = **pkg-000122 Soft** Soft (`capybara-active-package.current.yaml` Soft · bullrun §Актуальная точка Soft). Soft≠Live Soft · ≠ invent Live Pass Soft. MHARD-04 Soft remains **current MCP Live residual owner Soft** Soft (tip Next Soft).
+
 - **Тип:** hard audit code/docs vs story AC · Soft≠Live · **Правила:** `@.cursor/rules/analysis.mdc`
 - **Дата аудита:** 2026-12-01
 - **builder_project:** `capybara` · report zone `capybara/docs/analysis/`
 - **Story source ($story):** [`STORY-SCR-CAPY-MHARD-04-…`](../tasks/backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live.md) + pipeline twin
-- **Pkg tip:** `pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live` · pointer [`capybara-active-package.current.yaml`](../tasks/capybara-active-package.current.yaml)
+- **Pkg tip (historical Soft at audit Soft):** `pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live` · **current tip Soft as-of 2026-12-03 Soft:** pkg-000122 Soft · pointer [`capybara-active-package.current.yaml`](../tasks/capybara-active-package.current.yaml)
 - **Bullrun ($bullrun):** [`bullrun-launch-index.md`](../tasks/bullrun-launch-index.md) — tip Soft Residual Present; Story/Task table section for MHARD-04 **Absent** (see F-INFO-01)
 - **Gate:** [`story-acceptance-gate-….md`](../tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live/story-acceptance-gate-STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live.md) → **Soft Residual** `2026-11-29T13:34:42Z` · npm **683** Soft artifact
 - **Prior audit (superseded):** [`audit-…-2026-11-29.md`](./audit-STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live-2026-11-29.md) — scaffold-era («Todo / PENDING»); **not** post-P3 SSOT
 - **Method:** Read/Glob only · findings-only · no implementation · no phase advance
-- **OP FACTS (fence):** tip pkg-000121 · P3 Soft Residual Soft≠Live · residual Present · Live Pass result Absent Soft = **expected residual NOT invent OPEN**
+- **OP FACTS (fence):** historical tip pkg-000121 Soft · **current tip Soft pkg-000122 Soft** Soft · P3 Soft Residual Soft≠Live · residual Present · Live Pass result Absent Soft = **expected residual NOT invent OPEN**
 
 ---
 
