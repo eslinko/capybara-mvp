@@ -1,6 +1,6 @@
 # Capybara requirements index
 
-**Updated:** `2026-11-28T08:49:00Z` (REQ-14/15 Draft · journals cutover + MCP Live hardening) · prior REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
+**Updated:** `2026-12-04T14:42:59Z` (REQ-16 Draft · journal normalize + user_id remigration) · prior REQ-14/15 · REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
 **Profile:** `capybara` · focus `capybara/`  
 **Target roadmap:** [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md)  
 **Parent product:** [`../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)  
@@ -31,6 +31,7 @@
 | REQ-13 | [`13-mcp-family-tools-and-skill.md`](13-mcp-family-tools-and-skill.md) | **Draft** — USER-MANUAL 0–4/6/7 parent tools · 51/52 forbid · child deferred · Soft MCP Present Soft≠Live | **Phase 4** |
 | REQ-14 | [`14-live-journals-supabase-cutover.md`](14-live-journals-supabase-cutover.md) | **Draft** — arch-14 Present · JCUT-01…05 Todo · implement Absent | **Phase 3** |
 | REQ-15 | [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) | **Draft** — Live MCP confirm/schema/alias/env retrospective · after REQ-14 · implement Absent | **Phase 4** |
+| REQ-16 | [`16-journal-normalized-columns-user-bind-remigration.md`](16-journal-normalized-columns-user-bind-remigration.md) | **Draft** — normalize columns · `user_id` bind · remigration · arch-16 Present Soft · SQL/stories Absent | **Phase 3** |
 
 ---
 
@@ -84,13 +85,15 @@
 |------|--------|
 | REQ-12 Postgres family identity + journals + verified proofs | **Draft** Present — arch-12 Present · PGDUR Soft≠Live · Live Residual |
 | REQ-14 Live journals Supabase cutover (import + inject) | **Draft** Present — arch-14 · [`../tasks/backlog-stories/capybara-live-journals-supabase-cutover/`](../tasks/backlog-stories/capybara-live-journals-supabase-cutover/) JCUT-01…05 Todo |
+| REQ-16 Journal normalized columns + user_id bind + remigration | **Draft** Present — REQ + [`../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md`](../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md) Soft · SQL/stories Absent |
 | PGDUR-01…06 stories | Soft Done Soft≠Live Residual — [`../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/`](../tasks/backlog-stories/capybara-postgres-family-identity-and-journals/) |
 | Family / Membership / Invite durable across redeploy | Soft Present · Live Residual (EDGE-08 / PGDUR-05) |
 | Verified AddressProof durable (pending challenge ephemeral) | Soft Present Soft≠Live |
 | Activity / advance / debt journals Postgres primary | Soft adapters Present · Live NDJSON SoT + PG 0 rows → **REQ-14** |
-| Operator accept REQ-12/14 AC + live redeploy/journal evidence | Pending |
+| Journal columns + `user_id` bind (vs blob payload) | **Absent** → **REQ-16** |
+| Operator accept REQ-12/14/16 AC + live redeploy/journal evidence | Pending |
 
-**Phase 3 Done** when AC-P01…P09 and REQ-14 AC-J* accepted and ROADMAP Phase 3 → Done. REQ Draft alone ≠ Done.
+**Phase 3 Done** when AC-P01…P09 and REQ-14 AC-J* and REQ-16 AC-N* accepted and ROADMAP Phase 3 → Done. REQ Draft alone ≠ Done.
 
 ---
 
