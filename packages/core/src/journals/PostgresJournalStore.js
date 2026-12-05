@@ -6,6 +6,8 @@ const {
   matchJournalListFilter,
   payloadFromRow,
 } = require('./journalListFilter');
+const { throwBindRequired } = require('./membershipBindLookup');
+const { buildNormalizedColumns } = require('./remigrateNormalizedRunner');
 
 const TABLES = Object.freeze({
   activity: 'activity_journal_entries',
@@ -14,10 +16,51 @@ const TABLES = Object.freeze({
 });
 
 /**
+ * Soft≠Live JNORM-03 — table → kind Soft for Soft columnar Soft Soft≠Live Soft.
+ * @param {string} table
+ * @returns {'activity'|'debt'|'advance'}
+ */
+function kindFromTable(table) {
+  if (table === TABLES.debt) return 'debt';
+  if (table === TABLES.advance) return 'advance';
+  return 'activity';
+}
+
+/**
+ * Soft extract Soft user_id Soft Soft≠Live Soft.
+ * @param {object} input
+ * @returns {string|null}
+ */
+function extractUserId(input) {
+  const raw =
+    input?.user_id ?? input?.bind?.user_id ?? input?.columns?.user_id ?? null;
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  return s || null;
+}
+
+/**
+ * Soft extract Soft family_id Soft Soft≠Live Soft.
+ * @param {object} input
+ * @returns {string|null}
+ */
+function extractFamilyId(input) {
+  const raw =
+    input?.family_id ??
+    input?.bind?.family_id ??
+    input?.columns?.family_id ??
+    null;
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  return s || null;
+}
+
+/**
  * Postgres-backed journal store — primary SoT for activity/advance/debt.
  * Soft≠Live: adapter Present ≠ invent REQ-12 Done / Live Pass / REQ-14 Done.
  * Soft residual JCUT-01: filter after select('*') (not Postgres pushdown).
  * Soft JCUT-06: page `.range` Soft — Soft≠Live ≠ invent Live Pass / REQ-14 Done.
+ * Soft JNORM-03 Soft: Soft columnar Soft bind Soft Soft≠Live Soft · Soft Soft FailClosed Soft Soft without Soft Soft user_id Soft Soft on Soft Soft gfl_reality Soft Soft Soft≠Live Soft.
  */
 class PostgresJournalStore {
   /**
@@ -35,7 +78,16 @@ class PostgresJournalStore {
   }
 
   /**
-   * @param {{ id?: string, mode: unknown, payload: object }} input
+   * @param {{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }} input
    * @returns {Promise<object>}
    */
   appendActivity(input) {
@@ -43,7 +95,16 @@ class PostgresJournalStore {
   }
 
   /**
-   * @param {{ id?: string, mode: unknown, payload: object }} input
+   * @param {{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }} input
    * @returns {Promise<object>}
    */
   appendAdvance(input) {
@@ -51,7 +112,16 @@ class PostgresJournalStore {
   }
 
   /**
-   * @param {{ id?: string, mode: unknown, payload: object }} input
+   * @param {{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }} input
    * @returns {Promise<object>}
    */
   appendDebt(input) {
@@ -59,8 +129,8 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: optional filter by mode + child/wallet Soft.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: filter by mode + user_id Soft (or Soft child Soft).
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {Promise<object[]>}
    */
   listAdvancePayloads(filter = null) {
@@ -68,8 +138,8 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: optional filter by mode + child/wallet Soft.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: filter by mode + user_id Soft (or Soft child Soft).
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {Promise<object[]>}
    */
   listDebtPayloads(filter = null) {
@@ -77,8 +147,8 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: activity payloads filtered by mode + wallet/child Soft.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: activity payloads filtered by mode + user_id Soft.
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {Promise<object[]>}
    */
   listActivityPayloads(filter = null) {
@@ -94,7 +164,7 @@ class PostgresJournalStore {
    * Soft residual close JCUT-01 silent truncate Soft≠Live · ≠ invent Live Pass / REQ-14 Done.
    * @param {string} table
    * @param {string} failMsg
-   * @param {{ mode?: unknown, child?: unknown }|null} filter
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} filter
    * @returns {Promise<object[]>}
    */
   async _listPayloads(table, failMsg, filter) {
@@ -122,7 +192,7 @@ class PostgresJournalStore {
     }
     const out = [];
     for (const row of allRows) {
-      if (!matchJournalListFilter(row.mode, row.payload, filter)) {
+      if (!matchJournalListFilter(row.mode, row.payload, filter, row)) {
         continue;
       }
       out.push(payloadFromRow(row));
@@ -241,8 +311,18 @@ class PostgresJournalStore {
   }
 
   /**
+   * Soft≠Live JNORM-03 — columnar bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
    * @param {string} table
-   * @param {{ id?: string, mode: unknown, payload: object }} input
+   * @param {{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }} input
    * @returns {Promise<object>}
    */
   async _append(table, input) {
@@ -257,10 +337,40 @@ class PostgresJournalStore {
         ? input.id.trim()
         : `j-${crypto.randomBytes(8).toString('hex')}`;
 
+    const userId = extractUserId(input);
+    const familyId = extractFamilyId(input);
+    const legacyUnbound = input.legacyUnbound === true;
+    if (mode === 'gfl_reality' && !userId && !legacyUnbound) {
+      throwBindRequired(
+        'journal append FailClosed: user_id bind required for gfl_reality Soft≠Live Soft',
+      );
+    }
+
+    const kind = kindFromTable(table);
+    let normalized = {};
+    try {
+      normalized = userId
+        ? buildNormalizedColumns({
+            kind,
+            payload: input.payload,
+            mode,
+            bind: { user_id: userId, family_id: familyId },
+          })
+        : {};
+    } catch (_e) {
+      normalized = {};
+    }
+    const extra =
+      input.columns && typeof input.columns === 'object' ? input.columns : {};
+
     const row = {
       id,
       mode,
       payload: input.payload,
+      ...normalized,
+      ...extra,
+      user_id: userId,
+      family_id: familyId,
     };
 
     const { data, error } = await this._client
@@ -288,6 +398,8 @@ class PostgresJournalStore {
       id: data.id,
       mode: data.mode,
       payload: data.payload,
+      user_id: data.user_id ?? userId,
+      family_id: data.family_id ?? familyId,
       table,
     };
   }

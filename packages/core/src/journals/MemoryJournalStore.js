@@ -6,11 +6,42 @@ const {
   matchJournalListFilter,
   payloadFromRow,
 } = require('./journalListFilter');
+const { throwBindRequired } = require('./membershipBindLookup');
+
+/**
+ * Soft extract Soft user_id Soft Soft≠Live Soft.
+ * @param {object} input
+ * @returns {string|null}
+ */
+function extractUserId(input) {
+  const raw =
+    input?.user_id ?? input?.bind?.user_id ?? input?.columns?.user_id ?? null;
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  return s || null;
+}
+
+/**
+ * Soft extract Soft family_id Soft Soft≠Live Soft.
+ * @param {object} input
+ * @returns {string|null}
+ */
+function extractFamilyId(input) {
+  const raw =
+    input?.family_id ??
+    input?.bind?.family_id ??
+    input?.columns?.family_id ??
+    null;
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  return s || null;
+}
 
 /**
  * In-memory journal store for unit inject Soft≠Live.
  * Same method surface as PostgresJournalStore.
  * Soft≠Live: memory ≠ invent Live Pass / REQ-12 Done / REQ-14 Done.
+ * Soft JNORM-03 Soft: FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft Soft≠Live Soft.
  */
 class MemoryJournalStore {
   constructor() {
@@ -126,8 +157,8 @@ class MemoryJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: optional filter by mode + child/wallet.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: filter by mode + user_id Soft (or Soft child Soft).
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {object[]}
    */
   listAdvancePayloads(filter = null) {
@@ -135,8 +166,8 @@ class MemoryJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: optional filter by mode + child/wallet.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: filter by mode + user_id Soft (or Soft child Soft).
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {object[]}
    */
   listDebtPayloads(filter = null) {
@@ -144,8 +175,8 @@ class MemoryJournalStore {
   }
 
   /**
-   * Soft≠Live JCUT-01: activity payloads filtered by mode + wallet/child.
-   * @param {{ mode?: unknown, child?: unknown }|null} [filter]
+   * Soft≠Live JCUT-01 / JNORM-03: activity payloads filtered by mode + user_id Soft.
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} [filter]
    * @returns {object[]}
    */
   listActivityPayloads(filter = null) {
@@ -161,13 +192,13 @@ class MemoryJournalStore {
 
   /**
    * @param {Map<string, object>} map
-   * @param {{ mode?: unknown, child?: unknown }|null} filter
+   * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null} filter
    * @returns {object[]}
    */
   _listPayloads(map, filter) {
     const out = [];
     for (const row of map.values()) {
-      if (!matchJournalListFilter(row.mode, row.payload, filter)) {
+      if (!matchJournalListFilter(row.mode, row.payload, filter, row)) {
         continue;
       }
       out.push(payloadFromRow(row));
@@ -176,9 +207,19 @@ class MemoryJournalStore {
   }
 
   /**
+   * Soft≠Live JNORM-03 — bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
    * @param {Map<string, object>} map
    * @param {string} table
-   * @param {{ id?: string, mode: unknown, payload: object }} input
+   * @param {{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }} input
    */
   _append(map, table, input) {
     if (!input || !input.payload || typeof input.payload !== 'object') {
@@ -196,7 +237,22 @@ class MemoryJournalStore {
       err.code = 'EJOURNAL_DUPLICATE';
       throw err;
     }
-    const row = { id, mode, payload: { ...input.payload }, table };
+    const userId = extractUserId(input);
+    const familyId = extractFamilyId(input);
+    const legacyUnbound = input.legacyUnbound === true;
+    if (mode === 'gfl_reality' && !userId && !legacyUnbound) {
+      throwBindRequired(
+        'journal append FailClosed: user_id bind required for gfl_reality Soft≠Live Soft',
+      );
+    }
+    const row = {
+      id,
+      mode,
+      payload: { ...input.payload },
+      table,
+      user_id: userId,
+      family_id: familyId,
+    };
     map.set(id, row);
     return { ...row };
   }

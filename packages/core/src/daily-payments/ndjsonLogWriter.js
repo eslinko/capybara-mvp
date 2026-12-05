@@ -9,6 +9,10 @@ const {
   resolveLogDirForMode,
 } = require('./ndjsonLogReader');
 const { assertJournalMode } = require('../journals/journalMode');
+const {
+  resolveJournalBindOrNull,
+  throwBindRequired,
+} = require('../journals/membershipBindLookup');
 
 /**
  * @param {string} logDir
@@ -87,12 +91,36 @@ async function appendDailyPaymentsLog(params) {
   // Soft≠Live JCUT-02 / AC-J03: store Present → NDJSON not primary Soft.
   if (journalStore && typeof journalStore.appendActivity === 'function') {
     const journalMode = assertJournalMode(mode);
+    // Soft≠Live JNORM-03 — wallet name → bind Soft; FailClosed on gfl_reality Soft.
+    const bind = resolveJournalBindOrNull({
+      walletName: wallet,
+      user_id: params.user_id,
+      family_id: params.family_id,
+      membershipLookup: params.membershipLookup,
+      memberships: params.memberships,
+      bind:
+        params.bind ||
+        (params.user_id != null
+          ? { user_id: params.user_id, family_id: params.family_id }
+          : undefined),
+    });
+    if (journalMode === 'gfl_reality' && !bind?.user_id) {
+      throwBindRequired();
+    }
+    const bindFields = bind?.user_id
+      ? {
+          user_id: bind.user_id,
+          ...(bind.family_id ? { family_id: bind.family_id } : {}),
+          bind,
+        }
+      : {};
     for (const row of dayRows) {
       await Promise.resolve(
         journalStore.appendActivity({
           id: `day:${row.wallet}:${row.date}`,
           mode: journalMode,
           payload: row,
+          ...bindFields,
         }),
       );
     }
@@ -102,6 +130,7 @@ async function appendDailyPaymentsLog(params) {
           id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
           mode: journalMode,
           payload: paymentRow,
+          ...bindFields,
         }),
       );
     }
@@ -198,6 +227,29 @@ async function appendTypedLedgerEntries(params) {
     typeof journalStore.appendActivity === 'function'
   ) {
     const journalMode = assertJournalMode(mode);
+    // Soft≠Live JNORM-03 — wallet name → bind Soft; FailClosed on gfl_reality Soft.
+    const bind = resolveJournalBindOrNull({
+      walletName: wallet,
+      user_id: params.user_id,
+      family_id: params.family_id,
+      membershipLookup: params.membershipLookup,
+      memberships: params.memberships,
+      bind:
+        params.bind ||
+        (params.user_id != null
+          ? { user_id: params.user_id, family_id: params.family_id }
+          : undefined),
+    });
+    if (journalMode === 'gfl_reality' && !bind?.user_id) {
+      throwBindRequired();
+    }
+    const bindFields = bind?.user_id
+      ? {
+          user_id: bind.user_id,
+          ...(bind.family_id ? { family_id: bind.family_id } : {}),
+          bind,
+        }
+      : {};
     for (const entry of entries) {
       const plain = JSON.parse(serializeTypedLedgerEntry(entry));
       const id =
@@ -209,6 +261,7 @@ async function appendTypedLedgerEntries(params) {
           id: `${id}:${plain.type || 'entry'}`,
           mode: journalMode,
           payload: plain,
+          ...bindFields,
         }),
       );
     }

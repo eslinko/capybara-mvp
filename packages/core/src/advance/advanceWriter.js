@@ -5,6 +5,10 @@ const fs = require('fs/promises');
 const { getChildAdvancePath } = require('./advancePath');
 const { withAdvanceFileLock } = require('./advanceLock');
 const { projectAdvanceRemainder, readAdvanceEvents } = require('./advanceProjection');
+const {
+  resolveJournalBindOrNull,
+  throwBindRequired,
+} = require('../journals/membershipBindLookup');
 
 const ADVANCE_SCHEMA_VERSION = 1;
 const EVENT_TYPES = new Set([
@@ -132,11 +136,34 @@ async function appendAdvanceEvent(params) {
       [...prior, event],
       advanceId,
     ).toString();
+    // Soft≠Live JNORM-03 — bind before appendAdvance Soft; FailClosed on gfl_reality Soft.
+    const bind = resolveJournalBindOrNull({
+      walletName: params.child,
+      user_id: params.user_id,
+      family_id: params.family_id,
+      membershipLookup: params.membershipLookup,
+      memberships: params.memberships,
+      bind:
+        params.bind ||
+        (params.user_id != null
+          ? { user_id: params.user_id, family_id: params.family_id }
+          : undefined),
+    });
+    if (journalMode === 'gfl_reality' && !bind?.user_id) {
+      throwBindRequired();
+    }
     await Promise.resolve(
       journalStore.appendAdvance({
         id: String(event.event_id),
         mode: journalMode,
         payload: event,
+        ...(bind?.user_id
+          ? {
+              user_id: bind.user_id,
+              ...(bind.family_id ? { family_id: bind.family_id } : {}),
+              bind,
+            }
+          : {}),
       }),
     );
     return {

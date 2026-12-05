@@ -1,13 +1,16 @@
 'use strict';
 
 /**
- * Soft≠Live JCUT-01 — filter journal rows by mode + child/wallet from payload.
+ * Soft≠Live JCUT-01 / JNORM-03 — filter journal rows by mode + user_id column
+ * Soft (preferred Soft) Soft or Soft payload Soft child/wallet Soft Soft≠Live Soft.
+ * Soft≠Live ≠ invent Live Pass / REQ-16 Done Soft.
  * @param {unknown} rowMode
  * @param {object|null|undefined} payload
- * @param {{ mode?: unknown, child?: unknown }|null|undefined} filter
+ * @param {{ mode?: unknown, child?: unknown, user_id?: unknown, family_id?: unknown }|null|undefined} filter
+ * @param {{ user_id?: unknown, family_id?: unknown }|null|undefined} [row]
  * @returns {boolean}
  */
-function matchJournalListFilter(rowMode, payload, filter) {
+function matchJournalListFilter(rowMode, payload, filter, row = null) {
   if (!filter || typeof filter !== 'object') {
     return true;
   }
@@ -16,11 +19,23 @@ function matchJournalListFilter(rowMode, payload, filter) {
       return false;
     }
   }
+  if (filter.user_id != null && String(filter.user_id).trim() !== '') {
+    const want = String(filter.user_id).trim();
+    const got = String(row?.user_id ?? '').trim();
+    if (got !== want) {
+      return false;
+    }
+  }
+  if (filter.family_id != null && String(filter.family_id).trim() !== '') {
+    const want = String(filter.family_id).trim();
+    const got = String(row?.family_id ?? '').trim();
+    if (got !== want) {
+      return false;
+    }
+  }
   if (filter.child != null && String(filter.child).trim() !== '') {
     const want = String(filter.child).trim().toLowerCase();
-    const got = String(
-      payload?.child ?? payload?.wallet ?? '',
-    )
+    const got = String(payload?.child ?? payload?.wallet ?? '')
       .trim()
       .toLowerCase();
     if (got !== want) {

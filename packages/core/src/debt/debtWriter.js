@@ -5,6 +5,10 @@ const fs = require('fs/promises');
 const { getChildDebtPath } = require('./debtPath');
 const { withDebtFileLock } = require('./debtLock');
 const { projectDebtRemainder, readDebtEvents } = require('./debtProjection');
+const {
+  resolveJournalBindOrNull,
+  throwBindRequired,
+} = require('../journals/membershipBindLookup');
 
 const DEBT_SCHEMA_VERSION = 1;
 
@@ -127,11 +131,34 @@ async function appendDebtEvent(params) {
 
     const remainderAfter = projectDebtRemainder([...prior, event], params.debtId);
     event.remainder_after = remainderAfter.toString();
+    // Soft≠Live JNORM-03 — bind before appendDebt Soft; FailClosed on gfl_reality Soft.
+    const bind = resolveJournalBindOrNull({
+      walletName: params.child,
+      user_id: params.user_id,
+      family_id: params.family_id,
+      membershipLookup: params.membershipLookup,
+      memberships: params.memberships,
+      bind:
+        params.bind ||
+        (params.user_id != null
+          ? { user_id: params.user_id, family_id: params.family_id }
+          : undefined),
+    });
+    if (journalMode === 'gfl_reality' && !bind?.user_id) {
+      throwBindRequired();
+    }
     await Promise.resolve(
       journalStore.appendDebt({
         id: String(event.event_id),
         mode: journalMode,
         payload: event,
+        ...(bind?.user_id
+          ? {
+              user_id: bind.user_id,
+              ...(bind.family_id ? { family_id: bind.family_id } : {}),
+              bind,
+            }
+          : {}),
       }),
     );
     return {

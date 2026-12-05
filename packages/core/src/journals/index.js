@@ -46,6 +46,13 @@ const {
   loadMembershipsReadonly,
   softTristanUserIdSql,
 } = require('./remigrateNormalizedRunner');
+const {
+  BIND_CHILD_NAMES,
+  isChildWalletName,
+  resolveWalletNameMembershipBind,
+  resolveJournalBindOrNull,
+  throwBindRequired,
+} = require('./membershipBindLookup');
 
 module.exports = {
   JOURNAL_MODES,
@@ -77,4 +84,9 @@ module.exports = {
   runRemigrateNormalized,
   loadMembershipsReadonly,
   softTristanUserIdSql,
+  BIND_CHILD_NAMES,
+  isChildWalletName,
+  resolveWalletNameMembershipBind,
+  resolveJournalBindOrNull,
+  throwBindRequired,
 };
