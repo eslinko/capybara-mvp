@@ -131,6 +131,116 @@ class PostgresJournalStore {
   }
 
   /**
+   * Soft≠Live JNORM-02 — upsert normalized columns Soft (idempotent Soft).
+   * Soft≠Live ≠ invent Live Pass / REQ-16 Done Soft.
+   * @param {'activity'|'debt'|'advance'} kind
+   * @param {{ id: string, mode: unknown, payload: object, columns: object }} input
+   * @returns {Promise<object>}
+   */
+  async upsertNormalized(kind, input) {
+    const table = TABLES[kind];
+    if (!table) {
+      const err = new Error(`unknown journal kind: ${kind}`);
+      err.code = 'EJOURNAL_BAD_KIND';
+      throw err;
+    }
+    if (!input || typeof input.id !== 'string' || !input.id.trim()) {
+      const err = new Error('upsertNormalized requires id Soft');
+      err.code = 'EJOURNAL_BAD_ID';
+      throw err;
+    }
+    if (!input.payload || typeof input.payload !== 'object') {
+      const err = new Error('journal payload object required');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    const mode = assertJournalMode(input.mode);
+    const id = input.id.trim();
+    const columns =
+      input.columns && typeof input.columns === 'object' ? input.columns : {};
+    const row = {
+      id,
+      mode,
+      payload: input.payload,
+      ...columns,
+    };
+    const { data, error } = await this._client
+      .from(table)
+      .upsert(row, { onConflict: 'id' })
+      .select('id,mode,user_id,family_id,entry_type')
+      .single();
+    if (error) {
+      const err = new Error(error.message || `${table} upsert failed Soft`);
+      err.code = 'EJOURNAL_PERSIST_FAILED';
+      throw err;
+    }
+    return data;
+  }
+
+  upsertNormalizedActivity(input) {
+    return this.upsertNormalized('activity', input);
+  }
+
+  upsertNormalizedDebt(input) {
+    return this.upsertNormalized('debt', input);
+  }
+
+  upsertNormalizedAdvance(input) {
+    return this.upsertNormalized('advance', input);
+  }
+
+  /**
+   * Soft≠Live JNORM-02 — patch normalized columns Soft by id Soft.
+   * @param {{ kind: 'activity'|'debt'|'advance', id: string, columns: object }} input
+   */
+  async updateNormalizedColumns(input) {
+    const table = TABLES[input.kind];
+    if (!table) {
+      const err = new Error(`unknown journal kind: ${input.kind}`);
+      err.code = 'EJOURNAL_BAD_KIND';
+      throw err;
+    }
+    const id = String(input.id || '').trim();
+    const { data, error } = await this._client
+      .from(table)
+      .update(input.columns || {})
+      .eq('id', id)
+      .select('id')
+      .maybeSingle();
+    if (error) {
+      const err = new Error(error.message || `${table} update failed Soft`);
+      err.code = 'EJOURNAL_PERSIST_FAILED';
+      throw err;
+    }
+    if (!data) {
+      const err = new Error(`journal id not found Soft: ${id}`);
+      err.code = 'EJOURNAL_NOT_FOUND';
+      throw err;
+    }
+    return data;
+  }
+
+  /**
+   * Soft≠Live JNORM-02 Q5 Soft — PG blob counts Soft.
+   * @returns {Promise<{ activity: number, debt: number, advance: number }>}
+   */
+  async countByKind() {
+    const out = { activity: 0, debt: 0, advance: 0 };
+    for (const [kind, table] of Object.entries(TABLES)) {
+      const { count, error } = await this._client
+        .from(table)
+        .select('id', { count: 'exact', head: true });
+      if (error) {
+        const err = new Error(error.message || `${table} count failed Soft`);
+        err.code = 'EJOURNAL_READ_FAILED';
+        throw err;
+      }
+      out[kind] = typeof count === 'number' ? count : 0;
+    }
+    return out;
+  }
+
+  /**
    * @param {string} table
    * @param {{ id?: string, mode: unknown, payload: object }} input
    * @returns {Promise<object>}

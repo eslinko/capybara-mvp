@@ -49,6 +49,83 @@ class MemoryJournalStore {
   }
 
   /**
+   * Soft≠Live JNORM-02 — memory upsert Soft columns Soft.
+   * @param {'activity'|'debt'|'advance'} kind
+   * @param {{ id: string, mode: unknown, payload: object, columns: object }} input
+   */
+  upsertNormalized(kind, input) {
+    const map =
+      kind === 'activity'
+        ? this._activity
+        : kind === 'debt'
+          ? this._debt
+          : this._advance;
+    const mode = assertJournalMode(input.mode);
+    const id = String(input.id).trim();
+    const prev = map.get(id) || {};
+    const row = {
+      id,
+      mode,
+      payload: input.payload,
+      ...(input.columns || {}),
+      table:
+        kind === 'activity'
+          ? 'activity_journal_entries'
+          : kind === 'debt'
+            ? 'debt_journal_entries'
+            : 'advance_journal_entries',
+      ...prev,
+      id,
+      mode,
+      payload: input.payload,
+      ...(input.columns || {}),
+    };
+    map.set(id, row);
+    return row;
+  }
+
+  upsertNormalizedActivity(input) {
+    return this.upsertNormalized('activity', input);
+  }
+
+  upsertNormalizedDebt(input) {
+    return this.upsertNormalized('debt', input);
+  }
+
+  upsertNormalizedAdvance(input) {
+    return this.upsertNormalized('advance', input);
+  }
+
+  /**
+   * @param {{ kind: string, id: string, columns: object }} input
+   */
+  updateNormalizedColumns(input) {
+    const map =
+      input.kind === 'activity'
+        ? this._activity
+        : input.kind === 'debt'
+          ? this._debt
+          : this._advance;
+    const prev = map.get(input.id);
+    if (!prev) {
+      const err = new Error(`journal id not found Soft: ${input.id}`);
+      err.code = 'EJOURNAL_NOT_FOUND';
+      throw err;
+    }
+    const next = { ...prev, ...(input.columns || {}) };
+    map.set(input.id, next);
+    return next;
+  }
+
+  async countByKind() {
+    return {
+      activity: this._activity.size,
+      debt: this._debt.size,
+      advance: this._advance.size,
+    };
+  }
+
+  /**
    * Soft≠Live JCUT-01: optional filter by mode + child/wallet.
    * @param {{ mode?: unknown, child?: unknown }|null} [filter]
    * @returns {object[]}

@@ -33,6 +33,19 @@ const {
   inferMode,
   isDuplicateError,
 } = require('./importJournalsRunner');
+const {
+  IN_SCOPE_WALLETS,
+  DEFAULT_ADDRESS_MAP,
+  SOFT_TRISTAN_USER_ID,
+  resolveAddressMap,
+  indexMembershipsByAddress,
+  discoverRemigrateSources,
+  resolveSubjectBind,
+  buildNormalizedColumns,
+  runRemigrateNormalized,
+  loadMembershipsReadonly,
+  softTristanUserIdSql,
+} = require('./remigrateNormalizedRunner');
 
 module.exports = {
   JOURNAL_MODES,
@@ -53,4 +66,15 @@ module.exports = {
   readNdjsonLines,
   inferMode,
   isDuplicateError,
+  IN_SCOPE_WALLETS,
+  DEFAULT_ADDRESS_MAP,
+  SOFT_TRISTAN_USER_ID,
+  resolveAddressMap,
+  indexMembershipsByAddress,
+  discoverRemigrateSources,
+  resolveSubjectBind,
+  buildNormalizedColumns,
+  runRemigrateNormalized,
+  loadMembershipsReadonly,
+  softTristanUserIdSql,
 };
