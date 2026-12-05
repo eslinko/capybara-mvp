@@ -53,6 +53,10 @@ const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('./membershipBindLookup');
+const {
+  payloadPreferNormalizedColumns,
+  assertNoDualWriteForever,
+} = require('./dualReadPreferColumns');
 
 module.exports = {
   JOURNAL_MODES,
@@ -89,4 +93,6 @@ module.exports = {
   resolveWalletNameMembershipBind,
   resolveJournalBindOrNull,
   throwBindRequired,
+  payloadPreferNormalizedColumns,
+  assertNoDualWriteForever,
 };
