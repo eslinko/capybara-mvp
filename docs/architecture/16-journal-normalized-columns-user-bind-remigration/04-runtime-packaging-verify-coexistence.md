@@ -17,7 +17,8 @@ Method note: remigrate packaging pack = **N/A for image**; script is Git-owned, 
 ## Env / FailClosed
 
 - `gfl_reality` without Auth/supabase compose → FailClosed journal ([`composeJournalStore.js`](../../../packages/core/src/journals/composeJournalStore.js)) — explains operator CLI error before normalize.  
-- After Accept: write without resolvable `user_id` → FailClosed (AC-N07).
+- After Accept: write without resolvable `user_id` → FailClosed (AC-N07).  
+- **Key parity (JNORM-06 Soft≠Live):** CLI `resolveJournalStoreFromEnv` and host/MCP share one contract via [`withSupabaseKeyAlias`](../../../packages/core/src/supabase/withSupabaseKeyAlias.js): `SUPABASE_SECRET_KEY` if set/non-empty trim, else `SUPABASE_SERVICE_ROLE_KEY`. Soft≠Live · ≠ invent Live Pass.
 
 ## Verify surfaces
 

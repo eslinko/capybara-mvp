@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 125
+created_at: "2026-12-05T09:24:14Z"
+label: capy-jnorm-03-store-writer-userid-bind-list-filter
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t01-membership-lookup-by-wallet-name/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t02-store-append-columnar-bind-failclosed/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t03-list-filter-userid-mode/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t04-debt-writer-column-bind/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t05-advance-writer-column-bind/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t06-activity-writer-column-bind/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter/task-scr-capybara-t07-soft-unit-missing-bind-failclosed/README.md
+activation: active

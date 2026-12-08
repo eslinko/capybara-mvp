@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 127
+created_at: "2026-12-05T09:51:12Z"
+label: capy-jnorm-05-soft-ne-live-evidence-honesty
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty/task-scr-capybara-t01-verify-surface-matrix-dryrun-unit-sql/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty/task-scr-capybara-t02-soft-ne-live-honesty-checklist/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty/task-scr-capybara-t03-evidence-path-residual-or-pass-gate/README.md
+activation: active

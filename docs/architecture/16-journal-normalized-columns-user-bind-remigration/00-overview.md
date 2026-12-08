@@ -85,6 +85,10 @@ Evidence: operator + `capybara/.env` `TRISTAN_ADDRESS` / `BASTIAN_ADDRESS`. Dura
 | [`02-schema-alter-and-column-contracts.md`](./02-schema-alter-and-column-contracts.md) | ALTER · columns · dual-read |
 | [`03-remap-remigrate-completeness.md`](./03-remap-remigrate-completeness.md) | Corpus · remap · hard fail |
 | [`04-runtime-packaging-verify-coexistence.md`](./04-runtime-packaging-verify-coexistence.md) | Packaging · verify · coexistence |
+| [`05-dual-read-retire-end-condition.md`](./05-dual-read-retire-end-condition.md) | Dual-read retire gate Soft |
+| [`06-verify-surface-matrix-soft-ne-live.md`](./06-verify-surface-matrix-soft-ne-live.md) | Soft≠Live verify matrix Soft |
+
+Wire residual (CLI key parity + bind from tx address): backlog JNORM-06 / JNORM-07 — see [`01`](./01-components-actions-mcp-store.md) · [`04`](./04-runtime-packaging-verify-coexistence.md). Soft≠Live.
 
 ## Coexistence with as-is
 
@@ -96,10 +100,11 @@ Evidence: operator + `capybara/.env` `TRISTAN_ADDRESS` / `BASTIAN_ADDRESS`. Dura
 
 ## Open Unknowns
 
-1. Bastian Soft `user_id` in Live `memberships` — Unknown until DB read (Tristan Soft cited in sql-pack).  
+1. Bastian Soft `user_id` in Live `memberships` — **Present Soft** (`2026-12-05` Live verify Soft; see ops checklist). Soft≠Live.  
 2. Exact `recorded_at` for `day` rows (date-only → timestamptz) — implement detail.  
 3. When to DROP/deprecate `payload` after dual-read — later gate.  
-4. Fresh per-type Soft counts for pre-apply matrix — remigrate dry-run.
+4. Fresh per-type Soft counts for pre-apply matrix — remigrate dry-run (after CLI compose+bind Soft).  
+5. CLI/MCP Supabase key parity + journal bind from tx address — backlog JNORM-06 / JNORM-07 Soft≠Live.
 
 ## Explicit not in this doc
 

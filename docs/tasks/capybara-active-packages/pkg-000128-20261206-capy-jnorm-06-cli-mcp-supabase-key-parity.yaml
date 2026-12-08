@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 128
+created_at: "2026-12-06T12:47:28Z"
+label: capy-jnorm-06-cli-mcp-supabase-key-parity
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity/task-scr-capybara-t01-compose-env-key-alias/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity/task-scr-capybara-t02-soft-unit-service-role-only/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity/task-scr-capybara-t03-docs-ops-key-parity-oneliner/README.md
+activation: active

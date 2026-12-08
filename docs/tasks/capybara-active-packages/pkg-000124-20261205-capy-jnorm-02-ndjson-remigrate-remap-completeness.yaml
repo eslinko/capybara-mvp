@@ -1,0 +1,19 @@
+schema_version: 1
+package_sequence: 124
+created_at: "2026-12-05T08:46:43Z"
+label: capy-jnorm-02-ndjson-remigrate-remap-completeness
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t01-corpus-scan-gfl-tristan-bastian/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t02-subject-remap-filename-payload-address/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t03-membership-readonly-userid-family/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t04-dry-run-completeness-hard-fail/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t05-apply-idempotent-normalized-rows/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t06-secondary-pg-blob-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness/task-scr-capybara-t07-soft-tristan-userid-sql-verify/README.md
+activation: active

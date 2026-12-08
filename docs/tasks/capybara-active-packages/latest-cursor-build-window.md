@@ -1,1 +1,1 @@
-../run-reports/capybara-build-windows/capybara-cursor-build-window--STORY-SCR-CAPY-JCUT-06-postgres-list-pagination.md
+../run-reports/capybara-build-windows/capybara-cursor-build-window--STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md

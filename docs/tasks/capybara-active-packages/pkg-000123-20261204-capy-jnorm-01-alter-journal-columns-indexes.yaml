@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 123
+created_at: "2026-12-04T15:40:00Z"
+label: capy-jnorm-01-alter-journal-columns-indexes
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes/task-scr-capybara-t01-alter-common-columns/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes/task-scr-capybara-t02-alter-debt-advance-flat/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes/task-scr-capybara-t03-alter-activity-shared-attrs/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes/task-scr-capybara-t04-indexes-family-user-time-mode-type/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes/task-scr-capybara-t05-migration-git-path-soft-ne-live/README.md
+activation: active

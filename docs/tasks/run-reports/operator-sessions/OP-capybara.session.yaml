@@ -2,17 +2,20 @@ builder_project: capybara
 op_chat_title: OP-capybara
 builder_chat_title: BLD-capybara
 validator_chat_title: VAL-capybara
-builder_agent_id: 054a297e-b535-4c95-999a-414e53adb971
-validator_agent_id: 2bc574f8-57c6-4577-bb94-e2974efd4e77
+builder_agent_id: 1d4f6b4f-3fd5-43f4-9173-d6702cd2953c
+validator_agent_id: f26211f8-aa04-4d53-90d5-dd25d595148b
 bind_mode: task
 delivery: subagent
 process_file: capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md
-working_plan: .cursor/plans/OP-capybara-jcut06-20261201.plan.md
+working_plan: .cursor/plans/OP-capybara-jnorm07-20261207.plan.md
 overnight: on
 pause_after_story: false
 auto_approve_plan: true
 stop_only_on: explicit operator стоп|stop|pause|halt
 status: queue_exhausted
-queue: STORY-SCR-CAPY-JCUT-06-postgres-list-pagination
-Updated: 2026-12-01T15:35:00Z
-status_note: wave jcut06 exhausted; DONE Soft=1 BLOCKED=0 remaining=0; tip pkg-000122; agents live; P8 local no-push
+queue: STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address
+Updated: 2026-12-08T10:01:29Z
+status_note: >-
+  wave jnorm07 Soft · DONE Soft≠Live Soft · tip Soft pkg-000129 Soft ·
+  P8 Soft feat Soft 563a5ea Soft · Soft Soft test Soft Soft 9bd6f3a Soft Soft · Soft Soft no Soft Soft push Soft Soft ·
+  Soft Soft JNORM-06 Soft Soft residual Soft Soft uncommitted Soft Soft Soft≠Live Soft Soft

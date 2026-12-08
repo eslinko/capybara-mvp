@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 129
+created_at: "2026-12-07T16:36:19Z"
+label: capy-jnorm-07-journal-bind-from-tx-address
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address/task-scr-capybara-t01-address-membership-helper/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address/task-scr-capybara-t02-wire-actions-writers-tx-address/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address/task-scr-capybara-t03-soft-unit-append-bind-from-address/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address/task-scr-capybara-t04-failclosed-missing-bind-gfl/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address/task-scr-capybara-t05-story-acceptance-verification/README.md
+activation: active

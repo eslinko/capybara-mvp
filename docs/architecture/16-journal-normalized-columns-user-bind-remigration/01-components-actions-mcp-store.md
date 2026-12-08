@@ -19,11 +19,13 @@
 
 ## Write path (target)
 
-1. MCP/CLI pass **name** selector (Q6).  
-2. Action resolves wallet for chain via registry.  
-3. Before/with store append: resolve **membership** by lower(address) for that name → set `user_id` + `family_id` on row.  
+1. MCP/CLI pass **name** selector (Q6 alias `tristan`|`bastian`).  
+2. Action resolves **tx address** via `WalletRegistry` (same address used for chain).  
+3. Before/with store append: lookup `memberships` by **lower(tx address)** → set `user_id` + `family_id` on row (not `membershipId`; journal has no FK to memberships). Alias is selector only; bind key is address.  
 4. FailClosed if membership/`user_id` Absent (REQ AC-N07).  
 5. Store writes columnar fields (see [`02`](./02-schema-alter-and-column-contracts.md)); legacy full-blob-only insert retired after cutover.
+
+**As-is gap Soft:** writers accept `memberships` / lookup, but Actions/MCP path do not pass them; bind helper is still name-first. Target wire = address of the financial op → memberships → columns (JNORM-07). Soft≠Live.
 
 ### As-is evidence (path)
 
@@ -41,4 +43,4 @@
 ## Integration
 
 - Does **not** replace arch-14 inject; assumes store Present on host/CLI/MCP.  
-- Restoring “actions working” in `gfl_reality` = Supabase client compose **and** column bind after schema evolve.
+- Restoring “actions working” in `gfl_reality` = Supabase key parity CLI=host (JNORM-06 · [`04`](./04-runtime-packaging-verify-coexistence.md)) **and** address→`user_id`/`family_id` bind on append (JNORM-07). Soft≠Live.

@@ -1,0 +1,16 @@
+schema_version: 1
+package_sequence: 126
+created_at: "2026-12-05T09:40:26Z"
+label: capy-jnorm-04-legacy-payload-dual-read-retire
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/EPIC-SCR-CAPY-JNORM.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-journal-normalize-user-bind-remigration/STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md
+story_groups:
+- story_key: STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire/task-scr-capybara-t01-dual-read-prefer-columns/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire/task-scr-capybara-t02-assert-no-dual-write-forever/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire/task-scr-capybara-t03-retire-gate-end-condition-doc/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire/task-scr-capybara-t04-soft-honesty-blob-not-only-sot/README.md
+activation: active

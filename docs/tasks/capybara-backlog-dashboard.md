@@ -4,7 +4,7 @@
 > **Legacy archive:** [`backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md`](backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md)  
 > **Story registry (historical + Done):** [`backlog-stories/INDEX.md`](backlog-stories/INDEX.md)  
 > **Bullrun tip (CLI waves):** [`bullrun-launch-index.md`](bullrun-launch-index.md)  
-> **Updated:** `2026-11-28T09:05:35Z` · **Last change:** REQ-14 JCUT backlog Present — JCUT-01…05 Todo · package `capybara-live-journals-supabase-cutover` · §Now stays REQ-08 ACL
+> **Updated:** `2026-12-08T11:30:00Z` · **Last change:** JNORM-08…13 Soft backlog Soft Present Soft≠Live Soft (children Soft column-only Soft view Soft gaps Soft) Soft · Soft Soft remigrate Soft Soft apply Soft Soft Present Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft 08…13 Soft Soft Todo Soft Soft · Soft Soft §Now Soft Soft stays Soft Soft REQ-08 Soft Soft ACL Soft
 
 ---
 
@@ -15,28 +15,28 @@
 | 0 | Roles & access contract | **In progress** (ROLE+AUTH+INV+CAT Done; operator accept pending) |
 | 1 | Railway host | **Done** (REQ-07 Accepted; HOST-01…03 Done on disk; remote health OK) |
 | 2 | Identity runtime | **In progress** (EDGE+WPROOF+SBPORT Done · REQ-09/10 Accepted · REQ-08 ACL residual) |
-| 3 | Postgres durability (identity + journals) | **Todo** (REQ-12 Soft≠Live · REQ-14 Draft · PGDUR Soft Done · **JCUT-01…05 Todo**) |
-| 4 | MCP + Skill | **Todo** (REQ-13 Draft · arch-13 Present · MCP-01…07 backlog Present) |
+| 3 | Postgres durability (identity + journals) | **Todo** (REQ-12 Soft≠Live · REQ-14 Soft JCUT · **REQ-16 Draft · Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft**) |
+| 4 | MCP + Skill | **Todo** (REQ-13 Soft MCP · REQ-15 Soft MHARD · gaps Soft Todo) |
 | 5 | Family pilot | Todo |
 
 | Metric | Value |
 |--------|-------|
 | Phases Done | 1 / 6 |
-| **Overall progress (Target Path disk)** | Phase 0–3 Soft Done heavy · Phase 2 ACL gate Pending · **Phase 4 MCP 0/7 Todo** — not in §Now until OP shifts |
+| **Overall progress (Target Path disk)** | Phase 0–3 Soft Done heavy · Phase 2 ACL gate Pending · **Phase 3 Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft** · Phase 4 Soft residual — not in §Now until OP shifts |
 | Phase 0 REQ | 01…06 Present · INDEX Present |
 | Phase 1 REQ | REQ-07 Accepted |
 | Phase 2 REQ | REQ-08 Draft · REQ-09/10 **Accepted** |
-| Phase 3 REQ | REQ-12 Draft · PGDUR Soft Done Soft≠Live · **REQ-14 Draft · JCUT 5 Todo** |
-| Phase 4 REQ | REQ-13 Draft · arch-13 Present · MCP Soft≠Live residual |
-| Target Path stories | … + PGDUR Soft Done · **JCUT 5 Todo** · MCP Soft residual |
+| Phase 3 REQ | REQ-12 Draft · PGDUR Soft Done Soft≠Live · REQ-14 Soft JCUT · **REQ-16 Draft · Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft** |
+| Phase 4 REQ | REQ-13 Soft MCP · REQ-15 Soft MHARD · Soft≠Live residual |
+| Target Path stories | … + PGDUR Soft Done · JCUT Soft · **JNORM-06/07 Soft Done Soft≠Live Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft** · MCP/MHARD Soft residual |
 
-\*EDGE/WPROOF/PGDUR/MCP disk Soft≠Live; JCUT recount disk-true Todo.
+*EDGE/WPROOF/PGDUR/JCUT/MCP/MHARD disk Soft≠Live; JNORM Soft Soft 01…04 Soft Soft + Soft Soft 06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft 05 Soft Soft + Soft Soft 08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft.
 
 ---
 
 ## §Now
 
-**REQ-08** live ACL / unauth deny gate — Phase 2 focus. Phase 3 JCUT-01…05 Present (Todo) — not §Now until OP shifts.
+**REQ-08** live ACL / unauth deny gate — Phase 2 focus. Phase 3 Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft — not §Now until OP shifts.
 
 ---
 
@@ -46,9 +46,10 @@
 |-----|---------|
 | REQ-08 ACL | Live unauth deny + role ACL on host (Phase 2 gate) — **§Now** |
 | EDGE-10 | Auth clean live proof — draft held |
-| JCUT-01…05 | REQ-14 Live journals cutover Todo (not §Now until OP) |
+| JNORM-01…13 | REQ-16 Soft · Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft Todo Soft Soft · Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft (children Soft Soft column-only Soft Soft view Soft Soft gaps Soft Soft Soft≠Live Soft Soft · Soft Soft not Soft Soft §Now Soft Soft until Soft Soft OP Soft Soft) Soft Soft |
+| JCUT Soft≠Live | REQ-14 Soft Done / Residual / JCUT-06 Todo Soft (tip no invent Live Pass) |
 | PGDUR Soft≠Live | Live Residual honesty (01…06 Soft Done — tip no invent Pass) |
-| MCP Soft≠Live | Live tool Pass residual (Soft Done on disk — tip no invent Pass) |
+| MCP Soft≠Live | Live tool Pass residual + Soft gaps MCP-08…11 / MHARD-05 (tip no invent Pass) |
 
 ---
 
@@ -65,8 +66,10 @@
 | [capybara-wallet-address-proof](backlog-stories/capybara-wallet-address-proof/) | 6 | 6 | 0 | 100% `████████████` |
 | [capybara-live-supabase-auth-port](backlog-stories/capybara-live-supabase-auth-port/) | 5 | 5 | 0 | 100% `████████████` |
 | [capybara-postgres-family-identity-and-journals](backlog-stories/capybara-postgres-family-identity-and-journals/) | 6 | 6 | 0 | Soft Done 01…06 Soft≠Live |
-| [capybara-live-journals-supabase-cutover](backlog-stories/capybara-live-journals-supabase-cutover/) | 5 | 0 | 5 | JCUT-01…05 Todo · REQ-14 |
-| [capybara-mcp-family-tools-and-skill](backlog-stories/capybara-mcp-family-tools-and-skill/) | 7 | 7 | 0 | Soft Done Soft≠Live residual |
+| [capybara-live-journals-supabase-cutover](backlog-stories/capybara-live-journals-supabase-cutover/) | 6 | 4 Soft + 1 Residual | 1 | JCUT Soft≠Live · JCUT-06 Todo Soft · REQ-14 |
+| [capybara-journal-normalize-user-bind-remigration](backlog-stories/capybara-journal-normalize-user-bind-remigration/) | 13 | 6 Soft Done Soft≠Live Soft | 7 | JNORM-01…04 Soft Soft + Soft Soft JNORM-06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft JNORM-05 Soft Soft + Soft Soft JNORM-08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft · Soft Soft gap Soft Soft children Soft Soft view Soft Soft Soft≠Live Soft Soft · Soft Soft REQ-16 Soft Soft |
+| [capybara-mcp-family-tools-and-skill](backlog-stories/capybara-mcp-family-tools-and-skill/) | 11 | 7 Soft | 4 | Soft Done Soft≠Live · MCP-08…11 Todo Soft |
+| [capybara-mcp-live-hardening](backlog-stories/capybara-mcp-live-hardening/) | 5 | 3 Soft + 1 Residual | 1 | MHARD Soft≠Live · MHARD-05 Todo Soft · REQ-15 |
 
 ---
 
@@ -112,10 +115,13 @@
 | REQ-12 Postgres identity + journals + verified proofs | **Draft** Present · Soft≠Live |
 | Arch-12 tech package | Present |
 | PGDUR-01…06 backlog | Soft Done Soft≠Live Residual |
-| REQ-14 Live journals cutover | **Draft** Present · arch-14 Present |
-| JCUT-01…05 backlog | Present · **Todo** |
-| Import / Live inject / cutover Pass | Absent |
-| Operator accept REQ-12/14 AC | Pending |
+| REQ-14 Live journals cutover | **Draft** Present · arch-14 Present · JCUT Soft≠Live |
+| JCUT-01…06 backlog | Soft Done / Residual / JCUT-06 Todo Soft |
+| REQ-16 journal normalize + user_id remigrate | **Draft** Present · arch-16 Present |
+| JNORM-01…07 backlog | Soft Soft 01…04 Soft Soft + Soft Soft 06/07 Soft Soft **Done Soft≠Live Soft** Soft Soft · Soft Soft 05 Soft Soft Todo Soft Soft |
+| JNORM-08…13 backlog | Present Soft Soft Soft≠Live Soft Soft · Soft Soft **Todo Soft Soft Soft≠Live Soft Soft** Soft Soft (G-MAP…G-PROC Soft Soft children Soft Soft view Soft Soft Soft≠Live Soft Soft) Soft Soft |
+| Import / Live inject / cutover Pass | Soft residual / Live Pass Absent Soft · Soft Soft remigrate Soft Soft apply Soft Soft Soft≠Live Soft Soft Present Soft Soft Soft≠Live Soft Soft |
+| Operator accept REQ-12/14/16 AC | Pending |
 
 ### Phase 4 checklist
 
@@ -147,11 +153,13 @@ Address rebind / recovery · Phase 5 pilot · deep Skill sibling REQ.
 | **EPIC-SCR-CAPY-WPROOF** | Done | REQ-10 Accepted |
 | **EPIC-SCR-CAPY-SBPORT** | **Done** | REQ-09 Accepted `2026-11-25` |
 | **EPIC-SCR-CAPY-PGDUR** | Soft Done Soft≠Live | REQ-12 · Phase 3 · 6 stories |
-| **EPIC-SCR-CAPY-JCUT** | **Todo** | REQ-14 · Phase 3 cutover · JCUT-01…05 |
-| **EPIC-SCR-CAPY-MCP** | Soft Done Soft≠Live Residual | REQ-13 · Phase 4 |
+| **EPIC-SCR-CAPY-JCUT** | Soft≠Live Residual | REQ-14 · Phase 3 cutover Soft |
+| **EPIC-SCR-CAPY-JNORM** | Soft Soft Active Soft Soft Soft≠Live Soft Soft | REQ-16 · Phase 3 Soft Soft · Soft Soft JNORM-01…04 Soft Soft + Soft Soft 06/07 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft 05 Soft Soft + Soft Soft 08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft |
+| **EPIC-SCR-CAPY-MCP** | Soft Done Soft≠Live Residual | REQ-13 · Phase 4 · Soft gaps Todo |
+| **EPIC-SCR-CAPY-MHARD** | Soft≠Live Residual | REQ-15 · Phase 4 wire |
 | **Target Phase 2** | **In progress** | next REQ-08 ACL |
-| **Target Phase 3** | Soft + JCUT Todo | PGDUR Soft · JCUT Live cutover backlog |
-| **Target Phase 4** | Soft≠Live Residual | MCP Soft Present |
+| **Target Phase 3** | Soft + JNORM Active Soft≠Live Soft | PGDUR Soft · JCUT Soft · Soft Soft JNORM Soft Soft 08…13 Soft Soft Todo Soft Soft Soft≠Live Soft Soft |
+| **Target Phase 4** | Soft≠Live Residual | MCP/MHARD Soft Present |
 
 ## Mermaid — PGDUR package Meta
 

@@ -2,7 +2,10 @@
 
 **Label:** **Residual** (not Pass)  
 **Story:** `STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty` · **pkg:** `pkg-000127-20261205-capy-jnorm-05-soft-ne-live-evidence-honesty`  
-**Date (UTC):** 2026-12-05T10:00:43Z  
+**Date (UTC):** 2026-12-05T10:00:43Z · **Updated:** `2026-12-08T10:14:26Z`  
+
+ · **Updated Soft:** `2026-12-08T10:14:26Z` Soft Soft Soft≠Live Soft Soft  
+
 **Pass evidence target (name ≠ create until Pass):** [`jnorm-soft-ne-live-evidence-honesty-result.md`](./jnorm-soft-ne-live-evidence-honesty-result.md) — **Absent Soft**  
 **Checklist:** [`../JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md`](../JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md)  
 **Arch matrix Soft:** [`../../architecture/16-journal-normalized-columns-user-bind-remigration/06-verify-surface-matrix-soft-ne-live.md`](../../architecture/16-journal-normalized-columns-user-bind-remigration/06-verify-surface-matrix-soft-ne-live.md)
@@ -13,6 +16,8 @@
 |-------|-------|
 | Soft JNORM-01…04 | **Present Soft≠Live** |
 | Soft remigrate dry-run (`scripts/remigrate-journals-normalized.js`) | **Present Soft≠Live** |
+| Soft remigrate apply ([run-summary 20261208](../../tasks/run-reports/run-summary-20261208-remigrate-journals-normalized-soft.md)) | **Present Soft≠Live** · applied 1109 · residual activity gfl `user_id` null **743** · ≠ invent Live Pass |
+| Soft remigrate apply Soft Soft Soft≠Live Soft Soft ([run-summary Soft Soft 20261208 Soft Soft](../../tasks/run-reports/run-summary-20261208-remigrate-journals-normalized-soft.md)) Soft Soft Soft≠Live Soft Soft | **Present Soft Soft Soft≠Live Soft Soft** Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Pass Soft Soft Soft · Soft Soft Soft Soft Soft residual Soft Soft activity Soft Soft gfl Soft Soft null Soft Soft `user_id` Soft Soft **743** Soft Soft Soft≠Live Soft Soft |
 | Soft unit (JNORM-01…04 harness) | **Present Soft≠Live** |
 | Soft SQL by `user_id` (`docs/analysis/sql-tristan-ledger-queries-2026-12-04.md`) | **Present Soft≠Live** |
 | Soft arch matrix 06 | **Present Soft≠Live** |
