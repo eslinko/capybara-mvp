@@ -25,6 +25,8 @@ Logical `tool_id` set = REQ-13 §3.1–§3.4 (actions **0, 1, 2, 3, 4, 6, 7** op
 
 **Ledger compose out of catalog (MCP-10 · G-LEDGER-01):** Tristan debit+credit view is **not** a single MCP tool — no `ledger.combined` tool_id. Operator compose = two read calls: `debt.summary` + `advance.summary` (same `wallet`; advance=credit · debt=debit) → intermediary merges two sections / `outstanding_human` fields. Read-only: `READ_ONLY_DEBT_OPS` / `READ_ONLY_ADVANCE_OPS` in `actionInvoker.js`. Runbook: [`../../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). REQ-13 debt/advance footnote only — **not** a second REQ. Soft≠Live · ≠ invent Live journal Pass.
 
+**Payout preview out of catalog (MCP-11 · G-PAY-01):** «Таблица выплат» has **no** `payout.summary` / history read tool. `payout.daily` (action 2) always enters confirm policy — operator preview = Phase-A call **without** `confirm_token` → `preview` + `confirm_token` mint only; **fence:** do not Phase-B mutate unless OP orders. Ambiguity (a) reconcile preview vs (b) `CAPY_DAILY_*` reference vs (c) historical journal MCP read Absent — see runbook. [`../../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`](../../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md). REQ-13/15 footnote only. Soft≠Live · ≠ invent Live mutate Pass.
+
 ## Confirm policy (decided)
 
 | Mode | Behavior |

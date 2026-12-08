@@ -69,7 +69,7 @@ Operator SSOT balances: [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../
 | **Symptom** | Ask п.3 («таблица выплат») не имеет отдельного view-tool. |
 | **Evidence** | `payout.daily` (action 2) — всегда `actionNeedsConfirmToken` → true. Нет `payout.summary` / history в `FAMILY_MCP_TOOLS`. |
 | **Ambiguity** | «Таблица выплат» может значить: (a) reconcile preview action 2, (b) ставки `CAPY_DAILY_*`, (c) historical payout journal. Для (b)/(c) MCP read SSOT **Unknown** / Absent Soft. |
-| **Close (organic)** | Phase-A: `payout.daily` **без** `confirm_token` → preview; **не** повторять с token (мутация). Fence: Soft≠Live preview ≠ historical journal Pass. Ставки из env — справочно Soft ≠ Live reconcile. |
+| **Close (organic)** | Phase-A: `payout.daily` **без** `confirm_token` → preview; **не** повторять с token (мутация). Fence: Soft≠Live preview ≠ historical journal Pass. Ставки из env — справочно Soft ≠ Live reconcile. **Runbook (MCP-11 Soft):** [`../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`](../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md) · bootstrap §E · ambiguity (a)/(b)/(c) in runbook. |
 | **Product** | Новый read-only tool — только отдельной OP product-волной (name ≠ create). |
 
 ### G-OPS-01 — Live limits residual (note)

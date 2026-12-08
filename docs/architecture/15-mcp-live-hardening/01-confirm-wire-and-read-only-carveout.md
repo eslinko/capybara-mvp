@@ -21,8 +21,9 @@ Decide confirm **before** invoke by tool identity, not by blanket `action`:
 | `advance.issue` / `forgive` / `settle` / … | **Yes** |
 | `family.check`, `pool.view`, … (read family) | **No** (existing) |
 | Money mutators (`pool.charge`, `payout.daily`, …) | **Yes** (existing) |
+| `payout.daily` Phase-A **preview** (no `confirm_token` on call) | **No execution** — returns `needs_confirm` + `preview` only (MCP-11 operator fence) |
 
-Implementation locus (Soft Present; names illustrative): `host/mcp/actionInvoker.js` — replace/narrow `actionNeedsConfirmToken` so carve-out is keyed off `debtOp` / `advanceOp` (or equivalent registry metadata), not “any action tool”.
+Implementation locus (Soft Present; names illustrative): `host/mcp/actionInvoker.js` — replace/narrow `actionNeedsConfirmToken` so carve-out is keyed off `debtOp` / `advanceOp` (or equivalent registry metadata), not “any action tool”. **Operator honesty (G-PAY-01):** action 2 still requires a token for Phase B mutate; preview without token is the organic read path for family report req 3 — runbook [`../../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`](../../manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md). Soft≠Live · ≠ invent `payout.summary`.
 
 ### Phase A JSON (Q2)
 

@@ -31,6 +31,8 @@ Money-class tools may require two-phase `confirm_token` Soft (MCP-05). Do not in
 
 **No `ledger.combined` tool.** For child debit+credit view call `debt.summary` then `advance.summary` (same `wallet`; debt=debit · advance=credit) and merge in chat — SSOT: [`../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). Requires Bearer (MCP-08). Summary ops are read-only (no `confirm_token`). Compose docs ≠ Live journal Pass.
 
+**No `payout.summary` tool.** For payout table preview call `payout.daily` **without** `confirm_token` per wallet — SSOT: [`../MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`](../MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md). Do **not** re-call with token unless OP orders mutate. Preview ≠ Live payout Pass.
+
 ## Child + pool `$CAPY` balances (MCP-09 · G-BAL-01)
 
 **No MCP balance tool.** `family.check` does **not** return token amounts. For Tristan/Bastian/pool `$CAPY` balances use **fresh** web3 `balanceOf` — SSOT: [`../MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md). Do not cite stale chat numbers as «current». `NETWORK_SCANNER` is human aid only.
