@@ -4,12 +4,12 @@
 - Prerequisite: t01–t08 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** All Story AC #1–#11; [`story-acceptance-gate-STORY-SCR-CAPY-05-charge-child-to-pool-with-split.md`](../story-acceptance-gate-STORY-SCR-CAPY-05-charge-child-to-pool-with-split.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** All Story AC #1–#11; [`story-acceptance-gate-STORY-SCR-CAPY-05-charge-child-to-pool-with-split.md`](../story-acceptance-gate-STORY-SCR-CAPY-05-charge-child-to-pool-with-split.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-05

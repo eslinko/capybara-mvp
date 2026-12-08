@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t01-membership-lookup-by-wallet-name` Soft
+## Task workspace — `task-scr-capybara-t01-membership-lookup-by-wallet-name`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-03 Soft · `task-scr-capybara-t01-membership-lookup-by-wallet-name` Soft  
-**Scaffolded Soft:** `2026-12-05T09:24:14Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-03 · `task-scr-capybara-t01-membership-lookup-by-wallet-name`
+**Scaffolded:** `2026-12-05T09:24:14Z`
 ---
 
-## Task Soft: membership-lookup-by-wallet-name Soft Soft≠Live Soft
+## Task: membership-lookup-by-wallet-name Soft≠Live
 
-### Purpose Soft
-Helper Soft: Soft Soft name Soft Soft → Soft Soft address Soft Soft → Soft Soft membership Soft Soft → Soft Soft `user_id` Soft Soft + Soft Soft `family_id` Soft Soft Soft≠Live Soft Soft (arch Soft Q6 Soft · Soft Soft external Soft Soft name Soft Soft unchanged Soft Soft).
+### Purpose
+Helper: name → address → membership → `user_id` + `family_id` Soft≠Live (arch Q6 · external name unchanged).
 
-### Code Facts Soft
-- Soft Soft MCP Soft Soft wallet Soft Soft → Soft Soft env Soft Soft Soft≠Live Soft Soft: Soft Soft `host/mcp/toolRegistry.js` Soft Soft `mapArgsToCapybaraEnv` Soft Soft / Soft Soft `CAPYBARA_WALLET` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Debt Soft Soft name-only Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/actions/DebtLedgerAction.js` Soft Soft L143–146 Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Soft Soft Q6 Soft Soft
+### Code Facts
+- MCP wallet → env Soft≠Live: `host/mcp/toolRegistry.js` `mapArgsToCapybaraEnv` / `CAPYBARA_WALLET` Soft≠Live
+- Debt name-only Soft≠Live: `packages/core/src/actions/DebtLedgerAction.js` L143–146 Soft≠Live
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Q6
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft name Soft Soft → Soft Soft address Soft Soft → Soft Soft membership Soft Soft → Soft Soft `user_id` Soft Soft + Soft Soft `family_id` Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live MCP Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · name → address → membership → `user_id` + `family_id` Soft≠Live
+- [x] Soft≠Live · ≠ invent Live MCP Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft membership Soft Soft lookup Soft Soft helper Soft Soft Soft≠Live Soft Soft (new Soft Soft / Soft Soft extend Soft Soft Present Soft Soft path Soft Soft)
-- Soft Soft `host/mcp/toolRegistry.js` Soft Soft Soft≠Live Soft Soft · Soft Soft `packages/core/src/actions/DebtLedgerAction.js` Soft Soft Soft≠Live Soft Soft
+### Where to change
+- membership lookup helper Soft≠Live (new / extend Present path)
+- `host/mcp/toolRegistry.js` Soft≠Live · `packages/core/src/actions/DebtLedgerAction.js` Soft≠Live
 
-### Verification Soft
-Soft Soft unit Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+Soft unit Soft≠Live · ≠ invent Live MCP Pass Soft≠Live

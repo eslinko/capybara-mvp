@@ -4,19 +4,19 @@
 - Prerequisite: Channel A/B Present · soft WPROOF-05 POC
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t01-manual-both-channels`  
-**Scaffolded:** 2026-11-24T08:43:45Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t01-manual-both-channels`
+**Scaffolded:** 2026-11-24T08:43:45Z
 ---
 
 ## Task: document — Manual both channels
 
 ### Цель
-Umbrella operator manual: commands + MetaMask steps for **both** Channel A (extension) and Channel B (in-app browser); fail paths reject/cancel/bad sig/expired token. Soft include `npm run wallet-proof-poc`. Path: `docs/manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`. Do not invent AC.
+Umbrella operator manual: commands + MetaMask steps for **both** Channel A (extension) and Channel B (in-app browser); fail paths reject/cancel/bad sig/expired token. include `npm run wallet-proof-poc`. Path: `docs/manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`. Do not invent AC.
 
 ### Code Facts
 - Channel A/B procedures Present.

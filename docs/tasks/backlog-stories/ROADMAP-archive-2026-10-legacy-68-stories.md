@@ -1,15 +1,15 @@
 # Capybara Roadmap — ARCHIVE (legacy 68 stories)
 
-> **Status:** historical / **superseded** as of `2026-11-19T19:28:31Z`.  
-> **Do not use** for new Target State waves.  
-> **Current SSOT:** [`ROADMAP.md`](ROADMAP.md) (Target State phases 0–5).  
+> **Status:** historical / **superseded** as of `2026-11-19T19:28:31Z`.
+> **Do not use** for new Target State waves.
+> **Current SSOT:** [`ROADMAP.md`](ROADMAP.md) (Target State phases 0–5).
 > Preserved for audit of the old Express/Mongo/CAPYUI operational table.
 
 # Capybara Roadmap (legacy snapshot)
 
-**Updated:** 2026-10-26  
-**Overall:** `[█░░░░░░░░░░░░░░░░░░░] 4/68 (6%)`  
-**Last validated:** MINT-01..04 (re-verify [VALIDATION-MINT-01-04](capybara-mint/VALIDATION-MINT-01-04-2026-10-12.md); UX status/terminal gap → MINT-05/06)  
+**Updated:** 2026-10-26
+**Overall:** `[█░░░░░░░░░░░░░░░░░░░] 4/68 (6%)`
+**Last validated:** MINT-01..04 (re-verify [VALIDATION-MINT-01-04](capybara-mint/VALIDATION-MINT-01-04-2026-10-12.md); UX status/terminal gap → MINT-05/06)
 **Active story:** DEBT-01 (backlog materialized; await P1.3)
 
 | Phase | Runner | Done | Total | Gate |
@@ -25,7 +25,7 @@
 | I Reconcile journal-trust | `[░░░░░░░░░░] 0/4` | 0 | 4 | journal actual without blockscan |
 | J Child debt accounting | `[░░░░░░░░░░] 0/6` | 0 | 6 | REQ-01 debt CLI + journal |
 
-**SSOT:** этот файл — operational progress tracker. Обновлять **только** после прохождения Validation Gate story.  
+**SSOT:** этот файл — operational progress tracker. Обновлять **только** после прохождения Validation Gate story.
 **План:** [audit §12](../../analysis/audit-backlog-vs-migration-plan-2026-07-07.md) · **Index:** [INDEX.md](INDEX.md)
 
 ---
@@ -115,12 +115,12 @@
 | 67 | [DEBT-05](capybara-debt/STORY-SCR-CAPY-DEBT-05-sanctions-closure.md) | J | debt | ⬜ backlog | DEBT-01, DEBT-03 | §7 | sanctions + closure | — |
 | 68 | [DEBT-06](capybara-debt/STORY-SCR-CAPY-DEBT-06-tests-and-manual.md) | J | debt | ⬜ backlog | DEBT-01…05 | USER-MANUAL | tests + docs | — |
 
-**Critical path:** DOC-01 → MIG-01..06 → CAPY-06 → CAPY-12 → SRV-04 → CAPYUI-02b → CAPYUI-04.  
-**ACT path (независимо от UI core):** ACT-01 → ACT-02 → ACT-03 (ACT-04 параллельно).  
-**MINT path (независимо от ACT/UI core):** MINT-01 → MINT-02 → MINT-03 → MINT-04 → MINT-05 → TECH → MINT-06.  
-**TKN path (CLI contract ops):** TKN-01 → TKN-02 → (TKN-03 ∥ TKN-04) → TKN-05.  
-**EVM path (multi-network):** Interview Q1–Q7 → EVM-01 → EVM-02 → EVM-03 → (EVM-04 ∥) → EVM-05 → EVM-06.  
-**REC path (journal-trust):** Interview Q0 locked → Q1–Q5 → REC-01 → REC-02 → REC-03 → REC-04.  
+**Critical path:** DOC-01 → MIG-01..06 → CAPY-06 → CAPY-12 → SRV-04 → CAPYUI-02b → CAPYUI-04.
+**ACT path (независимо от UI core):** ACT-01 → ACT-02 → ACT-03 (ACT-04 параллельно).
+**MINT path (независимо от ACT/UI core):** MINT-01 → MINT-02 → MINT-03 → MINT-04 → MINT-05 → TECH → MINT-06.
+**TKN path (CLI contract ops):** TKN-01 → TKN-02 → (TKN-03 ∥ TKN-04) → TKN-05.
+**EVM path (multi-network):** Interview Q1–Q7 → EVM-01 → EVM-02 → EVM-03 → (EVM-04 ∥) → EVM-05 → EVM-06.
+**REC path (journal-trust):** Interview Q0 locked → Q1–Q5 → REC-01 → REC-02 → REC-03 → REC-04.
 **DEBT path (child debt):** REQ-01 + tech-arch → DEBT-01 → DEBT-02 → DEBT-03 → (DEBT-04 ∥ DEBT-05) → DEBT-06.
 
 ---

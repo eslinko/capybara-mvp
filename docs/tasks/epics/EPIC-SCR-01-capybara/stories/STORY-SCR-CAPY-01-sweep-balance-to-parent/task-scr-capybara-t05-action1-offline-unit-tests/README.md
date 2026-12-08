@@ -4,12 +4,12 @@
 - Prerequisite: t01–t04 (implementation complete)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Story AC #8; edge AC #5–#7  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Story AC #8; edge AC #5–#7
 ---
 
 ## Task: tests — action1 offline unit tests with mock token

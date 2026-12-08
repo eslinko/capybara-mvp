@@ -35,7 +35,7 @@
 - [`../../../../host/authHttp.js`](../../../../host/authHttp.js) verify path
 
 ## Dependencies
-Soft: PGDUR-01. Soft parallel: PGDUR-02.
+: PGDUR-01. parallel: PGDUR-02.
 
 ## Technical subtasks
 

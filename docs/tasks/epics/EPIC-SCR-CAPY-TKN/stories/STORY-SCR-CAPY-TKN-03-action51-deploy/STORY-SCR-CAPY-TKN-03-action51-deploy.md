@@ -54,7 +54,7 @@
 
 ### t03 — gfl_reality deploy + address logging
 - **AC:** address logged; instruction string includes `CAPY_TOKEN_ADDRESS`
-- **Out:** writing .env file
+- **Out:** writing.env file
 
 ### t04 — TTY confirm gate
 - **AC:** confirm before deploy in gfl; skip/auto in non-TTY per existing product pattern
@@ -74,5 +74,5 @@
 
 ## Validation Gate
 - [x] Unit green; manual mock smoke `CAPYBARA_ACTION=51 CAPY_MODE=mock …`
-**Validated:** PASS 2026-10-13T12:41:41Z · npm test 168 passing  
+**Validated:** PASS 2026-10-13T12:41:41Z · npm test 168 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-TKN-03-action51-deploy.md](story-acceptance-gate-STORY-SCR-CAPY-TKN-03-action51-deploy.md)

@@ -14,17 +14,17 @@
 
 | Key | Status | Auditor facts |
 |-----|--------|---------------|
-| **STORY-SCR-CAPY-PGDUR-06** | 🟢 Done · P4 **PASS** · OPEN=0 · Residual OK | AC-P06-01…05 Soft · suite 607 |
+| **STORY-SCR-CAPY-PGDUR-06** | 🟢 Done · P4 **PASS** · OPEN=0 · Residual OK | AC-P06-01…05 · suite 607 |
 | **t01** presence-store-kind | 🟢 Done **Pass** | storeKind · store_kind= |
 | **t02** soft-unit-cast-wire-stores | 🟢 Done **Pass** | postgres / FailClosed / same runtime |
-| **t03** req12-verified-state-refresh | 🟢 Done **Pass** | REQ Soft note |
+| **t03** req12-verified-state-refresh | 🟢 Done **Pass** | REQ note |
 | **t04** checklist-honesty-pointer | 🟢 Done **Pass** | Residual OK pointers |
 
 Incomplete TASKED: **0**. Gaps OPEN: **none**.
 
 ## Disposition
 
-Live cast Pass **Residual OK** · Soft assert **Present** · REQ-12 Done **not claimed**.
+Live cast Pass **Residual OK** · assert **Present** · REQ-12 Done **not claimed**.
 
 ## Handoff
 

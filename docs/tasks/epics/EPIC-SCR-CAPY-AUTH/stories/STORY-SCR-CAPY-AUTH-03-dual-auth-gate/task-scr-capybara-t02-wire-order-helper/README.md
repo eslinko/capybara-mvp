@@ -4,13 +4,13 @@
 - Prerequisite: AUTH-01+02 Present · DualAuthGate Absent · RoleGate Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000056-20261120-capy-auth-03-dual-auth-gate`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog AUTH-03 · `task-scr-capybara-t02-wire-order-helper`  
-**Scaffolded:** 2026-11-20T08:55:39Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000056-20261120-capy-auth-03-dual-auth-gate`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog AUTH-03 · `task-scr-capybara-t02-wire-order-helper`
+**Scaffolded:** 2026-11-20T08:55:39Z
 ---
 
 ## Task: implement — Wire order helper

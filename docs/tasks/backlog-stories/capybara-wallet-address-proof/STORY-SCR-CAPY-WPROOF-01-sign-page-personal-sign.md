@@ -40,7 +40,7 @@
 - Target (Absent until implement): host sign HTML/JS under `/sign/{signToken}` per arch-02 — file names TBD P1.3
 
 ## Dependencies
-EDGE `/auth/verify` Present. Soft: EDGE-05 dotenv if local host.
+EDGE `/auth/verify` Present.: EDGE-05 dotenv if local host.
 
 ## Technical subtasks
 

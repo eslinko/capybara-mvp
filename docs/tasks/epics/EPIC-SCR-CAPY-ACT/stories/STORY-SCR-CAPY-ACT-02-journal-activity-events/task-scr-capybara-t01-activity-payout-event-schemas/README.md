@@ -4,12 +4,12 @@
 - Prerequisite: ACT-01 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T14:00:07Z)  
-**Wave:** `pkg-000009-20260928-capy-act-02-journal`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope 1–3 · backlog ACT-02  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T14:00:07Z)
+**Wave:** `pkg-000009-20260928-capy-act-02-journal`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope 1–3 · backlog ACT-02
 ---
 
 ## Task: implement — activity_validated + payout event schemas

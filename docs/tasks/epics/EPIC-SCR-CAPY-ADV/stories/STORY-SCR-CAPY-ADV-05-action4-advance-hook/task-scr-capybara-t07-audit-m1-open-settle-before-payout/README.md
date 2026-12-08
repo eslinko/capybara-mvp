@@ -4,13 +4,13 @@
 - Prerequisite: ADV-05 P3 Done. Gap GAP-CAPYADV05-M1. `run_mode=capyadv05_audit_followup`
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000048-20261110-capy-adv-05-action4-advance-hook`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit GAP-CAPYADV05-M1 · t07  
-**Scaffolded:** 2026-11-10T17:33:04Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000048-20261110-capy-adv-05-action4-advance-hook`
+**Skill declared:** javascript-pro
+**Decision Ref:** audit GAP-CAPYADV05-M1 · t07
+**Scaffolded:** 2026-11-10T17:33:04Z
 ---
 
 ## Task: Refuse an open settle before the payout

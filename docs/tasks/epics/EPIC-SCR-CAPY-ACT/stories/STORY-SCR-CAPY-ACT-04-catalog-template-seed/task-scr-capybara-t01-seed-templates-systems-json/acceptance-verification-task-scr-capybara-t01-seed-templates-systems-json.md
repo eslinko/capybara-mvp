@@ -14,5 +14,5 @@
 
 ```bash
 node -e "const {loadFamilyCatalog}=require('./packages/core/src/family-catalog'); console.log(loadFamilyCatalog().templates.map(t=>t.id))"
-# → [ 'entrega-1.1', 'dictant-ru-1', 'sr-1' ]
+# → [ 'entrega-1.1', 'dictant-ru-1', 'sr-1']
 ```

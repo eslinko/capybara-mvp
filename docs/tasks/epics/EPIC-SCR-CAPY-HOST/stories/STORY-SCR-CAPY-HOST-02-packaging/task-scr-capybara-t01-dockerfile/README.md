@@ -4,13 +4,13 @@
 - Prerequisite: HOST-01 Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000065-20261121-capy-host-02-packaging`  
-**Skill declared:** devops-engineer  
-**Decision Ref:** backlog HOST-02 · `task-scr-capybara-t01-dockerfile`  
-**Scaffolded:** 2026-11-21T13:00:06Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000065-20261121-capy-host-02-packaging`
+**Skill declared:** devops-engineer
+**Decision Ref:** backlog HOST-02 · `task-scr-capybara-t01-dockerfile`
+**Scaffolded:** 2026-11-21T13:00:06Z
 ---
 
 ## Task: implement — Dockerfile

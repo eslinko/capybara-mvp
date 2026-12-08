@@ -4,12 +4,12 @@
 - Prerequisite: t01 env-loader-config
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000001-20260630-capy-00-infra`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«Provider-init из env»; Story AC #2  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000001-20260630-capy-00-infra`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«Provider-init из env»; Story AC #2
 ---
 
 ## Task: implement — Capybara provider from CAPY_RPC_URL

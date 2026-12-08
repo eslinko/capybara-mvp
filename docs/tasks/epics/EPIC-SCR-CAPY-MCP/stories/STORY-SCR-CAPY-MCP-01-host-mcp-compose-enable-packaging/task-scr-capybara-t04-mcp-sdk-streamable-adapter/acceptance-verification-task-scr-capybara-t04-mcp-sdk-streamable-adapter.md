@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T21:45:34Z
-- **Evidence:** `@modelcontextprotocol/sdk` `McpServer` + `StreamableHTTPServerTransport` · Node http adapter Soft · pin `^1.32.2` · Soft≠Live
+- **Evidence:** `@modelcontextprotocol/sdk` `McpServer` + `StreamableHTTPServerTransport` · Node http adapter · pin `^1.32.2` · Soft≠Live

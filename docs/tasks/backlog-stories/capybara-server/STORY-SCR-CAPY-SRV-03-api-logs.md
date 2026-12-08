@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-SRV-03-api-logs`
 - **Epic:** `EPIC-SCR-CAPY-SRV`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Express /api/logs cancelled · journals via PostgresJournalStore / MCP Soft≠Live
 - **Depends:** SRV-01, CAPY-06
 - **Blocks:** CAPYUI-01, MDB-04
 - **Mockup:** [mockup-03](../UX/mockups/mockup-03-capybara-ui-log-viewer.md)

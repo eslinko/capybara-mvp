@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY00-M2** (audit M2)
 
 ---
-**Приоритет:** P1  
-**Сложность:** M  
-**Статус:** done (P6 2026-06-30T20:43:07Z)  
-**Wave:** `run_mode=capy00_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) M2  
+**Приоритет:** P1
+**Сложность:** M
+**Статус:** done (P6 2026-06-30T20:43:07Z)
+**Wave:** `run_mode=capy00_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) M2
 ---
 
 ## Task: fix / refactor — wire RpcProviderManager retry or remove dead manager

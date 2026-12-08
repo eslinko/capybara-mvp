@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-ACT — Activity validation + Payouts (education metrics)
 
-> **Профиль:** act · **Префикс story:** `STORY-SCR-CAPY-ACT-01..04`  
-> **CLI:** `CAPYBARA_ACTION=4` (Payouts) — появляется в ACT-03  
-> **Concept SSOT:** [concept-activity-payouts-family-catalog-2026-09-28.md](../../../analysis/concept-activity-payouts-family-catalog-2026-09-28.md)  
-> **Backlog source:** [backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md](../../backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md)  
-> **Active pkg (wave ACT-04):** `pkg-000011-20260928-capy-act-04-template-seed`  
+> **Профиль:** act · **Префикс story:** `STORY-SCR-CAPY-ACT-01..04`
+> **CLI:** `CAPYBARA_ACTION=4` (Payouts) — появляется в ACT-03
+> **Concept SSOT:** [concept-activity-payouts-family-catalog-2026-09-28.md](../../../analysis/concept-activity-payouts-family-catalog-2026-09-28.md)
+> **Backlog source:** [backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md](../../backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md)
+> **Active pkg (wave ACT-04):** `pkg-000011-20260928-capy-act-04-template-seed`
 > **Scaffolded ACT-04:** 2026-09-28T14:23:51Z · ACT-01/02/03 Done
 
 ## Зачем

@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-DOC-01-sync-capybara-epic-status`
 - **Epic:** `EPIC-SCR-CAPY-DOC`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · CAPYBARA epic closed historically · hygiene absorbed by Target Path INDEX/dashboard Soft≠Live
 - **Depends:** —
 - **Closes:** D1, D2, D7
 - **Execution skill:** `code-documenter`

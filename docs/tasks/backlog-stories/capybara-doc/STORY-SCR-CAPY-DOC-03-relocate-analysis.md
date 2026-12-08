@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-DOC-03-relocate-analysis`
 - **Epic:** `EPIC-SCR-CAPY-DOC`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · analysis already under capybara/docs/analysis Soft≠Live
 - **Depends:** —
 - **Closes:** D5
 - **Execution skill:** `code-documenter`

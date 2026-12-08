@@ -55,5 +55,5 @@
 - [x] TECH §6 scenarios covered by smoke notes
 - [x] `cd capybara && npm test` — no regression (mint UI not in mocha; suite still green)
 - [x] deploy/family scripts untouched
-**Validated:** PASS 2026-10-12T11:16:13Z · npm test 147 passing  
+**Validated:** PASS 2026-10-12T11:16:13Z · npm test 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-06-matrix-terminal-impl.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-06-matrix-terminal-impl.md)

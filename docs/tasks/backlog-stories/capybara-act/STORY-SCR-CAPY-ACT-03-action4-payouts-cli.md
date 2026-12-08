@@ -16,9 +16,9 @@
 - Зарегистрировать action `4` в `CapybaraActionsManager` / `actions/index.js`.
 - Класс handler (напр. `ActivityPayoutAction`): per-child only (`tristan`|`bastian`).
 - Env-контракт (имена зафиксировать в README/USER-MANUAL; смысл):
-  - wallet, system, level, period?, subject, activityType, subtype?, templateId / work id
-  - metric value
-  - amount: omit/auto для CIDEAD rule; custom обязателен для `ru` если payout нужен; `0` или явный skip → только metrics
+- wallet, system, level, period?, subject, activityType, subtype?, templateId / work id
+- metric value
+- amount: omit/auto для CIDEAD rule; custom обязателен для `ru` если payout нужен; `0` или явный skip → только metrics
 - Порядок: resolve catalog → compute amount → `_warnGflRealityBeforeWrite` → staging validation → transfer parent→child если amount>0 → commit journal; fail transfer → rollback.
 - TTY confirm перед реальной выплатой (как action 2/3) — да для amount>0 в gfl_reality.
 - Уважать `CAPY_MODE` mock gate.

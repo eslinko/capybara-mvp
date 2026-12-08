@@ -54,5 +54,5 @@
 
 ## Validation Gate
 - [x] Brief + TECH linked; no runtime diffs from this story
-**Validated:** PASS 2026-10-12T11:04:32Z · docs-only · runtime not edited  
+**Validated:** PASS 2026-10-12T11:04:32Z · docs-only · runtime not edited
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-05-matrix-terminal-brief.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-05-matrix-terminal-brief.md)

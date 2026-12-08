@@ -3,15 +3,15 @@
 - Story: [`../STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md`](../STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done Soft≠Live  
-**Closed:** `2026-12-07T16:42:41Z`  
-**Wave:** `run_mode=capyjnorm07_audit_followup` · tip pkg-000129 immutable  
-**Skill declared:** javascript-pro (docs-only)  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address-2026-12-07.md`](../../../../../analysis/audit-STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address-2026-12-07.md) · **F-DOC-01** CLOSED Soft  
-**Scaffolded:** `2026-12-07T16:41:35Z`  
-**Gap:** F-DOC-01 Low Soft≠Live  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done Soft≠Live
+**Closed:** `2026-12-07T16:42:41Z`
+**Wave:** `run_mode=capyjnorm07_audit_followup` · tip pkg-000129 immutable
+**Skill declared:** javascript-pro (docs-only)
+**Decision Ref:** [`audit-STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address-2026-12-07.md`](../../../../../analysis/audit-STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address-2026-12-07.md) · **F-DOC-01** CLOSED
+**Scaffolded:** `2026-12-07T16:41:35Z`
+**Gap:** F-DOC-01 Low Soft≠Live
 ---
 
 ## Task: docs — pipeline §Verified post-JNORM-07

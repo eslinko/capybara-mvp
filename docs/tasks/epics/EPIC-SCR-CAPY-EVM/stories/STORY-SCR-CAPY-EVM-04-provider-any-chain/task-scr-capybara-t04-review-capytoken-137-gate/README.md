@@ -4,14 +4,14 @@
 - Prerequisite: none (review). Do not change Polygon retry semantics.
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000026-20261014-capy-evm-04-provider-any-chain`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-04 · t04  
-**Scaffolded:** 2026-10-14T13:51:07Z  
-**Closed:** 2026-10-14T13:56:37Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000026-20261014-capy-evm-04-provider-any-chain`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-04 · t04
+**Scaffolded:** 2026-10-14T13:51:07Z
+**Closed:** 2026-10-14T13:56:37Z
 ---
 
 ## Task: Review CapyToken 137 gate

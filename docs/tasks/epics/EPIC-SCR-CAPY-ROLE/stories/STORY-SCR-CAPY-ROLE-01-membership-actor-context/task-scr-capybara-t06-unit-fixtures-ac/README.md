@@ -4,14 +4,14 @@
 - Prerequisite: t01–t05
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000050-20261119-capy-role-01-membership-actor-context`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-01 · t06  
-**Scaffolded:** 2026-11-19T21:44:36Z  
-**Closed:** 2026-11-19T21:50:19Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000050-20261119-capy-role-01-membership-actor-context`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-01 · t06
+**Scaffolded:** 2026-11-19T21:44:36Z
+**Closed:** 2026-11-19T21:50:19Z
 ---
 
 ## Task: Unit fixtures AC-R01/R02/R06/R07/R08

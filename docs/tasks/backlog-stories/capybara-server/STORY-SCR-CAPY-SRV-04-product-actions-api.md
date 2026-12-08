@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-SRV-04-product-actions-api`
 - **Epic:** `EPIC-SCR-CAPY-SRV`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · product actions via host/MCP Soft≠Live · Express cancelled
 - **Depends:** SRV-01, CAPY-12, CAPY-07..11
 - **Blocks:** CAPYUI-02b
 - **Closes:** C1

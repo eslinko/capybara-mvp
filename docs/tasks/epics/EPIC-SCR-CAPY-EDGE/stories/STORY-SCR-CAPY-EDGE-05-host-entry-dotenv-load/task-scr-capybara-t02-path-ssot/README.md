@@ -4,14 +4,14 @@
 - Prerequisite: t01 loader call site
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t02-path-ssot`  
-**Scaffolded:** 2026-11-22T12:59:24Z  
-**P3 Done:** 2026-11-22T13:02:43Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t02-path-ssot`
+**Scaffolded:** 2026-11-22T12:59:24Z
+**P3 Done:** 2026-11-22T13:02:43Z
 ---
 
 ## Task: implement — Path SSOT + no overwrite

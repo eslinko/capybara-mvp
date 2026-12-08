@@ -28,7 +28,7 @@
 ## Out of scope
 - Bind / activate membership (INV-02)
 - Full refusal harness detail (INV-03)
-- Soft-disable; AUTH crypto; invent opaque invite token; new RoleGate id
+- -disable; AUTH crypto; invent opaque invite token; new RoleGate id
 
 ## Verified current state
 - Invite entity / createInvite: **Absent** (REQ §0)
@@ -52,7 +52,7 @@
 - Target (logical): `packages/core/src/invite/` — InviteStore + createInvite (filenames TBD P1.3; name ≠ create)
 
 ## Dependencies
-Soft: ROLE-01…02, AUTH-03…04 Done.
+: ROLE-01…02, AUTH-03…04 Done.
 
 ## Technical subtasks
 

@@ -37,7 +37,7 @@
 
 ## Technical solution
 
-Read Connector signing `Origin` on `POST /auth/challenge` and feed domain/URI into existing SIWE-class builder (do not invent new message schema). Align with arch-08/`04` §3 and PAUTH-09 §4. Soft depends on EDGE-11 so browser can reach challenge. Cite: [`../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md) · core builder path below.
+Read Connector signing `Origin` on `POST /auth/challenge` and feed domain/URI into existing SIWE-class builder (do not invent new message schema). Align with arch-08/`04` §3 and PAUTH-09 §4. depends on EDGE-11 so browser can reach challenge. Cite: [`../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md) · core builder path below.
 
 ## Technical subtasks
 
@@ -45,7 +45,7 @@ Read Connector signing `Origin` on `POST /auth/challenge` and feed domain/URI in
 |----|---------|-------------------|
 | t01 | Read `Origin` (or equivalent) on challenge request | arch-08/04 §3 · `host/authHttp.js` |
 | t02 | Pass derived domain/URI into `issueChallenge` / `buildSiweClassMessage` | arch-08/04 · `packages/core/src/auth/buildSiweClassMessage.js` |
-| t03 | Refuse / override wrong defaults for Connector flow (`capybara.local` / `capybara://…`) | PAUTH-09 §4 · Soft gap Present |
+| t03 | Refuse / override wrong defaults for Connector flow (`capybara.local` / `capybara://…`) | PAUTH-09 §4 · gap Present |
 | t04 | Soft≠Live tests/docs (no invent Live Pass) | REQ-08 AC-I09 |
 
 ### Code Facts (Nested T)
@@ -61,4 +61,4 @@ Read Connector signing `Origin` on `POST /auth/challenge` and feed domain/URI in
 - [x] t01–t04 Present · AC-EDGE-12-01…05 · gate PASS 2026-11-27T13:29:40Z · npm 567
 
 ## Handoff
-EDGE-11+12 Soft Present → WPROOF-10 Soft-ready (Live Pass evidence-gated). Await OP P4. Soft≠Live.
+EDGE-11+12 Present → WPROOF-10 -ready (Live Pass evidence-gated). Await OP P4. Soft≠Live.

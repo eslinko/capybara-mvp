@@ -5,7 +5,7 @@
 - **Result:** PASS
 - **Date:** 2026-10-28T11:19:34Z
 
-`npm test` 263 passing. Human `5.555` round-trips to token raw. Nine fractional digits at decimals 8 are rejected. Mock repay of `5.555` transfers `parseUnits` raw. Legacy `15000` scales once. Epic goals stay `[ ]`. P4 is not started.
+`npm test` 263 passing. Human `5.555` round-trips to token raw. Nine fractional digits at decimals 8 are rejected. Mock repay of `5.555` transfers `parseUnits` raw. Legacy `15000` scales once. Epic goals stay `[]`. P4 is not started.
 
 ## AC checklist (verbatim)
 

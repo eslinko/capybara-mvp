@@ -9,7 +9,7 @@
 - **npm test:** **607** passing · alone ≠ Live Pass / REQ-12 Done (AC-P06-05)
 - **Disposition:** Live cast Pass **Residual OK** (PGDUR-05 / EDGE-08)
 
-Soft Present: `store_kind` presence · cast-wire Soft unit · FailClosed · REQ/arch/manual honesty. Soft≠Live — unit/docs ≠ invent Live Pass / REQ-12 Done.
+Present: `store_kind` presence · cast-wire Soft unit · FailClosed · REQ/arch/manual honesty. Soft≠Live — unit/docs ≠ invent Live Pass / REQ-12 Done.
 
 ## AC checklist (verbatim)
 

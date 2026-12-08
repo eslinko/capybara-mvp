@@ -9,16 +9,16 @@
 - **npm test:** **624** passing · MCP-02 harness **7/7**
 - **Lock:** Soft≠Live · DualAuth → parent → CatalogAlias→RoleGate · Live ACL Residual → MCP-07
 
-Soft Present: `mcpToolGate.js` · `mcpToolRegistry.js` parent-only · wired into `mcpHttp.js` Soft stubs · Action invoke OOS MCP-03/04.
+Present: `mcpToolGate.js` · `mcpToolRegistry.js` parent-only · wired into `mcpHttp.js` stubs · Action invoke OOS MCP-03/04.
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
 | Unauth tool invocation denied (AC-M02) Soft unit | **PASS** | mcp02 Soft unit |
-| Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03) Soft | **PASS** | authorizeMcpToolCall Soft |
+| Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03) | **PASS** | authorizeMcpToolCall |
 | No child tool grants registered (AC-M05) | **PASS** | PARENT_ONLY_MCP_TOOLS · child Bearer deny |
-| Negative: client/chat privilege claim does not grant (AC-M08) | **PASS** | void clientClaimedRole Soft |
+| Negative: client/chat privilege claim does not grant (AC-M08) | **PASS** | void clientClaimedRole |
 | Live Pass not invented — residual honesty → MCP-07 | **PASS** | Soft≠Live lock |
 
 ## OPEN

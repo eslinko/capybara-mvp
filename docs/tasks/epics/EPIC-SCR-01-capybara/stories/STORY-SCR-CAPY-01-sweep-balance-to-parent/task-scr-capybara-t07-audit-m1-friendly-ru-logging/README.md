@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY01-M1** (+ L1 test coupling)
 
 ---
-**Приоритет:** P1  
-**Сложность:** M  
-**Статус:** done (P6 2026-07-01T06:18:25Z)  
-**Wave:** `run_mode=capy01_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-01-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-01-2026-07-01.md) M1; backlog §«Доработка коммуникации»  
+**Приоритет:** P1
+**Сложность:** M
+**Статус:** done (P6 2026-07-01T06:18:25Z)
+**Wave:** `run_mode=capy01_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-01-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-01-2026-07-01.md) M1; backlog §«Доработка коммуникации»
 ---
 
 ## Task: fix / UX — friendly Russian emoji logging for action 1

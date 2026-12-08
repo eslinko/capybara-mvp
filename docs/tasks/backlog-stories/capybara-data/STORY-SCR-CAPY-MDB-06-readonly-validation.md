@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MDB-06-readonly-validation`
 - **Epic:** `EPIC-SCR-CAPY-DATA`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Mongo track cancelled Soft≠Live
 - **Depends:** MDB-05, CAPYUI-01
 - **Closes:** T5
 - **Mockup:** [mockup-03](../UX/mockups/mockup-03-capybara-ui-log-viewer.md)

@@ -4,14 +4,14 @@
 - Prerequisite: INV-04/05 soft · EDGE identity runtime Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-25T15:45:13Z  
-**Wave:** `pkg-000090-20261125-capy-edge-08-membership-invite-survive-redeploy`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-08 · `task-scr-capybara-t01-durability-requirement`  
-**Scaffolded:** 2026-11-25T15:42:26Z  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** 🟢 Done
+**Closed:** 2026-11-25T15:45:13Z
+**Wave:** `pkg-000090-20261125-capy-edge-08-membership-invite-survive-redeploy`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-08 · `task-scr-capybara-t01-durability-requirement`
+**Scaffolded:** 2026-11-25T15:42:26Z
 ---
 
 ## Task: implement — Durability requirement

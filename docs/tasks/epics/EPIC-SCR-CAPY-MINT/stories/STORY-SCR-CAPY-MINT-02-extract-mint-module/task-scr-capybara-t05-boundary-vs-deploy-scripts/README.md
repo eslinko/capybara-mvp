@@ -4,14 +4,14 @@
 - Prerequisite: t01–t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000013-20261012-capy-mint-02-extract`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-02 · t05 · G3 / T5  
-**Scaffolded:** 2026-10-12T10:15:39Z  
-**Closed:** 2026-10-12T10:18:04Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000013-20261012-capy-mint-02-extract`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-02 · t05 · G3 / T5
+**Scaffolded:** 2026-10-12T10:15:39Z
+**Closed:** 2026-10-12T10:18:04Z
 ---
 
 ## Task: review — boundary vs deploy scripts

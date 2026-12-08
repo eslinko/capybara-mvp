@@ -4,14 +4,14 @@
 - Prerequisite: t01–t03 docs
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t04-honesty`  
-**Scaffolded:** 2026-11-22T13:06:26Z  
-**P3 Done:** 2026-11-22T13:09:28Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t04-honesty`
+**Scaffolded:** 2026-11-22T13:06:26Z
+**P3 Done:** 2026-11-22T13:09:28Z
 ---
 
 ## Task: docs/honesty — AC-I06 no invent live PASS

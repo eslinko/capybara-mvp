@@ -4,13 +4,13 @@
 - Prerequisite: INV-01 Invite Present · Invite→Membership bind Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000059-20261120-capy-inv-02-bind-invitee`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-02 · `task-scr-capybara-t04-pre-accept-deny-family-caps`  
-**Scaffolded:** 2026-11-20T11:40:07Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000059-20261120-capy-inv-02-bind-invitee`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-02 · `task-scr-capybara-t04-pre-accept-deny-family-caps`
+**Scaffolded:** 2026-11-20T11:40:07Z
 ---
 
 ## Task: implement — Pre-accept deny family caps

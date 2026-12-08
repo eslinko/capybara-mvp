@@ -4,14 +4,14 @@
 - Prerequisite: WPROOF-01…06 Done · soft INV-05
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-25T15:23:34Z  
-**Wave:** `pkg-000087-20261125-capy-wproof-07-sign-manual-address-entry`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-07 · `task-scr-capybara-t01-manual-address-ux`  
-**Scaffolded:** 2026-11-25T15:16:55Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-25T15:23:34Z
+**Wave:** `pkg-000087-20261125-capy-wproof-07-sign-manual-address-entry`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-07 · `task-scr-capybara-t01-manual-address-ux`
+**Scaffolded:** 2026-11-25T15:16:55Z
 ---
 
 ## Task: implement — Manual address UX

@@ -4,14 +4,14 @@
 - Prerequisite: EDGE-05 loader Present (`host/loadHostDotenv.js`)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t01-manual-21-3`  
-**Scaffolded:** 2026-11-22T13:06:26Z  
-**P3 Done:** 2026-11-22T13:09:28Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t01-manual-21-3`
+**Scaffolded:** 2026-11-22T13:06:26Z
+**P3 Done:** 2026-11-22T13:09:28Z
 ---
 
 ## Task: docs — Manual §2.1 / §3 Present load

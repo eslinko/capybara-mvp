@@ -59,5 +59,5 @@
 ## Validation Gate
 - [x] `test -f capybara/scripts/capybara-mint-config.js`
 - [x] Review: адрес + RPC + explorer + decimals + ABI в одном файле; нет hardhat; нет API-ключа в git
-**Validated:** PASS 2026-10-12T10:10:31Z · npm test 147 passing  
+**Validated:** PASS 2026-10-12T10:10:31Z · npm test 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-01-mint-constants-ssot.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-01-mint-constants-ssot.md)

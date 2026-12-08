@@ -4,12 +4,12 @@
 - Prerequisite: t02–t03 (catalog + resolve)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T13:44:06Z)  
-**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope CIDEAD/RU; AC digit-scale + ru custom_only · concept §5  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T13:44:06Z)
+**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope CIDEAD/RU; AC digit-scale + ru custom_only · concept §5
 ---
 
 ## Task: implement — `score_digit_scale` + RU `custom_only` contract

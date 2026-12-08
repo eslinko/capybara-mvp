@@ -7,48 +7,49 @@
 - **Parent REQ:** [`../../requirements/15-mcp-live-hardening.md`](../../requirements/15-mcp-live-hardening.md) residual/coexistence footnote (no second REQ)
 - **Architecture (Nested tech):** extend [`../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md`](../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md) (+ footnote [`02-catalog-stubs-money-preflight.md`](../../architecture/15-mcp-live-hardening/02-catalog-stubs-money-preflight.md)) — not a second REQ
 - **Gap:** [`../../analysis/gaps-mcp-operator-family-report-2026-12-04.md`](../../analysis/gaps-mcp-operator-family-report-2026-12-04.md) **G-OPS-01**
-- **Depends:** soft MHARD-04 Soft Residual · soft MCP-08 (G-AUTH-01 first Soft) · soft MHARD-03 money config Soft Present
-- **Blocks:** honest Live journal ops residual Soft after Bearer Soft
-- **Execution skill:** `javascript-pro` (docs-first Soft)
+- **Depends:** soft MHARD-04 Residual · soft MCP-08 (G-AUTH-01 first) · soft MHARD-03 money config Present · soft MCP-10 (compose / journal blob path Soft≠Live) · soft JNORM-11 (columns-primary list Soft≠Live)
+- **Blocks:** honest Live journal ops residual after Bearer
+- **Execution skill:** `javascript-pro` (docs-first)
 - **Materialized:** `2026-12-04T10:30:14Z`
 - **Pipeline:** name≠create epic tree this wave · tip no flip
 
 ## Scope
-- Document Soft residual: Live image Soft may have debt/advance **limits** Absent Soft → Live journal ops Soft residual Soft ([`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md)).
-- Order Soft: close **G-AUTH-01** / MCP-08 Bearer Soft **first Soft**; limits Soft = secondary Soft residual Soft — do not invent Pass Soft.
-- Soft≠Live Soft honesty Soft for operator family report Soft path Soft after DualAuth Soft unlock Soft.
+- Document residual: Live image may have debt/advance **limits** Absent → Live journal ops residual ([`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md)).
+- Order: close **G-AUTH-01** / MCP-08 Bearer **first **; limits = secondary residual — do not invent Pass.
+- Soft≠Live honesty for operator family report path after DualAuth unlock.
 
 ## Out of scope
-- Invent Live limits Pass Soft · rewrite host money preflight Soft as this story Soft · tip/pkg flip Soft · invent MCP tools Soft · reopen MHARD-02/03 Soft (Done Soft) Soft · epic task-tree scaffold Soft · invent REQ-15 Accept Soft
+- Invent Live limits Pass · rewrite host money preflight as this story · tip/pkg flip · invent MCP tools · reopen MHARD-02/03 (Done) · epic task-tree scaffold · invent REQ-15 Accept
 
 ## Verified current state (Code Facts)
-- Manual Soft: [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) — debt/advance limits may be Absent in Live image Soft.
-- Gap Soft: G-OPS-01 note Soft — order Soft after G-AUTH-01 Soft.
-- MHARD-03 Soft Done Soft — `EMCP_CONFIG_MONEY` Soft Present Soft Soft≠Live Soft.
-- MHARD-04 Soft Residual Soft — Live Pass evidence Soft≠Live Soft.
-- Soft≠Live: docs Soft residual Soft ≠ invent Live limits Pass Soft / REQ-15 Done Soft.
+- Manual: [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) — debt/advance limits may be Absent in Live image.
+- Gap: G-OPS-01 note — order after G-AUTH-01.
+- MHARD-03 Done — `EMCP_CONFIG_MONEY` Present Soft≠Live.
+- MHARD-04 Residual — Live Pass evidence Soft≠Live.
+- **Journal numbers path:** Live debt/advance figures via MCP inherit MCP-10 / Actions → `list*Payloads` → blob/`amounts.amount` Soft≠Live; column `amount_raw` not SSOT until soft JNORM-11 Soft≠Live.
+- Soft≠Live: docs residual ≠ invent Live limits Pass / REQ-15 Done.
 
 ## Acceptance Criteria
-- [ ] AC-H05-01: Live limits residual note Present Soft in manuals Soft + arch-15 Soft
-- [ ] AC-H05-02: Order Soft documented Soft — G-AUTH-01 / Bearer Soft first Soft; limits Soft secondary Soft
-- [ ] AC-H05-03: Explicit Soft — residual Soft ≠ invent Live Pass Soft
-- [ ] AC-H05-04: Soft≠Live · this story alone ≠ invent REQ-15 Accepted Soft
+- [ ] AC-H05-01: Live limits residual note Present in manuals + arch-15
+- [ ] AC-H05-02: Order documented — G-AUTH-01 / Bearer first; limits secondary
+- [ ] AC-H05-03: Explicit — residual ≠ invent Live Pass
+- [ ] AC-H05-04: Soft≠Live · this story alone ≠ invent REQ-15 Accepted
 
 ## Nested tech
-- Extend arch-15 [`03-verify-residual-coexistence.md`](../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md): Live debt/advance limits Absent Soft residual Soft; order after DualAuth Soft.
-- Footnote Soft [`02-catalog-stubs-money-preflight.md`](../../architecture/15-mcp-live-hardening/02-catalog-stubs-money-preflight.md): money Soft preflight Soft Soft≠Live Soft limits Soft honesty Soft.
+- Extend arch-15 [`03-verify-residual-coexistence.md`](../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md): Live debt/advance limits Absent residual; order after DualAuth.
+- Footnote [`02-catalog-stubs-money-preflight.md`](../../architecture/15-mcp-live-hardening/02-catalog-stubs-money-preflight.md): money preflight Soft≠Live limits honesty.
 - REQ-15 footnote only — **not** a second REQ.
 
 ## Nested T + Code Facts (in STORY only — no epic trees)
 | ID | Title | Code Facts / target |
 |----|-------|---------------------|
-| t01 | MCP-RAILWAY-HOST residual Soft | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) Soft |
-| t02 | Order G-AUTH first Soft | Gap G-OPS-01 Soft · MCP-08 Soft |
-| t03 | Arch-15/03 Soft | [`03-verify-residual-coexistence.md`](../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md) Soft |
+| t01 | MCP-RAILWAY-HOST residual | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) |
+| t02 | Order G-AUTH first | Gap G-OPS-01 · MCP-08 |
+| t03 | Arch-15/03 | [`03-verify-residual-coexistence.md`](../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md) |
 
 ## Validation Gate (when implemented)
-- [ ] t01–t03 Done Soft · AC-H05-01…04 Soft PASS
+- [ ] t01–t03 Done · AC-H05-01…04 PASS
 - Soft≠Live · do **not** invent Live limits Pass / REQ-15 Done
 
 ## Handoff
-Await OP P1.3 / P3 · tip no flip · source retained Soft.
+Await OP P1.3 / P3 · tip no flip · source retained.

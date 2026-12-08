@@ -34,7 +34,7 @@
 - Present host: `/auth/verify` · target `/sign/.../result` from WPROOF-02
 
 ## Dependencies
-WPROOF-01…04. Soft: EDGE-05 for local `npm start` env load.
+WPROOF-01…04.: EDGE-05 for local `npm start` env load.
 
 ## Technical subtasks
 

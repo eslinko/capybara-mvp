@@ -4,14 +4,14 @@
 - Prerequisite: DEBT-01 and DEBT-03 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done (P3 2026-10-26T21:33:55Z)  
-**Wave:** `pkg-000039-20261026-capy-debt-05-sanctions-closure`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-05 · t01  
-**Scaffolded:** 2026-10-26T21:25:01Z  
-**Closed:** 2026-10-26T21:33:55Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done (P3 2026-10-26T21:33:55Z)
+**Wave:** `pkg-000039-20261026-capy-debt-05-sanctions-closure`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-05 · t01
+**Scaffolded:** 2026-10-26T21:25:01Z
+**Closed:** 2026-10-26T21:33:55Z
 ---
 
 ## Task: sanction-add and sanction-cancel

@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-MINT — Operator $CAPY mint UI (static HTML + JS)
 
-> **Профиль:** mint · **Префикс story:** `STORY-SCR-CAPY-MINT-01..04`  
-> **Gap SSOT:** [gap-capy-mint-frontend-vs-target-2026-10-12.md](../../../analysis/gap-capy-mint-frontend-vs-target-2026-10-12.md)  
-> **Backlog source:** [backlog-stories/capybara-mint/EPIC-SCR-CAPY-MINT.md](../../backlog-stories/capybara-mint/EPIC-SCR-CAPY-MINT.md)  
-> **Active pkg (wave MINT-06):** `pkg-000017-20261012-capy-mint-06-impl`  
+> **Профиль:** mint · **Префикс story:** `STORY-SCR-CAPY-MINT-01..04`
+> **Gap SSOT:** [gap-capy-mint-frontend-vs-target-2026-10-12.md](../../../analysis/gap-capy-mint-frontend-vs-target-2026-10-12.md)
+> **Backlog source:** [backlog-stories/capybara-mint/EPIC-SCR-CAPY-MINT.md](../../backlog-stories/capybara-mint/EPIC-SCR-CAPY-MINT.md)
+> **Active pkg (wave MINT-06):** `pkg-000017-20261012-capy-mint-06-impl`
 > **Operator doc:** [README-mint.md](../../../../scripts/README-mint.md)
 
 ## Зачем
@@ -13,16 +13,16 @@
 ## Архитектурный контракт
 
 ```
-capybara/scripts/capybara-mint-config.js   ← константы (address, RPC, explorer, decimals, ABI)
+capybara/scripts/capybara-mint-config.js ← константы (address, RPC, explorer, decimals, ABI)
         │
         ▼
-capybara/scripts/capybara-mint.js          ← validate + provider/wallet + Contract.mint
+capybara/scripts/capybara-mint.js ← validate + provider/wallet + Contract.mint
         │
         ▼
-capybara/scripts/capybara-mint-v2.html     ← разметка + script tags (без inline mint-логики)
+capybara/scripts/capybara-mint-v2.html ← разметка + script tags (без inline mint-логики)
         │
         ▼
-CapybaraToken.mint(to, amount)             ← on-chain доэммиссия (onlyOwner)
+CapybaraToken.mint(to, amount) ← on-chain доэммиссия (onlyOwner)
 ```
 
 ## Stories
@@ -42,7 +42,7 @@ Backlog stubs: [capybara-mint/](../../backlog-stories/capybara-mint/).
 
 - [x] Одна зона констант: `CAPY_TOKEN_ADDRESS`, `POLYGON_RPC_URL`, explorer, decimals, ABI (+ chainId при необходимости)
 - [x] Mint-логика в отдельном `.js`; HTML без inline mint
-- [ ] Реальный `mint` по адресу задеплоенного контракта; deploy/family-token скрипты не тронуты
+- [] Реальный `mint` по адресу задеплоенного контракта; deploy/family-token скрипты не тронуты
 - [x] Операторская дока: как открыть UI, где править константы, карта «не путать с deploy»
 
 ## Порядок

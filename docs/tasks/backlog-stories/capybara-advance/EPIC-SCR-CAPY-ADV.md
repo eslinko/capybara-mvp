@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-ADV — Activity payout advance (Capybara CLI)
 
-> **Профиль:** advance · **Префикс story:** `STORY-SCR-CAPY-ADV-01..06`  
-> **Parent REQ:** [`../../requirements/02-activity-payout-advance.md`](../../requirements/02-activity-payout-advance.md)  
-> **Architecture:** [`../../architecture/02-activity-payout-advance/00-overview.md`](../../architecture/02-activity-payout-advance/00-overview.md)  
-> **Interview (tech-arch):** [`../../analysis/zeya888.target-tech-arch-interview-02-activity-payout-advance-2026-11-10.md`](../../analysis/zeya888.target-tech-arch-interview-02-activity-payout-advance-2026-11-10.md)  
+> **Профиль:** advance · **Префикс story:** `STORY-SCR-CAPY-ADV-01..06`
+> **Parent REQ:** [`../../requirements/02-activity-payout-advance.md`](../../requirements/02-activity-payout-advance.md)
+> **Architecture:** [`../../architecture/02-activity-payout-advance/00-overview.md`](../../architecture/02-activity-payout-advance/00-overview.md)
+> **Interview (tech-arch):** [`../../analysis/zeya888.target-tech-arch-interview-02-activity-payout-advance-2026-11-10.md`](../../analysis/zeya888.target-tech-arch-interview-02-activity-payout-advance-2026-11-10.md)
 > **Related:** REQ-01 / [`../capybara-debt/`](../capybara-debt/) (паттерны; журналы не смешивать)
 
 ## Зачем
@@ -12,13 +12,13 @@
 
 ## Архитектурный контракт (locked tech-arch)
 
-- Twin Debt: отдельный Advance NDJSON под `logs/capybara/advance/…`  
-- Одно `CAPYBARA_ACTION` (кандидат **7**) + env sub-op  
-- Limits: отдельный file SSOT + optional env; fail-closed  
-- Clawback: `CapyToken` — **не** полный action 3; не писать payment `charge`  
-- Action 4 + `ADVANCE_ID`: preflight `balance_now + payout ≥ remainder` + одно combined preview  
-- Read status: JSON stdout + human stderr  
-- Ownership: limits example в Git; working limits + journals local; packaging N/A  
+- Twin Debt: отдельный Advance NDJSON под `logs/capybara/advance/…`
+- Одно `CAPYBARA_ACTION` (кандидат **7**) + env sub-op
+- Limits: отдельный file SSOT + optional env; fail-closed
+- Clawback: `CapyToken` — **не** полный action 3; не писать payment `charge`
+- Action 4 + `ADVANCE_ID`: preflight `balance_now + payout ≥ remainder` + одно combined preview
+- Read status: JSON stdout + human stderr
+- Ownership: limits example в Git; working limits + journals local; packaging N/A
 
 ## Stories
 
@@ -33,12 +33,12 @@
 
 ## Epic Goal
 
-- [ ] Durable Advance journal + remainder projection  
-- [ ] Limits fail-closed + override  
-- [ ] CLI action 7 + issue/forgive/summary/show  
-- [ ] Settle-helper + manual settle + intent  
-- [ ] Action 4 ADVANCE_ID preflight + combined preview  
-- [ ] Tests + USER-MANUAL / docs  
+- [ ] Durable Advance journal + remainder projection
+- [ ] Limits fail-closed + override
+- [ ] CLI action 7 + issue/forgive/summary/show
+- [ ] Settle-helper + manual settle + intent
+- [ ] Action 4 ADVANCE_ID preflight + combined preview
+- [ ] Tests + USER-MANUAL / docs
 
 ## Порядок
 

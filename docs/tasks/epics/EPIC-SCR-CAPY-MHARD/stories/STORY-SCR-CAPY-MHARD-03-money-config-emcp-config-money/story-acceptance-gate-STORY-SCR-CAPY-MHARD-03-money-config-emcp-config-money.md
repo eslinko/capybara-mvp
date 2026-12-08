@@ -2,24 +2,24 @@
 
 - **Story:** Money config preflight `EMCP_CONFIG_MONEY`
 - **Package:** `pkg-000120-20261128-capy-mhard-03-money-config-emcp-config-money.yaml`
-- **Result:** **PASS Soft**
+- **Result:** **PASS **
 - **Date:** 2026-11-29T10:22:38Z
 - **Skill:** javascript-pro
-- **OPEN:** 0 TASKED Soft · Live Pass Absent Soft → MHARD-04 Soft
-- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-15 Done Soft alone · Live → MHARD-04 Soft
-- **npm test:** **683** passing Soft
+- **OPEN:** 0 TASKED · Live Pass Absent → MHARD-04
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-15 Done alone · Live → MHARD-04
+- **npm test:** **683** passing
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
-| AC-H06 incomplete money config → `EMCP_CONFIG_MONEY` Soft | PASS Soft | Soft typed Soft throw Soft Soft≠Live Soft · Soft mhard03 Soft |
-| With keys Present: health/check-class path not false-fail Soft | PASS Soft | Soft `family.check` Soft Pass Soft Soft≠Live Soft |
-| Soft≠Live ≠ invent Live Pass Soft | PASS Soft | Soft npm Soft **683** Soft Soft≠Live Soft |
+| AC-H06 incomplete money config → `EMCP_CONFIG_MONEY` | PASS | typed throw Soft≠Live · mhard03 |
+| With keys Present: health/check-class path not false-fail | PASS | `family.check` Pass Soft≠Live |
+| Soft≠Live ≠ invent Live Pass | PASS | npm **683** Soft≠Live |
 
 ## OPEN
 
-gap IDs: none TASKED Soft. Soft residual honesty: Live Pass Absent Soft → MHARD-04 Soft.
+gap IDs: none TASKED. residual honesty: Live Pass Absent → MHARD-04.
 
 ## Commands
 

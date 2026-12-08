@@ -4,12 +4,12 @@
 - Prerequisite: t03 (transfer + receipt)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §logging; Story AC #3  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §logging; Story AC #3
 ---
 
 ## Task: implement — structured sweep logging
@@ -45,5 +45,5 @@ No structured log output for action1 sweep path.
 ### Проверка
 ```bash
 cd /Users/eslinko/Development/DOGEstonia
-npm run test:unit -- --grep 'sweep.*log'  # after t05
+npm run test:unit -- --grep 'sweep.*log' # after t05
 ```

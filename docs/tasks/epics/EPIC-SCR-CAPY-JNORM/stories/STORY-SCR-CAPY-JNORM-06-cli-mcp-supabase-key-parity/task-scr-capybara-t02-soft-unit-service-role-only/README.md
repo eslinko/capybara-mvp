@@ -3,21 +3,21 @@
 - Story: [`../STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md`](../STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done Soft≠Live  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done Soft≠Live
 
-**Wave:** `pkg-000128-20261206-capy-jnorm-06-cli-mcp-supabase-key-parity`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog JNORM-06 · `task-scr-capybara-t02-soft-unit-service-role-only`  
-**Scaffolded:** `2026-12-06T12:49:16Z`  
-**Prose cleanup:** `2026-12-07T09:44:52Z`  
+**Wave:** `pkg-000128-20261206-capy-jnorm-06-cli-mcp-supabase-key-parity`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-06 · `task-scr-capybara-t02-soft-unit-service-role-only`
+**Scaffolded:** `2026-12-06T12:49:16Z`
+**Prose cleanup:** `2026-12-07T09:44:52Z`
 ---
 
 ## Task: soft-unit-service-role-only Soft≠Live
 
 ### Purpose
-Soft unit AC-ENV-02 Soft≠Live: env with only `SUPABASE_SERVICE_ROLE_KEY` + `SUPABASE_URL` → not FailClosed for key **name** mismatch Soft≠Live.  
+Soft unit AC-ENV-02 Soft≠Live: env with only `SUPABASE_SERVICE_ROLE_KEY` + `SUPABASE_URL` → not FailClosed for key **name** mismatch Soft≠Live.
 **Depends:** t01 Soft≠Live
 
 ### Code Facts
@@ -37,4 +37,4 @@ Soft unit AC-ENV-02 Soft≠Live: env with only `SUPABASE_SERVICE_ROLE_KEY` + `SU
 - Live CLI Pass · invent REQ-16 Done · remigrate apply
 
 ### Verification
-`npm test` Soft (grep jnorm06 / service-role alias) Soft≠Live · ≠ invent Live Pass
+`npm test` (grep jnorm06 / service-role alias) Soft≠Live · ≠ invent Live Pass

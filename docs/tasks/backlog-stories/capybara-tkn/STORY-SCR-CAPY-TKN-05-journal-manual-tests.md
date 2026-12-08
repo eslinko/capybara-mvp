@@ -13,9 +13,9 @@
 
 ## Scope
 - Journal NDJSON events (both modes):
-  - `token_deployed` — fields min: type, ts, mode, deployer, address (or `wouldDeploy`), txHash?, chainId
-  - `token_minted` — type, ts, mode, token, to, amountHuman/amountWei, txHash?, mock flag
-  - Paths: same SSOT as other journal writers (`logs/capybara/` / mock subdir per LOGGING.md)
+- `token_deployed` — fields min: type, ts, mode, deployer, address (or `wouldDeploy`), txHash?, chainId
+- `token_minted` — type, ts, mode, token, to, amountHuman/amountWei, txHash?, mock flag
+- Paths: same SSOT as other journal writers (`logs/capybara/` / mock subdir per LOGGING.md)
 - Update [USER-MANUAL.md](../../../manuals/USER-MANUAL.md): § action 51/52; env table `DEPLOYER_*`; examples mock/reality; note HTML mint remains parallel ([README-mint.md](../../../../scripts/README-mint.md))
 - Update P1 system prompt in USER-MANUAL to mention 51/52 (not only 0–4)
 - LOGGING.md: document new types if file lists event types

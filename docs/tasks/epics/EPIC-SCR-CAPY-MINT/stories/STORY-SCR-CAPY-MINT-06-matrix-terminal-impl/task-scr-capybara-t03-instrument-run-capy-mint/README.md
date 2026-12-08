@@ -4,14 +4,14 @@
 - Prerequisite: t02 logger
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000017-20261012-capy-mint-06-impl`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-06 · t03 · TECH §5  
-**Scaffolded:** 2026-10-12T11:08:40Z  
-**Closed:** 2026-10-12T11:16:13Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000017-20261012-capy-mint-06-impl`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-06 · t03 · TECH §5
+**Scaffolded:** 2026-10-12T11:08:40Z
+**Closed:** 2026-10-12T11:16:13Z
 ---
 
 ## Task: Instrument `runCapyMint` / bind (каталог TECH §5)

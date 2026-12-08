@@ -4,14 +4,14 @@
 - Prerequisite: INV-04 · INV-05 · soft children invites Done in scenario order
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-25T15:39:12Z  
-**Wave:** `pkg-000089-20261125-capy-inv-06-coparent-miguel-env-scenario`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-06 · `task-scr-capybara-t02-scenario-step-4-order-lock`  
-**Scaffolded:** 2026-11-25T15:35:43Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-25T15:39:12Z
+**Wave:** `pkg-000089-20261125-capy-inv-06-coparent-miguel-env-scenario`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-06 · `task-scr-capybara-t02-scenario-step-4-order-lock`
+**Scaffolded:** 2026-11-25T15:35:43Z
 ---
 
 ## Task: implement — Scenario Step 4 order lock

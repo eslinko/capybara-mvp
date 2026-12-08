@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t05-migration-git-path-soft-ne-live` Soft
+## Task workspace — `task-scr-capybara-t05-migration-git-path-soft-ne-live`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes.md`](../STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes.md`](../STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Closed Soft:** `2026-12-04T15:42:56Z` Soft  
-**Wave Soft:** `pkg-000123-20261204-capy-jnorm-01-alter-journal-columns-indexes` Soft  
-**Skill declared Soft:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-01 Soft · `task-scr-capybara-t05-migration-git-path-soft-ne-live` Soft  
-**Scaffolded Soft:** `2026-12-04T15:40:00Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Closed:** `2026-12-04T15:42:56Z`
+**Wave:** `pkg-000123-20261204-capy-jnorm-01-alter-journal-columns-indexes`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-01 · `task-scr-capybara-t05-migration-git-path-soft-ne-live`
+**Scaffolded:** `2026-12-04T15:40:00Z`
 ---
 
-## Task Soft: migration-git-path-soft-ne-live Soft Soft≠Live Soft
+## Task: migration-git-path-soft-ne-live Soft≠Live
 
-### Цель Soft
-Named migration path Present Soft after implement Soft · Soft≠Live Soft ≠ invent Live Pass / REQ-16 Done Soft · RLS service-role Soft keep Soft Soft
+### Цель
+Named migration path Present after implement · Soft≠Live ≠ invent Live Pass / REQ-16 Done · RLS service-role keep
 
-### Code Facts Soft
-- Soft named Soft path Soft Present Soft: Soft `capybara/supabase/migrations/20261204154057_req16_journal_normalized_columns.sql` Soft Soft≠Live Soft (AC-N10 Soft) Soft
-- Soft RLS Soft posture Soft kept Soft Soft: Soft JCUT-04 Soft service-role Soft Soft · Soft no Soft invent Soft anon Soft policies Soft Soft≠Live Soft
-- Soft Soft≠Live Soft Soft: Soft Soft migration Soft Soft Present Soft Soft ≠ Soft invent Soft Live Soft Pass Soft Soft / Soft REQ-16 Soft Done Soft Soft
+### Code Facts
+- named path Present: `capybara/supabase/migrations/20261204154057_req16_journal_normalized_columns.sql` Soft≠Live (AC-N10)
+- RLS posture kept: JCUT-04 service-role · no invent anon policies Soft≠Live
+- Soft≠Live: migration Present ≠ invent Live Pass / REQ-16 Done
 
-### AC/DoD Soft
-- [x] Soft DoD Soft (AC-N10 Soft Soft≠Live Soft) Soft Soft≠Live Soft
-- [x] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD (AC-N10 Soft≠Live) Soft≠Live
+- [x] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Где менять Soft
-- soft honesty Soft Soft≠Live Soft · no invent Live Pass Soft
+### Где менять
+- soft honesty Soft≠Live · no invent Live Pass
 
-### Проверка Soft
-Soft Soft path Soft Present Soft Soft≠Live Soft · Soft ≠ invent Live Pass Soft Soft
+### Проверка
+path Present Soft≠Live · ≠ invent Live Pass

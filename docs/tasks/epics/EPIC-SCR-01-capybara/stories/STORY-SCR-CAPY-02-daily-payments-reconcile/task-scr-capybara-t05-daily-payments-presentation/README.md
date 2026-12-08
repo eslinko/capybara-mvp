@@ -4,12 +4,12 @@
 - Prerequisite: t02 (dispatch), t04 (reconcile result)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story «Коммуникация и логи»; Story AC #6, #9  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story «Коммуникация и логи»; Story AC #6, #9
 ---
 
 ## Task: implement — DailyPaymentsAction presentation layer

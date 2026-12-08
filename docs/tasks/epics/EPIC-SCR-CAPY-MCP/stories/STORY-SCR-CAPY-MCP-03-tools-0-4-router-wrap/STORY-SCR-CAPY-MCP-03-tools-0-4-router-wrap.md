@@ -8,7 +8,7 @@
 - **Parent REQ:** [`../../../../../requirements/13-mcp-family-tools-and-skill.md`](../../../../../requirements/13-mcp-family-tools-and-skill.md) §3.1–3.2 · §5 wrap · AC-M01 partial · AC-M04
 - **Architecture:** [`../../../../../architecture/13-mcp-family-tools-and-skill/02-tools-router-wrap-and-confirm.md`](../../../../../architecture/13-mcp-family-tools-and-skill/02-tools-router-wrap-and-confirm.md)
 - **Proposal:** [`../../../../../analysis/proposal-mcp-stories-2026-11-27.md`](../../../../../analysis/proposal-mcp-stories-2026-11-27.md) C8–C9
-- **Depends:** MCP-02 Soft Present
+- **Depends:** MCP-02 Present
 - **Blocks:** MCP-04, MCP-05
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap.md`
@@ -30,12 +30,12 @@
 - Child tools · 51/52 as tools
 
 ## Verified current state (Code Facts post-P3)
-- MCP-02 Soft Present — `mcpToolGate.js` · `mcpToolRegistry.js` gate stubs
-- MCP-03 Soft Present — `host/mcp/toolRegistry.js` · `actionInvoker.js` · wired in `mcpHttp.js`
+- MCP-02 Present — `mcpToolGate.js` · `mcpToolRegistry.js` gate stubs
+- MCP-03 Present — `host/mcp/toolRegistry.js` · `actionInvoker.js` · wired in `mcpHttp.js`
 - Soft unit: `tests/unit/mcp03-tools-0-4-router-wrap.test.js`
 
 ## Acceptance Criteria
-- [x] Tools for actions 0–4 callable Soft (parent + auth from MCP-02) with CLI-equivalent semantics (AC-M01 partial)
+- [x] Tools for actions 0–4 callable (parent + auth from MCP-02) with CLI-equivalent semantics (AC-M01 partial)
 - [x] Invoker uses isolated env + Action ctor (or helper) — not process.env mutation for parallel safety
 - [x] Tool registry does not include 51/52 or browser mint (AC-M04)
 - [x] No Express family CRUD invent as product contract
@@ -57,7 +57,7 @@
 | t05 | task-scr-capybara-t05-soft-units-0-4-exclude-51-52 | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t05 Done · Soft AC PASS
+- [x] t01–t05 Done · AC PASS
 - Soft≠Live · ≠ invent Phase 4 Done
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap.md`](./story-acceptance-gate-STORY-SCR-CAPY-MCP-03-tools-0-4-router-wrap.md) **PASS** · Date 2026-11-27T22:00:13Z · npm 631
 

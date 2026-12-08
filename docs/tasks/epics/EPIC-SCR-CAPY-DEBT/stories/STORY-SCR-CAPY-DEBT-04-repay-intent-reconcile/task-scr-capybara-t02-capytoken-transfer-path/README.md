@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000038-20261026-capy-debt-04-repay-intent-reconcile`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-04 · t02  
-**Scaffolded:** 2026-10-26T20:58:09Z  
-**Closed:** 2026-10-26T21:04:23Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000038-20261026-capy-debt-04-repay-intent-reconcile`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-04 · t02
+**Scaffolded:** 2026-10-26T20:58:09Z
+**Closed:** 2026-10-26T21:04:23Z
 ---
 
 ## Task: CapyToken transfer path

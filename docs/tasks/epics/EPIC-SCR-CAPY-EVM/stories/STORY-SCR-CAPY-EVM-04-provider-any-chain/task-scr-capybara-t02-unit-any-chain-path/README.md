@@ -4,14 +4,14 @@
 - Prerequisite: t01 comment is the contract this test locks
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000026-20261014-capy-evm-04-provider-any-chain`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-04 · t02  
-**Scaffolded:** 2026-10-14T13:51:07Z  
-**Closed:** 2026-10-14T13:56:37Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000026-20261014-capy-evm-04-provider-any-chain`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-04 · t02
+**Scaffolded:** 2026-10-14T13:51:07Z
+**Closed:** 2026-10-14T13:56:37Z
 ---
 
 ## Task: Unit any-chain path

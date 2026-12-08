@@ -4,14 +4,14 @@
 - Prerequisite: t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000037-20261026-capy-debt-03-cli-ledger-ops`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-03 · t04  
-**Scaffolded:** 2026-10-26T20:41:37Z  
-**Closed:** 2026-10-26T20:49:26Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000037-20261026-capy-debt-03-cli-ledger-ops`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-03 · t04
+**Scaffolded:** 2026-10-26T20:41:37Z
+**Closed:** 2026-10-26T20:49:26Z
 ---
 
 ## Task: Ledger mutations → journal

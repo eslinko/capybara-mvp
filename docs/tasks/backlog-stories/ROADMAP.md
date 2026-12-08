@@ -1,13 +1,14 @@
 # Capybara Roadmap — Target State
 
-**Updated:** `2026-11-27T21:14:37Z` (REQ-13 Draft MCP · Soft≠Live) · prior roles deferred · Phase 3 REQ-12 · `2026-11-25T12:46:15Z`  
-**Profile:** `capybara` · focus `capybara/`  
-**Progress SSOT:** this file + [`../capybara-backlog-dashboard.md`](../capybara-backlog-dashboard.md)  
+**Updated:** `2026-11-27T21:14:37Z` (REQ-13 Draft MCP · Soft≠Live) · prior roles deferred · Phase 3 REQ-12 · `2026-11-25T12:46:15Z`
+**Profile:** `capybara` · focus `capybara/`
+**Progress SSOT:** this file + [`../capybara-backlog-dashboard.md`](../capybara-backlog-dashboard.md)
+**Residual Live Pass queue Soft≠Live:** [`../residual-live-pass-queue.md`](../residual-live-pass-queue.md) Soft≠Live · process-ready Soft≠Live · ≠ invent Live Pass Soft≠Live
 **Legacy archive:** [`ROADMAP-archive-2026-10-legacy-68-stories.md`](ROADMAP-archive-2026-10-legacy-68-stories.md) (do not use for new waves)
 
 **Overall (phases):** `[██░░░░░░░░░░] 1/6` — Phase 1 **Done**; Phase 0 accept REQ-03…06 still pending; Phase 2 in progress (REQ-09/10 **Accepted**; REQ-08 ACL residual; gate Pending); Phase 3 REQ-12 **Draft**
 
-Parent product: [`../../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)  
+Parent product: [`../../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)
 Existing domain REQ (unchanged): [`../../requirements/01-child-debt-accounting.md`](../../requirements/01-child-debt-accounting.md), [`../../requirements/02-activity-payout-advance.md`](../../requirements/02-activity-payout-advance.md)
 
 ---
@@ -41,7 +42,7 @@ Do not re-run as Target Path. Index: [`INDEX.md`](INDEX.md).
 |----------------|--------|
 | MIG, ACT, MINT, TKN, EVM, REC, DEBT, ADV | Done (pipeline / Meta) |
 | CAPYBARA CLI 00–05 | Closed epic |
-| DOC / CORE / SRV / UI / DATA open backlog | Superseded or hygiene-only — not Target Path queue |
+| DOC / CORE / SRV / UI / DATA | **⛔ Cancelled Soft≠Live** (`2026-12-08`) except **DOC-05 Todo Soft≠Live** (INDEX/dashboard sync) · **CAPY-13 Todo Soft≠Live** (Postgres+RPC snapshot retarget) — not Express/Mongo/SPA queue |
 
 ---
 
@@ -133,7 +134,7 @@ MCP tools wrap `packages/core` / domain services; ChatGPT Skill/Plugin is the ag
 
 Parents and children use auth + roles daily; CLI remains operator escape hatch. Gate: agreed pilot scenarios without daily CLI.
 
-**Operator plan (human path, Soft≠Live):** run cast from RU guide [`../../manuals/СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md`](../../manuals/СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md) (URLs: `capybara-mvp` + `dogestonia-connector`) after clean Auth Pass [`../../manuals/evidence/auth-user-retest-clean-result-2026-11-27.md`](../../manuals/evidence/auth-user-retest-clean-result-2026-11-27.md). EN contract remains [`../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md`](../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md). Live cast Pass → evidence under `manuals/evidence/` — do **not** invent Phase 5 / REQ-12 Done from Soft alone. Roles/ACL deferred backlog (incl. post-MCP return): [`../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`](../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md).
+**Operator plan (human path, Soft≠Live):** run cast from RU guide [`../../manuals/СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md`](../../manuals/СЕМЬЯ-ОНБОРДИНГ-ПРОСТЫМИ-СЛОВАМИ.md) (URLs: `capybara-mvp` + `dogestonia-connector`) after clean Auth Pass [`../../manuals/evidence/auth-user-retest-clean-result-2026-11-27.md`](../../manuals/evidence/auth-user-retest-clean-result-2026-11-27.md). EN contract remains [`../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md`](../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md). Live cast Pass → evidence under `manuals/evidence/` — do **not** invent Phase 5 / REQ-12 Done from alone. Roles/ACL deferred backlog (incl. post-MCP return): [`../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`](../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md).
 
 ---
 

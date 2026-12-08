@@ -4,12 +4,12 @@
 - Prerequisite: CAPY-02/03 Done (config loader exists)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md`](../STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md) Scope §Config; Story AC #6  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md`](../STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md) Scope §Config; Story AC #6
 ---
 
 ## Task: implement — POLYGONSCAN_API_KEY config (optional)

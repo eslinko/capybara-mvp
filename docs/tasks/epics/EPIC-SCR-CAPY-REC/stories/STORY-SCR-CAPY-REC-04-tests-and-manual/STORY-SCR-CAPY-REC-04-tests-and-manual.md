@@ -53,5 +53,5 @@ Tests stay CommonJS. Do not mix ESM. Do not add a Blockscout driver. Do not edit
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Doc review no secrets
-**Validated:** 2026-10-20T12:03:34Z · npm test 209 passing  
+**Validated:** 2026-10-20T12:03:34Z · npm test 209 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-REC-04-tests-and-manual.md](story-acceptance-gate-STORY-SCR-CAPY-REC-04-tests-and-manual.md)

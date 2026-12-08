@@ -4,12 +4,12 @@
 - Prerequisite: t02 provider-init, t03 wallet-registry
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000001-20260630-capy-00-infra`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«$CAPY ERC20-обёртка»; Story AC #3, #5  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000001-20260630-capy-00-infra`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«$CAPY ERC20-обёртка»; Story AC #3, #5
 ---
 
 ## Task: implement — CapyToken minimal ERC20 wrapper
@@ -34,7 +34,7 @@
 - [ ] (P0) `getBalance(addr)` → token balance via `balanceOf`.
 - [ ] (P0) `getDecimals()` / `getSymbol()` read from contract (Story AC #3).
 - [ ] (P0) `transfer(fromWallet, toAddr, amount)` — **new** `ethers.Wallet(privateKey, provider)` per call (Scope nonce rule).
-- [ ] (P0) `queryTransfers(filter, fromBlock, toBlock)` — `contract.queryFilter('Transfer', ...)`.
+- [ ] (P0) `queryTransfers(filter, fromBlock, toBlock)` — `contract.queryFilter('Transfer',...)`.
 - [ ] (P0) Private keys не логируются при transfer setup (Story AC #5).
 - [ ] (P1) Story AC #3.
 

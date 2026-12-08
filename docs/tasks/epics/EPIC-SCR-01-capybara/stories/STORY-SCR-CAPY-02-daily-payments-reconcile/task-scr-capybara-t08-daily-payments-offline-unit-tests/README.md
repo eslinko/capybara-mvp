@@ -4,12 +4,12 @@
 - Prerequisite: t01–t07 implemented
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story AC #13  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story AC #13
 ---
 
 ## Task: tests — daily payments offline unit tests

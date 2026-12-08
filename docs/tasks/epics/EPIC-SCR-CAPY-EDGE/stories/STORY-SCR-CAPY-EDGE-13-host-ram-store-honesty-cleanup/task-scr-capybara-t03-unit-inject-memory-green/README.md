@@ -3,14 +3,14 @@
 - Story: [`../STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md`](../STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T20:26:10Z  
-**Wave:** `pkg-000105-20261127-capy-edge-13-host-ram-store-honesty-cleanup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-13 · `task-scr-capybara-t03-unit-inject-memory-green`  
-**Scaffolded:** 2026-11-27T20:22:39Z  
+**Closed:** 2026-11-27T20:26:10Z
+**Wave:** `pkg-000105-20261127-capy-edge-13-host-ram-store-honesty-cleanup`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-13 · `task-scr-capybara-t03-unit-inject-memory-green`
+**Scaffolded:** 2026-11-27T20:22:39Z
 ---
 
 ## Task: implement — Unit inject Memory green
@@ -32,4 +32,4 @@ Soft unit: inject Memory Membership/Invite/VerifiedProof still green (AC-P08). D
 - Delete RAM classes · claim Live Pass
 
 ### Проверка
-AC-E13-04 Soft PASS · Soft≠Live
+AC-E13-04 PASS · Soft≠Live

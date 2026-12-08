@@ -54,5 +54,5 @@
 ## Validation Gate
 - [x] Doc path exists; link to gap; deploy vs mint vs family-token clarified
 - [x] Constants (address + RPC) documented
-**Validated:** PASS 2026-10-12T10:34:28Z · npm test 147 passing  
+**Validated:** PASS 2026-10-12T10:34:28Z · npm test 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-04-operator-docs.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-04-operator-docs.md)

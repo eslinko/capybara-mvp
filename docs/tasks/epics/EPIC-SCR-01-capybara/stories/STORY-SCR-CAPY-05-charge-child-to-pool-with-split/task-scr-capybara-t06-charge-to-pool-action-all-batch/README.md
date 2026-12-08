@@ -4,12 +4,12 @@
 - Prerequisite: t03 (split engine), t05 (ChargeToPoolAction base)
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §`all` предпроверка; Story AC #2, #4, #5, #6, #8  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §`all` предпроверка; Story AC #2, #4, #5, #6, #8
 ---
 
 ## Task: implement — `ChargeToPoolAction` `all` batch mode

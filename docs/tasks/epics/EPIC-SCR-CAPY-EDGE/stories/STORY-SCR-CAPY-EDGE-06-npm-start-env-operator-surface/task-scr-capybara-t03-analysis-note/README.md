@@ -4,14 +4,14 @@
 - Prerequisite: EDGE-05 Done · t01/t02 docs in flight or Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t03-analysis-note`  
-**Scaffolded:** 2026-11-22T13:06:26Z  
-**P3 Done:** 2026-11-22T13:09:28Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000072-20261122-capy-edge-06-npm-start-env-operator-surface`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-06 · `task-scr-capybara-t03-analysis-note`
+**Scaffolded:** 2026-11-22T13:06:26Z
+**P3 Done:** 2026-11-22T13:09:28Z
 ---
 
 ## Task: docs — Analysis residual close note

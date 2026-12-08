@@ -9,15 +9,15 @@
 - **npm test:** **631** passing · MCP-03 harness **7/7**
 - **Lock:** Soft≠Live · actionInvoker isolated env · no bare `router.route` · exclude 51/52 · ≠ invent Phase 4 Done
 
-Soft Present: `host/mcp/toolRegistry.js` · `actionInvoker.js` · wired into `mcpHttp.js` Soft · Soft unit `tests/unit/mcp03-tools-0-4-router-wrap.test.js`.
+Present: `host/mcp/toolRegistry.js` · `actionInvoker.js` · wired into `mcpHttp.js` · Soft unit `tests/unit/mcp03-tools-0-4-router-wrap.test.js`.
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
-| Tools for actions 0–4 callable Soft (parent + auth from MCP-02) with CLI-equivalent semantics (AC-M01 partial) | **PASS** | Soft family.check + Action ctor Soft 1–4 · parent gate Soft |
-| Invoker uses isolated env + Action ctor (or helper) — not process.env mutation | **PASS** | executeFamilyAction · parallel Soft harness |
-| Tool registry does not include 51/52 or browser mint (AC-M04) | **PASS** | assertNoExcludedToolsRegistered Soft |
+| Tools for actions 0–4 callable (parent + auth from MCP-02) with CLI-equivalent semantics (AC-M01 partial) | **PASS** | family.check + Action ctor 1–4 · parent gate |
+| Invoker uses isolated env + Action ctor (or helper) — not process.env mutation | **PASS** | executeFamilyAction · parallel harness |
+| Tool registry does not include 51/52 or browser mint (AC-M04) | **PASS** | assertNoExcludedToolsRegistered |
 | No Express family CRUD invent as product contract | **PASS** | Soft≠Live lock · Action wrap only |
 
 ## OPEN

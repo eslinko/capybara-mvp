@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-SBPORT — Live Supabase Auth port (Phase 2)
 
-> **Профиль:** live-supabase-auth-port · **Префикс story:** `STORY-SCR-CAPY-SBPORT-01..05`  
-> **Backlog source:** [EPIC-SCR-CAPY-SBPORT.md](../../backlog-stories/capybara-live-supabase-auth-port/EPIC-SCR-CAPY-SBPORT.md)  
-> **Parent REQ:** [`../../../requirements/09-live-supabase-auth-port.md`](../../../requirements/09-live-supabase-auth-port.md) (**Accepted** `2026-11-25`)  
-> **Architecture:** [`../../../architecture/09-live-supabase-auth-port/00-overview.md`](../../../architecture/09-live-supabase-auth-port/00-overview.md)  
-> **Proposal:** [`../../../analysis/proposal-sbport-stories-2026-11-24.md`](../../../analysis/proposal-sbport-stories-2026-11-24.md)  
-> **Active pkg (SBPORT-04 tip):** `pkg-000082-20261124-capy-sbport-04-live-proof-honesty` · **SBPORT-05:** operator evidence Done `2026-11-25T12:46:15Z`  
+> **Профиль:** live-supabase-auth-port · **Префикс story:** `STORY-SCR-CAPY-SBPORT-01..05`
+> **Backlog source:** [EPIC-SCR-CAPY-SBPORT.md](../../backlog-stories/capybara-live-supabase-auth-port/EPIC-SCR-CAPY-SBPORT.md)
+> **Parent REQ:** [`../../../requirements/09-live-supabase-auth-port.md`](../../../requirements/09-live-supabase-auth-port.md) (**Accepted** `2026-11-25`)
+> **Architecture:** [`../../../architecture/09-live-supabase-auth-port/00-overview.md`](../../../architecture/09-live-supabase-auth-port/00-overview.md)
+> **Proposal:** [`../../../analysis/proposal-sbport-stories-2026-11-24.md`](../../../analysis/proposal-sbport-stories-2026-11-24.md)
+> **Active pkg (SBPORT-04 tip):** `pkg-000082-20261124-capy-sbport-04-live-proof-honesty` · **SBPORT-05:** operator evidence Done `2026-11-25T12:46:15Z`
 > **Scaffolded:** `2026-11-24T13:59:25Z` · **EXTEND SBPORT-02:** `2026-11-24T14:29:45Z` · **EXTEND SBPORT-03:** `2026-11-24T14:38:48Z` · **EXTEND SBPORT-04:** `2026-11-24T14:44:58Z`
 
 ## Зачем

@@ -5,14 +5,14 @@
 - Audit: [`scripts/docs/analysis/audit-STORY-SCR-CAPY-REC-04-2026-10-20.md`](../../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-REC-04-2026-10-20.md)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `run_mode=capyrec04_audit_followup`  
-**Skill declared:** code-documenter  
-**Decision Ref:** GAP-CAPYREC04-L1  
-**Scaffolded:** 2026-10-20T12:09:53Z  
-**Closed:** 2026-10-20T12:12:43Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `run_mode=capyrec04_audit_followup`
+**Skill declared:** code-documenter
+**Decision Ref:** GAP-CAPYREC04-L1
+**Scaffolded:** 2026-10-20T12:09:53Z
+**Closed:** 2026-10-20T12:12:43Z
 ---
 
 ## Task: Align blockscan comment with the live path

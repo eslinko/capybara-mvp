@@ -37,7 +37,7 @@ Co-parent = same address-first invite with `role=parent` (AC-M04) **after** chil
 |----|----------|--------|
 | t01 | Env/example Miguel address | Document `MIGUEL_ADDRESS` (or equivalent) in `.env.example` — no private keys |
 | t02 | Scenario Step 4 order lock | Miguel after Tristan/Bastian; invite `role=parent`. **Consume:** scenario · **AC-M04** |
-| t03 | Soft live checklist | Consume INV-04 create + INV-05 accept; verify equal parent caps (REQ-03) · no second bootstrap |
+| t03 | live checklist | Consume INV-04 create + INV-05 accept; verify equal parent caps (REQ-03) · no second bootstrap |
 
 ## Validation Gate
 - [x] G6 closed when co-parent path executable on host after INV-04/05 · docs alone ≠ Done · t01–t03 Present · P3 gate PASS 2026-11-25T15:39:12Z

@@ -3,35 +3,35 @@
 - Story: [`../STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire.md`](../STORY-SCR-CAPY-MHARD-02-advance-alias-stub-retire.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done Soft  
-**Closed:** 2026-11-28T10:35:38Z  
-**Wave:** `pkg-000119-20261128-capy-mhard-02-advance-alias-stub-retire`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MHARD-02 · `task-scr-capybara-t02-narrow-is-advance-unmapped`  
-**Scaffolded:** 2026-11-28T10:30:48Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-28T10:35:38Z
+**Wave:** `pkg-000119-20261128-capy-mhard-02-advance-alias-stub-retire`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MHARD-02 · `task-scr-capybara-t02-narrow-is-advance-unmapped`
+**Scaffolded:** 2026-11-28T10:30:48Z
 ---
 
-## Task: implement — Narrow Soft `isAdvanceUnmapped` Soft Soft≠Live Soft (Q4 · AC-H04)
+## Task: implement — Narrow `isAdvanceUnmapped` Soft≠Live (Q4 · AC-H04)
 
 ### Цель
-Narrow Soft `isAdvanceUnmapped` Soft — mapped ids not solely `unmapped_capability` Soft Soft≠Live Soft (Q4 · AC-H04)
+Narrow `isAdvanceUnmapped` — mapped ids not solely `unmapped_capability` Soft≠Live (Q4 · AC-H04)
 
 ### Code Facts
-- Soft `isAdvanceUnmapped` Soft excludes Soft seeded Soft ids Soft Soft≠Live
-- Soft `resolveCatalogAlias` Soft checks Soft seed Soft before Soft advance Soft unmapped Soft Soft≠Live
-- Soft leftovers Soft (`advance` Soft / Soft `advance.issue`) Soft still Soft unmapped Soft Soft≠Live
+- `isAdvanceUnmapped` excludes seeded ids Soft≠Live
+- `resolveCatalogAlias` checks seed before advance unmapped Soft≠Live
+- leftovers (`advance` / `advance.issue`) still unmapped Soft≠Live
 
 ### AC/DoD
-- [x] Soft mapped Soft advance Soft not Soft solely Soft `unmapped_capability` Soft (AC-H04 Soft)
-- [x] Soft≠Live · ≠ invent Live Pass Soft
+- [x] mapped advance not solely `unmapped_capability` (AC-H04)
+- [x] Soft≠Live · ≠ invent Live Pass
 
 ### Где менять
-- `packages/core/src/roleGate/catalogAlias.js` Soft · Soft `catalogAliasSeed.js` Soft
+- `packages/core/src/roleGate/catalogAlias.js` · `catalogAliasSeed.js`
 
 ### Out of scope
-- invent Live Pass Soft · invent `CAPABILITIES.ADVANCE` Soft · stub retire Soft (t03) Soft
+- invent Live Pass · invent `CAPABILITIES.ADVANCE` · stub retire (t03)
 
 ### Проверка
-Soft mapped Soft not Soft unmapped Soft Soft≠Live Soft · npm Soft 678 Soft
+mapped not unmapped Soft≠Live · npm 678

@@ -13,7 +13,7 @@
 |-----|-----|-------------|--------|-----------|--------------|
 | F-DOC-01 | Low | **TASKED** | persistent SSOT pipeline/backlog §Verified stale | none | scaffold `task-scr-capybara-t06-audit-f-doc-01-pipeline-verified-post-jnorm07` · safe-override in `$planFile` |
 | F-DOC-02 | Low | **WAIVED** | `working-doc` — `capybara/docs/analysis/jnorm-cli-gfl-reality-seam-code-gaps-2026-12-05.md` | none | no task |
-| F-INFO-01 | Info | **WAIVED** | `info-nonblocking` — optional Soft append test slice | none | no task |
+| F-INFO-01 | Info | **WAIVED** | `info-nonblocking` — optional append test slice | none | no task |
 
 ### Counts
 

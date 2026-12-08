@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-MINT — Operator $CAPY mint UI (static HTML + JS)
 
-> **Профиль:** mint · **Префикс story:** `STORY-SCR-CAPY-MINT-01..06`  
-> **Gap SSOT:** [gap-capy-mint-frontend-vs-target-2026-10-12.md](../../../analysis/gap-capy-mint-frontend-vs-target-2026-10-12.md)  
-> **Validation 01–04:** [VALIDATION-MINT-01-04-2026-10-12.md](VALIDATION-MINT-01-04-2026-10-12.md)  
-> **TECH (Matrix terminal):** [TECH-mint-matrix-debug-terminal.md](TECH-mint-matrix-debug-terminal.md)  
+> **Профиль:** mint · **Префикс story:** `STORY-SCR-CAPY-MINT-01..06`
+> **Gap SSOT:** [gap-capy-mint-frontend-vs-target-2026-10-12.md](../../../analysis/gap-capy-mint-frontend-vs-target-2026-10-12.md)
+> **Validation 01–04:** [VALIDATION-MINT-01-04-2026-10-12.md](VALIDATION-MINT-01-04-2026-10-12.md)
+> **TECH (Matrix terminal):** [TECH-mint-matrix-debug-terminal.md](TECH-mint-matrix-debug-terminal.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase F
 
 ## Зачем
@@ -13,18 +13,18 @@
 ## Архитектурный контракт
 
 ```
-capybara/scripts/capybara-mint-config.js   ← константы (address, RPC, explorer, decimals, ABI)
+capybara/scripts/capybara-mint-config.js ← константы (address, RPC, explorer, decimals, ABI)
         │
         ▼
-capybara/scripts/capybara-mint.js          ← validate + provider/wallet + Contract.mint
+capybara/scripts/capybara-mint.js ← validate + provider/wallet + Contract.mint
                                            ← (+ MINT-06) appendMintDebug / instrument
         │
         ▼
-capybara/scripts/capybara-mint-v2.html     ← разметка + script tags
+capybara/scripts/capybara-mint-v2.html ← разметка + script tags
                                            ← (+ MINT-06) #status visible + #mintDebugTerminal
         │
         ▼
-CapybaraToken.mint(to, amount)             ← on-chain доэммиссия (onlyOwner)
+CapybaraToken.mint(to, amount) ← on-chain доэммиссия (onlyOwner)
 ```
 
 ## Stories
@@ -44,7 +44,7 @@ CapybaraToken.mint(to, amount)             ← on-chain доэммиссия (on
 - [x] Mint-логика в отдельном `.js`; HTML без inline mint
 - [x] Реальный `mint` по адресу задеплоенного контракта; deploy/family-token скрипты не тронуты
 - [x] Операторская дока: как открыть UI, где править константы, карта «не путать с deploy»
-- [ ] Matrix debug terminal под кнопками + видимый `#status`; полный blockchain/error след (MINT-05/06)
+- [] Matrix debug terminal под кнопками + видимый `#status`; полный blockchain/error след (MINT-05/06)
 
 ## Порядок
 

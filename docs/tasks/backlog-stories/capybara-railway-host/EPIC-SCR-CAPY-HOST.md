@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-HOST — Railway family host (Phase 1)
 
-> **Parent REQ:** [`../../requirements/07-railway-family-host.md`](../../requirements/07-railway-family-host.md)  
-> **Architecture:** [`../../architecture/07-railway-family-host/00-overview.md`](../../architecture/07-railway-family-host/00-overview.md)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 1  
+> **Parent REQ:** [`../../requirements/07-railway-family-host.md`](../../requirements/07-railway-family-host.md)
+> **Architecture:** [`../../architecture/07-railway-family-host/00-overview.md`](../../architecture/07-railway-family-host/00-overview.md)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 1
 > **Materialized:** `2026-11-21T12:48:46Z`
 
 ## Goal

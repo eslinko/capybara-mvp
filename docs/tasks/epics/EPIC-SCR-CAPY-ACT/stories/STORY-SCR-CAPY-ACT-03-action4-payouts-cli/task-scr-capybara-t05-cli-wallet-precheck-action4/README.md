@@ -4,12 +4,12 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T14:16:37Z)  
-**Wave:** `pkg-000010-20260928-capy-act-03-action4`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope CLI precheck  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T14:16:37Z)
+**Wave:** `pkg-000010-20260928-capy-act-03-action4`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope CLI precheck
 ---
 
 ## Task: implement — CLI wallet precheck for action 4
@@ -34,6 +34,6 @@
 
 ### Проверка
 ```bash
-cd capybara && CAPYBARA_ACTION=4 node cli/capybara.js ; echo exit:$?
+cd capybara && CAPYBARA_ACTION=4 node cli/capybara.js; echo exit:$?
 # expect wallet-required error without CAPYBARA_WALLET
 ```

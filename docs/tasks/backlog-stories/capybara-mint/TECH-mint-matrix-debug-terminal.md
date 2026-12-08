@@ -1,9 +1,9 @@
 # TECH — Matrix debug terminal для mint UI
 
-- **Тип:** technical solution (не execute)  
-- **Дата:** 2026-10-12  
-- **Brief:** [STORY-SCR-CAPY-MINT-05](STORY-SCR-CAPY-MINT-05-matrix-terminal-brief.md)  
-- **Impl story:** [STORY-SCR-CAPY-MINT-06](STORY-SCR-CAPY-MINT-06-matrix-terminal-impl.md)  
+- **Тип:** technical solution (не execute)
+- **Дата:** 2026-10-12
+- **Brief:** [STORY-SCR-CAPY-MINT-05](STORY-SCR-CAPY-MINT-05-matrix-terminal-brief.md)
+- **Impl story:** [STORY-SCR-CAPY-MINT-06](STORY-SCR-CAPY-MINT-06-matrix-terminal-impl.md)
 - **Validation UX gap:** [VALIDATION-MINT-01-04 §5](VALIDATION-MINT-01-04-2026-10-12.md)
 
 ---
@@ -23,12 +23,12 @@
 ```html
 <div class="status" id="status"></div>
 <section class="mint-debug" aria-label="Blockchain debug terminal">
-  <div class="mint-debug-header">DEBUG // POLYGON</div>
-  <pre id="mintDebugTerminal" class="mint-debug-terminal" role="log" aria-live="polite"></pre>
+<div class="mint-debug-header">DEBUG // POLYGON</div>
+<pre id="mintDebugTerminal" class="mint-debug-terminal" role="log" aria-live="polite"></pre>
 </section>
 ```
 
-Порядок: кнопки → `#status` (краткий) → `#mintDebugTerminal` (полный лог).  
+Порядок: кнопки → `#status` (краткий) → `#mintDebugTerminal` (полный лог).
 Терминал не вставлять над формой и не поверх кнопок.
 
 ---
@@ -50,7 +50,7 @@
 .status.error,
 .status.success,
 .status.warning {
-  display: block;
+display: block;
 }
 ```
 

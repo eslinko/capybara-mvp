@@ -1,8 +1,8 @@
 # EPIC-SCR-CAPY-ROLE — Family roles & access (core)
 
-> **Parent REQ:** [`../../requirements/03-family-roles-and-capability-matrix.md`](../../requirements/03-family-roles-and-capability-matrix.md)  
-> **Architecture:** [`../../architecture/03-family-roles-and-capability-matrix/00-overview.md`](../../architecture/03-family-roles-and-capability-matrix/00-overview.md)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
+> **Parent REQ:** [`../../requirements/03-family-roles-and-capability-matrix.md`](../../requirements/03-family-roles-and-capability-matrix.md)
+> **Architecture:** [`../../architecture/03-family-roles-and-capability-matrix/00-overview.md`](../../architecture/03-family-roles-and-capability-matrix/00-overview.md)
+> **Package INDEX:** [INDEX.md](INDEX.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 0 (roles contract → implementable core seams)
 
 ## Goal

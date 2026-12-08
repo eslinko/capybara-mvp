@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · ROLE-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:12:08Z  
-**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t07-unit-adapter-rolegate-acr02`  
-**Scaffolded:** 2026-11-19T22:08:54Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:12:08Z
+**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t07-unit-adapter-rolegate-acr02`
+**Scaffolded:** 2026-11-19T22:08:54Z
 ---
 
 ## Task: implement — Unit adapter + RoleGate + AC-R02 bridge

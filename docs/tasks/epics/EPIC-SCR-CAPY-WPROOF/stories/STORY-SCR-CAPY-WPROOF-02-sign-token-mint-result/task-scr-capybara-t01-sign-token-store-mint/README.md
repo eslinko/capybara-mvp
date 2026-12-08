@@ -4,13 +4,13 @@
 - Prerequisite: WPROOF-01 SignTokenStore shell Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t01-sign-token-store-mint`  
-**Scaffolded:** 2026-11-24T08:16:57Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t01-sign-token-store-mint`
+**Scaffolded:** 2026-11-24T08:16:57Z
 ---
 
 ## Task: implement — SignToken store + mint API

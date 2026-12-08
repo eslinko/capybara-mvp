@@ -25,7 +25,7 @@
 
 ## Verified current state (post-P3)
 - `@supabase/supabase-js` Present in core deps + lockfile · `require` createClient Present
-- Dockerfile workspace install comments + path Present · .dockerignore .env Present
+- Dockerfile workspace install comments + path Present ·.dockerignore.env Present
 - Tests: `tests/unit/host-supabase-js-packaging.test.js` · npm 504
 
 ## Acceptance Criteria

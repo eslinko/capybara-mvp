@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPY-SRV — HTTP API layer (Express)
 
-> **Профиль:** server · **Префикс story:** `STORY-SCR-CAPY-SRV-*`  
-> **Package:** `capybara/packages/server`  
+> **Профиль:** server · **Префикс story:** `STORY-SCR-CAPY-SRV-*`
+> **Package:** `capybara/packages/server`
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #20–24
 
 ## Зачем
@@ -11,12 +11,12 @@
 ## API contract (v1)
 
 ```
-GET  /api/health
-GET  /api/dashboard
-GET  /api/logs
-GET  /api/daily-payment/preview
-POST /api/product-actions/:key          [local only]
-POST /api/product-actions/:key/confirm  [local only]
+GET /api/health
+GET /api/dashboard
+GET /api/logs
+GET /api/daily-payment/preview
+POST /api/product-actions/:key [local only]
+POST /api/product-actions/:key/confirm [local only]
 ```
 
 Env: `CAPYBARA_UI_MODE=readonly|local`

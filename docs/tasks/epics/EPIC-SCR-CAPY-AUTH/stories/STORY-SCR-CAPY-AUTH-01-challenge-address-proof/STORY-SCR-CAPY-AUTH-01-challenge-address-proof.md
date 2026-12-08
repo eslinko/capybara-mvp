@@ -39,10 +39,10 @@ CommonJS. Host-agnostic modules + unit tests. No invent HTTP public API / Supaba
 ## Точки в коде
 - Target: `packages/core/src/auth/` (ChallengeStore, issueChallenge, buildSiweClassMessage, verifyAddressProof)
 - Tests: `tests/unit/auth-challenge-address-proof.test.js`
-- Soft seams: `packages/core/src/membership/` · `packages/core/src/roleGate/`
+- seams: `packages/core/src/membership/` · `packages/core/src/roleGate/`
 
 ## Dependencies
-None hard. Soft: ROLE-01…02 Done.
+None hard.: ROLE-01…02 Done.
 
 ## Task queue (pkg-000054-20261120-capy-auth-01-challenge-address-proof)
 

@@ -41,7 +41,7 @@
 - Tests: [`../../../../tests/unit/host-auth-http-bootstrap.test.js`](../../../../tests/unit/host-auth-http-bootstrap.test.js)
 
 ## Dependencies
-EDGE-01. Soft: AUTH-04 Done.
+EDGE-01.: AUTH-04 Done.
 
 ## Technical subtasks
 

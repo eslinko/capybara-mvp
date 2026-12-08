@@ -4,13 +4,13 @@
 - Prerequisite: ADV-01 Done, ADV-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000046-20261110-capy-adv-03-cli-issue-forgive-status`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ADV-03 · t07  
-**Scaffolded:** 2026-11-10T15:12:58Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000046-20261110-capy-adv-03-cli-issue-forgive-status`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ADV-03 · t07
+**Scaffolded:** 2026-11-10T15:12:58Z
 ---
 
 ## Task: Unit/CLI dispatch

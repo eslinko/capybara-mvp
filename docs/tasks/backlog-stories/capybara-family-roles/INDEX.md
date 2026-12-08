@@ -1,7 +1,7 @@
 # Package INDEX — capybara-family-roles
 
-**Epic:** [EPIC-SCR-CAPY-ROLE.md](EPIC-SCR-CAPY-ROLE.md)  
-**Parent REQ:** [`../../requirements/03-family-roles-and-capability-matrix.md`](../../requirements/03-family-roles-and-capability-matrix.md)  
+**Epic:** [EPIC-SCR-CAPY-ROLE.md](EPIC-SCR-CAPY-ROLE.md)
+**Parent REQ:** [`../../requirements/03-family-roles-and-capability-matrix.md`](../../requirements/03-family-roles-and-capability-matrix.md)
 **Architecture:** [`../../architecture/03-family-roles-and-capability-matrix/00-overview.md`](../../architecture/03-family-roles-and-capability-matrix/00-overview.md)
 
 | Key | Title | Status | Depends |

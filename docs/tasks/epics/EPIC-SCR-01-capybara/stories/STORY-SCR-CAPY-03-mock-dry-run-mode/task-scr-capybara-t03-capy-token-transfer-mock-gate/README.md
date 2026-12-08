@@ -4,12 +4,12 @@
 - Prerequisite: t02 (`CapyToken.mode` wired)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Гейт записи; Story AC #2, #4, #6  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Гейт записи; Story AC #2, #4, #6
 ---
 
 ## Task: implement — CapyToken.transfer mock gate and synthetic tx

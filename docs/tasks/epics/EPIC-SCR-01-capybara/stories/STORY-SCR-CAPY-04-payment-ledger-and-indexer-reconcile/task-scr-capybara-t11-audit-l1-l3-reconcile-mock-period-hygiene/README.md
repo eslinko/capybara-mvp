@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY04-L1** (LOW), **GAP-CAPY04-L3** (LOW, document only)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** scaffold (P5 2026-07-01T20:40:48Z)  
-**Wave:** `run_mode=capy04_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) L1, L3  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** scaffold (P5 2026-07-01T20:40:48Z)
+**Wave:** `run_mode=capy04_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) L1, L3
 ---
 
 ## Task: fix — reconcile client dead-branch + document mock period resolution

@@ -5,13 +5,13 @@
 - Wave: `run_mode=capyact02_audit_followup` (pkg-000009 unchanged)
 
 ---
-**Приоритет:** P1  
-**Сложность:** M  
-**Статус:** done (P6 2026-09-28T14:06:36Z)  
-**Wave:** `capyact02_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-02-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-02-2026-09-28.md) · GAP-CAPYACT02-L1  
-**Scaffolded:** 2026-09-28T14:04:06Z  
+**Приоритет:** P1
+**Сложность:** M
+**Статус:** done (P6 2026-09-28T14:06:36Z)
+**Wave:** `capyact02_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-02-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-02-2026-09-28.md) · GAP-CAPYACT02-L1
+**Scaffolded:** 2026-09-28T14:04:06Z
 ---
 
 ## Task: implement — atomic journal commit pair

@@ -1,28 +1,28 @@
 # Acceptance gate — STORY-SCR-CAPY-JCUT-06-postgres-list-pagination
 
-- **Story:** Postgres journal list pagination Soft≠Live Soft
+- **Story:** Postgres journal list pagination Soft≠Live
 - **Package:** `pkg-000122-20261201-capy-jcut-06-postgres-list-pagination.yaml`
-- **Result:** **PASS Soft Soft≠Live Soft** (Live Pass Absent Soft residual Soft)
+- **Result:** **PASS Soft≠Live ** (Live Pass Absent residual)
 - **Date:** 2026-12-01T15:28:04Z
-- **Skill:** javascript-pro Soft
-- **OPEN:** Live Pass / Live redeploy Tristan Soft residual Soft → JCUT-05 / OP Live Soft
-- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-14 Done / Phase 3 Done Soft alone Soft
-- **npm test:** **687** passing Soft Soft≠Live Soft
+- **Skill:** javascript-pro
+- **OPEN:** Live Pass / Live redeploy Tristan residual → JCUT-05 / OP Live
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-14 Done / Phase 3 Done alone
+- **npm test:** **687** passing Soft≠Live
 
-## AC checklist Soft
+## AC checklist
 
-| Criterion | Soft | Evidence |
+| Criterion | | Evidence |
 |-----------|------|----------|
-| `_listPayloads` pages via `.range` until short page Soft | PASS Soft | Soft PostgresJournalStore Soft Soft≠Live Soft |
-| Soft unit >1000 rows → full list Soft | PASS Soft | Soft jcut06 Soft Soft≠Live Soft |
-| Soft truncate-baseline honesty Soft | PASS Soft | Soft jcut06 t03 Soft Soft≠Live Soft |
-| Soft≠Live Live redeploy pointer Soft residual Soft | PASS Soft residual Soft | Soft gate Soft · Live Pass Absent Soft Soft≠Live Soft |
+| `_listPayloads` pages via `.range` until short page | PASS | PostgresJournalStore Soft≠Live |
+| Soft unit >1000 rows → full list | PASS | jcut06 Soft≠Live |
+| truncate-baseline honesty | PASS | jcut06 t03 Soft≠Live |
+| Soft≠Live Live redeploy pointer residual | PASS residual | gate · Live Pass Absent Soft≠Live |
 
-## OPEN Soft residual Soft≠Live Soft
+## OPEN residual Soft≠Live
 
-Live Pass / Live Railway redeploy / Tristan `payout.daily` period `2026-11-12` Soft remediation Soft — **Absent Soft** Soft≠Live Soft → JCUT-05 / OP Live Soft. Soft unit Soft ≠ invent REQ-14 Done Soft.
+Live Pass / Live Railway redeploy / Tristan `payout.daily` period `2026-11-12` remediation — **Absent ** Soft≠Live → JCUT-05 / OP Live. Soft unit ≠ invent REQ-14 Done.
 
-## Commands Soft
+## Commands
 
 ```bash
 python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project capybara --verify --check-dates

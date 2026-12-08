@@ -4,14 +4,14 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000050-20261119-capy-role-01-membership-actor-context`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-01 · t03  
-**Scaffolded:** 2026-11-19T21:44:36Z  
-**Closed:** 2026-11-19T21:50:19Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000050-20261119-capy-role-01-membership-actor-context`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-01 · t03
+**Scaffolded:** 2026-11-19T21:44:36Z
+**Closed:** 2026-11-19T21:50:19Z
 ---
 
 ## Task: Multi-family memberships

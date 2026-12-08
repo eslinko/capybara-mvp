@@ -7,9 +7,9 @@
 - **npm test:** 504 passing
 - **Skill:** devops-engineer
 - **Key paths:**
-  - `capybara/packages/core/package.json`
-  - `capybara/package-lock.json`
-  - `capybara/Dockerfile`
-  - `capybara/tests/unit/host-supabase-js-packaging.test.js`
+- `capybara/packages/core/package.json`
+- `capybara/package-lock.json`
+- `capybara/Dockerfile`
+- `capybara/tests/unit/host-supabase-js-packaging.test.js`
 - **Claims:** supabase-js in core+lock · image install path · no secret bake · REQ-09 Done NOT claimed
 - **Next:** Await OP P4 (not started) · no P8

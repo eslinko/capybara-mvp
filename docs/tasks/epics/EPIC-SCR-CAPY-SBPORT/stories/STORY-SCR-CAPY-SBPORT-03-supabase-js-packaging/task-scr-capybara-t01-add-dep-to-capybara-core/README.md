@@ -4,13 +4,13 @@
 - Prerequisite: soft SBPORT-01 factory Present · SBPORT-02 host selection Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000081-20261124-capy-sbport-03-supabase-js-packaging`  
-**Skill declared:** devops-engineer  
-**Decision Ref:** backlog SBPORT-03 · `task-scr-capybara-t01-add-dep-to-capybara-core`  
-**Scaffolded:** 2026-11-24T14:38:48Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000081-20261124-capy-sbport-03-supabase-js-packaging`
+**Skill declared:** devops-engineer
+**Decision Ref:** backlog SBPORT-03 · `task-scr-capybara-t01-add-dep-to-capybara-core`
+**Scaffolded:** 2026-11-24T14:38:48Z
 ---
 
 ## Task: implement — Add dep to @capybara/core

@@ -4,14 +4,14 @@
 - Prerequisite: none
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000027-20261014-capy-evm-05-docs-switch-runbook`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-05 · t05  
-**Scaffolded:** 2026-10-14T14:13:00Z  
-**Closed:** 2026-10-14T14:20:07Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000027-20261014-capy-evm-05-docs-switch-runbook`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-05 · t05
+**Scaffolded:** 2026-10-14T14:13:00Z
+**Closed:** 2026-10-14T14:20:07Z
 ---
 
 ## Task: Mint out-of-scope note

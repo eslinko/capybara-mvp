@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-12-action-context-refactor`
 - **Epic:** `EPIC-SCR-CAPY-CORE`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Action/host inject Present Soft≠Live · CORE refactor track superseded
 - **Depends:** CAPY-06
 - **Blocks:** CAPY-07..11, SRV-04
 - **Closes:** T4, O4

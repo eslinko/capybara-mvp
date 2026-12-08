@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPY-DATA — MongoDB journal (readonly deploy)
 
-> **Профиль:** data · **Префикс story:** `STORY-SCR-CAPY-MDB-*`  
-> **План:** [plan-migration §8](../../analysis/plan-migration-scripts-to-capybara-2026-07-07.md)  
+> **Профиль:** data · **Префикс story:** `STORY-SCR-CAPY-MDB-*`
+> **План:** [plan-migration §8](../../analysis/plan-migration-scripts-to-capybara-2026-07-07.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #32–37
 
 ## Зачем
@@ -20,7 +20,7 @@ Readonly deploy показывает Journal без локальных NDJSON. D
 
 ```javascript
 { wallet, type, operation, comment, group_id, entrega_id,
-  amount, txHash, child, timestamp, mode, mock, raw }
+amount, txHash, child, timestamp, mode, mock, raw }
 ```
 
 Indexes: `{ wallet: 1, operation: 1, timestamp: -1 }`, `{ txHash: 1 }`

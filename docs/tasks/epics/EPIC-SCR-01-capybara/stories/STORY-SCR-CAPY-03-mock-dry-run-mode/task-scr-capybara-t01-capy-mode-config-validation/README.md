@@ -4,12 +4,12 @@
 - Prerequisite: STORY-SCR-CAPY-00 done (config loader exists)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Config; Story AC #1, #5  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Config; Story AC #1, #5
 ---
 
 ## Task: implement — CAPY_MODE config parse, validate, default mock
@@ -51,6 +51,6 @@ node -e "
 const { validateCapybaraEnv, buildConfigFromEnv } = require('./scripts/lib/capybara/config/build');
 const base = { TRISTAN_PRIVATE_KEY:'0x1', TRISTAN_ADDRESS:'0xa', BASTIAN_PRIVATE_KEY:'0x2', BASTIAN_ADDRESS:'0xb', CAPY_TOKEN_ADDRESS:'0xt', PARENT_ADDRESS:'0xp', CAPY_RPC_URL:'http://x', CAPY_CHAIN_ID:'137' };
 console.log(buildConfigFromEnv(base).mode);
-console.log(validateCapybaraEnv({ ...base, CAPY_MODE:'realty' }));
+console.log(validateCapybaraEnv({...base, CAPY_MODE:'realty' }));
 "
 ```

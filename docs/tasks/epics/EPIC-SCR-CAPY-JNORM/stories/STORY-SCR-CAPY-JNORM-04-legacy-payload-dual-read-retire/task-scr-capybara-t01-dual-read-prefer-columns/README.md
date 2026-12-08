@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t01-dual-read-prefer-columns` Soft
+## Task workspace — `task-scr-capybara-t01-dual-read-prefer-columns`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🔵 Todo Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-04 Soft · `task-scr-capybara-t01-dual-read-prefer-columns` Soft  
-**Scaffolded Soft:** `2026-12-05T09:39:06Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-04 · `task-scr-capybara-t01-dual-read-prefer-columns`
+**Scaffolded:** `2026-12-05T09:39:06Z`
 ---
 
-## Task Soft: dual-read-prefer-columns Soft Soft≠Live Soft
+## Task: dual-read-prefer-columns Soft≠Live
 
-### Purpose Soft
-Readers Soft prefer Soft columns Soft; Soft Soft payload Soft Soft fallback Soft Soft during Soft Soft transition Soft Soft Soft≠Live Soft Soft. Soft Soft **Arch Soft Soft:** Soft Soft [`02-schema-alter-and-column-contracts.md`](../../../../../architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md) Soft Soft · Soft Soft AC-N08 Soft Soft
+### Purpose
+Readers prefer columns; payload fallback during transition Soft≠Live. **Arch:** [`02-schema-alter-and-column-contracts.md`](../../../../../architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md) · AC-N08
 
-### Code Facts Soft
-- Soft Soft Store Soft Soft still Soft Soft payload-centric Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft `_append` Soft Soft L150–154 Soft Soft Soft≠Live Soft Soft
-- Soft Soft List Soft Soft filter Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/journalListFilter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md` Soft Soft · Soft Soft FR-N06 Soft Soft
+### Code Facts
+- Store still payload-centric Soft≠Live: `packages/core/src/journals/PostgresJournalStore.js` `_append` L150–154 Soft≠Live
+- List filter Soft≠Live: `packages/core/src/journals/journalListFilter.js` Soft≠Live
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md` · FR-N06
 
-### AC/DoD Soft
-- [ ] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft Readers Soft Soft prefer Soft Soft normalized Soft Soft columns Soft Soft when Soft Soft Present Soft Soft; Soft Soft payload Soft Soft fallback Soft Soft during Soft Soft transition Soft Soft Soft≠Live Soft Soft
-- [ ] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [ ] DoD Soft≠Live · Readers prefer normalized columns when Present; payload fallback during transition Soft≠Live
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft `packages/core/src/journals/journalListFilter.js` Soft Soft Soft≠Live Soft Soft
+### Where to change
+- `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- `packages/core/src/journals/journalListFilter.js` Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+Soft≠Live · ≠ invent Live Pass Soft≠Live

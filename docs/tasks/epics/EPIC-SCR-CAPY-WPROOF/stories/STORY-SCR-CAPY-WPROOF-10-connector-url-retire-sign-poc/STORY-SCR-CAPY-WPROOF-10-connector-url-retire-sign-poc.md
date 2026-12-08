@@ -6,7 +6,7 @@
 - **Status:** 🟢 Done (pkg-000097 · P3 2026-11-27T13:37:42Z)
 - **Parent REQ:** [`../../../../../requirements/10-wallet-address-proof-client.md`](../../../../../requirements/10-wallet-address-proof-client.md) · lifetime [`../../../../../requirements/11-sign-poc-debug-and-family-api-path.md`](../../../../../requirements/11-sign-poc-debug-and-family-api-path.md)
 - **Arch:** [`../../../../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md`](../../../../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md)
-- **Soft adapter:** EDGE-11 · EDGE-12 · [`../../../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)
+- ** adapter:** EDGE-11 · EDGE-12 · [`../../../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)
 - **External:** [`../../../../../../../doge-connector/docs/manuals/platform-integrator-guide.md`](../../../../../../../doge-connector/docs/manuals/platform-integrator-guide.md)
 - **Depends:** WPROOF-08/09 Done · soft EDGE-11/12 (Done Soft≠Live)
 - **Execution skill:** `javascript-pro`
@@ -33,7 +33,7 @@
 
 ## Verified current state (post-P3)
 - Connector launch **Present** (`host/connectorLaunch.js` · `GET /connector/launch`)
-- Sign default compose **retired** · module Soft residual (`enableSignHttp` harness)
+- Sign default compose **retired** · module residual (`enableSignHttp` harness)
 - `/auth/challenge|verify` · Bearer **Present**
 - `npm test` **572** · Live Connector Pass **not** invented
 

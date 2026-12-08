@@ -5,7 +5,7 @@
 - **Result:** PASS
 - **Date:** 2026-11-09T12:14:37Z
 
-`npm test` 266 passing. summary/show JSON includes raw and human amounts. `943889000000` formats as numeric human `9438.89`. Epic goals stay `[ ]`. P4 is not started.
+`npm test` 266 passing. summary/show JSON includes raw and human amounts. `943889000000` formats as numeric human `9438.89`. Epic goals stay `[]`. P4 is not started.
 
 ## AC checklist (verbatim)
 

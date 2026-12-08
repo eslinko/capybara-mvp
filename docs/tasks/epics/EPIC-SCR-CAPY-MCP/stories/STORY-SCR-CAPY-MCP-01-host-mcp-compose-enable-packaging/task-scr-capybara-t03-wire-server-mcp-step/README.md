@@ -3,14 +3,14 @@
 - Story: [`../STORY-SCR-CAPY-MCP-01-host-mcp-compose-enable-packaging.md`](../STORY-SCR-CAPY-MCP-01-host-mcp-compose-enable-packaging.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T21:45:34Z  
-**Wave:** `pkg-000106-20261127-capy-mcp-01-host-mcp-compose-enable-packaging`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MCP-01 · `task-scr-capybara-t03-wire-server-mcp-step`  
-**Scaffolded:** 2026-11-27T21:42:05Z  
+**Closed:** 2026-11-27T21:45:34Z
+**Wave:** `pkg-000106-20261127-capy-mcp-01-host-mcp-compose-enable-packaging`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MCP-01 · `task-scr-capybara-t03-wire-server-mcp-step`
+**Scaffolded:** 2026-11-27T21:42:05Z
 ---
 
 ## Task: implement — Wire server.js MCP step

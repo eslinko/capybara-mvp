@@ -4,13 +4,13 @@
 - Prerequisite: soft ROLE membership Present · SIWE Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000054-20261120-capy-auth-01-challenge-address-proof`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog AUTH-01 · `task-scr-capybara-t04-verify-address-proof`  
-**Scaffolded:** 2026-11-20T08:41:55Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000054-20261120-capy-auth-01-challenge-address-proof`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog AUTH-01 · `task-scr-capybara-t04-verify-address-proof`
+**Scaffolded:** 2026-11-20T08:41:55Z
 ---
 
 ## Task: implement — verifyAddressProof

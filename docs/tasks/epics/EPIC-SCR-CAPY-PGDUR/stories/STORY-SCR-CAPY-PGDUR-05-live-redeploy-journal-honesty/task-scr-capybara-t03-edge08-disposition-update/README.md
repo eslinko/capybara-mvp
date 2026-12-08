@@ -4,14 +4,14 @@
 - Prerequisite: soft t02 · PGDUR-02…04
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:51:59Z  
-**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t03-edge08-disposition-update`  
-**Scaffolded:** 2026-11-27T18:48:32Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:51:59Z
+**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t03-edge08-disposition-update`
+**Scaffolded:** 2026-11-27T18:48:32Z
 ---
 
 ## Task: implement — EDGE-08 disposition update
@@ -21,7 +21,7 @@ Update EDGE-08 residual disposition when live Pass Present; else keep Residual. 
 
 ### Code Facts
 - `docs/manuals/MEMBERSHIP-INVITE-REDEPLOY-RESIDUAL.md` — Disposition **Residual continued** (live Pass Absent)
-- Soft product note: PGDUR-02…04 Present Soft≠Live ≠ invent Live Pass
+- product note: PGDUR-02…04 Present Soft≠Live ≠ invent Live Pass
 
 ### AC/DoD
 - [x] AC-P05: closes EDGE-08 AC-G8-01 class **when Pass** (else Residual stays) — Residual this wave

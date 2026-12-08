@@ -4,12 +4,12 @@
 - Prerequisite: t02 loader
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T13:44:06Z)  
-**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope cascade+override; AC cascade unit · concept L11/§4  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T13:44:06Z)
+**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope cascade+override; AC cascade unit · concept L11/§4
 ---
 
 ## Task: implement — metric/payout cascade resolve

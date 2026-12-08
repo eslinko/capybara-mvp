@@ -4,14 +4,14 @@
 - Prerequisite: soft t01–t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:51:59Z  
-**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t04-soft-neq-live-gate`  
-**Scaffolded:** 2026-11-27T18:48:32Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:51:59Z
+**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t04-soft-neq-live-gate`
+**Scaffolded:** 2026-11-27T18:48:32Z
 ---
 
 ## Task: implement — Soft≠Live gate

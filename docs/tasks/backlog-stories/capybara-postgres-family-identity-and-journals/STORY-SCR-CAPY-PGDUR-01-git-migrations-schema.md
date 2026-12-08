@@ -39,7 +39,7 @@
 - Target: `capybara/supabase/migrations/` Present (P3)
 
 ## Dependencies
-None. Soft: arch-12 Present.
+None.: arch-12 Present.
 
 ## Technical subtasks
 

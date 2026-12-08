@@ -1,8 +1,8 @@
 # EPIC-SCR-CAPY-ACT — Activity validation + Payouts (education metrics)
 
-> **Профиль:** act · **Префикс story:** `STORY-SCR-CAPY-ACT-01..04`  
-> **CLI:** `CAPYBARA_ACTION=4` (Payouts) — появляется в ACT-03  
-> **Concept SSOT:** [concept-activity-payouts-family-catalog-2026-09-28.md](../../../analysis/concept-activity-payouts-family-catalog-2026-09-28.md)  
+> **Профиль:** act · **Префикс story:** `STORY-SCR-CAPY-ACT-01..04`
+> **CLI:** `CAPYBARA_ACTION=4` (Payouts) — появляется в ACT-03
+> **Concept SSOT:** [concept-activity-payouts-family-catalog-2026-09-28.md](../../../analysis/concept-activity-payouts-family-catalog-2026-09-28.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase E
 
 ## Зачем
@@ -34,11 +34,11 @@ CapybaraActionsManager action 4
 
 ## Epic Goal
 
-- [ ] Каталог на диске загружается; cascade metric/payout rules покрыты unit-тестами
-- [ ] Журнал пишет `activity_validated` (± `payout`) с `submission_id`; rollback при fail transfer
-- [ ] `CAPYBARA_ACTION=4` работает в mock; CIDEAD auto amount; RU custom; score 0 → без payout
-- [ ] USER-MANUAL § action 4; actions 0–3 без регрессии
-- [ ] CAPY-10 не используется как реализация action 4
+- [] Каталог на диске загружается; cascade metric/payout rules покрыты unit-тестами
+- [] Журнал пишет `activity_validated` (± `payout`) с `submission_id`; rollback при fail transfer
+- [] `CAPYBARA_ACTION=4` работает в mock; CIDEAD auto amount; RU custom; score 0 → без payout
+- [] USER-MANUAL § action 4; actions 0–3 без регрессии
+- [] CAPY-10 не используется как реализация action 4
 
 ## Порядок
 

@@ -31,7 +31,7 @@
 - `packages/core/package.json` · root lockfile · `Dockerfile`
 
 ## Dependencies
-Soft parallel with SBPORT-01.
+parallel with SBPORT-01.
 
 ## Technical subtasks
 

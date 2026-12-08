@@ -4,12 +4,12 @@
 - Prerequisite: t01 (`listChildren` for child order)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Расчёт долей; Story AC #2, #3, #10  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Расчёт долей; Story AC #2, #3, #10
 ---
 
 ## Task: implement — split allocation engine (equal / percent / remainder)

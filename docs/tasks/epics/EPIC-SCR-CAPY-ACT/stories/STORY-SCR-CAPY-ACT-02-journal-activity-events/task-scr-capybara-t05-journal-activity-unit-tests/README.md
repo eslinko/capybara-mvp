@@ -4,12 +4,12 @@
 - Prerequisite: t01–t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T14:00:07Z)  
-**Wave:** `pkg-000009-20260928-capy-act-02-journal`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope 7 · unit AC  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T14:00:07Z)
+**Wave:** `pkg-000009-20260928-capy-act-02-journal`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope 7 · unit AC
 ---
 
 ## Task: test — journal activity unit suite

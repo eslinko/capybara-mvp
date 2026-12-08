@@ -1,7 +1,7 @@
 # Interview SSOT — CAPY actions 51/52 (contract deploy + mint)
 
-- **Дата:** 2026-10-12  
-- **Тип:** product + tech interview decisions (не execute)  
+- **Дата:** 2026-10-12
+- **Тип:** product + tech interview decisions (не execute)
 - **Epic:** [EPIC-SCR-CAPY-TKN.md](EPIC-SCR-CAPY-TKN.md)
 
 ## Решения оператора

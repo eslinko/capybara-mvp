@@ -5,7 +5,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-00-app-skeleton-and-design-system`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA UI superseded by MCP/Skill UI channel Soft≠Live
 - **Depends:** SRV-01, SRV-02
 - **Blocks:** CAPYUI-01, 03, 05, 02a
 - **Closes:** C2 (partial)

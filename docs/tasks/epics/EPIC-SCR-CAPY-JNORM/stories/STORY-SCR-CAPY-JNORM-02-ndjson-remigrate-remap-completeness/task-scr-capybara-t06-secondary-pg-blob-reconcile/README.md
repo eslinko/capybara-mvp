@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t06-secondary-pg-blob-reconcile` Soft
+## Task workspace — `task-scr-capybara-t06-secondary-pg-blob-reconcile`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md`](../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md`](../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Closed Soft:** `2026-12-05T08:58:49Z` Soft  
-**Wave Soft:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness` Soft  
-**Skill declared Soft:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-02 Soft · `task-scr-capybara-t06-secondary-pg-blob-reconcile` Soft  
-**Scaffolded Soft:** `2026-12-05T08:46:43Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Closed:** `2026-12-05T08:58:49Z`
+**Wave:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-02 · `task-scr-capybara-t06-secondary-pg-blob-reconcile`
+**Scaffolded:** `2026-12-05T08:46:43Z`
 ---
 
-## Task Soft: secondary-pg-blob-reconcile Soft Soft≠Live Soft
+## Task: secondary-pg-blob-reconcile Soft≠Live
 
-### Цель Soft
-Optional Soft Soft PG Soft Soft blob Soft Soft count Soft Soft / Soft Soft id Soft Soft reconcile Soft Soft Soft≠Live Soft Soft after Soft Soft apply Soft Soft Soft≠Live Soft Soft (arch Soft Q5 Soft · Soft Soft NDJSON Soft Soft primary Soft Soft).
+### Цель
+Optional PG blob count / id reconcile Soft≠Live after apply Soft≠Live (arch Q5 · NDJSON primary).
 
-### Code Facts Soft
-- Soft Soft remigrate Soft Soft script Soft Soft **Present Soft Soft** Soft Soft Soft≠Live Soft Soft (`scripts/remigrate-journals-normalized.js` Soft Soft Soft≠Live Soft Soft)
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `…/03-remap-remigrate-completeness.md` Soft Soft Q5 Soft Soft Soft≠Live Soft Soft · Soft Soft empty Soft Soft PG Soft Soft OK Soft Soft Soft≠Live Soft Soft
-- Soft Soft NDJSON Soft Soft primary Soft Soft Soft≠Live Soft Soft · Soft Soft PG Soft Soft blob Soft Soft secondary Soft Soft Soft≠Live Soft Soft
+### Code Facts
+- remigrate script **Present ** Soft≠Live (`scripts/remigrate-journals-normalized.js` Soft≠Live)
+- Arch Soft≠Live: `…/03-remap-remigrate-completeness.md` Q5 Soft≠Live · empty PG OK Soft≠Live
+- NDJSON primary Soft≠Live · PG blob secondary Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft Q5 Soft Soft Soft≠Live Soft Soft · Soft Soft optional Soft Soft count Soft Soft / Soft Soft id Soft Soft reconcile Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · Q5 Soft≠Live · optional count / id reconcile Soft≠Live
+- [x] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Где менять Soft
-- Soft Soft remigrate Soft Soft CLI Soft Soft Soft Soft Soft≠Live Soft Soft — Soft Soft **Present Soft Soft** Soft Soft Soft≠Live Soft Soft: Soft Soft `scripts/remigrate-journals-normalized.js` Soft Soft Soft≠Live Soft Soft
+### Где менять
+- remigrate CLI Soft≠Live — **Present ** Soft≠Live: `scripts/remigrate-journals-normalized.js` Soft≠Live
 
-### Проверка Soft
-Soft Soft Reconcile Soft Soft report Soft Soft Soft≠Live Soft Soft · Soft Soft ≠ invent Live Pass Soft Soft
+### Проверка
+Reconcile report Soft≠Live · ≠ invent Live Pass

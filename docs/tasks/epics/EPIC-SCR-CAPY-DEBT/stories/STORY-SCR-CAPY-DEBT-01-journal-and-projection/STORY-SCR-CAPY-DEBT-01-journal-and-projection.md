@@ -50,5 +50,5 @@ Debt modules stay CommonJS. Do not mix ESM. Do not edit the payment NDJSON write
 
 ## Validation Gate
 - [x] `cd capybara && npm test` (новые unit для projection)
-**Validated:** PASS 2026-10-26T20:08:14Z · npm test 219 passing  
+**Validated:** PASS 2026-10-26T20:08:14Z · npm test 219 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-DEBT-01-journal-and-projection.md](story-acceptance-gate-STORY-SCR-CAPY-DEBT-01-journal-and-projection.md)

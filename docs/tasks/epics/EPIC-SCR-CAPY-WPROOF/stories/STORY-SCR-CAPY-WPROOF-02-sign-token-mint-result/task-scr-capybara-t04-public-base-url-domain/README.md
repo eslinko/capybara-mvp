@@ -4,13 +4,13 @@
 - Prerequisite: t01 mint
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t04-public-base-url-domain`  
-**Scaffolded:** 2026-11-24T08:16:57Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t04-public-base-url-domain`
+**Scaffolded:** 2026-11-24T08:16:57Z
 ---
 
 ## Task: implement — Public base URL + domain (C8)
@@ -20,7 +20,7 @@ Require `CAPY_PUBLIC_BASE_URL` (absolute HTTPS origin) for mint; issueChallenge 
 
 ### Code Facts
 - Arch-02 locks `CAPY_PUBLIC_BASE_URL` + mint secret.
-- Soft env names from arch — do not invent new names.
+- env names from arch — do not invent new names.
 
 ### AC/DoD
 - [x] Mint fail-closed without `CAPY_PUBLIC_BASE_URL`

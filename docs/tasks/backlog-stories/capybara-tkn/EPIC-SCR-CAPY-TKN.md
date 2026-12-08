@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-TKN — Contract ops: deploy (51) + additional mint (52)
 
-> **Профиль:** tkn · **Префикс story:** `STORY-SCR-CAPY-TKN-01..05`  
-> **CLI:** `CAPYBARA_ACTION=51` (deploy), `CAPYBARA_ACTION=52` (mint); голый `5` → ошибка  
-> **Interview SSOT:** [INTERVIEW-CAPY-TKN-51-52-2026-10-12.md](INTERVIEW-CAPY-TKN-51-52-2026-10-12.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase G  
+> **Профиль:** tkn · **Префикс story:** `STORY-SCR-CAPY-TKN-01..05`
+> **CLI:** `CAPYBARA_ACTION=51` (deploy), `CAPYBARA_ACTION=52` (mint); голый `5` → ошибка
+> **Interview SSOT:** [INTERVIEW-CAPY-TKN-51-52-2026-10-12.md](INTERVIEW-CAPY-TKN-51-52-2026-10-12.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase G
 > **Не путать** с браузерным mint UI (Phase F / `scripts/capybara-mint*`) — parallel, out of this epic.
 
 ## Зачем
@@ -19,7 +19,7 @@ CAPYBARA_ACTION=51|52
 CapybaraActionsManager
   ├── shared ContractOps (5* reuse): artifact, deployer wallet, mock gate, TTY
   ├── 51 DeployCapybaraToken → on-chain deploy (gfl_reality) / simulate (mock)
-  └── 52 MintCapybaraToken  → Contract(CAPY_TOKEN_ADDRESS).mint(to, amount)
+  └── 52 MintCapybaraToken → Contract(CAPY_TOKEN_ADDRESS).mint(to, amount)
         │
         ▼
 journal NDJSON: token_deployed | token_minted

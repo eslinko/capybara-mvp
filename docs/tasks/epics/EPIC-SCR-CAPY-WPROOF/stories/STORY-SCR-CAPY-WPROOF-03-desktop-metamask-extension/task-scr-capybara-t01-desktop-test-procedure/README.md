@@ -4,13 +4,13 @@
 - Prerequisite: WPROOF-01 page Present · soft WPROOF-02 mint Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000075-20261124-capy-wproof-03-desktop-metamask-extension`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-03 · `task-scr-capybara-t01-desktop-test-procedure`  
-**Scaffolded:** 2026-11-24T08:26:05Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000075-20261124-capy-wproof-03-desktop-metamask-extension`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-03 · `task-scr-capybara-t01-desktop-test-procedure`
+**Scaffolded:** 2026-11-24T08:26:05Z
 ---
 
 ## Task: document — Desktop test procedure

@@ -7,7 +7,7 @@
 - **Parent REQ:** [`../../requirements/13-mcp-family-tools-and-skill.md`](../../requirements/13-mcp-family-tools-and-skill.md) §5 · packaging
 - **Architecture:** [`../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md`](../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md) · [`03-…`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md) · [`00-overview.md`](../../architecture/13-mcp-family-tools-and-skill/00-overview.md)
 - **Proposal:** [`../../analysis/proposal-mcp-stories-2026-11-27.md`](../../analysis/proposal-mcp-stories-2026-11-27.md) C1–C3
-- **Depends:** — (HOST/EDGE Soft Present)
+- **Depends:** — (HOST/EDGE Present)
 - **Blocks:** MCP-02…
 - **Execution skill:** `javascript-pro` (`.cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md`)
 - **Materialized:** `2026-11-27T21:27:20Z`
@@ -51,7 +51,7 @@ Shared package diagram: arch-13 [`00-overview.md`](../../../architecture/13-mcp-
 - [x] With `CAPY_MCP_ENABLED=1`, host serves MCP at `/mcp` (HTTP/SSE class) in-process
 - [x] Without enable (absent/false): MCP surface fail-closed (not mounted)
 - [x] `GET /health` still 200 open without DualAuth
-- [x] Soft packaging: MCP runtime deps included for production `npm start` image path (HOST-02 class)
+- [x] packaging: MCP runtime deps included for production `npm start` image path (HOST-02 class)
 - [x] No parallel money HTTP CRUD invent as product API
 
 ## Точки в коде
@@ -62,7 +62,7 @@ Shared package diagram: arch-13 [`00-overview.md`](../../../architecture/13-mcp-
 - Target: `capybara/host/mcp/mcpHttp.js` — **name ≠ create** until implement
 
 ## Dependencies
-— (consume HOST/EDGE Soft Present)
+— (consume HOST/EDGE Present)
 
 ## Technical subtasks
 
@@ -71,13 +71,13 @@ Shared package diagram: arch-13 [`00-overview.md`](../../../architecture/13-mcp-
 | t01 | `host/mcp/mcpHttp.js` surface | Path match `/mcp`; return false if foreign. **Arch:** [`01-components-mcp-transport-and-trust.md`](../../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md) |
 | t02 | Enable gate | Mount only when `CAPY_MCP_ENABLED=1` inside `createHostServer` |
 | t03 | Wire `server.js` | Insert MCP step before health fallback (~L98–102) |
-| t04 | MCP SDK + Streamable adapter | `@modelcontextprotocol/sdk` + Node http adapter Soft; no Express |
+| t04 | MCP SDK + Streamable adapter | `@modelcontextprotocol/sdk` + Node http adapter; no Express |
 | t05 | Packaging image deps | Ensure Dockerfile/install pulls SDK (Git≠image). **Arch:** [`03-…`](../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md) |
-| t06 | Unit enable on/off + health | Soft harness; health still open; enable false → no MCP |
+| t06 | Unit enable on/off + health | harness; health still open; enable false → no MCP |
 
 ## Validation Gate
 - Soft unit/harness for enable on/off + health coexistence
-- `cd capybara && npm test` green Soft
+- `cd capybara && npm test` green
 - Live Deploy ≠ Done (MCP-07)
 
 ## Handoff

@@ -3,12 +3,12 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-08-membership-invite-survive-redeploy`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done (P3 2026-11-25T15:45:13Z · Residual continued) → [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-08-membership-invite-survive-redeploy/) · pkg-000090 · gate PASS · npm 531
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live → [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-08-membership-invite-survive-redeploy/) · pkg-000090
 - **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md) · soft Phase 3 journals ROADMAP · soft [`05-family-membership-parent-adds-child.md`](../../requirements/05-family-membership-parent-adds-child.md)
 - **Gap:** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G8**
 - **Scenario:** multi-step family onboarding must not wipe mid-run on Railway redeploy
-- **Depends:** INV-04/05 soft · EDGE identity runtime Present
-- **Related:** [`STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md`](STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md) · [`../capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md`](../capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md) Todo Soft≠Live — tip no flip this Done Residual key
+- **Depends:** INV-04/05 soft · EDGE identity runtime Present · soft PGDUR-02/05 Soft≠Live
+- **Related:** [`STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md`](STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md) Done Soft≠Live · [`../capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md`](../capybara-postgres-family-identity-and-journals/STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md) Done Soft≠Live · tip no flip Soft≠Live
 - **Drafted:** `2026-11-25T13:44:45Z`
 
 ## Scope (requirements only)
@@ -19,18 +19,26 @@
 ## Out of scope
 - Full journals DDL product (Phase 3 body) · MCP · invent schema in this story text · implement choice of store
 
-## Verified current state
-- MembershipStore / InviteStore = in-memory (G8) · durability Absent · Residual continued (EDGE-08 P3) · no invent Phase 3 DDL Done.
+## Verified current state Soft≠Live
+- Host compose Soft≠Live: when Supabase service client Present Soft≠Live → `PostgresMembershipStore` + `PostgresInviteStore` ([`../../../../host/authHttp.js`](../../../../host/authHttp.js) L473–474 Soft≠Live) Soft≠Live · FailClosed when client Absent Soft≠Live
+- Soft adapters Present Soft≠Live (PGDUR-02 Soft≠Live) Soft≠Live · EDGE-13 Done Soft≠Live (RAM honesty Soft≠Live)
+- **Live redeploy Pass Soft≠Live:** Absent Soft≠Live — AC-G8-01/02 Soft≠Live · residual [`../../manuals/MEMBERSHIP-INVITE-REDEPLOY-RESIDUAL.md`](../../manuals/MEMBERSHIP-INVITE-REDEPLOY-RESIDUAL.md) Soft≠Live
+- ≠ invent Live Pass Soft≠Live · ≠ claim durability Absent Soft≠Live (adapters Present Soft≠Live)
+
+## Process readiness Soft≠Live
+- Residual Present Soft≠Live · Pass Absent Soft≠Live
+- SSOT queue: [`../../residual-live-pass-queue.md`](../../residual-live-pass-queue.md) #3 Soft≠Live (after PGDUR-05 Soft≠Live)
+- Next OP Soft≠Live: run PGDUR-05 Live redeploy checklist Soft≠Live → update EDGE-08 disposition Soft≠Live · ≠ invent Pass Soft≠Live
 
 ## Acceptance Criteria
-- [ ] AC-G8-01: After host redeploy, previously created family memberships remain resolvable for DualAuth/RoleGate — **Residual (Absent)**
-- [ ] AC-G8-02: Open invites remain accept-able after redeploy until accepted/expired per product rules — **Residual (Absent)**
-- [x] AC-G8-03: If durability Absent, scenario/manual must Residual-label and forbid invent live multi-step Pass
-- [x] AC-G8-04: npm test / docs alone ≠ durability Done
+- [ ] AC-G8-01: After host redeploy, previously created family memberships remain resolvable for DualAuth/RoleGate — **Live Pass Absent Soft≠Live** (process-ready Soft≠Live)
+- [ ] AC-G8-02: Open invites remain accept-able after redeploy until accepted/expired per product rules — **Live Pass Absent Soft≠Live**
+- [x] AC-G8-03: Residual-label + forbid invent live multi-step Pass Soft≠Live — **PASS Soft≠Live**
+- [x] AC-G8-04: npm test / docs alone ≠ Live durability Pass Soft≠Live
 
 ## Technical solution
 
-Identity edge today keeps Membership (and Invite when mounted) **in-process** — redeploy wipes family mid-scenario (arch-08 residual). Requirement: membership + invite durability across Railway restart; sessions/sign-tokens may stay TTL if labeled. **No invent schema** in this story — store choice = later focus/P1. Soft Phase 3 journals ROADMAP may consume same need. Cite: [`../../../architecture/08-identity-http-edge-on-host/03-env-verify-coexistence-residual.md`](../../../architecture/08-identity-http-edge-on-host/03-env-verify-coexistence-residual.md).
+Soft durability Soft≠Live: Postgres membership/invite when service-role client Present Soft≠Live (`authHttp.js` Soft≠Live). Sessions/sign-tokens may stay TTL Soft≠Live. Remaining gap Soft≠Live = **operator Live redeploy Pass Soft≠Live** (PGDUR-05 Soft≠Live), not missing adapters Soft≠Live. Cite: [`../../../architecture/08-identity-http-edge-on-host/03-env-verify-coexistence-residual.md`](../../../architecture/08-identity-http-edge-on-host/03-env-verify-coexistence-residual.md) Soft≠Live · soft PGDUR Soft≠Live.
 
 ## Technical subtasks
 
@@ -38,7 +46,7 @@ Identity edge today keeps Membership (and Invite when mounted) **in-process** �
 |----|----------|--------|
 | t01 | Durability requirement | Membership + invite used by host survive redeploy. **Arch:** [`03-env-verify-coexistence-residual.md`](../../../architecture/08-identity-http-edge-on-host/03-env-verify-coexistence-residual.md) |
 | t02 | Session/sign-token residual | Bearer / SignToken may remain TTL/ephemeral if documented honesty |
-| t03 | Residual until Present | Scenario/manual warn mid-run redeploy; no invent multi-step Pass while in-memory |
+| t03 | Residual until Present Soft≠Live | Scenario/manual warn mid-run redeploy Soft≠Live; no invent multi-step Pass Soft≠Live (Live Pass Absent Soft≠Live) |
 | t04 | Post-redeploy verify criterion | After redeploy: DualAuth resolves prior membership (and open invite still accept-able). **As-is gate:** DualAuthGate + MembershipStore |
 
 ## Validation Gate

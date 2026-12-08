@@ -42,7 +42,7 @@
 - Tests: [`../../../../tests/unit/host-auth-http-edge.test.js`](../../../../tests/unit/host-auth-http-edge.test.js)
 
 ## Dependencies
-Soft: HOST-01, AUTH-01…03 Done.
+: HOST-01, AUTH-01…03 Done.
 
 ## Technical subtasks
 

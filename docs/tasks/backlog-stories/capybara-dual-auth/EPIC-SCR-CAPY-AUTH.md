@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-AUTH — Dual auth: wallet → Supabase Auth
 
-> **Parent REQ:** [`../../requirements/04-dual-auth-wallet-supabase-user.md`](../../requirements/04-dual-auth-wallet-supabase-user.md)  
-> **Architecture:** [`../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 0 contract / Phase 2 identity implement  
+> **Parent REQ:** [`../../requirements/04-dual-auth-wallet-supabase-user.md`](../../requirements/04-dual-auth-wallet-supabase-user.md)
+> **Architecture:** [`../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 0 contract / Phase 2 identity implement
 > **Materialized:** `2026-11-20T08:29:19Z`
 
 ## Goal

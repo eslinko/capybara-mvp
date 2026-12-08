@@ -4,12 +4,12 @@
 - Prerequisite: t01–t05 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T13:44:06Z)  
-**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** All Story AC · [`story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md`](../story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md) · template [`story-acceptance-gate-template.md`](../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T13:44:06Z)
+**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`
+**Skill declared:** javascript-pro
+**Decision Ref:** All Story AC · [`story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md`](../story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md) · template [`story-acceptance-gate-template.md`](../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-ACT-01

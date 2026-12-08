@@ -14,7 +14,7 @@
 
 | Key | Status | Auditor facts |
 |-----|--------|---------------|
-| **STORY-SCR-CAPY-MCP-05** | 🟢 Done · P4 **PASS** · OPEN=0 | AC Soft PASS · suite 640 |
+| **STORY-SCR-CAPY-MCP-05** | 🟢 Done · P4 **PASS** · OPEN=0 | AC PASS · suite 640 |
 | **t01** confirm-token-store-ram-ttl | 🟢 Done **Pass** | ConfirmTokenStore RAM TTL 300s |
 | **t02** preview-token-execute-wire | 🟢 Done **Pass** | Phase A/B confirm_token wire |
 | **t03** mock-vs-reality-ac-m06 | 🟢 Done **Pass** | mock AC-M06 · reality money-class token |

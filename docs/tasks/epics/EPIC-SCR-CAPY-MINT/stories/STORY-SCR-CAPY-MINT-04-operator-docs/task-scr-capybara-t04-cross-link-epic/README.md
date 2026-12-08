@@ -4,14 +4,14 @@
 - Prerequisite: t02, t03
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000015-20261012-capy-mint-04-docs`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-04 · t04  
-**Scaffolded:** 2026-10-12T10:31:58Z  
-**Closed:** 2026-10-12T10:34:28Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000015-20261012-capy-mint-04-docs`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-04 · t04
+**Scaffolded:** 2026-10-12T10:31:58Z
+**Closed:** 2026-10-12T10:34:28Z
 ---
 
 ## Task: epic cross-link + story gate

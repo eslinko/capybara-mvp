@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MHARD-04-live-pass-evidence-soft-ne-live`
 - **Epic:** `EPIC-SCR-CAPY-MHARD`
-- **Status:** 🟡 Soft Residual Done Soft (P3 Soft Residual · P4 OPEN invent=0 Soft · Soft≠Live · Live Pass Absent Soft) · tip pkg-000121 Soft · residual Present Soft · await OP P8 Soft
+- **Status:** 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · current MCP Live residual owner Soft≠Live · tip pkg-000121 Soft≠Live · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #7 Soft≠Live
 - **Parent REQ:** [`../../../../../requirements/15-mcp-live-hardening.md`](../../../../../requirements/15-mcp-live-hardening.md) FR-H06 · AC-H07…H09 · H6/H8
 - **Architecture:** [`../../../../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md`](../../../../../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md) (Q7–Q9 · U3)
 - **Depends:** soft MHARD-01…03 · soft JCUT-05 / REQ-14 Accept
@@ -13,7 +13,7 @@
 - **Package:** `pkg-000121-20261129-capy-mhard-04-live-pass-evidence-soft-ne-live`
 - **Scaffolded:** `2026-11-29T12:33:40Z`
 - **Closed (P3):** `2026-11-29T13:34:42Z`
-- **Lock:** Soft!=Live residual honesty · no invent AC-H07/H08 done from soft-only
+- **Lock:** !=Live residual honesty · no invent AC-H07/H08 done from soft-only
 
 ## Scope
 - Operator Live evidence: `family.check` + `debt.summary` with `result` + one mutating Phase A->B pass.
@@ -26,9 +26,9 @@
 
 ## Acceptance Criteria
 - [x] AC-H07 dependency path consumed (JCUT/REQ-14 SoT), live proof remains residual
-- [ ] AC-H08 live evidence pass matrix + bearer honesty (Soft Residual)
-- [x] AC-H09 Soft!=Live honesty explicit in evidence and story
-- [x] Soft prep links present without inventing live pass file
+- [ ] AC-H08 live evidence pass matrix + bearer honesty (Residual)
+- [x] AC-H09 !=Live honesty explicit in evidence and story
+- [x] prep links present without inventing live pass file
 
 ## Technical subtasks
 

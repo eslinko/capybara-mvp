@@ -4,14 +4,14 @@
 - Prerequisite: t01–t02 host surface / store
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-25T15:09:37Z  
-**Wave:** `pkg-000086-20261125-capy-inv-04-host-http-create-invite`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-04 · `task-scr-capybara-t03-wire-core-create-invite`  
-**Scaffolded:** 2026-11-25T15:05:20Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-25T15:09:37Z
+**Wave:** `pkg-000086-20261125-capy-inv-04-host-http-create-invite`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-04 · `task-scr-capybara-t03-wire-core-create-invite`
+**Scaffolded:** 2026-11-25T15:05:20Z
 ---
 
 ## Task: implement — Wire core createInvite

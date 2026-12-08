@@ -5,14 +5,14 @@
 - Audit: [`scripts/docs/analysis/reaudit-STORY-SCR-CAPY-REC-04-2026-10-20.md`](../../../../../../../../scripts/docs/analysis/reaudit-STORY-SCR-CAPY-REC-04-2026-10-20.md)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `run_mode=capyrec04_p7_followup`  
-**Skill declared:** code-documenter  
-**Decision Ref:** GAP-CAPYREC04-L1  
-**Scaffolded:** 2026-10-20T12:16:36Z  
-**Closed:** 2026-10-20T12:17:02Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `run_mode=capyrec04_p7_followup`
+**Skill declared:** code-documenter
+**Decision Ref:** GAP-CAPYREC04-L1
+**Scaffolded:** 2026-10-20T12:16:36Z
+**Closed:** 2026-10-20T12:17:02Z
 ---
 
 ## Task: Restore the blockscan-forces-RPC comment

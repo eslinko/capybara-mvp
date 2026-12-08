@@ -4,14 +4,14 @@
 - Prerequisite: WPROOF-08 Done · AUTH-04 Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:47:41Z  
-**Wave:** `pkg-000093-20261126-capy-wproof-09-sign-poc-bootstrap-assist`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-09 · `task-scr-capybara-t01-build-bootstrap-body`  
-**Scaffolded:** 2026-11-26T10:44:52Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:47:41Z
+**Wave:** `pkg-000093-20261126-capy-wproof-09-sign-poc-bootstrap-assist`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-09 · `task-scr-capybara-t01-build-bootstrap-body`
+**Scaffolded:** 2026-11-26T10:44:52Z
 ---
 
 ## Task: implement — Build bootstrap body

@@ -4,14 +4,14 @@
 - Prerequisite: DEBT-01 and DEBT-03 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000038-20261026-capy-debt-04-repay-intent-reconcile`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-04 · t01  
-**Scaffolded:** 2026-10-26T20:58:09Z  
-**Closed:** 2026-10-26T21:04:23Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000038-20261026-capy-debt-04-repay-intent-reconcile`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-04 · t01
+**Scaffolded:** 2026-10-26T20:58:09Z
+**Closed:** 2026-10-26T21:04:23Z
 ---
 
 ## Task: repay-intent before send

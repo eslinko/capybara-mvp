@@ -4,14 +4,14 @@
 - Prerequisite: WPROOF-07 fail-closed paths Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:40:39Z  
-**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t04-fail-closed-status-error`  
-**Scaffolded:** 2026-11-26T10:36:19Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:40:39Z
+**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t04-fail-closed-status-error`
+**Scaffolded:** 2026-11-26T10:36:19Z
 ---
 
 ## Task: implement — Fail-closed status + error code

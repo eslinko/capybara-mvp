@@ -6,7 +6,7 @@
 - **Gate:** PASS (docs + residual honesty)
 - **Skill:** code-documenter
 - **Key paths:**
-  - `capybara/docs/manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`
-  - `capybara/docs/manuals/WALLET-ADDRESS-PROOF-DUAL-CHANNEL-MATRIX.md`
+- `capybara/docs/manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`
+- `capybara/docs/manuals/WALLET-ADDRESS-PROOF-DUAL-CHANNEL-MATRIX.md`
 - **Claims:** AC-W07/W08 Present · AC-W05 honesty · live MetaMask A/B Residual NOT invented PASS
 - **Next:** Await OP P4 (not started) · no P8

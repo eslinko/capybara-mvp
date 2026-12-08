@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY02-M1** (audit M1)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P6 2026-07-01T07:45:38Z)  
-**Wave:** `run_mode=capy02_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-02-2026-07-01.md) M1  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P6 2026-07-01T07:45:38Z)
+**Wave:** `run_mode=capy02_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-02-2026-07-01.md) M1
 ---
 
 ## Task: fix — parent balance pre-flight before daily payment transfer

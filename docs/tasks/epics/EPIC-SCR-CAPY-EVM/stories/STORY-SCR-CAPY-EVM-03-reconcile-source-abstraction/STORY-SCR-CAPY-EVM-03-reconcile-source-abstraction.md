@@ -96,5 +96,5 @@ Action 2 на DogeOS не должен кричать про Polygonscan. Име
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Note: action 2 без key на DogeOS → нейтральный WARN (полный прогон — EVM-06)
-**Validated:** PASS 2026-10-14T13:25:36Z · npm test 188 passing  
+**Validated:** PASS 2026-10-14T13:25:36Z · npm test 188 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-03-reconcile-source-abstraction.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-03-reconcile-source-abstraction.md)

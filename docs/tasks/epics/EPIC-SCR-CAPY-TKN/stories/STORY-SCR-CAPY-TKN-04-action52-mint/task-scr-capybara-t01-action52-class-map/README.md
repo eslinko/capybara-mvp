@@ -4,14 +4,14 @@
 - Prerequisite: TKN-02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000021-20261013-capy-tkn-04-action52-mint`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog TKN-04 · t01  
-**Scaffolded:** 2026-10-13T12:54:47Z  
-**Closed:** 2026-10-13T13:02:53Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000021-20261013-capy-tkn-04-action52-mint`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog TKN-04 · t01
+**Scaffolded:** 2026-10-13T12:54:47Z
+**Closed:** 2026-10-13T13:02:53Z
 ---
 
 ## Task: Action scaffold + map 52

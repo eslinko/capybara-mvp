@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-CAT — Role-scoped capability catalog (alias bind)
 
-> **Parent REQ:** [`../../requirements/06-role-scoped-capability-catalog.md`](../../requirements/06-role-scoped-capability-catalog.md)  
-> **Architecture:** [`../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../architecture/06-role-scoped-capability-catalog/00-overview.md)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 0  
+> **Parent REQ:** [`../../requirements/06-role-scoped-capability-catalog.md`](../../requirements/06-role-scoped-capability-catalog.md)
+> **Architecture:** [`../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../architecture/06-role-scoped-capability-catalog/00-overview.md)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 0
 > **Materialized:** `2026-11-20T13:19:08Z`
 
 ## Goal

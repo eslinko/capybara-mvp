@@ -2,5 +2,5 @@
 
 | Utc | Phase | Note |
 |-----|-------|------|
-| 2026-12-05T08:40:55Z | P5 scaffold Soft | Ready Soft · `run_mode=capyjnorm01_p7_followup` Soft |
-| 2026-12-05T08:43:27Z | P6 Execute Soft | INDEX Soft footer Soft `../` Soft → Soft `../../` Soft · F-DOC-02 CLOSED Soft Soft≠Live Soft · tip pkg-000123 Soft |
+| 2026-12-05T08:40:55Z | P5 scaffold | Ready · `run_mode=capyjnorm01_p7_followup` |
+| 2026-12-05T08:43:27Z | P6 Execute | INDEX footer `../` → `../../` · F-DOC-02 CLOSED Soft≠Live · tip pkg-000123 |

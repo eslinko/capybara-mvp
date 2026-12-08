@@ -3,21 +3,21 @@
 - Story: [`../STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md`](../STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done Soft≠Live  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done Soft≠Live
 
-**Wave:** `pkg-000128-20261206-capy-jnorm-06-cli-mcp-supabase-key-parity`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog JNORM-06 · `task-scr-capybara-t03-docs-ops-key-parity-oneliner`  
-**Scaffolded:** `2026-12-06T12:49:16Z`  
-**Prose cleanup:** `2026-12-07T09:44:52Z`  
+**Wave:** `pkg-000128-20261206-capy-jnorm-06-cli-mcp-supabase-key-parity`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-06 · `task-scr-capybara-t03-docs-ops-key-parity-oneliner`
+**Scaffolded:** `2026-12-06T12:49:16Z`
+**Prose cleanup:** `2026-12-07T09:44:52Z`
 ---
 
 ## Task: docs-ops-key-parity-oneliner Soft≠Live
 
 ### Purpose
-AC-COMPOSE-01 Soft≠Live: document one key contract for CLI and host/MCP Soft≠Live.  
+AC-COMPOSE-01 Soft≠Live: document one key contract for CLI and host/MCP Soft≠Live.
 **Arch:** [`04-runtime-packaging-verify-coexistence.md`](../../../../../architecture/16-journal-normalized-columns-user-bind-remigration/04-runtime-packaging-verify-coexistence.md)
 
 ### Code Facts

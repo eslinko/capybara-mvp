@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000028-20261014-capy-evm-06-tests-and-smoke`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-06 · t02  
-**Scaffolded:** 2026-10-14T14:38:12Z  
-**Closed:** 2026-10-14T14:47:37Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000028-20261014-capy-evm-06-tests-and-smoke`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-06 · t02
+**Scaffolded:** 2026-10-14T14:38:12Z
+**Closed:** 2026-10-14T14:47:37Z
 ---
 
 ## Task: Polygon regression suite

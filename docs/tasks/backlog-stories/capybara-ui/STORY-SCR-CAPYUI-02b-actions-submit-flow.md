@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-02b-actions-submit-flow`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA submit superseded Soft≠Live
 - **Depends:** CAPYUI-02a, SRV-04
 - **Blocks:** CAPYUI-04
 - **Closes:** C1
@@ -17,7 +17,7 @@ Submit кнопки вызывают SRV-04 preview, открывают confirm 
 - Wire forms to `POST /api/product-actions/:key` → preview response
 - Daily Payment: call `GET /api/daily-payment/preview` before submit
 - Open CAPYUI-04 dialog with preview payload
-- On confirm: `POST .../confirm` → success/error states
+- On confirm: `POST.../confirm` → success/error states
 - Success: Open Transaction / Open Journal / Close (mockup-05 §12)
 - Error: Retry / Back to Form (mockup-05 §13)
 - Mock mode E2E for all 5 operations

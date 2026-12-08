@@ -25,12 +25,12 @@
 - [`../../../../host/authHttp.js`](../../../../host/authHttp.js) `resolveBootstrapProof` (~544–565): object body returned **as-is**; crypto only on challenge+sig branch.
 - [`../../../../packages/core/src/auth/bootstrapPoolAndFounder.js`](../../../../packages/core/src/auth/bootstrapPoolAndFounder.js) `assertProofMatchesAddress` (~18–34): **address string match only**.
 - After `/auth/verify`, challenge **consumed**; proof JSON handed to client for bootstrap (EDGE comment ~904–905) — forge surface.
-- Lookup Present unused at bootstrap: `listByChallengeId` on memory + Postgres verified proof stores (PGDUR-03 Soft).
+- Lookup Present unused at bootstrap: `listByChallengeId` on memory + Postgres verified proof stores (PGDUR-03).
 - Soft≠Live: unit green alone ≠ REQ-04 Done / Live forge-closed Pass.
 
 ## Acceptance Criteria
 - [x] AC-A07-01: bootstrap with proof missing durable verified row → reject (`EAUTH_BOOTSTRAP_*` class)
-- [x] AC-A07-02: Soft harness — after verify row Present in store → bootstrap accepts matching address+challengeId
+- [x] AC-A07-02: harness — after verify row Present in store → bootstrap accepts matching address+challengeId
 - [x] AC-A07-03: address mismatch vs stored verified row → reject
 - [x] AC-A07-04: Soft≠Live · this story alone ≠ invent Live Pass / REQ-04 Accepted
 
@@ -43,11 +43,11 @@
 |----|-------|---------------------|
 | t01 | Host bootstrap gate → verifiedProofStore | `host/authHttp.js` `resolveBootstrapProof` / `/auth/bootstrap` |
 | t02 | Thin assert helper | Prefer colocated with `bootstrapPoolAndFounder` or host-only gate using `listByChallengeId` |
-| t03 | Unit Soft forge reject + happy inject store | `tests/unit/` · Soft≠Live |
+| t03 | Unit forge reject + happy inject store | `tests/unit/` · Soft≠Live |
 | t04 | Docs: REQ-04 AC-A05 + arch-04 extend | REQ + arch siblings |
 
 ## Validation Gate (when implemented)
-- [x] t01–t04 Done · AC-A07-01…04 Soft PASS
+- [x] t01–t04 Done · AC-A07-01…04 PASS
 - Soft≠Live · do **not** claim REQ-04 Done / invent Live Pass
 
 ## Handoff

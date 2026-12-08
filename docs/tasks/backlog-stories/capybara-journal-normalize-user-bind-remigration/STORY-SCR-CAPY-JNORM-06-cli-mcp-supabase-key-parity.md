@@ -3,16 +3,16 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity`
 - **Epic:** `EPIC-SCR-CAPY-JNORM` (backlog only this wave — **name≠create** epic tree)
-- **Status:** 🟢 Done Soft≠Live Soft
-- **Done Soft≠Live Soft:** `2026-12-07T11:01:45Z` Soft (epic Soft gate Soft PASS Soft · Soft Soft run-summary Soft Soft Present Soft Soft)
+- **Status:** 🟢 Done Soft≠Live
+- **Done Soft≠Live:** `2026-12-07T11:01:45Z` (epic gate PASS · run-summary Present)
 - **Parent REQ:** [`../../requirements/16-journal-normalized-columns-user-bind-remigration.md`](../../requirements/16-journal-normalized-columns-user-bind-remigration.md) — durable journal compose
 - **Architecture (Nested tech):** [`../../architecture/16-journal-normalized-columns-user-bind-remigration/04-runtime-packaging-verify-coexistence.md`](../../architecture/16-journal-normalized-columns-user-bind-remigration/04-runtime-packaging-verify-coexistence.md)
-- **Gap:** [`../../analysis/jnorm-cli-gfl-reality-seam-code-gaps-2026-12-05.md`](../../analysis/jnorm-cli-gfl-reality-seam-code-gaps-2026-12-05.md) **G-ENV-01 Soft Done Soft≠Live Soft** · **G-COMPOSE-01 Soft Done Soft≠Live Soft**
+- **Gap:** [`../../analysis/jnorm-cli-gfl-reality-seam-code-gaps-2026-12-05.md`](../../analysis/jnorm-cli-gfl-reality-seam-code-gaps-2026-12-05.md) **G-ENV-01 Done Soft≠Live ** · **G-COMPOSE-01 Done Soft≠Live **
 - **Depends:** soft JCUT-02 compose / host Auth env
 - **Blocks:** soft JNORM-07 (compose must open before bind smoke)
 - **Execution skill:** `javascript-pro` (`.cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md`)
 - **Materialized:** `2026-12-06T12:40:50Z`
-- **Pipeline Soft≠Live Soft:** Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+- **Pipeline Soft≠Live:** ≠ invent Live Pass Soft≠Live
 
 ## Scope
 - Align CLI [`resolveJournalStoreFromEnv`](../../../../packages/core/src/journals/composeJournalStore.js) with host [`withSupabaseKeyAlias`](../../../../host/authHttp.js): effective key = `SUPABASE_SECRET_KEY` if set, else `SUPABASE_SERVICE_ROLE_KEY`.
@@ -27,7 +27,7 @@
 ## Verified current state
 - Host: `withSupabaseKeyAlias` Present ([`authHttp.js`](../../../../host/authHttp.js)).
 - CLI: `resolveJournalStoreFromEnv` reads **only** `SUPABASE_SECRET_KEY` ([`composeJournalStore.js`](../../../../packages/core/src/journals/composeJournalStore.js) L91–94).
-- Local Soft: `.env` often has `SERVICE_ROLE` without `SECRET` → CLI FailClosed on key name; Railway/host OK via alias.
+- Local: `.env` often has `SERVICE_ROLE` without `SECRET` → CLI FailClosed on key name; Railway/host OK via alias.
 - Soft≠Live: env Present ≠ invent Live CLI Pass / REQ-16 Done.
 
 ## Acceptance Criteria
@@ -59,6 +59,6 @@ soft JCUT-02 · blocks soft JNORM-07
 | t03 | docs-ops-key-parity-oneliner | Docs/ops: CLI and host one key contract Soft≠Live |
 
 ## Validation Gate
-- Soft unit AC-ENV-02 Present Soft after implement wave
+- Soft unit AC-ENV-02 Present after implement wave
 - Soft≠Live · tip no flip · ≠ invent Live Pass / REQ-16 Done
 - Await OP P1.3 for code; remigrate after compose+bind code Soft≠Live

@@ -5,7 +5,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-01-log-viewer`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA Journal UI superseded Soft≠Live · journal read = store/MCP Soft≠Live
 - **Depends:** SRV-03, CAPYUI-00
 - **Closes:** C2, D10, T1, G1
 - **Mockup:** [mockup-03](../UX/mockups/mockup-03-capybara-ui-log-viewer.md)

@@ -4,14 +4,14 @@
 - Prerequisite: t01 soft
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T13:29:40Z  
-**Wave:** `pkg-000096-20261127-capy-edge-12-connector-origin-siwe-domain`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-12 · `task-scr-capybara-t02-pass-domain-uri-into-siwe`  
-**Scaffolded:** 2026-11-27T13:26:28Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T13:29:40Z
+**Wave:** `pkg-000096-20261127-capy-edge-12-connector-origin-siwe-domain`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-12 · `task-scr-capybara-t02-pass-domain-uri-into-siwe`
+**Scaffolded:** 2026-11-27T13:26:28Z
 ---
 
 ## Task: implement — Pass domain/URI into SIWE builder

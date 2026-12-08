@@ -4,13 +4,13 @@
 - Prerequisite: SBPORT-01 `createLiveSupabaseAuthPort` Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t01-selection-rule-create-auth-runtime`  
-**Scaffolded:** 2026-11-24T14:29:45Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t01-selection-rule-create-auth-runtime`
+**Scaffolded:** 2026-11-24T14:29:45Z
 ---
 
 ## Task: implement — Selection rule in createAuthRuntime

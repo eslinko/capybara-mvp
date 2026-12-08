@@ -4,12 +4,12 @@
 - Prerequisite: t04 (rich schema), CAPY-03 CAPY_MODE
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Разделение mock/бой; Story AC #5  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Разделение mock/бой; Story AC #5
 ---
 
 ## Task: implement — mock vs prod NDJSON log separation

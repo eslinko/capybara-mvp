@@ -4,13 +4,13 @@
 - Prerequisite: none
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000064-20261121-capy-host-01-host-entry-health`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog HOST-01 · `task-scr-capybara-t03-fail-closed-missing-port`  
-**Scaffolded:** 2026-11-21T12:54:29Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000064-20261121-capy-host-01-host-entry-health`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog HOST-01 · `task-scr-capybara-t03-fail-closed-missing-port`
+**Scaffolded:** 2026-11-21T12:54:29Z
 ---
 
 ## Task: implement — Fail-closed missing PORT

@@ -5,14 +5,14 @@
 - Gap: `G-INV-04-START-HONESTY-REGEX` (Medium)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `run_mode=capyinv04_audit_followup` (P5 · tip pkg-000086 immutable)  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit INV-04 · `G-INV-04-START-HONESTY-REGEX` · `task-scr-capybara-t06-start-honesty-regex`  
-**Scaffolded:** 2026-11-25T15:13:21Z  
-**Closed:** 2026-11-25T15:14:24Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `run_mode=capyinv04_audit_followup` (P5 · tip pkg-000086 immutable)
+**Skill declared:** javascript-pro
+**Decision Ref:** audit INV-04 · `G-INV-04-START-HONESTY-REGEX` · `task-scr-capybara-t06-start-honesty-regex`
+**Scaffolded:** 2026-11-25T15:13:21Z
+**Closed:** 2026-11-25T15:14:24Z
 ---
 
 ## Task: fix — start.js honesty ↔ host-entry regex

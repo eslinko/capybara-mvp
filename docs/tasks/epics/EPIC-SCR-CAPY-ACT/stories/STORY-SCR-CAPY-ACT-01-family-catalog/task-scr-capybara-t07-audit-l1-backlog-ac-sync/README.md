@@ -5,12 +5,12 @@
 - Wave: `run_mode=capyact01_audit_followup` (pkg-000008 unchanged)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** done (P6 2026-09-28T13:51:25Z)  
-**Wave:** `capyact01_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-01-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-01-2026-09-28.md) · GAP-CAPYACT01-L1  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** done (P6 2026-09-28T13:51:25Z)
+**Wave:** `capyact01_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-01-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-01-2026-09-28.md) · GAP-CAPYACT01-L1
 ---
 
 ## Task: docs — sync backlog AC/Validated with Done

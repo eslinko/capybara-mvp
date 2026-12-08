@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done (P3 2026-11-25T14:25:24Z) → [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean/) · pkg-000083 · gate PASS · OPEN residual → [EDGE-10](STORY-SCR-CAPY-EDGE-10-auth-clean-live-proof.md)
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live → [EDGE-10](STORY-SCR-CAPY-EDGE-10-auth-clean-live-proof.md) · [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean/) · pkg-000083
 - **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md) · soft [`09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md)
 - **Gap:** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G1**
 - **Scenario:** [`../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md`](../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md) Step 0
@@ -21,7 +21,13 @@
 
 ## Verified current state
 - Auth Admin list/create exercised live (REQ-09 Pass evidence Present).
-- Delete-as-operator-procedure for retest: **Absent** as story/AC surface.
+- Checklist Present Soft≠Live — [`../../manuals/AUTH-USER-RETEST-CLEAN.md`](../../manuals/AUTH-USER-RETEST-CLEAN.md)
+- Live Admin delete/absence: Residual Soft≠Live — [`../../manuals/evidence/auth-user-retest-clean-residual.md`](../../manuals/evidence/auth-user-retest-clean-residual.md)
+
+## Process readiness Soft≠Live
+- Residual Present Soft≠Live · Pass Absent Soft≠Live
+- SSOT queue: [`../../residual-live-pass-queue.md`](../../residual-live-pass-queue.md) #1 Soft≠Live
+- Next OP Soft≠Live: run EDGE-10 Todo Soft≠Live (AUTH-USER-RETEST-CLEAN §3 Soft≠Live) · replace residual with Pass Soft≠Live · ≠ invent Pass Soft≠Live
 
 ## Acceptance Criteria
 - [x] AC-G1-01: Documented operator requirement: delete Auth user for retest address before Step 1 founder path

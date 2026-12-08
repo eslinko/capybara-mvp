@@ -10,9 +10,9 @@
 ## Конвенция имён
 
 ```
-mockup-00-capybara-ui-design-system-spec.md      # дизайн-система (SSOT, без картинки-экрана)
-mockup-NN-capybara-ui-<slug>.png                 # изображение артборда
-mockup-NN-capybara-ui-<slug>.md                  # спека того же артборда (одинаковое базовое имя)
+mockup-00-capybara-ui-design-system-spec.md # дизайн-система (SSOT, без картинки-экрана)
+mockup-NN-capybara-ui-<slug>.png # изображение артборда
+mockup-NN-capybara-ui-<slug>.md # спека того же артборда (одинаковое базовое имя)
 ```
 - `NN` — двузначный порядковый номер, не переиспользуется.
 - `<slug>` — kebab-case, латиница (напр. `log-viewer`, `actions-runner`, `confirm-modal`).

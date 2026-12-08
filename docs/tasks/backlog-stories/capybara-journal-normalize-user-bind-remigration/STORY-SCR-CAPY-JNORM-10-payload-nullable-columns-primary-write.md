@@ -11,11 +11,11 @@
 - **Blocks:** soft JNORM-11 · soft JNORM-13
 - **Execution skill:** `javascript-pro`
 - **Materialized:** `2026-12-08T11:14:34Z`
-- **Soft≠Live:** Soft ≠ invent Live Pass / DROP Done / REQ-16 Done
+- **Soft≠Live:** ≠ invent Live Pass / DROP Done / REQ-16 Done
 
 ## Scope
-- **G-DDL-01:** Migration Soft: relax `payload jsonb NOT NULL` on the three journal tables (nullable payload allowed Soft≠Live).
-- Store Soft: `_append` / `upsertNormalized` support columns-primary write without hard-requiring payload blob when columnar fields Present Soft (FailClosed rules documented Soft≠Live).
+- **G-DDL-01:** Migration: relax `payload jsonb NOT NULL` on the three journal tables (nullable payload allowed Soft≠Live).
+- Store: `_append` / `upsertNormalized` support columns-primary write without hard-requiring payload blob when columnar fields Present (FailClosed rules documented Soft≠Live).
 - Dual-write forever remains **forbidden** (arch-05).
 
 ## Out of scope
@@ -23,22 +23,25 @@
 - invent Nested T · tip flip · invent Live Pass
 
 ## Verified current state
-- Base DDL: `payload jsonb NOT NULL` ([`20261127175331_pgdur01_proof_and_journals.sql`](../../../../supabase/migrations/20261127175331_pgdur01_proof_and_journals.sql)).
-- [`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js): append/upsert require `input.payload` and always persist blob.
+- Base DDL: `payload jsonb NOT NULL` ([`20261127175331_pgdur01_proof_and_journals.sql`](../../../../supabase/migrations/20261127175331_pgdur01_proof_and_journals.sql)); REQ-16 ALTER keeps blob required.
+- [`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js):
+  - `upsertNormalized` — `input.payload` object required (L221–224); row always includes `payload: input.payload`.
+  - `_append` — `input.payload` object required (L328–331); insert always persists blob (+ optional `buildNormalizedColumns` when `user_id` Present).
+- Columns-primary write without blob = **Absent** until this story Soft≠Live.
 
 ## Acceptance Criteria
-- [ ] AC-DDL-01: Soft migration Present Soft making `payload` nullable on activity/debt/advance journal tables Soft≠Live
-- [ ] AC-DDL-02: Soft: store can persist columns-primary row without mandatory blob when columns Present Soft (contract Soft≠Live)
+- [ ] AC-DDL-01: migration Present making `payload` nullable on activity/debt/advance journal tables Soft≠Live
+- [ ] AC-DDL-02:: store can persist columns-primary row without mandatory blob when columns Present (contract Soft≠Live)
 - [ ] AC-DDL-03: Dual-write forever still FailClosed Soft≠Live
 - [ ] Soft≠Live · ≠ invent DROP payload Done · ≠ invent Live Pass / REQ-16 Done
 
 ## Technical solution
-1. New Supabase migration Soft: `ALTER … ALTER COLUMN payload DROP NOT NULL` (three tables).
+1. New Supabase migration: `ALTER … ALTER COLUMN payload DROP NOT NULL` (three tables).
 2. Store write path: accept columns-primary input; payload optional when normalized columns sufficient Soft≠Live.
 3. Soft unit Soft≠Live.
 
 ## Точки в коде
-- `capybara/supabase/migrations/` (new migration Soft — name≠create until implement)
+- `capybara/supabase/migrations/` (new migration — name≠create until implement)
 - [`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js)
 
 ## Dependencies
@@ -53,4 +56,4 @@ soft JNORM-09 · blocks soft JNORM-11 · soft JNORM-13 · parallel soft JNORM-12
 | t03 | soft-unit-ddl-write | Soft unit AC-DDL-02/03 Soft≠Live |
 
 ## Validation Gate
-- Soft migration + Soft unit Present Soft after implement · Soft≠Live · name≠create Nested T · ≠ invent Live Pass / REQ-16 Done
+- migration + Soft unit Present after implement · Soft≠Live · name≠create Nested T · ≠ invent Live Pass / REQ-16 Done

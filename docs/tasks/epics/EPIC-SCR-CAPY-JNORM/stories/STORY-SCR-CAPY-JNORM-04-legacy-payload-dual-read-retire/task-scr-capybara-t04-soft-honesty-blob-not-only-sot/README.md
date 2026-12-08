@@ -1,36 +1,36 @@
-## Task workspace — `task-scr-capybara-t04-soft-honesty-blob-not-only-sot` Soft
+## Task workspace — `task-scr-capybara-t04-soft-honesty-blob-not-only-sot`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** S Soft  
-**Статус Soft:** 🔵 Todo Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-04 Soft · `task-scr-capybara-t04-soft-honesty-blob-not-only-sot` Soft  
-**Scaffolded Soft:** `2026-12-05T09:40:26Z` Soft  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-04 · `task-scr-capybara-t04-soft-honesty-blob-not-only-sot`
+**Scaffolded:** `2026-12-05T09:40:26Z`
 ---
 
-## Task Soft: soft-honesty-blob-not-only-sot Soft Soft≠Live Soft
+## Task: soft-honesty-blob-not-only-sot Soft≠Live
 
-### Purpose Soft
-Soft Soft honesty Soft Soft: Soft Soft full Soft Soft blob Soft Soft is Soft Soft not Soft Soft the Soft Soft only Soft Soft SoT Soft Soft after Soft Soft gate Soft Soft Soft≠Live Soft Soft. Soft Soft **AC Soft Soft:** Soft Soft AC-N08 Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft DROP Soft Soft Soft≠Live Soft Soft
+### Purpose
+honesty: full blob is not the only SoT after gate Soft≠Live. **AC:** AC-N08 Soft≠Live · ≠ invent Live Pass Soft≠Live · ≠ invent DROP Soft≠Live
 
-### Code Facts Soft
-- Soft Soft Gate Soft Soft Soft≠Live Soft Soft: Soft Soft [`../story-acceptance-gate-STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../story-acceptance-gate-STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md) Soft Soft Soft≠Live Soft Soft
-- Soft Soft Soft Soft Soft ≠ invent Soft Soft REQ-16 Soft Soft Done Soft Soft from Soft Soft Soft Soft alone Soft Soft Soft≠Live Soft Soft
-- Soft Soft DROP Soft Soft timing Soft Soft Unknown Soft Soft until Soft Soft OP Soft Soft Soft≠Live Soft Soft · Soft Soft residual Soft Soft → Soft Soft JNORM-05 Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md` Soft Soft · Soft Soft Unknown Soft Soft #3 Soft Soft
+### Code Facts
+- Gate Soft≠Live: [`../story-acceptance-gate-STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../story-acceptance-gate-STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md) Soft≠Live
+- ≠ invent REQ-16 Done from alone Soft≠Live
+- DROP timing Unknown until OP Soft≠Live · residual → JNORM-05 Soft≠Live
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md` · Unknown #3
 
-### AC/DoD Soft
-- [ ] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft honesty Soft Soft Soft Soft blob Soft Soft not Soft Soft only Soft Soft SoT Soft Soft after Soft Soft gate Soft Soft Soft≠Live Soft Soft
-- [ ] Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft DROP Soft Soft Soft≠Live Soft Soft
-- [ ] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [ ] DoD Soft≠Live · honesty blob not only SoT after gate Soft≠Live
+- [ ] ≠ invent Live Pass Soft≠Live · ≠ invent DROP Soft≠Live
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft Gate Soft Soft / Soft Soft Soft Soft honesty Soft Soft Soft Soft Soft≠Live Soft Soft: Soft Soft story Soft Soft acceptance Soft Soft gate Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft residual Soft Soft Soft≠Live Soft Soft (DROP Soft Soft timing Soft Soft Unknown Soft Soft Soft≠Live Soft Soft)
+### Where to change
+- Gate / honesty Soft≠Live: story acceptance gate Soft≠Live
+- Arch residual Soft≠Live (DROP timing Unknown Soft≠Live)
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft DROP Soft Soft Soft≠Live Soft Soft
+### Verification
+Soft≠Live · ≠ invent Live Pass Soft≠Live · ≠ invent DROP Soft≠Live

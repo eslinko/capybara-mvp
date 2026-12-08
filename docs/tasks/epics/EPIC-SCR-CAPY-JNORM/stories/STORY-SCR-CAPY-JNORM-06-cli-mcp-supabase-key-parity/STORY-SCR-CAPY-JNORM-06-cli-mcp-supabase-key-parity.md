@@ -8,7 +8,7 @@
 - **pkg:** `pkg-000128-20261206-capy-jnorm-06-cli-mcp-supabase-key-parity`
 - **Scaffolded:** `2026-12-06T12:47:28Z`
 - **Done Soft≠Live:** `2026-12-07T11:01:45Z`
-- **Prose cleanup:** `2026-12-07T09:44:52Z` (strip scaffold Soft-token spam Soft≠Live)
+- **Prose cleanup:** `2026-12-07T09:44:52Z` (strip scaffold -token spam Soft≠Live)
 - **Skill:** javascript-pro
 - **Lock Soft≠Live:** ≠ invent Live Pass / REQ-16 Done / tip invent Live CLI Pass
 - **Depends:** soft JCUT-02 compose / host Auth env
@@ -28,7 +28,7 @@
 ## Verified current state
 - Shared helper Present Soft≠Live: `packages/core/src/supabase/withSupabaseKeyAlias.js` (host + CLI compose).
 - Soft unit Present Soft≠Live: `tests/unit/jnorm06-cli-mcp-supabase-key-parity.test.js`.
-- Soft≠Live: Soft AC Present Soft · Live Pass Absent Soft≠Live · ≠ invent Live CLI Pass / REQ-16 Done.
+- Soft≠Live: AC Present · Live Pass Absent Soft≠Live · ≠ invent Live CLI Pass / REQ-16 Done.
 
 ## Acceptance Criteria
 - [x] AC-ENV-01: With only `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (and resolvable `createClient`), `resolveJournalStoreFromEnv(..., { mode: 'gfl_reality' })` is not FailClosed for missing key name
@@ -45,4 +45,4 @@
 | t03 | task-scr-capybara-t03-docs-ops-key-parity-oneliner | ✅ Done Soft≠Live |
 
 ## Acceptance Gate
-- Gate: [`story-acceptance-gate-STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md`](./story-acceptance-gate-STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md) — **PASS Soft≠Live** · Soft AC Present Soft · Live Pass Absent Soft≠Live · ≠ invent Live Pass / REQ-16 Done
+- Gate: [`story-acceptance-gate-STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md`](./story-acceptance-gate-STORY-SCR-CAPY-JNORM-06-cli-mcp-supabase-key-parity.md) — **PASS Soft≠Live** · AC Present · Live Pass Absent Soft≠Live · ≠ invent Live Pass / REQ-16 Done

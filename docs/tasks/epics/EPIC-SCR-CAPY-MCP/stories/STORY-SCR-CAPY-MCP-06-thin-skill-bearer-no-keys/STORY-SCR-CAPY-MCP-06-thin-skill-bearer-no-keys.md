@@ -3,12 +3,12 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys`
 - **Epic:** `EPIC-SCR-CAPY-MCP`
-- **Status:** 🟢 Done Soft (P3 `2026-11-27T22:23:42Z` · pkg-000111 · gate PASS · **P4 PASS** VAL 2026-11-27 · OPEN=0) · Soft≠Live
+- **Status:** 🟢 Done (P3 `2026-11-27T22:23:42Z` · pkg-000111 · gate PASS · **P4 PASS** VAL 2026-11-27 · OPEN=0) · Soft≠Live
 - **P4 report:** [`../../../../../analysis/audit-STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys-2026-11-27.md`](../../../../../analysis/audit-STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys-2026-11-27.md)
 - **Parent REQ:** [`../../../../../requirements/13-mcp-family-tools-and-skill.md`](../../../../../requirements/13-mcp-family-tools-and-skill.md) §7 · AC-M07 M08
 - **Architecture:** [`../../../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md`](../../../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md)
 - **Proposal:** [`../../../../../analysis/proposal-mcp-stories-2026-11-27.md`](../../../../../analysis/proposal-mcp-stories-2026-11-27.md) C13–C14
-- **Depends:** MCP-02 Soft Present
+- **Depends:** MCP-02 Present
 - **Blocks:** —
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys.md`
@@ -31,34 +31,34 @@
 - Live Pass / Phase 4 Done invent
 
 ## Verified current state (Code Facts)
-- Soft Present: `docs/manuals/mcp-thin-skill/` · Soft unit mcp06
-- Auth Bearer Soft Present — `host/authHttp.js`
+- Present: `docs/manuals/mcp-thin-skill/` · Soft unit mcp06
+- Auth Bearer Present — `host/authHttp.js`
 - Money keys: server `.env` only (REQ-07)
-- MCP path lock: `/mcp` Soft Present (MCP-01) · DualAuth Soft Present (MCP-02)
+- MCP path lock: `/mcp` Present (MCP-01) · DualAuth Present (MCP-02)
 
 ## Acceptance Criteria
-- [x] Thin Skill/MCP client config Present Soft (points at `/mcp`; Bearer secret slot)
+- [x] Thin Skill/MCP client config Present (points at `/mcp`; Bearer secret slot)
 - [x] Pack/review assert: no private keys required in client payloads (AC-M07)
 - [x] Docs state chat cannot bypass RoleGate (AC-M08)
 - [x] Deep packaging deferred honesty (not blocking Phase 4 start)
 
 ## Точки в коде
-- Soft Present: `capybara/docs/manuals/mcp-thin-skill/`
+- Present: `capybara/docs/manuals/mcp-thin-skill/`
 - Soft unit: `capybara/tests/unit/mcp06-thin-skill-bearer-no-keys.test.js`
-- Auth login out-of-band: `/auth/*` Soft Present
+- Auth login out-of-band: `/auth/*` Present
 - Arch: `03-skill-bearer-packaging-verify-residual.md`
 
 ## Technical subtasks
 
 | ID | Folder | Status |
 |----|--------|--------|
-| t01 | task-scr-capybara-t01-thin-pack-structure | 🟢 Done Soft · P4 **Pass** |
-| t02 | task-scr-capybara-t02-bearer-ux-mcp-url | 🟢 Done Soft · P4 **Pass** |
-| t03 | task-scr-capybara-t03-keys-never-checklist | 🟢 Done Soft · P4 **Pass** |
-| t04 | task-scr-capybara-t04-deep-skill-deferred-note | 🟢 Done Soft · P4 **Pass** |
+| t01 | task-scr-capybara-t01-thin-pack-structure | 🟢 Done · P4 **Pass** |
+| t02 | task-scr-capybara-t02-bearer-ux-mcp-url | 🟢 Done · P4 **Pass** |
+| t03 | task-scr-capybara-t03-keys-never-checklist | 🟢 Done · P4 **Pass** |
+| t04 | task-scr-capybara-t04-deep-skill-deferred-note | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t04 Done · Soft AC PASS
+- [x] t01–t04 Done · AC PASS
 - Soft≠Live · ≠ invent Phase 4 Done / deep Skill store
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys.md`](./story-acceptance-gate-STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys.md) **PASS** `2026-11-27T22:23:42Z`
 

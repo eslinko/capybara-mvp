@@ -3,35 +3,35 @@
 - Story: [`../STORY-SCR-CAPY-MHARD-03-money-config-emcp-config-money.md`](../STORY-SCR-CAPY-MHARD-03-money-config-emcp-config-money.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done Soft  
-**Closed:** 2026-11-29T10:22:38Z  
-**Wave:** `pkg-000120-20261128-capy-mhard-03-money-config-emcp-config-money`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MHARD-03 · `task-scr-capybara-t04-soft-units-miss-vs-present`  
-**Scaffolded:** 2026-11-28T10:40:29Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-29T10:22:38Z
+**Wave:** `pkg-000120-20261128-capy-mhard-03-money-config-emcp-config-money`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MHARD-03 · `task-scr-capybara-t04-soft-units-miss-vs-present`
+**Scaffolded:** 2026-11-28T10:40:29Z
 ---
 
-## Task: implement — Soft units Soft miss Soft vs Soft Present Soft Soft≠Live Soft (AC-H06)
+## Task: implement — Soft units miss vs Present Soft≠Live (AC-H06)
 
 ### Цель
-Soft miss Soft → Soft `EMCP_CONFIG_MONEY` Soft Soft · Soft keys Soft Present Soft → Soft check Soft Pass Soft Soft≠Live Soft (AC-H06 Soft)
+miss → `EMCP_CONFIG_MONEY` · keys Present → check Pass Soft≠Live (AC-H06)
 
 ### Code Facts
-- Soft harness Soft Present Soft: Soft `tests/unit/mhard03-money-config-emcp-config-money.test.js` Soft Soft≠Live Soft
-- Soft npm Soft **683** Soft Soft≠Live Soft
+- harness Present: `tests/unit/mhard03-money-config-emcp-config-money.test.js` Soft≠Live
+- npm **683** Soft≠Live
 
 ### AC/DoD
-- [x] Soft unit Soft money Soft miss Soft → Soft `EMCP_CONFIG_MONEY` Soft Soft (AC-H06 Soft)
-- [x] Soft keys Soft Present Soft → Soft check Soft Pass Soft Soft
-- [x] Soft≠Live · ≠ invent Soft REQ-15 Soft Done Soft Soft
+- [x] Soft unit money miss → `EMCP_CONFIG_MONEY` (AC-H06)
+- [x] keys Present → check Pass
+- [x] Soft≠Live · ≠ invent REQ-15 Done
 
 ### Где менять
-- `capybara/tests/unit/` Soft Soft≠Live Soft
+- `capybara/tests/unit/` Soft≠Live
 
 ### Out of scope
-- invent Soft REQ-15 Soft Done Soft Soft · invent Live Pass Soft Soft
+- invent REQ-15 Done · invent Live Pass
 
 ### Проверка
-Soft `cd capybara && npm test` Soft **683** Soft Soft≠Live Soft
+`cd capybara && npm test` **683** Soft≠Live

@@ -4,14 +4,14 @@
 - Prerequisite: t01–t03 soft · Soft≠Live fence
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T13:23:08Z  
-**Wave:** `pkg-000095-20261127-capy-edge-11-connector-cors-auth`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-11 · `task-scr-capybara-t04-soft-live-honesty-harness`  
-**Scaffolded:** 2026-11-27T13:19:47Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T13:23:08Z
+**Wave:** `pkg-000095-20261127-capy-edge-11-connector-cors-auth`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-11 · `task-scr-capybara-t04-soft-live-honesty-harness`
+**Scaffolded:** 2026-11-27T13:19:47Z
 ---
 
 ## Task: implement — Soft≠Live honesty harness/docs

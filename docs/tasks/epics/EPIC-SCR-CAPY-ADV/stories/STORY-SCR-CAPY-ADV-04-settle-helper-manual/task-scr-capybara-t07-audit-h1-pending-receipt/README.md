@@ -4,13 +4,13 @@
 - Prerequisite: ADV-04 P3 Done. Gap GAP-CAPYADV04-H1. `run_mode=capyadv04_audit_followup`
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000047-20261110-capy-adv-04-settle-helper-manual`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit GAP-CAPYADV04-H1 · t07  
-**Scaffolded:** 2026-11-10T17:07:37Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000047-20261110-capy-adv-04-settle-helper-manual`
+**Skill declared:** javascript-pro
+**Decision Ref:** audit GAP-CAPYADV04-H1 · t07
+**Scaffolded:** 2026-11-10T17:07:37Z
 ---
 
 ## Task: Read the provider receipt on a pending settle

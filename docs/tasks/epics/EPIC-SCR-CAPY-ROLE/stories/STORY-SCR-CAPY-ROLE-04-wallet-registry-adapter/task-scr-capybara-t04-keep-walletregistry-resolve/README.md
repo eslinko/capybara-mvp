@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · ROLE-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:12:08Z  
-**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t04-keep-walletregistry-resolve`  
-**Scaffolded:** 2026-11-19T22:08:54Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:12:08Z
+**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t04-keep-walletregistry-resolve`
+**Scaffolded:** 2026-11-19T22:08:54Z
 ---
 
 ## Task: implement — Keep WalletRegistry.resolve

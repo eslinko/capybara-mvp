@@ -4,13 +4,13 @@
 - Prerequisite: t01–t07 (all implementation + unit tests)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md`](../STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md) — all Acceptance Criteria  
-**Template:** [`story-acceptance-gate-template.md`](../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md`](../STORY-SCR-CAPY-04-payment-ledger-and-indexer-reconcile.md) — all Acceptance Criteria
+**Template:** [`story-acceptance-gate-template.md`](../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-04

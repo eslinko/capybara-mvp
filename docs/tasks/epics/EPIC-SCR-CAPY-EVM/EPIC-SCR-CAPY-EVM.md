@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-EVM — Multi-EVM network portability (scanner + config)
 
-> **Профиль:** evm · **Префикс story:** `STORY-SCR-CAPY-EVM-01..06`  
-> **Interview SSOT:** [INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md](../../backlog-stories/capybara-evm/INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md)  
-> **Backlog source:** [EPIC-SCR-CAPY-EVM.md](../../backlog-stories/capybara-evm/EPIC-SCR-CAPY-EVM.md)  
-> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase H  
-> **Active pkg (wave EVM-06 Done):** `pkg-000028-20261014-capy-evm-06-tests-and-smoke` (EVM-05 stays Done on pkg-000027)  
+> **Профиль:** evm · **Префикс story:** `STORY-SCR-CAPY-EVM-01..06`
+> **Interview SSOT:** [INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md](../../backlog-stories/capybara-evm/INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md)
+> **Backlog source:** [EPIC-SCR-CAPY-EVM.md](../../backlog-stories/capybara-evm/EPIC-SCR-CAPY-EVM.md)
+> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase H
+> **Active pkg (wave EVM-06 Done):** `pkg-000028-20261014-capy-evm-06-tests-and-smoke` (EVM-05 stays Done on pkg-000027)
 > **Не путать** с CAPY-04 (Polygonscan-era, closed) и с HTML mint (Phase F) — пока Interview Q6 = out.
 
 ## Зачем
@@ -16,14 +16,14 @@
 ## Архитектурный контракт (целевой, после interview + implement)
 
 ```
-CAPY_RPC_URL + CAPY_CHAIN_ID     → provider (any EVM)
-NETWORK_SCANNER (имя — Q1)       → human explorer base (logs / links)
-SCANNER_API_* / POLYGONSCAN_*    → optional fast indexer (Q2/Q4)
-        │
-        ▼
+CAPY_RPC_URL + CAPY_CHAIN_ID → provider (any EVM)
+NETWORK_SCANNER (имя — Q1) → human explorer base (logs / links)
+SCANNER_API_* / POLYGONSCAN_* → optional fast indexer (Q2/Q4)
+│
+▼
 Action 2 reconcile
-  ├── indexer driver (если настроен и совместим)
-  └── else blockscan via RPC (гарантированный путь)
+├── indexer driver (если настроен и совместим)
+└── else blockscan via RPC (гарантированный путь)
 ```
 
 ## Stories

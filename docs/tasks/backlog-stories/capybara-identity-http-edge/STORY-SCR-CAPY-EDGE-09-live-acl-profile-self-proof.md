@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done · Residual continued (founder/cast) · pkg-000091 · P3 2026-11-25T15:52:36Z → [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/)
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · pkg-000091 · [pipeline](../../epics/EPIC-SCR-CAPY-EDGE/stories/STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof/)
 - **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md) AC-I01/I02/I06
 - **Gap:** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G9**
 - **Scenario:** post-onboarding capability check · soft family cast Present
@@ -19,8 +19,15 @@
 ## Out of scope
 - Full Express CRUD catalog · invent Pass · invite HTTP body · implement detail
 
-## Verified current state
-- Unit probe DualAuth→RoleGate Present; live unauth deny **Pass** (EDGE-09); founder/cast **Residual**.
+## Verified current state Soft≠Live
+- Unit probe DualAuth→RoleGate Present Soft≠Live; live unauth deny **Pass Soft≠Live**; founder/cast **Residual Soft≠Live**
+- Residual: [`../../manuals/evidence/live-acl-profile-self-residual.md`](../../manuals/evidence/live-acl-profile-self-residual.md) Soft≠Live
+- Checklist: [`../../manuals/LIVE-ACL-PROFILE-SELF-PROOF.md`](../../manuals/LIVE-ACL-PROFILE-SELF-PROOF.md) Soft≠Live
+
+## Process readiness Soft≠Live
+- Residual Present Soft≠Live · founder/cast Pass Absent Soft≠Live
+- SSOT queue: [`../../residual-live-pass-queue.md`](../../residual-live-pass-queue.md) #4 Soft≠Live
+- Next OP Soft≠Live: REQ-08 §Now Soft≠Live · founder Bearer allow Soft≠Live after soft EDGE-08 Soft≠Live · ≠ invent REQ-08 Accepted Soft≠Live
 
 ## Acceptance Criteria
 - [x] AC-G9-01: Live unauth `profile.self` → deny (record evidence) — **PASS**

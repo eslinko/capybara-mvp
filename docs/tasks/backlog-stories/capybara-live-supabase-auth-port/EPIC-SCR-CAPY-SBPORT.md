@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-SBPORT — Live Supabase Auth port (Phase 2)
 
-> **Parent REQ:** [`../../requirements/09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md) (**Accepted** `2026-11-25`)  
-> **Architecture:** [`../../architecture/09-live-supabase-auth-port/00-overview.md`](../../architecture/09-live-supabase-auth-port/00-overview.md)  
-> **Proposal:** [`../../analysis/proposal-sbport-stories-2026-11-24.md`](../../analysis/proposal-sbport-stories-2026-11-24.md) (OP approve → materialize)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 2  
+> **Parent REQ:** [`../../requirements/09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md) (**Accepted** `2026-11-25`)
+> **Architecture:** [`../../architecture/09-live-supabase-auth-port/00-overview.md`](../../architecture/09-live-supabase-auth-port/00-overview.md)
+> **Proposal:** [`../../analysis/proposal-sbport-stories-2026-11-24.md`](../../analysis/proposal-sbport-stories-2026-11-24.md) (OP approve → materialize)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 2
 > **Materialized:** `2026-11-24T13:41:00Z` · **Live bind Pass:** `2026-11-25T12:46:15Z`
 
 ## Goal

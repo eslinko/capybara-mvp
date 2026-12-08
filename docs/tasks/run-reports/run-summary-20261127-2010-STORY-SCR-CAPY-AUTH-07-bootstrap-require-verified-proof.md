@@ -19,14 +19,14 @@
 | `packages/core/src/auth/errors.js` | `EAUTH_BOOTSTRAP_UNVERIFIED` |
 | `host/authHttp.js` | object-path gate on `resolveBootstrapProof` |
 | `tests/unit/auth07-bootstrap-require-verified-proof.test.js` | AC harness 8/8 |
-| `docs/requirements/04-dual-auth-wallet-supabase-user.md` | AC-A05 Soft footnote |
+| `docs/requirements/04-dual-auth-wallet-supabase-user.md` | AC-A05 footnote |
 | `docs/architecture/04-dual-auth-wallet-supabase-user/03-bootstrap-pool-and-founder.md` | AUTH-07 trust extend |
 
 ## Story / tasks (actualized P4)
 
 | Key | Status | Auditor facts |
 |-----|--------|---------------|
-| **STORY-SCR-CAPY-AUTH-07** | 🟢 Done · P4 **PASS** · OPEN=0 | AC-A07-01…04 Soft · suite 602 |
+| **STORY-SCR-CAPY-AUTH-07** | 🟢 Done · P4 **PASS** · OPEN=0 | AC-A07-01…04 · suite 602 |
 | **t01** host-bootstrap-gate-verified-proof | 🟢 Done **Pass** | object-path store lookup |
 | **t02** thin-assert-verified-row | 🟢 Done **Pass** | `assertVerifiedProofRecorded` |
 | **t03** unit-soft-forge-reject-happy | 🟢 Done **Pass** | harness 8/8 Soft≠Live |

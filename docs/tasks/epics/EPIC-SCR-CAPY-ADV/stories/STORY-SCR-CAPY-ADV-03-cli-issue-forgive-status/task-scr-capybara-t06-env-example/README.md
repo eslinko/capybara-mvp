@@ -4,16 +4,16 @@
 - Prerequisite: ADV-01 Done, ADV-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000046-20261110-capy-adv-03-cli-issue-forgive-status`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ADV-03 · t06  
-**Scaffolded:** 2026-11-10T15:12:58Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000046-20261110-capy-adv-03-cli-issue-forgive-status`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ADV-03 · t06
+**Scaffolded:** 2026-11-10T15:12:58Z
 ---
 
-## Task: .env.example comments
+## Task:.env.example comments
 
 ### Цель
 В `.env.example` закомментировать логические env подопераций action 7. Имена — те, что выбраны в t02. Семейных секретов нет.

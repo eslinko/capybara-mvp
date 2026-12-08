@@ -17,10 +17,10 @@
 
 ## Scope
 - Модуль (имя ориентир): `packages/core/src/contract-ops/` или `actions/contract/ContractOps.js`:
-  - `loadCapybaraTokenArtifact()` → ABI + bytecode из `capybara/artifacts/contracts/CapybaraToken.sol/CapybaraToken.json` (path SSOT relative to package/repo root; fail with «compile first»);
-  - `getDeployerWallet(router)` из config deployer + provider;
-  - `assertGflOrMockSimulate(mode)` / helpers: mock path returns structured «would …» without send;
-  - `confirmGflReality(router, summary)` TTY (reuse pattern from DailyPayments / Charge if exists).
+- `loadCapybaraTokenArtifact()` → ABI + bytecode из `capybara/artifacts/contracts/CapybaraToken.sol/CapybaraToken.json` (path SSOT relative to package/repo root; fail with «compile first»);
+- `getDeployerWallet(router)` из config deployer + provider;
+- `assertGflOrMockSimulate(mode)` / helpers: mock path returns structured «would …» without send;
+- `confirmGflReality(router, summary)` TTY (reuse pattern from DailyPayments / Charge if exists).
 - Не импортировать Hardhat runtime (`hre`) — только JSON artifact + ethers (как уже в core).
 - Unit: artifact missing → clear error; mock gate branches.
 
@@ -66,5 +66,5 @@
 ## Validation Gate
 - [x] Unit tests for ContractOps green
 - [x] `npm test` baseline OK
-**Validated:** PASS 2026-10-13T12:19:50Z · npm test 161 passing  
+**Validated:** PASS 2026-10-13T12:19:50Z · npm test 161 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-TKN-02-contract-ops-shared.md](story-acceptance-gate-STORY-SCR-CAPY-TKN-02-contract-ops-shared.md)

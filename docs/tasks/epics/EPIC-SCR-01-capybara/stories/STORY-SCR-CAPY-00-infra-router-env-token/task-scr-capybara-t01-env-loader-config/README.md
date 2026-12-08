@@ -4,12 +4,12 @@
 - Prerequisite: — (first task in story)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done  
-**Wave:** `pkg-000001-20260630-capy-00-infra`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«Env-loader Capybara», §«Config-объект Capybara»; Story AC #1  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done
+**Wave:** `pkg-000001-20260630-capy-00-infra`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Scope §«Env-loader Capybara», §«Config-объект Capybara»; Story AC #1
 ---
 
 ## Task: implement — Capybara env-loader and validated config
@@ -51,6 +51,6 @@ Capybara не должен читать деплойный `scripts/.env`; бе�
 cd /Users/eslinko/Development/DOGEstonia
 test -f scripts/lib/capybara/env-path.js
 test -f scripts/lib/capybara/config/index.js
-node -e "process.env.CAPY_RPC_URL=''; try { require('./scripts/lib/capybara/config'); } catch(e) { process.exit(e.code||1); }" ; echo exit=$?
-npm run test:unit -- --grep 'capybara.*config'  # after t06
+node -e "process.env.CAPY_RPC_URL=''; try { require('./scripts/lib/capybara/config'); } catch(e) { process.exit(e.code||1); }"; echo exit=$?
+npm run test:unit -- --grep 'capybara.*config' # after t06
 ```

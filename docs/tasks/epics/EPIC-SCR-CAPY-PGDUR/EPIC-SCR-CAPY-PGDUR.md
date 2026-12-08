@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-PGDUR — Postgres family identity + journals (Phase 3)
 
-> **Профиль:** postgres-family-identity · **Префикс story:** `STORY-SCR-CAPY-PGDUR-01..06`  
-> **Backlog source:** [EPIC-SCR-CAPY-PGDUR.md](../../backlog-stories/capybara-postgres-family-identity-and-journals/EPIC-SCR-CAPY-PGDUR.md)  
-> **Parent REQ:** [`../../../requirements/12-postgres-family-identity-and-journals.md`](../../../requirements/12-postgres-family-identity-and-journals.md)  
-> **Architecture:** [`../../../architecture/12-postgres-family-identity-and-journals/00-overview.md`](../../../architecture/12-postgres-family-identity-and-journals/00-overview.md)  
-> **Proposal:** [`../../../analysis/proposal-pgdur-stories-2026-11-27.md`](../../../analysis/proposal-pgdur-stories-2026-11-27.md) (**Approved**)  
-> **Active pkg (PGDUR-06 P3 Done Soft≠Live Residual 2026-11-27T20:19:13Z):** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`  
+> **Профиль:** postgres-family-identity · **Префикс story:** `STORY-SCR-CAPY-PGDUR-01..06`
+> **Backlog source:** [EPIC-SCR-CAPY-PGDUR.md](../../backlog-stories/capybara-postgres-family-identity-and-journals/EPIC-SCR-CAPY-PGDUR.md)
+> **Parent REQ:** [`../../../requirements/12-postgres-family-identity-and-journals.md`](../../../requirements/12-postgres-family-identity-and-journals.md)
+> **Architecture:** [`../../../architecture/12-postgres-family-identity-and-journals/00-overview.md`](../../../architecture/12-postgres-family-identity-and-journals/00-overview.md)
+> **Proposal:** [`../../../analysis/proposal-pgdur-stories-2026-11-27.md`](../../../analysis/proposal-pgdur-stories-2026-11-27.md) (**Approved**)
+> **Active pkg (PGDUR-06 P3 Done Soft≠Live Residual 2026-11-27T20:19:13Z):** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`
 > **Scaffolded:** `2026-11-27T17:52:09Z` · **REUSE epic** · story 06 Done Soft≠Live · Live cast Residual OK
 
 ## Зачем

@@ -4,14 +4,14 @@
 - Prerequisite: MINT-05 Done · TECH §2–§3
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000017-20261012-capy-mint-06-impl`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-06 · t01 · TECH §2–§3  
-**Scaffolded:** 2026-10-12T11:08:40Z  
-**Closed:** 2026-10-12T11:16:13Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000017-20261012-capy-mint-06-impl`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-06 · t01 · TECH §2–§3
+**Scaffolded:** 2026-10-12T11:08:40Z
+**Closed:** 2026-10-12T11:16:13Z
 ---
 
 ## Task: DOM + CSS Matrix terminal + status visibility

@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-10-auth-clean-live-proof`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🔵 Todo (backlog draft · P5 new_story from EDGE-07 audit)
+- **Status:** 🔵 Todo Soft≠Live · process-ready Soft≠Live · Residual queue #1 Soft≠Live · checklist Present Soft≠Live · ≠ invent Pass Soft≠Live
 - **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md) · soft [`09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md)
 - **Gap:** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G1** live residual
 - **Prior:** [`STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean.md`](STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean.md) Done · OPEN residual `G-EDGE-07-LIVE-DELETE-ABSENCE`
@@ -21,10 +21,14 @@
 ## Out of scope
 - Re-document checklist (EDGE-07 Done) · invent product `deleteUser` API · host invite/Sign UI · bootstrap · membership DDL · invent Pass without Admin exercise · claim REQ-08 / Phase 2 Done
 
-## Verified current state
-- Checklist Present — `docs/manuals/AUTH-USER-RETEST-CLEAN.md`
-- Live Admin delete/absence — **Residual** — `docs/manuals/evidence/auth-user-retest-clean-residual.md`
-- Prior bind example user may still exist — `evidence/live-supabase-auth-bind-result.md`
+## Verified current state Soft≠Live
+- Checklist Present Soft≠Live — [`../../manuals/AUTH-USER-RETEST-CLEAN.md`](../../manuals/AUTH-USER-RETEST-CLEAN.md) Soft≠Live
+- Live Admin delete/absence Residual Soft≠Live — [`../../manuals/evidence/auth-user-retest-clean-residual.md`](../../manuals/evidence/auth-user-retest-clean-residual.md) Soft≠Live
+- Prior bind example Soft≠Live — `evidence/live-supabase-auth-bind-result.md` Soft≠Live
+
+## Process readiness Soft≠Live
+- SSOT queue: [`../../residual-live-pass-queue.md`](../../residual-live-pass-queue.md) #1 Soft≠Live (closes EDGE-07 G1 Soft≠Live)
+- Next OP Soft≠Live: AUTH-USER-RETEST-CLEAN §3 Soft≠Live · Pass evidence Soft≠Live · then PGDUR-05 Soft≠Live · ≠ invent Pass Soft≠Live
 
 ## Acceptance Criteria
 - [ ] AC-G1-LIVE-01: Live Admin delete Pass evidence Present (UTC + project host + target address/email)

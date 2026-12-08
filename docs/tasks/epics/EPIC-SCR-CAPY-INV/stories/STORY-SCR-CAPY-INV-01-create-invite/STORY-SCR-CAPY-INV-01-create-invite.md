@@ -32,7 +32,7 @@ CommonJS. Host-agnostic modules + unit tests. No invent invite-token DDL / new R
 ## Out of scope
 - Bind / activate membership (INV-02)
 - Full refusal harness detail (INV-03)
-- Soft-disable; AUTH crypto; invent opaque invite token; new RoleGate id
+- -disable; AUTH crypto; invent opaque invite token; new RoleGate id
 
 ## Verified current state (as-of-P3)
 - Invite entity / createInvite: **Present** — `packages/core/src/invite/`
@@ -56,7 +56,7 @@ CommonJS. Host-agnostic modules + unit tests. No invent invite-token DDL / new R
 - Target (logical): `packages/core/src/invite/` — InviteStore + createInvite
 
 ## Dependencies
-Soft: ROLE-01…02, AUTH-03…04 Done.
+: ROLE-01…02, AUTH-03…04 Done.
 
 ## Technical subtasks
 

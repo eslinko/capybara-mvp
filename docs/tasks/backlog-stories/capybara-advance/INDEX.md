@@ -1,7 +1,7 @@
 # Package INDEX — capybara-advance
 
-**Epic:** [EPIC-SCR-CAPY-ADV.md](EPIC-SCR-CAPY-ADV.md)  
-**Parent REQ:** [`../../requirements/02-activity-payout-advance.md`](../../requirements/02-activity-payout-advance.md)  
+**Epic:** [EPIC-SCR-CAPY-ADV.md](EPIC-SCR-CAPY-ADV.md)
+**Parent REQ:** [`../../requirements/02-activity-payout-advance.md`](../../requirements/02-activity-payout-advance.md)
 **Architecture:** [`../../architecture/02-activity-payout-advance/00-overview.md`](../../architecture/02-activity-payout-advance/00-overview.md)
 
 | Key | Title | Status | Depends |

@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T21:53:33Z
-- **Evidence:** mapMcpToolGateError 401/403/503 Soft · Soft≠Live · ≠ invent Phase 4 Done
+- **Evidence:** mapMcpToolGateError 401/403/503 · Soft≠Live · ≠ invent Phase 4 Done

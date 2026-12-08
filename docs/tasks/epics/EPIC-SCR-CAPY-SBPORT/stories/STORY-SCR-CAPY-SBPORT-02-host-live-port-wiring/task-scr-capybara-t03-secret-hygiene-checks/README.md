@@ -4,13 +4,13 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t03-secret-hygiene-checks`  
-**Scaffolded:** 2026-11-24T14:29:45Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t03-secret-hygiene-checks`
+**Scaffolded:** 2026-11-24T14:29:45Z
 ---
 
 ## Task: test — Secret hygiene checks

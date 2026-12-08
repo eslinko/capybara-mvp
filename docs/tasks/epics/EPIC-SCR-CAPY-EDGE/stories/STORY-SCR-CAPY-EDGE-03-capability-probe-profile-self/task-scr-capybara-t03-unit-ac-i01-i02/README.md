@@ -4,13 +4,13 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000069-20261122-capy-edge-03-capability-probe-profile-self`  
-**Skill declared:** secure-code-guardian  
-**Decision Ref:** backlog EDGE-03 · `task-scr-capybara-t03-unit-ac-i01-i02`  
-**Scaffolded:** 2026-11-22T11:35:38Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000069-20261122-capy-edge-03-capability-probe-profile-self`
+**Skill declared:** secure-code-guardian
+**Decision Ref:** backlog EDGE-03 · `task-scr-capybara-t03-unit-ac-i01-i02`
+**Scaffolded:** 2026-11-22T11:35:38Z
 ---
 
 ## Task: test — Unit AC-I01/I02 deny/allow matrix

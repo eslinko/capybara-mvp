@@ -4,14 +4,14 @@
 - Prerequisite: DEBT-01…07 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000042-20261109-capy-debt-08-programmatic-debt-status`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-08 · t03  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000042-20261109-capy-debt-08-programmatic-debt-status`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-08 · t03
 **Scaffolded:** 2026-11-09T12:08:24Z
-**Closed:** 2026-11-09T12:14:37Z  
+**Closed:** 2026-11-09T12:14:37Z
 ---
 
 ## Task: Enrich summary

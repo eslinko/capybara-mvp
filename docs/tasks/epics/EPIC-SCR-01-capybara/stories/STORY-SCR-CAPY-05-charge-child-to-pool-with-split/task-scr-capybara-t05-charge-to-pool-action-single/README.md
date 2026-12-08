@@ -4,12 +4,12 @@
 - Prerequisite: t02 (journal writer), t04 (dispatch wire)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Одиночное списание; Story AC #1, #6, #7, #8  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Одиночное списание; Story AC #1, #6, #7, #8
 ---
 
 ## Task: implement — `ChargeToPoolAction` single-child path

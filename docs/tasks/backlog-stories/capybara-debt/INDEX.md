@@ -1,7 +1,7 @@
 # Package INDEX — capybara-debt
 
-**Epic:** [EPIC-SCR-CAPY-DEBT.md](EPIC-SCR-CAPY-DEBT.md)  
-**Parent REQ:** [`../../requirements/01-child-debt-accounting.md`](../../requirements/01-child-debt-accounting.md)  
+**Epic:** [EPIC-SCR-CAPY-DEBT.md](EPIC-SCR-CAPY-DEBT.md)
+**Parent REQ:** [`../../requirements/01-child-debt-accounting.md`](../../requirements/01-child-debt-accounting.md)
 **Architecture:** [`../../architecture/01-child-debt-accounting/00-overview.md`](../../architecture/01-child-debt-accounting/00-overview.md)
 
 | Key | Title | Status | Depends |

@@ -4,13 +4,13 @@
 - Prerequisite: t01–t05 (all implementation + unit tests)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) — all Acceptance Criteria  
-**Template:** [`story-acceptance-gate-template.md`](../../../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) — all Acceptance Criteria
+**Template:** [`story-acceptance-gate-template.md`](../../../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-01

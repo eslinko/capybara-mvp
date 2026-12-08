@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-05-i18n-scaffold`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA i18n superseded Soft≠Live
 - **Depends:** CAPYUI-00
 - **Blocks:** CAPYUI-02a
 - **Mockup:** [mockup-02 language switcher](../UX/mockups/mockup-02-capybara-ui-app-shell.md)

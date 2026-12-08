@@ -4,14 +4,14 @@
 - Prerequisite: t01 · t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done Soft≠Live  
-**Done Soft≠Live:** `2026-12-07T16:39:25Z`  
-**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog JNORM-07 t04 · AC-N07  
-**Scaffolded:** `2026-12-07T16:36:19Z`  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done Soft≠Live
+**Done Soft≠Live:** `2026-12-07T16:39:25Z`
+**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-07 t04 · AC-N07
+**Scaffolded:** `2026-12-07T16:36:19Z`
 ---
 
 ## Task: tests — FailClosed missing bind on gfl_reality

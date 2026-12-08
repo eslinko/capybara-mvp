@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-DEBT — Child debt accounting (Capybara CLI)
 
-> **Профиль:** debt · **Префикс story:** `STORY-SCR-CAPY-DEBT-01..09`  
-> **Backlog source:** [EPIC-SCR-CAPY-DEBT.md](../../backlog-stories/capybara-debt/EPIC-SCR-CAPY-DEBT.md)  
-> **Parent REQ:** [`../../../requirements/01-child-debt-accounting.md`](../../../requirements/01-child-debt-accounting.md)  
-> **Architecture:** [`../../../architecture/01-child-debt-accounting/00-overview.md`](../../../architecture/01-child-debt-accounting/00-overview.md)  
-> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase J  
+> **Профиль:** debt · **Префикс story:** `STORY-SCR-CAPY-DEBT-01..09`
+> **Backlog source:** [EPIC-SCR-CAPY-DEBT.md](../../backlog-stories/capybara-debt/EPIC-SCR-CAPY-DEBT.md)
+> **Parent REQ:** [`../../../requirements/01-child-debt-accounting.md`](../../../requirements/01-child-debt-accounting.md)
+> **Architecture:** [`../../../architecture/01-child-debt-accounting/00-overview.md`](../../../architecture/01-child-debt-accounting/00-overview.md)
+> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase J
 > **Active pkg (wave DEBT-09 Done P3 2026-11-09T13:52:34Z):** `pkg-000043-20261109-capy-debt-09-human-readable-debt-summary`
 
 ## Зачем

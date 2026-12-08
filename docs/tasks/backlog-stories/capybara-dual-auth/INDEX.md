@@ -1,9 +1,9 @@
 # Package INDEX — capybara-dual-auth
 
-**Epic:** [EPIC-SCR-CAPY-AUTH.md](EPIC-SCR-CAPY-AUTH.md)  
-**Parent REQ:** [`../../requirements/04-dual-auth-wallet-supabase-user.md`](../../requirements/04-dual-auth-wallet-supabase-user.md)  
-**Architecture:** [`../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)  
-**Gap (founder/pool UX):** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) G2/G7  
+**Epic:** [EPIC-SCR-CAPY-AUTH.md](EPIC-SCR-CAPY-AUTH.md)
+**Parent REQ:** [`../../requirements/04-dual-auth-wallet-supabase-user.md`](../../requirements/04-dual-auth-wallet-supabase-user.md)
+**Architecture:** [`../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)
+**Gap (founder/pool UX):** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) G2/G7
 **Materialized:** `2026-11-20T08:29:19Z` · A1/B1 drafts `2026-11-25T13:44:45Z`
 
 | Key | Title | Status | Depends |

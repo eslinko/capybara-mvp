@@ -23,10 +23,10 @@
 ## Scope
 - Свести unit coverage EVM-01..04 (дыры закрыть здесь, если не закрыты в своих story).
 - Manual smoke (verification note **создавать только на execute-волне**, name≠create сейчас):
-  1. Локальный `.env`: DogeOS RPC + `CAPY_CHAIN_ID=6281971` + token/wallets
-  2. Без `SCANNER_API_KEY` / `POLYGONSCAN_API_KEY` → нейтральный WARN (Q5)
-  3. Action 2: завершение через blockscan **или** осознанный abort по времени — зафиксировать; оба допустимы при Q2=A
-  4. Fast API path **не** требуется на DogeOS (Q2=A)
+1. Локальный `.env`: DogeOS RPC + `CAPY_CHAIN_ID=6281971` + token/wallets
+2. Без `SCANNER_API_KEY` / `POLYGONSCAN_API_KEY` → нейтральный WARN (Q5)
+3. Action 2: завершение через blockscan **или** осознанный abort по времени — зафиксировать; оба допустимы при Q2=A
+4. Fast API path **не** требуется на DogeOS (Q2=A)
 - Не коммитить `.env`; не логировать секреты.
 
 ## Acceptance Criteria

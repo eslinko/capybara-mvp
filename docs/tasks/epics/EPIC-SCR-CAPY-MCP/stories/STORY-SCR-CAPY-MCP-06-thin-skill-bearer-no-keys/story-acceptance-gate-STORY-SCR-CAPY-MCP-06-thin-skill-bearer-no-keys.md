@@ -9,16 +9,16 @@
 - **npm test:** **644** passing · MCP-06 harness **4/4**
 - **Lock:** Soft≠Live · pack `docs/manuals/mcp-thin-skill/` · Bearer · `/mcp` · AC-M07/M08 · ≠ invent deep Skill store · ≠ invent Phase 4 Done
 
-Soft Present: `docs/manuals/mcp-thin-skill/` · Soft unit `tests/unit/mcp06-thin-skill-bearer-no-keys.test.js`.
+Present: `docs/manuals/mcp-thin-skill/` · Soft unit `tests/unit/mcp06-thin-skill-bearer-no-keys.test.js`.
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
-| Thin Skill/MCP client config Present Soft (points at `/mcp`; Bearer secret slot) | **PASS** | Soft pack + `mcp-client.config.json` · Soft unit t01 |
-| Pack/review assert: no private keys required in client payloads (AC-M07) | **PASS** | Soft KEYS-NEVER-CHECKLIST + Soft unit t03 |
-| Docs state chat cannot bypass RoleGate (AC-M08) | **PASS** | Soft INSTRUCTIONS · Soft unit t02 |
-| Deep packaging deferred honesty (not blocking Phase 4 start) | **PASS** | Soft DEEP-SKILL-DEFERRED.md · Soft unit t04 |
+| Thin Skill/MCP client config Present (points at `/mcp`; Bearer secret slot) | **PASS** | pack + `mcp-client.config.json` · Soft unit t01 |
+| Pack/review assert: no private keys required in client payloads (AC-M07) | **PASS** | KEYS-NEVER-CHECKLIST + Soft unit t03 |
+| Docs state chat cannot bypass RoleGate (AC-M08) | **PASS** | INSTRUCTIONS · Soft unit t02 |
+| Deep packaging deferred honesty (not blocking Phase 4 start) | **PASS** | DEEP-SKILL-DEFERRED.md · Soft unit t04 |
 
 ## OPEN
 

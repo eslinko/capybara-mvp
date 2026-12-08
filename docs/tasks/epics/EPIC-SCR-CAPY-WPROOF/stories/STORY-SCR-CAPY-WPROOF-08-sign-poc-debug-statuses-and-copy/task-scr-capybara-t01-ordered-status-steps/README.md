@@ -4,14 +4,14 @@
 - Prerequisite: WPROOF-07 Done · EDGE verify Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:40:39Z  
-**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t01-ordered-status-steps`  
-**Scaffolded:** 2026-11-26T10:36:19Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:40:39Z
+**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t01-ordered-status-steps`
+**Scaffolded:** 2026-11-26T10:36:19Z
 ---
 
 ## Task: implement — Ordered status steps

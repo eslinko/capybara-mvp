@@ -4,13 +4,13 @@
 - Prerequisite: t01–t05
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000049-20261110-capy-adv-06-tests-and-manual`  
-**Skill declared:** test-master  
-**Decision Ref:** backlog ADV-06 · t06  
-**Scaffolded:** 2026-11-10T17:47:58Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000049-20261110-capy-adv-06-tests-and-manual`
+**Skill declared:** test-master
+**Decision Ref:** backlog ADV-06 · t06
+**Scaffolded:** 2026-11-10T17:47:58Z
 ---
 
 ## Task: tests — npm test gate

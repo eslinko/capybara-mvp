@@ -77,5 +77,5 @@ RPC и chainId уже переключают сеть. Нужен один по�
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Unit asserts explorer field
-**Validated:** PASS 2026-10-14T12:12:25Z · npm test 185 passing  
+**Validated:** PASS 2026-10-14T12:12:25Z · npm test 185 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-01-network-profile-ssot.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-01-network-profile-ssot.md)

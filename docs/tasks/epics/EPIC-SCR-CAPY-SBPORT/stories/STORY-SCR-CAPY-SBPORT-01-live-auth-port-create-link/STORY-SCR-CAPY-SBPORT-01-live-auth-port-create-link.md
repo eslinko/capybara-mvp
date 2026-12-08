@@ -37,7 +37,7 @@
 
 ## Точки в коде
 - `packages/core/src/auth/supabaseAuthPort.js`
-- Soft: `bindAddressToAuthUser.js` · `auth/index.js`
+-: `bindAddressToAuthUser.js` · `auth/index.js`
 - Tests: `tests/unit/auth-live-supabase-auth-port.test.js`
 
 ## Technical subtasks

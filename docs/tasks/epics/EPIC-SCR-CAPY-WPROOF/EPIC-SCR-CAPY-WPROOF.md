@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-WPROOF — Wallet address-proof client (Phase 2)
 
-> **Профиль:** wallet-address-proof · **Префикс story:** `STORY-SCR-CAPY-WPROOF-01..10`  
-> **Backlog source:** [EPIC-SCR-CAPY-WPROOF.md](../../backlog-stories/capybara-wallet-address-proof/EPIC-SCR-CAPY-WPROOF.md)  
-> **Parent REQ:** [`../../../requirements/10-wallet-address-proof-client.md`](../../../requirements/10-wallet-address-proof-client.md)  
-> **Architecture:** [`../../../architecture/10-wallet-address-proof-client/00-overview.md`](../../../architecture/10-wallet-address-proof-client/00-overview.md)  
-> **Crypto:** [`../../../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md`](../../../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md)  
-> **Active pkg (WPROOF-10 P3 Done 2026-11-27T13:37:42Z):** `pkg-000097-20261127-capy-wproof-10-connector-url-retire-sign-poc`  
+> **Профиль:** wallet-address-proof · **Префикс story:** `STORY-SCR-CAPY-WPROOF-01..10`
+> **Backlog source:** [EPIC-SCR-CAPY-WPROOF.md](../../backlog-stories/capybara-wallet-address-proof/EPIC-SCR-CAPY-WPROOF.md)
+> **Parent REQ:** [`../../../requirements/10-wallet-address-proof-client.md`](../../../requirements/10-wallet-address-proof-client.md)
+> **Architecture:** [`../../../architecture/10-wallet-address-proof-client/00-overview.md`](../../../architecture/10-wallet-address-proof-client/00-overview.md)
+> **Crypto:** [`../../../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md`](../../../analysis/analysis-wallet-personal-sign-crypto-2026-11-23.md)
+> **Active pkg (WPROOF-10 P3 Done 2026-11-27T13:37:42Z):** `pkg-000097-20261127-capy-wproof-10-connector-url-retire-sign-poc`
 > **Scaffolded:** `2026-11-24T08:07:50Z` · **EXTEND WPROOF-10:** `2026-11-27T13:33:47Z` · **P3:** `2026-11-27T13:37:42Z`
 
 ## Зачем

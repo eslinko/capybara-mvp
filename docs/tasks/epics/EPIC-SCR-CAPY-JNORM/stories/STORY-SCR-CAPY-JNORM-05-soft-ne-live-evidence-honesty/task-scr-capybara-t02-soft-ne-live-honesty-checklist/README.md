@@ -1,37 +1,37 @@
-## Task workspace — `task-scr-capybara-t02-soft-ne-live-honesty-checklist` Soft
+## Task workspace — `task-scr-capybara-t02-soft-ne-live-honesty-checklist`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md`](../STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md`](../STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** S Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000127-20261205-capy-jnorm-05-soft-ne-live-evidence-honesty` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-05 Soft · `task-scr-capybara-t02-soft-ne-live-honesty-checklist` Soft  
-**Scaffolded Soft:** `2026-12-05T09:51:12Z` Soft  
-**Done Soft Soft≠Live Soft:** `2026-12-05T10:00:43Z` Soft  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000127-20261205-capy-jnorm-05-soft-ne-live-evidence-honesty`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-05 · `task-scr-capybara-t02-soft-ne-live-honesty-checklist`
+**Scaffolded:** `2026-12-05T09:51:12Z`
+**Done Soft≠Live:** `2026-12-05T10:00:43Z`
 ---
 
-## Task Soft: soft-ne-live-honesty-checklist Soft Soft≠Live Soft
+## Task: soft-ne-live-honesty-checklist Soft≠Live
 
-### Purpose Soft
-Explicit Soft Soft≠Live Soft checklist Soft AC-N09 Soft (Soft ≠ Soft Done Soft / Soft Phase Soft 3 Soft / Soft Live Soft Pass Soft) Soft Soft≠Live Soft
+### Purpose
+Explicit Soft≠Live checklist AC-N09 (≠ Done / Phase 3 / Live Pass) Soft≠Live
 
-### Code Facts Soft
-- Soft Honesty Soft checklist Soft Soft≠Live Soft (AC-N09 Soft): Soft Soft units Soft / Soft this Soft story Soft / Soft REQ Soft text Soft alone Soft ≠ Soft REQ-16 Soft Done Soft / Soft Phase Soft 3 Soft Done Soft / Soft invent Soft Live Soft Pass Soft Soft≠Live Soft
-- Soft Checklist Soft Present Soft Soft≠Live Soft: Soft [`docs/manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md`](../../../../../manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md) Soft
-- Soft Depends Soft Soft≠Live Soft: Soft JNORM-01…04 Soft Soft≠Live Soft Done Soft Soft≠Live Soft
-- Soft Soft ≠ invent Soft Live Soft Pass Soft Soft≠Live Soft · Soft Soft ≠ invent Soft REQ-14 Soft Accept Soft Soft≠Live Soft
+### Code Facts
+- Honesty checklist Soft≠Live (AC-N09): Soft units / this story / REQ text alone ≠ REQ-16 Done / Phase 3 Done / invent Live Pass Soft≠Live
+- Checklist Present Soft≠Live: [`docs/manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md`](../../../../../manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md)
+- Depends Soft≠Live: JNORM-01…04 Soft≠Live Done Soft≠Live
+- ≠ invent Live Pass Soft≠Live · ≠ invent REQ-14 Accept Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft Explicit Soft Soft Soft≠Live Soft Soft checklist Soft Soft AC-N09 Soft Soft Soft≠Live Soft Soft
-- [x] Soft Soft Soft Soft ≠ Soft Soft REQ-16 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft ≠ Soft Soft Phase Soft Soft 3 Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft ≠ Soft Soft invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · Explicit Soft≠Live checklist AC-N09 Soft≠Live
+- [x] ≠ REQ-16 Done Soft≠Live · ≠ Phase 3 Done Soft≠Live · ≠ invent Live Pass Soft≠Live
+- [x] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft Soft Soft honesty Soft Soft checklist Soft Soft Soft≠Live Soft Soft / Soft Soft residual Soft Soft note Soft Soft Soft≠Live Soft Soft
-- Soft Soft Gate Soft Soft Soft≠Live Soft Soft: Soft Soft [`../story-acceptance-gate-STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md`](../story-acceptance-gate-STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md) Soft Soft Soft≠Live Soft Soft
+### Where to change
+- honesty checklist Soft≠Live / residual note Soft≠Live
+- Gate Soft≠Live: [`../story-acceptance-gate-STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md`](../story-acceptance-gate-STORY-SCR-CAPY-JNORM-05-soft-ne-live-evidence-honesty.md) Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft REQ-16 Soft Soft Done Soft Soft Soft≠Live Soft Soft
+### Verification
+Soft≠Live · ≠ invent Live Pass Soft≠Live · ≠ invent REQ-16 Done Soft≠Live

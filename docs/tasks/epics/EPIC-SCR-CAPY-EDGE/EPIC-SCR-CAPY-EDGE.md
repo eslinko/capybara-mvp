@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-EDGE — Identity HTTP edge on host (Phase 2)
 
-> **Профиль:** identity-http-edge · **Префикс story:** `STORY-SCR-CAPY-EDGE-01..13`  
-> **Backlog source:** [EPIC-SCR-CAPY-EDGE.md](../../backlog-stories/capybara-identity-http-edge/EPIC-SCR-CAPY-EDGE.md)  
-> **Parent REQ:** [`../../../requirements/08-identity-http-edge-on-host.md`](../../../requirements/08-identity-http-edge-on-host.md)  
-> **Architecture:** [`../../../architecture/08-identity-http-edge-on-host/00-overview.md`](../../../architecture/08-identity-http-edge-on-host/00-overview.md) · soft [`04-connector-cors-and-challenge-origin.md`](../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)  
+> **Профиль:** identity-http-edge · **Префикс story:** `STORY-SCR-CAPY-EDGE-01..13`
+> **Backlog source:** [EPIC-SCR-CAPY-EDGE.md](../../backlog-stories/capybara-identity-http-edge/EPIC-SCR-CAPY-EDGE.md)
+> **Parent REQ:** [`../../../requirements/08-identity-http-edge-on-host.md`](../../../requirements/08-identity-http-edge-on-host.md)
+> **Architecture:** [`../../../architecture/08-identity-http-edge-on-host/00-overview.md`](../../../architecture/08-identity-http-edge-on-host/00-overview.md) · soft [`04-connector-cors-and-challenge-origin.md`](../../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)
 > **Active pkg (EDGE-13 P3 Done Soft≠Live 2026-11-27T20:26:10Z):** `pkg-000105-20261127-capy-edge-13-host-ram-store-honesty-cleanup`
 
 ## Зачем

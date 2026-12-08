@@ -3,8 +3,8 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter`
 - **Epic:** `EPIC-SCR-CAPY-JNORM`
-- **Status:** 🟢 Done Soft Soft≠Live Soft
-- **Closed Soft:** `2026-12-05T09:36:16Z` Soft Soft≠Live Soft · Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Absent Soft Soft residual Soft Soft Soft≠Live Soft Soft Soft · Soft Soft Soft≠Live Soft Soft · Soft Soft ≠ invent Live Pass Soft Soft / Soft Soft REQ-16 Soft Soft Done Soft Soft · Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Absent Soft Soft residual Soft Soft Soft≠Live Soft Soft → Soft Soft JNORM-05 Soft Soft
+- **Status:** 🟢 Done Soft≠Live
+- **Closed:** `2026-12-05T09:36:16Z` Soft≠Live · Live MCP Pass Absent residual Soft≠Live · Soft≠Live · ≠ invent Live Pass / REQ-16 Done · Live MCP Pass Absent residual Soft≠Live → JNORM-05
 - **Parent REQ:** [`../../requirements/16-journal-normalized-columns-user-bind-remigration.md`](../../requirements/16-journal-normalized-columns-user-bind-remigration.md) FR-N04 · AC-N07
 - **Architecture:** [`../../architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md`](../../architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md) (Q6 name external)
 - **Depends:** JNORM-01 · soft JCUT-02 journalStore inject
@@ -12,7 +12,7 @@
 - **Execution skill:** `javascript-pro` (`.cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md`)
 - **Materialized:** `2026-12-04T15:27:16Z`
 - **Deepened:** `2026-12-04T15:32:04Z` — Technical solution + subtasks Present Soft≠Live · name≠create implement
-- **P3 Soft Done Soft:** `2026-12-05T09:36:16Z` Soft Soft≠Live Soft Soft
+- **P3 Done:** `2026-12-05T09:36:16Z` Soft≠Live
 
 ## Scope
 - `PostgresJournalStore` append/list use normalized columns; filter by `user_id` (+ `mode`).
@@ -30,8 +30,8 @@
 - Compose FailClosed without durable store: `packages/core/src/journals/composeJournalStore.js` (arch-16 coexistence).
 
 ## Acceptance Criteria
-- [x] AC-N07: bind + list by `user_id`; FailClosed without bind Soft Soft≠Live Soft Soft
-- [x] Soft≠Live ≠ invent Live MCP Pass / REQ-16 Done Soft Soft≠Live Soft Soft · Soft Soft Live Soft Soft MCP Soft Soft residual Soft Soft → Soft Soft JNORM-05 Soft Soft
+- [x] AC-N07: bind + list by `user_id`; FailClosed without bind Soft≠Live
+- [x] Soft≠Live ≠ invent Live MCP Pass / REQ-16 Done Soft≠Live · Live MCP residual → JNORM-05
 
 ## Technical solution
 

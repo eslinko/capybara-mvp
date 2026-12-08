@@ -4,13 +4,13 @@
 - Prerequisite: ADV-01 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000045-20261110-capy-adv-02-limits-config`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ADV-02 · t02  
-**Scaffolded:** 2026-11-10T13:14:22Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000045-20261110-capy-adv-02-limits-config`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ADV-02 · t02
+**Scaffolded:** 2026-11-10T13:14:22Z
 ---
 
 ## Task: Example and gitignore

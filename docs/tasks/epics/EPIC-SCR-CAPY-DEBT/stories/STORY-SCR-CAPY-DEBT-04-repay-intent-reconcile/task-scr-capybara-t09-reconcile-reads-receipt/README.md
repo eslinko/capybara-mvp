@@ -4,13 +4,13 @@
 - Prerequisite: DEBT-04 Done. Gap follow-up only. `run_mode=capydebt04_audit_followup`
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done (P6 2026-10-26T21:17:08Z)  
-**Wave:** `run_mode=capydebt04_audit_followup` · pkg-000038 unchanged  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit GAP-CAPYDEBT04-H1  
-**Scaffolded:** 2026-10-26T21:11:56Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done (P6 2026-10-26T21:17:08Z)
+**Wave:** `run_mode=capydebt04_audit_followup` · pkg-000038 unchanged
+**Skill declared:** javascript-pro
+**Decision Ref:** audit GAP-CAPYDEBT04-H1
+**Scaffolded:** 2026-10-26T21:11:56Z
 ---
 
 ## Task: Reconcile reads the original receipt

@@ -12,8 +12,8 @@ Manual §2.1 Present: host loads `CAPYBARA_DOTENV_PATH` via `loadHostDotenv` bef
 | AC | Status |
 |----|--------|
 | Manual §2.1 states host loads CAPYBARA_DOTENV_PATH on entry; local flow is npm start | PASS |
-| Manual §3 prerequisite matches §2.1 (no disk .env alone insufficient after EDGE-05) | PASS |
-| .env.example documents PORT + auth keyMap placeholders (no secrets) | PASS |
+| Manual §3 prerequisite matches §2.1 (no disk.env alone insufficient after EDGE-05) | PASS |
+|.env.example documents PORT + auth keyMap placeholders (no secrets) | PASS |
 | Analysis follow-up note points to EDGE-05/06 when auto-load Present | PASS |
 | Do not claim Phase 2 Done / remote edge PASS from docs alone (AC-I06) | PASS |
 

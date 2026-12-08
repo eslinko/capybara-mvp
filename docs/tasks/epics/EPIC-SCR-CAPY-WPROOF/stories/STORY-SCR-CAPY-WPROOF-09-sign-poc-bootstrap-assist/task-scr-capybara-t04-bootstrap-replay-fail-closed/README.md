@@ -4,14 +4,14 @@
 - Prerequisite: soft t03 POST path · host replay codes Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:47:41Z  
-**Wave:** `pkg-000093-20261126-capy-wproof-09-sign-poc-bootstrap-assist`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-09 · `task-scr-capybara-t04-bootstrap-replay-fail-closed`  
-**Scaffolded:** 2026-11-26T10:44:52Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:47:41Z
+**Wave:** `pkg-000093-20261126-capy-wproof-09-sign-poc-bootstrap-assist`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-09 · `task-scr-capybara-t04-bootstrap-replay-fail-closed`
+**Scaffolded:** 2026-11-26T10:44:52Z
 ---
 
 ## Task: implement — Bootstrap replay / missing-proof fail-closed

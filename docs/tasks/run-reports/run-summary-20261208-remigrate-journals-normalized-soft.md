@@ -1,9 +1,9 @@
 # Remigrate journals-normalized — dry-run + apply
 
-**UTC:** `2026-12-08T10:14:26Z`  
-**cwd:** `capybara/`  
-**Script:** `scripts/remigrate-journals-normalized.js`  
-**Supabase project:** `bqtehieerguidfyydhxt`  
+**UTC:** `2026-12-08T10:14:26Z`
+**cwd:** `capybara/`
+**Script:** `scripts/remigrate-journals-normalized.js`
+**Supabase project:** `bqtehieerguidfyydhxt`
 **Honesty:** laptop remigrate against Live DB credentials ≠ invent product Live Pass / REQ-16 Done. Residual unbound rows → JNORM-05.
 
 ## Preflight

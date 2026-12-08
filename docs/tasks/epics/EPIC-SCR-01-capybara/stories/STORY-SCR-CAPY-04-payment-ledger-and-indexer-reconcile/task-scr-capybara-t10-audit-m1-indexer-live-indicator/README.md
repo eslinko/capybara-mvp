@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY04-M1** (MEDIUM)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** scaffold (P5 2026-07-01T20:40:48Z)  
-**Wave:** `run_mode=capy04_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) M1  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** scaffold (P5 2026-07-01T20:40:48Z)
+**Wave:** `run_mode=capy04_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) M1
 ---
 
 ## Task: fix — distinguish indexer success from silent block-scan fallback

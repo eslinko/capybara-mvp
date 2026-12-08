@@ -30,7 +30,7 @@
 - Evidence artifacts path TBD implement (name ≠ create here)
 
 ## Dependencies
-WPROOF-01. Soft: WPROOF-02 if starting from mint URL (preferred once Present).
+WPROOF-01.: WPROOF-02 if starting from mint URL (preferred once Present).
 
 ## Technical subtasks
 

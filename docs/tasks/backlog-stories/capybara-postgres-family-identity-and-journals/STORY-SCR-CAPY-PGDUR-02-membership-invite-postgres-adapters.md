@@ -40,7 +40,7 @@
 - [`../../../../packages/core/src/invite/InviteStore.js`](../../../../packages/core/src/invite/InviteStore.js)
 
 ## Dependencies
-Hard: PGDUR-01. Soft: SBPORT live Auth Present (REQ-09).
+Hard: PGDUR-01.: SBPORT live Auth Present (REQ-09).
 
 ## Technical subtasks
 

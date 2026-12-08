@@ -4,14 +4,14 @@
 - Prerequisite: soft SBPORT-05 / REQ-09 Accepted (live Auth project Present)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000083-20261125-capy-edge-07-auth-user-retest-clean`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-07 · `task-scr-capybara-t01-operator-clean-checklist`  
-**Scaffolded:** 2026-11-25T14:22:33Z  
-**Closed:** 2026-11-25T14:25:24Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000083-20261125-capy-edge-07-auth-user-retest-clean`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-07 · `task-scr-capybara-t01-operator-clean-checklist`
+**Scaffolded:** 2026-11-25T14:22:33Z
+**Closed:** 2026-11-25T14:25:24Z
 ---
 
 ## Task: implement — Operator clean checklist

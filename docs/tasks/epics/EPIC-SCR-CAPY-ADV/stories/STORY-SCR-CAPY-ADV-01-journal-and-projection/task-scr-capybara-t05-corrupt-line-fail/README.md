@@ -4,13 +4,13 @@
 - Prerequisite: none
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000044-20261110-capy-adv-01-journal-and-projection`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ADV-01 · t05  
-**Scaffolded:** 2026-11-10T12:26:52Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000044-20261110-capy-adv-01-journal-and-projection`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ADV-01 · t05
+**Scaffolded:** 2026-11-10T12:26:52Z
 ---
 
 ## Task: Corrupt line fail

@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-06-journal-v2-schema`
 - **Epic:** `EPIC-SCR-CAPY-CORE`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · superseded by REQ-16 / JNORM Soft≠Live
 - **Depends:** MIG-04
 - **Blocks:** CAPY-12, CAPY-13, SRV-03, MDB-01
 - **Closes:** T1, D10, O5, G1

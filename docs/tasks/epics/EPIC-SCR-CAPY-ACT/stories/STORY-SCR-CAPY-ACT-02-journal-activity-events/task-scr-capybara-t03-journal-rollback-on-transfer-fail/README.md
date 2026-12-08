@@ -4,12 +4,12 @@
 - Prerequisite: t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T14:00:07Z)  
-**Wave:** `pkg-000009-20260928-capy-act-02-journal`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope 5 · AC rollback  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T14:00:07Z)
+**Wave:** `pkg-000009-20260928-capy-act-02-journal`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope 5 · AC rollback
 ---
 
 ## Task: implement — rollback when transfer fails

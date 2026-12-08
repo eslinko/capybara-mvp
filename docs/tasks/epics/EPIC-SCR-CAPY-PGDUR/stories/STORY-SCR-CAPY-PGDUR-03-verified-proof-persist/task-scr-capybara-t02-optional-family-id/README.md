@@ -4,14 +4,14 @@
 - Prerequisite: soft PGDUR-01 · t01 writer seam
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:33:58Z  
-**Wave:** `pkg-000100-20261127-capy-pgdur-03-verified-proof-persist`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-03 · `task-scr-capybara-t02-optional-family-id`  
-**Scaffolded:** 2026-11-27T18:28:13Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:33:58Z
+**Wave:** `pkg-000100-20261127-capy-pgdur-03-verified-proof-persist`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-03 · `task-scr-capybara-t02-optional-family-id`
+**Scaffolded:** 2026-11-27T18:28:13Z
 ---
 
 ## Task: implement — Optional familyId

@@ -6,8 +6,8 @@
 - **Gate:** PASS (docs + residual honesty)
 - **Skill:** code-documenter
 - **Key paths:**
-  - `capybara/docs/manuals/WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md`
-  - `capybara/docs/manuals/WALLET-ADDRESS-PROOF-CHANNEL-B-EVIDENCE-CHECKLIST.md`
-  - `capybara/docs/manuals/evidence/channel-b-mobile-metamask-browser-result.md`
+- `capybara/docs/manuals/WALLET-ADDRESS-PROOF-CHANNEL-B-MOBILE.md`
+- `capybara/docs/manuals/WALLET-ADDRESS-PROOF-CHANNEL-B-EVIDENCE-CHECKLIST.md`
+- `capybara/docs/manuals/evidence/channel-b-mobile-metamask-browser-result.md`
 - **Claims:** procedure/checklist Present · live MetaMask mobile AC-W01 Residual NOT RUN
 - **Next:** Await OP P4 (not started) · no P8

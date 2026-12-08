@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY05-L1** (LOW)
 
 ---
-**Приоритет:** P2  
-**Сложность:** S  
-**Статус:** done (P6 2026-07-02T10:28:03Z)  
-**Wave:** `run_mode=capy05_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-05-2026-07-02.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-05-2026-07-02.md) L1  
+**Приоритет:** P2
+**Сложность:** S
+**Статус:** done (P6 2026-07-02T10:28:03Z)
+**Wave:** `run_mode=capy05_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-05-2026-07-02.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-05-2026-07-02.md) L1
 ---
 
 ## Task: fix — single full charge TTY confirm wording (child→pool direction)

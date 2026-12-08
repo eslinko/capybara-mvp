@@ -4,13 +4,13 @@
 - Prerequisite: soft ROLE-02 Done · CatalogAlias Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000061-20261120-capy-cat-01-catalog-alias`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog CAT-01 · `task-scr-capybara-t08-unit-ac-c01-ac-c06`  
-**Scaffolded:** 2026-11-20T14:16:56Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000061-20261120-capy-cat-01-catalog-alias`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog CAT-01 · `task-scr-capybara-t08-unit-ac-c01-ac-c06`
+**Scaffolded:** 2026-11-20T14:16:56Z
 ---
 
 ## Task: tests — Unit AC-C01 / AC-C06

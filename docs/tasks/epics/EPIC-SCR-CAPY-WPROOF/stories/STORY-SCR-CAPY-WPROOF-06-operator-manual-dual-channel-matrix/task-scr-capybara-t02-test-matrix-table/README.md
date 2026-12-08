@@ -4,13 +4,13 @@
 - Prerequisite: t01 · Channel A/B evidence records
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t02-test-matrix-table`  
-**Scaffolded:** 2026-11-24T08:43:45Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t02-test-matrix-table`
+**Scaffolded:** 2026-11-24T08:43:45Z
 ---
 
 ## Task: document — Test matrix table

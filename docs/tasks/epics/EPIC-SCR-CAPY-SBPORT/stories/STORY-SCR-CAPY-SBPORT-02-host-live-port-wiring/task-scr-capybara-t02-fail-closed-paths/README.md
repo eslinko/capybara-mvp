@@ -4,13 +4,13 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t02-fail-closed-paths`  
-**Scaffolded:** 2026-11-24T14:29:45Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000080-20261124-capy-sbport-02-host-live-port-wiring`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog SBPORT-02 · `task-scr-capybara-t02-fail-closed-paths`
+**Scaffolded:** 2026-11-24T14:29:45Z
 ---
 
 ## Task: implement — Fail-closed paths

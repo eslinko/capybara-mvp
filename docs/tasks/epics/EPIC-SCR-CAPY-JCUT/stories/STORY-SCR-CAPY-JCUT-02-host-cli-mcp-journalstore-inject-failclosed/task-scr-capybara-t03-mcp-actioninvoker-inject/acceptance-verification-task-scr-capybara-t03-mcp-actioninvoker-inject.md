@@ -1,6 +1,6 @@
 # Acceptance — task-scr-capybara-t03-mcp-actioninvoker-inject
 
-- **Result:** PASS Soft
+- **Result:** PASS
 - **Date:** 2026-11-28T09:52:46Z
-- **Evidence:** Soft Present actionInvoker/mcpHttp pass journalStore Soft · Soft≠Live
+- **Evidence:** Present actionInvoker/mcpHttp pass journalStore · Soft≠Live
 - **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-14 Done · Live → JCUT-05

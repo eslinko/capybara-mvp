@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-INV — Family invite: parent adds child / co-parent
 
-> **Профиль:** family-invite · **Префикс story:** `STORY-SCR-CAPY-INV-01..07`  
-> **Backlog source:** [EPIC-SCR-CAPY-INV.md](../../backlog-stories/capybara-family-invite/EPIC-SCR-CAPY-INV.md)  
-> **Parent REQ:** [`../../../requirements/05-family-membership-parent-adds-child.md`](../../../requirements/05-family-membership-parent-adds-child.md) · soft [`../../../requirements/11-sign-poc-debug-and-family-api-path.md`](../../../requirements/11-sign-poc-debug-and-family-api-path.md)  
-> **Architecture:** [`../../../architecture/05-family-membership-parent-adds-child/00-overview.md`](../../../architecture/05-family-membership-parent-adds-child/00-overview.md)  
+> **Профиль:** family-invite · **Префикс story:** `STORY-SCR-CAPY-INV-01..07`
+> **Backlog source:** [EPIC-SCR-CAPY-INV.md](../../backlog-stories/capybara-family-invite/EPIC-SCR-CAPY-INV.md)
+> **Parent REQ:** [`../../../requirements/05-family-membership-parent-adds-child.md`](../../../requirements/05-family-membership-parent-adds-child.md) · soft [`../../../requirements/11-sign-poc-debug-and-family-api-path.md`](../../../requirements/11-sign-poc-debug-and-family-api-path.md)
+> **Architecture:** [`../../../architecture/05-family-membership-parent-adds-child/00-overview.md`](../../../architecture/05-family-membership-parent-adds-child/00-overview.md)
 > **Active pkg (INV-07 P3 Done 2026-11-26T10:55:24Z):** `pkg-000094-20261126-capy-inv-07-api-test-family-cast-completion`
 
 ## Зачем
@@ -38,7 +38,7 @@ Invite entity · fields `from`,`to`,`role` frozen,`familyId` · lookup by `to` �
 
 ## Out of epic
 
-Soft-disable · hard delete · REQ-06 catalog · address rebind · invent invite-token DDL · Railway YAML · dual-auth reimplement (AUTH Done).
+-disable · hard delete · REQ-06 catalog · address rebind · invent invite-token DDL · Railway YAML · dual-auth reimplement (AUTH Done).
 
 ## Порядок
 

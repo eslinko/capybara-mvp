@@ -6,7 +6,7 @@
 - **Status:** 🟢 Done (P3 2026-11-22T11:26:49Z)
 - **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) §2 · AC-I03 · AC-I05
 - **Architecture:** [`../../../../../architecture/08-identity-http-edge-on-host/01-components-and-http-surface.md`](../../../../../architecture/08-identity-http-edge-on-host/01-components-and-http-surface.md)
-- **Depends:** Soft HOST-01…03 · AUTH-01…03
+- **Depends:** HOST-01…03 · AUTH-01…03
 - **Blocks:** EDGE-02, EDGE-03
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-identity-http-edge/STORY-SCR-CAPY-EDGE-01-auth-http-session-surface.md`

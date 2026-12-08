@@ -45,7 +45,7 @@
 - Target (logical): `packages/core/src/roleGate/` CatalogAlias + seed map (filename TBD P1.3; name ≠ create)
 
 ## Dependencies
-Soft: ROLE-02 Done.
+: ROLE-02 Done.
 
 ## Technical subtasks
 

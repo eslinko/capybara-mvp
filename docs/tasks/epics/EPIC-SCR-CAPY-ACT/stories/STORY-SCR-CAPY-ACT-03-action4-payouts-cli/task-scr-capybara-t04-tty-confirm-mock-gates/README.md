@@ -4,12 +4,12 @@
 - Prerequisite: t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T14:16:37Z)  
-**Wave:** `pkg-000010-20260928-capy-act-03-action4`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope TTY + mock gate + warn  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T14:16:37Z)
+**Wave:** `pkg-000010-20260928-capy-act-03-action4`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope TTY + mock gate + warn
 ---
 
 ## Task: implement — TTY confirm + CAPY_MODE gates

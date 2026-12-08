@@ -4,13 +4,13 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000079-20261124-capy-sbport-01-live-auth-port-create-link`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog SBPORT-01 · `task-scr-capybara-t02-synthetic-email-metadata`  
-**Scaffolded:** 2026-11-24T13:59:25Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000079-20261124-capy-sbport-01-live-auth-port-create-link`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog SBPORT-01 · `task-scr-capybara-t02-synthetic-email-metadata`
+**Scaffolded:** 2026-11-24T13:59:25Z
 ---
 
 ## Task: implement — Synthetic email + metadata.address

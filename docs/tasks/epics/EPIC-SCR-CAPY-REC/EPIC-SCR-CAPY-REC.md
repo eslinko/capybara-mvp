@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-REC — Reconcile modes: indexer / blockscan / journal-trust
 
-> **Профиль:** rec · **Префикс story:** `STORY-SCR-CAPY-REC-01..04`  
-> **Backlog source:** [EPIC-SCR-CAPY-REC.md](../../backlog-stories/capybara-rec/EPIC-SCR-CAPY-REC.md)  
-> **Interview SSOT:** [INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md](../../backlog-stories/capybara-rec/INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md)  
-> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase I  
-> **Active pkg (wave REC-04 P3 2026-10-20T12:03:34Z):** `pkg-000034-20261020-capy-rec-04-tests-and-manual`  
+> **Профиль:** rec · **Префикс story:** `STORY-SCR-CAPY-REC-01..04`
+> **Backlog source:** [EPIC-SCR-CAPY-REC.md](../../backlog-stories/capybara-rec/EPIC-SCR-CAPY-REC.md)
+> **Interview SSOT:** [INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md](../../backlog-stories/capybara-rec/INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md)
+> **Roadmap:** [ROADMAP.md](../../backlog-stories/ROADMAP.md) · Phase I
+> **Active pkg (wave REC-04 P3 2026-10-20T12:03:34Z):** `pkg-000034-20261020-capy-rec-04-tests-and-manual`
 > **Связь:** CAPY-04 (indexer+blockscan) · CAPY-EVM Q2=A (blockscan guaranteed) — этот эпик добавляет journal-trust и уточняет приоритет источников `actual`.
 
 ## Зачем
@@ -15,9 +15,9 @@
 
 ```
 Action 2 reconcile actual_by_day
-  ├── indexer     если SCANNER_API_KEY и режим позволяет (Q3)
-  ├── journal     journal-trust (Q0/Q1) — NDJSON / нули на gap
-  └── blockscan   escape или legacy (Q2)
+├── indexer если SCANNER_API_KEY и режим позволяет (Q3)
+├── journal journal-trust (Q0/Q1) — NDJSON / нули на gap
+└── blockscan escape или legacy (Q2)
 ```
 
 Период по-прежнему: `resolvePeriod` + `readLastLogDate` (не ломать empty_period).

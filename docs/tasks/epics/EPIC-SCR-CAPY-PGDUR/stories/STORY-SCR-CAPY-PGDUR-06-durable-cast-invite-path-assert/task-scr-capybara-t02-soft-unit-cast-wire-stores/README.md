@@ -4,14 +4,14 @@
 - Prerequisite: soft PGDUR-02 · soft PGDUR-03 · soft INV-04/05
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T20:19:13Z  
-**Wave:** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-06 · `task-scr-capybara-t02-soft-unit-cast-wire-stores`  
-**Scaffolded:** 2026-11-27T20:15:44Z  
+**Closed:** 2026-11-27T20:19:13Z
+**Wave:** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-06 · `task-scr-capybara-t02-soft-unit-cast-wire-stores`
+**Scaffolded:** 2026-11-27T20:15:44Z
 ---
 
 ## Task: implement — Soft unit cast-wire stores
@@ -36,4 +36,4 @@ Soft unit: `createClient` Present → compose kind=`postgres` (Postgres membersh
 - Invent Live Pass · journal writer · claim REQ-12 Done
 
 ### Проверка
-AC-P06-01…03 Soft PASS · Soft≠Live
+AC-P06-01…03 PASS · Soft≠Live

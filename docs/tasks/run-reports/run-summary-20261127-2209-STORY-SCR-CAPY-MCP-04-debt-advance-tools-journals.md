@@ -7,18 +7,18 @@
 - **npm test (P4 verify):** **635** passing · MCP-04 harness **4/4**
 - **Skill:** javascript-pro
 - **Soft≠Live:** ≠ invent Live Pass / Phase 4 Done / REQ-12 Accept
-- **Claims (code):** `toolRegistry.js` debt/advance · `actionInvoker.js` cases 6/7 · `mcpHttp.js` family supersede Soft · Soft unit mcp04
+- **Claims (code):** `toolRegistry.js` debt/advance · `actionInvoker.js` cases 6/7 · `mcpHttp.js` family supersede · Soft unit mcp04
 - **P4 report:** [`../../analysis/audit-STORY-SCR-CAPY-MCP-04-debt-advance-tools-journals-2026-11-27.md`](../../analysis/audit-STORY-SCR-CAPY-MCP-04-debt-advance-tools-journals-2026-11-27.md)
 
 ## Story / tasks (actualized P4)
 
 | Key | Status | Auditor facts |
 |-----|--------|---------------|
-| **STORY-SCR-CAPY-MCP-04** | 🟢 Done · P4 **PASS** · OPEN=0 | AC Soft PASS · suite 635 |
-| **t01** register-debt-advance-tools | 🟢 Done **Pass** | REQ §3.3–3.4 Soft registry |
+| **STORY-SCR-CAPY-MCP-04** | 🟢 Done · P4 **PASS** · OPEN=0 | AC PASS · suite 635 |
+| **t01** register-debt-advance-tools | 🟢 Done **Pass** | REQ §3.3–3.4 registry |
 | **t02** op-params-env-map | 🟢 Done **Pass** | isolated CAPYBARA_DEBT_* / ADVANCE_* |
-| **t03** journal-soft-assert | 🟢 Done **Pass** | AC-M10 Soft journal parity |
-| **t04** soft-units-debt-advance | 🟢 Done **Pass** | create/show/summary + mutate Soft |
+| **t03** journal-soft-assert | 🟢 Done **Pass** | AC-M10 journal parity |
+| **t04** soft-units-debt-advance | 🟢 Done **Pass** | create/show/summary + mutate |
 
 Incomplete TASKED: **0**. Gaps OPEN: **none**.
 

@@ -6,7 +6,7 @@
 - **Status:** 🟢 Done → [pipeline](../../epics/EPIC-SCR-CAPY-WPROOF/stories/STORY-SCR-CAPY-WPROOF-10-connector-url-retire-sign-poc/) · pkg-000097 · P3 2026-11-27T13:37:42Z · gate PASS · OPEN=0 · npm test 572 · Soft≠Live · await OP P4
 - **Parent REQ:** [`../../requirements/10-wallet-address-proof-client.md`](../../requirements/10-wallet-address-proof-client.md) · lifetime [`../../requirements/11-sign-poc-debug-and-family-api-path.md`](../../requirements/11-sign-poc-debug-and-family-api-path.md)
 - **Arch (Nested tech):** [`../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md`](../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md)
-- **Soft adapter:** EDGE-11 · EDGE-12 · [`../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)
+- ** adapter:** EDGE-11 · EDGE-12 · [`../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md`](../../architecture/08-identity-http-edge-on-host/04-connector-cors-and-challenge-origin.md)
 - **External:** [`../../../../doge-connector/docs/manuals/platform-integrator-guide.md`](../../../../doge-connector/docs/manuals/platform-integrator-guide.md)
 - **Depends:** WPROOF-08/09 Done · soft EDGE-11/12
 - **Drafted:** `2026-11-27`
@@ -27,7 +27,7 @@
 
 ## Verified current state
 - Connector launch — **Present** (`host/connectorLaunch.js` · `GET /connector/launch`)
-- Sign default compose — **retired** (option A · Soft residual harness only)
+- Sign default compose — **retired** (option A · residual harness only)
 - `/auth/challenge|verify` · Bearer — **Present**
 - Live Connector Pass — **not** invented · Soft≠Live
 
@@ -41,13 +41,13 @@
 
 ## Technical solution
 
-Wire `DOGESTONIA_CONNECTOR_URL` into host/env keyMap; expose launch/redirect to Connector `platform-auth`. Remove `signHttp` mint/page composition from server entry while preserving AUTH HTTP edge. Arch Nested tech: [`05-connector-launch-and-sign-retire.md`](../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md). Soft Live browser path needs EDGE-11/12. Option A: delete Sign UX only.
+Wire `DOGESTONIA_CONNECTOR_URL` into host/env keyMap; expose launch/redirect to Connector `platform-auth`. Remove `signHttp` mint/page composition from server entry while preserving AUTH HTTP edge. Arch Nested tech: [`05-connector-launch-and-sign-retire.md`](../../architecture/10-wallet-address-proof-client/05-connector-launch-and-sign-retire.md). Live browser path needs EDGE-11/12. Option A: delete Sign UX only.
 
 ## Technical subtasks
 
 | ID | Outcome | Arch / as-is cite |
 |----|---------|-------------------|
-| t01 | Env keyMap for `DOGESTONIA_CONNECTOR_URL` (name only in docs; no secret values) | arch-10/05 §2 · Soft key Present in local `.env` · Live wire Absent |
+| t01 | Env keyMap for `DOGESTONIA_CONNECTOR_URL` (name only in docs; no secret values) | arch-10/05 §2 · key Present in local `.env` · Live wire Absent |
 | t02 | Launch URL builder: `mode=platform-auth&platform=capybara` | arch-10/05 · integrator guide |
 | t03 | Remove signHttp mint/page routes from host compose (`signHttp.js` / `server.js`) | arch-10/05 §3 · as-is Present residual |
 | t04 | Docs/scenario Soft≠Live honesty (Connector primary; historical evidence kept) | REQ-10/11 · scenario manuals · Soft≠Live |
@@ -59,7 +59,7 @@ Wire `DOGESTONIA_CONNECTOR_URL` into host/env keyMap; expose launch/redirect to 
 | Sign HTTP surface | `capybara/host/signHttp.js` — mint · `/sign/{token}` · POC assist |
 | Host entry compose | `capybara/host/server.js` — `createSignRuntime` / `tryHandleSignRequest` |
 | Auth edge keep | `capybara/host/authHttp.js` — challenge/verify Present |
-| Env key name | `DOGESTONIA_CONNECTOR_URL` — Soft in operator `.env`; **do not** commit secret values |
+| Env key name | `DOGESTONIA_CONNECTOR_URL` — in operator `.env`; **do not** commit secret values |
 | Soft≠Live | Key Present locally ≠ Live redirect Present until implement |
 
 ## Validation Gate

@@ -15,9 +15,9 @@ Object-path bootstrap → `assertVerifiedProofRecorded` (`listByChallengeId` + a
 | AC | Status | Evidence |
 |----|--------|----------|
 | AC-A07-01: bootstrap with proof missing durable verified row → reject (`EAUTH_BOOTSTRAP_*` class) | **PASS** | host gate · harness forge reject · `EAUTH_BOOTSTRAP_UNVERIFIED` |
-| AC-A07-02: Soft harness — after verify row Present in store → bootstrap accepts matching address+challengeId | **PASS** | harness happy path after `/auth/verify` persist |
+| AC-A07-02: harness — after verify row Present in store → bootstrap accepts matching address+challengeId | **PASS** | harness happy path after `/auth/verify` persist |
 | AC-A07-03: address mismatch vs stored verified row → reject | **PASS** | `assertVerifiedProofRecorded` · `EAUTH_BOOTSTRAP_PROOF_MISMATCH` |
-| AC-A07-04: Soft≠Live · this story alone ≠ invent Live Pass / REQ-04 Accepted | **PASS** | harness honesty · REQ/arch Soft note |
+| AC-A07-04: Soft≠Live · this story alone ≠ invent Live Pass / REQ-04 Accepted | **PASS** | harness honesty · REQ/arch note |
 
 ## OPEN
 

@@ -4,14 +4,14 @@
 - Prerequisite: t01–t07
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000037-20261026-capy-debt-03-cli-ledger-ops`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-03 · t08  
-**Scaffolded:** 2026-10-26T20:41:37Z  
-**Closed:** 2026-10-26T20:49:26Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000037-20261026-capy-debt-03-cli-ledger-ops`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-03 · t08
+**Scaffolded:** 2026-10-26T20:41:37Z
+**Closed:** 2026-10-26T20:49:26Z
 ---
 
 ## Task: Story acceptance verification
@@ -21,7 +21,7 @@ Story gate. AC verbatim. No new product behavior.
 
 ### Code Facts
 - Gate file is the story-root `story-acceptance-gate-STORY-SCR-CAPY-DEBT-03-cli-ledger-ops.md`. Do not add another gate inside a task folder.
-- Epic goals stay `[ ]`.
+- Epic goals stay `[]`.
 
 ### AC/DoD
 - [x] Action **6** routes to Debt handler; unknown/invalid sub-op → clear error

@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-JNORM — Journal normalize columns + user_id bind + remigration
 
-**UTC:** `2026-12-04T15:27:16Z`  
-**Parent REQ:** [`../../../requirements/16-journal-normalized-columns-user-bind-remigration.md`](../../../requirements/16-journal-normalized-columns-user-bind-remigration.md)  
-**Architecture:** [`../../../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md`](../../../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md)  
-**Interview:** [`../../../analysis/zeya888.target-tech-arch-interview-16-journal-normalized-columns-user-bind-remigration-2026-12-04.md`](../../../analysis/zeya888.target-tech-arch-interview-16-journal-normalized-columns-user-bind-remigration-2026-12-04.md)  
-**Package:** [`INDEX.md`](./INDEX.md)  
-**Phase:** Target State Phase 3 (follow-on to PGDUR Soft + JCUT Soft)  
+**UTC:** `2026-12-04T15:27:16Z`
+**Parent REQ:** [`../../../requirements/16-journal-normalized-columns-user-bind-remigration.md`](../../../requirements/16-journal-normalized-columns-user-bind-remigration.md)
+**Architecture:** [`../../../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md`](../../../architecture/16-journal-normalized-columns-user-bind-remigration/00-overview.md)
+**Interview:** [`../../../analysis/zeya888.target-tech-arch-interview-16-journal-normalized-columns-user-bind-remigration-2026-12-04.md`](../../../analysis/zeya888.target-tech-arch-interview-16-journal-normalized-columns-user-bind-remigration-2026-12-04.md)
+**Package:** [`INDEX.md`](./INDEX.md)
+**Phase:** Target State Phase 3 (follow-on to PGDUR + JCUT)
 **Materialized:** `2026-12-04T15:27:16Z`
 
 ## Goal
@@ -30,9 +30,9 @@ Evolve three journal tables from blob SoT to columnar event-ledger with `family_
 | 12 | JNORM-12 | Residual unbound activity bind (G-RES-01) |
 | 13 | JNORM-13 | Child ledger view + payload DROP gate (G-PROC-01) |
 
-**Order:** `01 → (02 ∥ 03) → 04 → 05` · wire `06 → 07` Soft≠Live · column-only view gaps `08 → 09 → (10 ∥ 12) → 11 → 13` Soft≠Live  
-**Gap source Soft:** [`../../../analysis/jnorm-children-column-only-ledger-view-gaps-2026-12-08.md`](../../../analysis/jnorm-children-column-only-ledger-view-gaps-2026-12-08.md) Soft≠Live · name≠create Nested T for 08…13 until OP
+**Order:** `01 → (02 ∥ 03) → 04 → 05` · wire `06 → 07` Soft≠Live · column-only view gaps `08 → 09 → (10 ∥ 12) → 11 → 13` Soft≠Live
+**Gap source:** [`../../../analysis/jnorm-children-column-only-ledger-view-gaps-2026-12-08.md`](../../../analysis/jnorm-children-column-only-ledger-view-gaps-2026-12-08.md) Soft≠Live · name≠create Nested T for 08…13 until OP
 
 ## Locks
 
-Arch-16 interview locks (Q1 ALTER · Q2 hard fail · Q3–Q5 remap · Q6 name external · Q7 laptop remigrate). Soft≠Live. ≠ invent Live Pass / REQ-16 Done / Phase 3 Done from Soft alone. REQ-15 OOS.
+Arch-16 interview locks (Q1 ALTER · Q2 hard fail · Q3–Q5 remap · Q6 name external · Q7 laptop remigrate). Soft≠Live. ≠ invent Live Pass / REQ-16 Done / Phase 3 Done from alone. REQ-15 OOS.

@@ -4,14 +4,14 @@
 - Prerequisite: soft PGDUR-01
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:33:58Z  
-**Wave:** `pkg-000100-20261127-capy-pgdur-03-verified-proof-persist`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-03 · `task-scr-capybara-t01-proof-writer-after-verify`  
-**Scaffolded:** 2026-11-27T18:28:13Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:33:58Z
+**Wave:** `pkg-000100-20261127-capy-pgdur-03-verified-proof-persist`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-03 · `task-scr-capybara-t01-proof-writer-after-verify`
+**Scaffolded:** 2026-11-27T18:28:13Z
 ---
 
 ## Task: implement — Proof writer after verify

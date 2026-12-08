@@ -18,13 +18,13 @@
 - **Lock:** Soft≠Live · Live cast Residual OK · ≠ invent Live Pass / REQ-12 Accepted · `CAPY_POOL_ADDRESS` / `PARENT_ADDRESS` ≠ durability switches
 
 ## Scope
-- Soft-assert production compose uses Postgres stores for **all** family-write cast ops: `POST /auth/bootstrap`, `POST /auth/invite`, verify→`bindInviteeAndAccept` (+ proof persist PGDUR-03).
+- -assert production compose uses Postgres stores for **all** family-write cast ops: `POST /auth/bootstrap`, `POST /auth/invite`, verify→`bindInviteeAndAccept` (+ proof persist PGDUR-03).
 - Expose non-secret store **kind** (`postgres` | `fail-closed` | `memory-inject`) via `describeAuthEnvPresence` / startup log.
 - Soft unit: `createClient` Present → Postgres membership/invite; invite + bootstrap use `runtime.*Store`.
 - Operator checklist Soft≠Live · **Live Pass Residual OK** — link PGDUR-05 / EDGE-08; do **not** claim Done here.
 
 ## Out of scope
-- Invent Live Pass / REQ-12 Accept · journal writer work (PGDUR-04 Done Soft) · tip flip PGDUR-05 · epic tree scaffold · treat missing pool/parent env as “fix” for empty `families`
+- Invent Live Pass / REQ-12 Accept · journal writer work (PGDUR-04 Done) · tip flip PGDUR-05 · epic tree scaffold · treat missing pool/parent env as “fix” for empty `families`
 
 ## Verified current state (Code Facts)
 - `runtime.storeKind` + `describeAuthEnvPresence(…, { storeKind })` Present Soft≠Live
@@ -53,7 +53,7 @@
 | t04 | task-scr-capybara-t04-checklist-honesty-pointer | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t04 Done · AC-P06-01…05 Soft PASS
+- [x] t01–t04 Done · AC-P06-01…05 PASS
 - Soft≠Live · Live cast Residual OK
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md`](./story-acceptance-gate-STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md) **PASS** · Date 2026-11-27T20:19:13Z · npm 607
 

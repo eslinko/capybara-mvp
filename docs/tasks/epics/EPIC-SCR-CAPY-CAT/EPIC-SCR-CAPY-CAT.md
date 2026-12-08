@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-CAT — Role-scoped capability catalog (alias bind)
 
-> **Профиль:** capability-catalog · **Префикс story:** `STORY-SCR-CAPY-CAT-01..03`  
-> **Backlog source:** [EPIC-SCR-CAPY-CAT.md](../../backlog-stories/capybara-capability-catalog/EPIC-SCR-CAPY-CAT.md)  
-> **Parent REQ:** [`../../../requirements/06-role-scoped-capability-catalog.md`](../../../requirements/06-role-scoped-capability-catalog.md)  
-> **Architecture:** [`../../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../../architecture/06-role-scoped-capability-catalog/00-overview.md)  
+> **Профиль:** capability-catalog · **Префикс story:** `STORY-SCR-CAPY-CAT-01..03`
+> **Backlog source:** [EPIC-SCR-CAPY-CAT.md](../../backlog-stories/capybara-capability-catalog/EPIC-SCR-CAPY-CAT.md)
+> **Parent REQ:** [`../../../requirements/06-role-scoped-capability-catalog.md`](../../../requirements/06-role-scoped-capability-catalog.md)
+> **Architecture:** [`../../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../../architecture/06-role-scoped-capability-catalog/00-overview.md)
 > **Active pkg (CAT wave Done P8 2026-11-20T14:50:06Z · queue exhausted):** `pkg-000063-20261120-capy-cat-03-alias-role-cases`
 
 ## Зачем

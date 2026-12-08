@@ -4,12 +4,12 @@
 - Prerequisite: t01 (registry); ChargeToPoolAction stub ok for wiring
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Диспетч action 3; Story AC #1, #10  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Диспетч action 3; Story AC #1, #10
 ---
 
 ## Task: implement — action 3 dispatch + runtime env docs

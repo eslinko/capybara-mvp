@@ -4,14 +4,14 @@
 - Prerequisite: PGDUR-02 · PGDUR-03 · PGDUR-04
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:51:59Z  
-**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t01-operator-checklist-redeploy`  
-**Scaffolded:** 2026-11-27T18:48:32Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:51:59Z
+**Wave:** `pkg-000102-20261127-capy-pgdur-05-live-redeploy-journal-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog PGDUR-05 · `task-scr-capybara-t01-operator-checklist-redeploy`
+**Scaffolded:** 2026-11-27T18:48:32Z
 ---
 
 ## Task: implement — Operator checklist (redeploy)
@@ -21,7 +21,7 @@ Operator checklist: bootstrap → invite (+ optional accept) → sample journal 
 
 ### Code Facts
 - Checklist Present: `docs/manuals/PGDUR-LIVE-REDEPLOY-OPERATOR-CHECKLIST.md`
-- Soft adapters Present Soft≠Live · live Pass evidence **Absent** this wave
+- adapters Present Soft≠Live · live Pass evidence **Absent** this wave
 
 ### AC/DoD
 - [x] AC-P05 (checklist path): after redeploy, prior memberships resolvable

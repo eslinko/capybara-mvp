@@ -14,11 +14,11 @@
 
 | Key | Status | Auditor facts |
 |-----|--------|---------------|
-| **STORY-SCR-CAPY-MCP-06** | 🟢 Done · P4 **PASS** · OPEN=0 | AC Soft PASS · suite 644 |
-| **t01** thin-pack-structure | 🟢 Done **Pass** | Soft pack structure Present |
-| **t02** bearer-ux-mcp-url | 🟢 Done **Pass** | Soft Bearer UX + `/mcp` |
-| **t03** keys-never-checklist | 🟢 Done **Pass** | Soft AC-M07 keys-never |
-| **t04** deep-skill-deferred-note | 🟢 Done **Pass** | Soft deep Skill deferred honesty |
+| **STORY-SCR-CAPY-MCP-06** | 🟢 Done · P4 **PASS** · OPEN=0 | AC PASS · suite 644 |
+| **t01** thin-pack-structure | 🟢 Done **Pass** | pack structure Present |
+| **t02** bearer-ux-mcp-url | 🟢 Done **Pass** | Bearer UX + `/mcp` |
+| **t03** keys-never-checklist | 🟢 Done **Pass** | AC-M07 keys-never |
+| **t04** deep-skill-deferred-note | 🟢 Done **Pass** | deep Skill deferred honesty |
 
 Incomplete TASKED: **0**. Gaps OPEN: **none**.
 

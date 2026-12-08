@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000025-20261014-capy-evm-03-reconcile-source-abstraction`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-03 · t03  
-**Scaffolded:** 2026-10-14T13:22:23Z  
-**Closed:** 2026-10-14T13:25:36Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000025-20261014-capy-evm-03-reconcile-source-abstraction`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-03 · t03
+**Scaffolded:** 2026-10-14T13:22:23Z
+**Closed:** 2026-10-14T13:25:36Z
 ---
 
 ## Task: Neutral WARN / source line

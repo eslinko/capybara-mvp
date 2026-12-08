@@ -1,8 +1,8 @@
 # EPIC-SCR-CAPYUI — Capybara Family Wallet (Vue 3 UI)
 
-> **Профиль:** web · **Префикс story:** `STORY-SCR-CAPYUI-*`  
-> **Package:** `capybara/packages/web`  
-> **SSOT UX:** [UX/mockups/](../UX/mockups/) mockup-00 … mockup-05 (+ mockup-02a)  
+> **Профиль:** web · **Префикс story:** `STORY-SCR-CAPYUI-*`
+> **Package:** `capybara/packages/web`
+> **SSOT UX:** [UX/mockups/](../UX/mockups/) mockup-00 … mockup-05 (+ mockup-02a)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #25–31
 
 ## Зачем

@@ -1,8 +1,8 @@
 # EPIC-SCR-CAPY-EVM — Multi-EVM network portability (scanner + config)
 
-> **Профиль:** evm · **Префикс story:** `STORY-SCR-CAPY-EVM-01..06`  
-> **Interview SSOT:** [INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md](INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase H  
+> **Профиль:** evm · **Префикс story:** `STORY-SCR-CAPY-EVM-01..06`
+> **Interview SSOT:** [INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md](INTERVIEW-CAPY-EVM-NETWORK-2026-10-14.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase H
 > **Не путать** с CAPY-04 (Polygonscan-era, closed) и с HTML mint (Phase F) — пока Interview Q6 = out.
 
 ## Зачем
@@ -14,14 +14,14 @@
 ## Архитектурный контракт (целевой, после interview + implement)
 
 ```
-CAPY_RPC_URL + CAPY_CHAIN_ID     → provider (any EVM)
-NETWORK_SCANNER (имя — Q1)       → human explorer base (logs / links)
-SCANNER_API_* / POLYGONSCAN_*    → optional fast indexer (Q2/Q4)
-        │
-        ▼
+CAPY_RPC_URL + CAPY_CHAIN_ID → provider (any EVM)
+NETWORK_SCANNER (имя — Q1) → human explorer base (logs / links)
+SCANNER_API_* / POLYGONSCAN_* → optional fast indexer (Q2/Q4)
+│
+▼
 Action 2 reconcile
-  ├── indexer driver (если настроен и совместим)
-  └── else blockscan via RPC (гарантированный путь)
+├── indexer driver (если настроен и совместим)
+└── else blockscan via RPC (гарантированный путь)
 ```
 
 ## Stories
@@ -46,15 +46,15 @@ Action 2 reconcile
 
 ## Порядок
 
-EVM-04 может идти параллельно с 01.  
+EVM-04 может идти параллельно с 01.
 Рекомендуемый: Interview answers → EVM-01 → EVM-02 → EVM-03 → (EVM-04 ∥) → EVM-05 → EVM-06.
 
 **Interview locked 2026-10-14** (Q1–Q7 = A / A / A / A / A / A / A+B+C). Код — только по явной команде implement EVM-01..06.
 
 ## Вне scope эпика
 
-- Solidity / FamilyToken / factory  
-- HTML mint UI (пока Q6 = A / out)  
-- Monorepo root Hardhat / `DOGEstonia/contracts` nested repo  
-- Секреты в git; коммит `.env`  
+- Solidity / FamilyToken / factory
+- HTML mint UI (пока Q6 = A / out)
+- Monorepo root Hardhat / `DOGEstonia/contracts` nested repo
+- Секреты в git; коммит `.env`
 - Обязательный fast indexer на каждой сети (если Q2 = только blockscan — это OK)

@@ -1,9 +1,9 @@
 # Package INDEX — capybara-live-supabase-auth-port
 
-**Epic:** [EPIC-SCR-CAPY-SBPORT.md](EPIC-SCR-CAPY-SBPORT.md)  
-**Parent REQ:** [`../../requirements/09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md)  
-**Architecture:** [`../../architecture/09-live-supabase-auth-port/00-overview.md`](../../architecture/09-live-supabase-auth-port/00-overview.md)  
-**Proposal (approved):** [`../../analysis/proposal-sbport-stories-2026-11-24.md`](../../analysis/proposal-sbport-stories-2026-11-24.md)  
+**Epic:** [EPIC-SCR-CAPY-SBPORT.md](EPIC-SCR-CAPY-SBPORT.md)
+**Parent REQ:** [`../../requirements/09-live-supabase-auth-port.md`](../../requirements/09-live-supabase-auth-port.md)
+**Architecture:** [`../../architecture/09-live-supabase-auth-port/00-overview.md`](../../architecture/09-live-supabase-auth-port/00-overview.md)
+**Proposal (approved):** [`../../analysis/proposal-sbport-stories-2026-11-24.md`](../../analysis/proposal-sbport-stories-2026-11-24.md)
 **Materialized:** `2026-11-24T13:41:00Z`
 
 | Key | Title | Status | Depends |

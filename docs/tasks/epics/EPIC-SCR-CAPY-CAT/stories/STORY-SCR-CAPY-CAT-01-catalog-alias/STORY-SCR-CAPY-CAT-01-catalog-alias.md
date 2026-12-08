@@ -48,7 +48,7 @@ CommonJS. Host-agnostic modules + unit tests. Alias layer only — no full §3 A
 - Target (logical): `packages/core/src/roleGate/` CatalogAlias + seed map
 
 ## Dependencies
-Soft: ROLE-02 Done.
+: ROLE-02 Done.
 
 ## Technical subtasks
 

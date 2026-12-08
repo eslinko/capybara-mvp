@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · membership Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:01:01Z  
-**Wave:** `pkg-000051-20261119-capy-role-02-rolegate-enforcement`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-02 · `task-scr-capybara-t08-unit-matrix-scope-denial`  
-**Scaffolded:** 2026-11-19T21:57:01Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:01:01Z
+**Wave:** `pkg-000051-20261119-capy-role-02-rolegate-enforcement`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-02 · `task-scr-capybara-t08-unit-matrix-scope-denial`
+**Scaffolded:** 2026-11-19T21:57:01Z
 ---
 
 ## Task: implement — Unit matrix + scope denial

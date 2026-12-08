@@ -4,14 +4,14 @@
 - Prerequisite: Interview Q1 = A (locked)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000023-20261014-capy-evm-01-network-profile-ssot`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-01 · t01  
-**Scaffolded:** 2026-10-14T11:57:27Z  
-**Closed:** 2026-10-14T12:12:25Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000023-20261014-capy-evm-01-network-profile-ssot`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-01 · t01
+**Scaffolded:** 2026-10-14T11:57:27Z
+**Closed:** 2026-10-14T12:12:25Z
 ---
 
 ## Task: `resolveNetworkScanner`

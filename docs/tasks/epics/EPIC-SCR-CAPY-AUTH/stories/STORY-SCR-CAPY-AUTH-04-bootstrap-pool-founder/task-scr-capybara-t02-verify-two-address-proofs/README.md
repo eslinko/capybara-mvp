@@ -4,13 +4,13 @@
 - Prerequisite: AUTH-01…03 Present · Bootstrap module Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000057-20261120-capy-auth-04-bootstrap-pool-founder`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog AUTH-04 · `task-scr-capybara-t02-verify-two-address-proofs`  
-**Scaffolded:** 2026-11-20T09:02:18Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000057-20261120-capy-auth-04-bootstrap-pool-founder`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog AUTH-04 · `task-scr-capybara-t02-verify-two-address-proofs`
+**Scaffolded:** 2026-11-20T09:02:18Z
 ---
 
 ## Task: implement — Verify two AddressProofs via AUTH-01

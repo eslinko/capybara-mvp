@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · ROLE-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:06:25Z  
-**Wave:** `pkg-000052-20261119-capy-role-03-actor-attribution`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-03 · `task-scr-capybara-t03-replace-literal-validatedby-parent`  
-**Scaffolded:** 2026-11-19T22:03:34Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:06:25Z
+**Wave:** `pkg-000052-20261119-capy-role-03-actor-attribution`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-03 · `task-scr-capybara-t03-replace-literal-validatedby-parent`
+**Scaffolded:** 2026-11-19T22:03:34Z
 ---
 
 ## Task: implement — Replace literal validatedBy parent

@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · ROLE-02 Done
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:12:08Z  
-**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t06-doc-note-tech-debt`  
-**Scaffolded:** 2026-11-19T22:08:54Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:12:08Z
+**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t06-doc-note-tech-debt`
+**Scaffolded:** 2026-11-19T22:08:54Z
 ---
 
 ## Task: implement — Doc note tech debt

@@ -5,7 +5,7 @@
 - **Result:** PASS
 - **Date:** 2026-11-24T14:34:56Z
 
-`createAuthRuntime` selects live port when auth env Present; `opts.authPort` inject for units; missing env fail-closed (no silent memory). Secret hygiene via `sanitizePublicAuthMessage` + health `{ok:true}`. `npm test` **499 passing**. Soft SBPORT-03 for `@supabase/supabase-js` packaging. **REQ-09 / Phase 2 Done not claimed**. P4/P8 not started.
+`createAuthRuntime` selects live port when auth env Present; `opts.authPort` inject for units; missing env fail-closed (no silent memory). Secret hygiene via `sanitizePublicAuthMessage` + health `{ok:true}`. `npm test` **499 passing**. SBPORT-03 for `@supabase/supabase-js` packaging. **REQ-09 / Phase 2 Done not claimed**. P4/P8 not started.
 
 ## AC checklist (verbatim)
 

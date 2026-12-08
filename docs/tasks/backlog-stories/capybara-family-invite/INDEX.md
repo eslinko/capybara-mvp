@@ -1,9 +1,9 @@
 # Package INDEX — capybara-family-invite
 
-**Epic:** [EPIC-SCR-CAPY-INV.md](EPIC-SCR-CAPY-INV.md)  
-**Parent REQ:** [`../../requirements/05-family-membership-parent-adds-child.md`](../../requirements/05-family-membership-parent-adds-child.md)  
-**Architecture:** [`../../architecture/05-family-membership-parent-adds-child/00-overview.md`](../../architecture/05-family-membership-parent-adds-child/00-overview.md)  
-**Gap (host onboarding):** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md)  
+**Epic:** [EPIC-SCR-CAPY-INV.md](EPIC-SCR-CAPY-INV.md)
+**Parent REQ:** [`../../requirements/05-family-membership-parent-adds-child.md`](../../requirements/05-family-membership-parent-adds-child.md)
+**Architecture:** [`../../architecture/05-family-membership-parent-adds-child/00-overview.md`](../../architecture/05-family-membership-parent-adds-child/00-overview.md)
+**Gap (host onboarding):** [`../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md)
 **Materialized:** `2026-11-20T11:15:53Z` · INV-06 Done `2026-11-25T15:39:12Z` (pkg-000089)
 
 | Key | Title | Status | Depends |

@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-DEBT — Child debt accounting (Capybara CLI)
 
-> **Профиль:** debt · **Префикс story:** `STORY-SCR-CAPY-DEBT-01..09`  
-> **Parent REQ:** [`../../requirements/01-child-debt-accounting.md`](../../requirements/01-child-debt-accounting.md)  
-> **Architecture:** [`../../architecture/01-child-debt-accounting/00-overview.md`](../../architecture/01-child-debt-accounting/00-overview.md)  
-> **Interview (tech-arch):** [`../../analysis/zeya888.target-tech-arch-interview-01-child-debt-accounting-2026-10-26.md`](../../analysis/zeya888.target-tech-arch-interview-01-child-debt-accounting-2026-10-26.md)  
-> **Method (remainder check):** [`../../analysis/analysis-tristan-debt-remainder-method-2026-11-09.md`](../../analysis/analysis-tristan-debt-remainder-method-2026-11-09.md)  
-> **UX (summary table):** [`../../analysis/analysis-tristan-debt-summary-cli-2026-11-09.md`](../../analysis/analysis-tristan-debt-summary-cli-2026-11-09.md)  
+> **Профиль:** debt · **Префикс story:** `STORY-SCR-CAPY-DEBT-01..09`
+> **Parent REQ:** [`../../requirements/01-child-debt-accounting.md`](../../requirements/01-child-debt-accounting.md)
+> **Architecture:** [`../../architecture/01-child-debt-accounting/00-overview.md`](../../architecture/01-child-debt-accounting/00-overview.md)
+> **Interview (tech-arch):** [`../../analysis/zeya888.target-tech-arch-interview-01-child-debt-accounting-2026-10-26.md`](../../analysis/zeya888.target-tech-arch-interview-01-child-debt-accounting-2026-10-26.md)
+> **Method (remainder check):** [`../../analysis/analysis-tristan-debt-remainder-method-2026-11-09.md`](../../analysis/analysis-tristan-debt-remainder-method-2026-11-09.md)
+> **UX (summary table):** [`../../analysis/analysis-tristan-debt-summary-cli-2026-11-09.md`](../../analysis/analysis-tristan-debt-summary-cli-2026-11-09.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase J
 
 ## Зачем
@@ -14,11 +14,11 @@
 
 ## Архитектурный контракт (locked tech-arch)
 
-- Отдельный Debt NDJSON, per-child под accounting scope  
-- Одно `CAPYBARA_ACTION` (**6**) + env sub-op  
-- Limits: file SSOT + optional env overrides; fail-closed  
-- Repay: reuse `CapyToken` / confirm / mock — **не** action 3; intent в Debt journal  
-- Ownership: limits example в Git; working limits + journals local  
+- Отдельный Debt NDJSON, per-child под accounting scope
+- Одно `CAPYBARA_ACTION` (**6**) + env sub-op
+- Limits: file SSOT + optional env overrides; fail-closed
+- Repay: reuse `CapyToken` / confirm / mock — **не** action 3; intent в Debt journal
+- Ownership: limits example в Git; working limits + journals local
 - Read status (`summary`/`show`): тот же `projectDebtRemainder`; CLI отдаёт machine-readable JSON на stdout (DEBT-08) и human-readable блок на stderr (DEBT-09)
 
 ## Stories
@@ -37,15 +37,15 @@
 
 ## Epic Goal
 
-- [ ] Durable Debt journal + remainder projection  
-- [ ] Limits + Tallinn overdue + create gates  
-- [ ] CLI action 6 + ledger ops  
-- [ ] Repay with intent/reconcile; action 3 unchanged  
-- [ ] Sanctions + resolve-closure  
-- [ ] Tests + USER-MANUAL / docs  
-- [ ] Human decimal amounts → token raw ledger (DEBT-07)  
-- [ ] Programmatic summary/show JSON stdout + analysis-aligned fields (DEBT-08)  
-- [ ] Human-readable summary/show on stderr (analysis §0 table) without breaking JSON (DEBT-09)  
+- [ ] Durable Debt journal + remainder projection
+- [ ] Limits + Tallinn overdue + create gates
+- [ ] CLI action 6 + ledger ops
+- [ ] Repay with intent/reconcile; action 3 unchanged
+- [ ] Sanctions + resolve-closure
+- [ ] Tests + USER-MANUAL / docs
+- [ ] Human decimal amounts → token raw ledger (DEBT-07)
+- [ ] Programmatic summary/show JSON stdout + analysis-aligned fields (DEBT-08)
+- [ ] Human-readable summary/show on stderr (analysis §0 table) without breaking JSON (DEBT-09)
 
 ## Порядок
 

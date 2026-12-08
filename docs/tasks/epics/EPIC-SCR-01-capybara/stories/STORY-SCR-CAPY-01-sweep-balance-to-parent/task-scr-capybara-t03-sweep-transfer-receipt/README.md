@@ -4,12 +4,12 @@
 - Prerequisite: t02 (resolved amount)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §transfer+receipt; Story AC #1, #2, #4  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §transfer+receipt; Story AC #1, #2, #4
 ---
 
 ## Task: implement — child-signed transfer and receipt wait with retry
@@ -48,5 +48,5 @@ Story requires on-chain sweep with confirmed receipt; raw `tx.wait()` alone lack
 ```bash
 cd /Users/eslinko/Development/DOGEstonia
 grep -n waitForTransactionReceipt scripts/lib/capybara/actions/SweepToParentAction.js || echo "wire in P3"
-npm run test:unit -- --grep 'sweep.*transfer'  # after t05
+npm run test:unit -- --grep 'sweep.*transfer' # after t05
 ```

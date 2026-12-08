@@ -1,12 +1,12 @@
 # mockup-02a-capybara-ui-app-shell-states.md
 
-**Project:** Capybara Family Wallet  
-**Artboard:** `mockup-02a-capybara-ui-app-shell-states`  
-**Image:** `mockup-02a-capybara-ui-app-shell-states.png`  
+**Project:** Capybara Family Wallet
+**Artboard:** `mockup-02a-capybara-ui-app-shell-states`
+**Image:** `mockup-02a-capybara-ui-app-shell-states.png`
 **Spec:** `mockup-02a-capybara-ui-app-shell-states.md`
 
-**Version:** v1  
-**Date:** 2026-07-03  
+**Version:** v1
+**Date:** 2026-07-03
 **Story:** `STORY-SCR-CAPYUI-00`
 
 **Depends on**

@@ -17,8 +17,8 @@
 ## Scope
 - `.env.example` + config: `DEPLOYER_ADDRESS`, `DEPLOYER_PRIVATE_KEY` (normalize PK ±`0x`).
 - Required-keys политика:
-  - default (actions 0–4, 52): `CAPY_TOKEN_ADDRESS` по-прежнему required;
-  - **action 51:** `CAPY_TOKEN_ADDRESS` **не** required; required: RPC/chain + deployer (+ остальные child/parent keys — сохранить текущий baseline, если не разрывает boot; если bootstrap без token ломает `CapyToken` init — lazy-init token только когда address есть / не для 51).
+- default (actions 0–4, 52): `CAPY_TOKEN_ADDRESS` по-прежнему required;
+- **action 51:** `CAPY_TOKEN_ADDRESS` **не** required; required: RPC/chain + deployer (+ остальные child/parent keys — сохранить текущий baseline, если не разрывает boot; если bootstrap без token ломает `CapyToken` init — lazy-init token только когда address есть / не для 51).
 - `CapybaraActionsManager`: map entries `51`, `52` (stubs ok calling shared later); `executeAction(5)` → Error «use 51 or 52».
 - CLI precheck в `cli/capybara.js` при необходимости (парсинг 51/52; wallet precheck **не** как у 1/2/4).
 - Unit: config optional token for 51; bare 5 error; deployer normalize.
@@ -54,5 +54,5 @@
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Manual: `CAPYBARA_ACTION=5 …` exits with hint 51|52
-**Validated:** PASS 2026-10-13T11:13:26Z · npm test 153 passing  
+**Validated:** PASS 2026-10-13T11:13:26Z · npm test 153 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-TKN-01-config-registry-5x.md](story-acceptance-gate-STORY-SCR-CAPY-TKN-01-config-registry-5x.md)

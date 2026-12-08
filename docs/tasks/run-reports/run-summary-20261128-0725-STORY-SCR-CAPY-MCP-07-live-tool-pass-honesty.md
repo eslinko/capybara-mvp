@@ -15,14 +15,14 @@
 
 | Key | Status | Facts |
 |-----|--------|-------|
-| **STORY-SCR-CAPY-MCP-07** | 🟢 Done Soft · gate **PASS** · Residual · **P4 Confirm** | Soft checklist + Residual evidence · Live Pass Absent |
-| **t01** live-evidence-checklist-soft | 🟢 Done **Pass** · P4 Confirm | Soft checklist Present |
+| **STORY-SCR-CAPY-MCP-07** | 🟢 Done · gate **PASS** · Residual · **P4 Confirm** | checklist + Residual evidence · Live Pass Absent |
+| **t01** live-evidence-checklist-soft | 🟢 Done **Pass** · P4 Confirm | checklist Present |
 | **t02** ac-m09-honesty | 🟢 Done **Pass** · P4 Confirm | AC-M09 Soft≠Live locks Present |
-| **t03** req08-residual-note | 🟢 Done **Pass** · P4 Confirm | REQ-08 ACL residual linked Soft |
-| **t04** pass-vs-residual-rule | 🟢 Done **Pass** · P4 Confirm | Pass only with dated evidence Soft |
+| **t03** req08-residual-note | 🟢 Done **Pass** · P4 Confirm | REQ-08 ACL residual linked |
+| **t04** pass-vs-residual-rule | 🟢 Done **Pass** · P4 Confirm | Pass only with dated evidence |
 
 Incomplete TASKED: **0**. Gaps OPEN: **none** (gap IDs: none). Live Pass: **Absent** → disposition **Residual** (not invent Pass).
 
 ## Handoff
 
-P4 **PASS** · OPEN=0 · Residual · Soft≠Live · await OP (P7 skip / Done Soft / P8). Do not self-advance.
+P4 **PASS** · OPEN=0 · Residual · Soft≠Live · await OP (P7 skip / Done / P8). Do not self-advance.

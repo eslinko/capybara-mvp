@@ -1,7 +1,7 @@
-# Acceptance verification Soft — task-scr-capybara-t06-secondary-pg-blob-reconcile Soft
+# Acceptance verification — task-scr-capybara-t06-secondary-pg-blob-reconcile
 
-- **Result Soft:** PASS Soft Soft≠Live Soft
+- **Result:** PASS Soft≠Live
 - **Date:** 2026-12-05T08:58:49Z
-- **Wave Soft:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness` Soft
-- **Evidence Soft:** Soft Soft counts Soft Soft activity_bound Soft Soft 1036 Soft Soft · Soft Soft debt Soft Soft 24 Soft Soft · Soft Soft advance Soft Soft 1 Soft Soft Soft≠Live Soft Soft Soft Soft≠Live Soft
-- **Lock Soft:** Soft≠Live Soft · Soft Soft ≠ invent Live Pass Soft Soft / Soft Soft REQ-16 Soft Soft Done Soft Soft · Soft Soft Live Soft Soft remigrate Soft Soft Pass Soft Soft → Soft Soft JNORM-05 Soft Soft
+- **Wave:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness`
+- **Evidence:** counts activity_bound 1036 · debt 24 · advance 1 Soft≠Live Soft≠Live
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-16 Done · Live remigrate Pass → JNORM-05

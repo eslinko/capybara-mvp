@@ -49,7 +49,7 @@
 
 ### 7 — MCP-07
 - P1.3: DONE (pkg-000112 Present at resume — skip re-draft)
-- P2: DONE · P3: DONE Soft Residual · gate PASS npm644
+- P2: DONE · P3: DONE Residual · gate PASS npm644
 - P4: DONE OPEN=0 · `audit-STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty-2026-11-28.md` · disposition Residual
 - P5–P7: SKIP · P8: `7ffce1c` docs · no push
 

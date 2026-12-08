@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-JCUT-02-host-cli-mcp-journalstore-inject-failclosed`
 - **Epic:** `EPIC-SCR-CAPY-JCUT`
-- **Status:** 🟢 Done Soft (P3 `2026-11-28T09:52:46Z` · P4 OPEN=0 Soft≠Live) · gate PASS Soft · Soft residual · audit Present
+- **Status:** 🟢 Done (P3 `2026-11-28T09:52:46Z` · P4 OPEN=0 Soft≠Live) · gate PASS · residual · audit Present
 - **Parent REQ:** [`../../requirements/14-live-journals-supabase-cutover.md`](../../requirements/14-live-journals-supabase-cutover.md) FR-J02 · FR-J04 · AC-J02 · AC-J03
 - **Architecture:** [`../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md`](../../architecture/14-live-journals-supabase-cutover/01-components-inject-and-read-path.md) (Q4 · Q6)
 - **Depends:** soft JCUT-01
@@ -17,7 +17,7 @@
 ## Scope
 - Compose `PostgresJournalStore` with same Auth `createClient` on host; pass into CLI Actions 2/6/7 and MCP `executeFamilyAction` / Action ctors.
 - Production journal R/W without store → FailClosed (no silent empty `/app/logs` SoT).
-- When store Present: writers do not establish NDJSON primary SoT (Soft writer branch already; wire makes Live true).
+- When store Present: writers do not establish NDJSON primary SoT (writer branch already; wire makes Live true).
 
 ## Out of scope
 - Import script · RLS policy bodies · REQ-15 confirm wire · invent Bearer durable
@@ -25,13 +25,13 @@
 ## Verified current state
 - `journalStore` in `host/`: **Absent** (grep 0)
 - MCP [`actionInvoker.js`](../../../../host/mcp/actionInvoker.js) constructs Debt/Daily/Advance without `journalStore`
-- Soft writers accept `journalStore` (PGDUR-04 Soft≠Live)
+- writers accept `journalStore` (PGDUR-04 Soft≠Live)
 - [`Dockerfile`](../../../../Dockerfile): no `logs/` COPY
 
 ## Acceptance Criteria
-- [x] AC-J02: host + CLI + MCP inject when client Present; FailClosed when Absent on prod journal path Soft
-- [x] AC-J03: store Present → NDJSON not primary for new writes Soft
-- [x] Soft unit compose/inject; Soft≠Live ≠ Live Pass Soft
+- [x] AC-J02: host + CLI + MCP inject when client Present; FailClosed when Absent on prod journal path
+- [x] AC-J03: store Present → NDJSON not primary for new writes
+- [x] Soft unit compose/inject; Soft≠Live ≠ Live Pass
 
 ## Technical solution
 
@@ -62,7 +62,7 @@ soft JCUT-01
 | t05 | soft-unit-inject-failclosed | Soft unit inject + FailClosed Soft≠Live. **Arch:** 00 Q9 |
 
 ## Validation Gate
-- Soft unit inject + FailClosed — Soft Present · npm **655**
-- Live Pass → JCUT-05 Soft residual
-- Gate PASS Soft `2026-11-28T09:52:46Z` · Soft≠Live · ≠ invent REQ-14 Done / Live Pass
+- Soft unit inject + FailClosed — Present · npm **655**
+- Live Pass → JCUT-05 residual
+- Gate PASS `2026-11-28T09:52:46Z` · Soft≠Live · ≠ invent REQ-14 Done / Live Pass
 - await OP P4 — do not self-advance

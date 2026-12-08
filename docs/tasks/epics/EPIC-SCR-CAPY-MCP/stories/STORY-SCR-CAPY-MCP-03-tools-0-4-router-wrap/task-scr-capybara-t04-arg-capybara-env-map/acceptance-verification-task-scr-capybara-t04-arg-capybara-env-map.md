@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T22:00:13Z
-- **Evidence:** Soft arg→CAPYBARA_* map USER-MANUAL Present (AC-M01 partial) · Soft≠Live · ≠ invent Phase 4 Done
+- **Evidence:** arg→CAPYBARA_* map USER-MANUAL Present (AC-M01 partial) · Soft≠Live · ≠ invent Phase 4 Done

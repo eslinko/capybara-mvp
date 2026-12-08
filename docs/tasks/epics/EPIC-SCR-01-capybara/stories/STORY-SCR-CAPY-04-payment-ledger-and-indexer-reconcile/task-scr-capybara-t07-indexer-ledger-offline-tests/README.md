@@ -4,12 +4,12 @@
 - Prerequisite: t01–t06 implementation
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story AC #8, #7  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story AC #8, #7
 ---
 
 ## Task: implement — offline tests (indexer, ledger, mock/prod, regression)

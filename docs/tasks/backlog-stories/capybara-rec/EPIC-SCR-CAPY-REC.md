@@ -1,8 +1,8 @@
 # EPIC-SCR-CAPY-REC — Reconcile modes: indexer / blockscan / journal-trust
 
-> **Профиль:** rec · **Префикс story:** `STORY-SCR-CAPY-REC-01..04`  
-> **Interview SSOT:** [INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md](INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase I  
+> **Профиль:** rec · **Префикс story:** `STORY-SCR-CAPY-REC-01..04`
+> **Interview SSOT:** [INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md](INTERVIEW-CAPY-REC-JOURNAL-TRUST-2026-10-20.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Phase I
 > **Связь:** CAPY-04 (indexer+blockscan) · CAPY-EVM Q2=A (blockscan guaranteed) — этот эпик **добавляет** journal-trust и уточняет приоритет источников `actual`.
 
 ## Зачем
@@ -13,9 +13,9 @@
 
 ```
 Action 2 reconcile actual_by_day
-  ├── indexer     если SCANNER_API_KEY и режим позволяет (Q3)
-  ├── journal     journal-trust (Q0/Q1) — NDJSON / нули на gap
-  └── blockscan   escape или legacy (Q2)
+├── indexer если SCANNER_API_KEY и режим позволяет (Q3)
+├── journal journal-trust (Q0/Q1) — NDJSON / нули на gap
+└── blockscan escape или legacy (Q2)
 ```
 
 Период по-прежнему: `resolvePeriod` + `readLastLogDate` (не ломать empty_period).
@@ -46,7 +46,7 @@ Interview Q1–Q5 → REC-01 → REC-02 → REC-03 → REC-04.
 
 ## Вне scope
 
-- Blockscout/L2Scan adapter (отдельный эпик / EVM follow-up C)  
-- HTML mint  
-- Изменение формулы `owed` / daily rate  
+- Blockscout/L2Scan adapter (отдельный эпик / EVM follow-up C)
+- HTML mint
+- Изменение формулы `owed` / daily rate
 - Удаление blockscan из кодовой базы (только смена default path)

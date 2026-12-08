@@ -4,12 +4,12 @@
 - Prerequisite: t01–t07 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T14:16:37Z)  
-**Wave:** `pkg-000010-20260928-capy-act-03-action4`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** All Story AC · [`story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md`](../story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T14:16:37Z)
+**Wave:** `pkg-000010-20260928-capy-act-03-action4`
+**Skill declared:** javascript-pro
+**Decision Ref:** All Story AC · [`story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md`](../story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-ACT-03

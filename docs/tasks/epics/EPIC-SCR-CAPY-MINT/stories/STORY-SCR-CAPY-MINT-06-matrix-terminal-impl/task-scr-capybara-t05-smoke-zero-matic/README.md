@@ -4,14 +4,14 @@
 - Prerequisite: t01–t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000017-20261012-capy-mint-06-impl`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-06 · t05 · TECH §6 · MINT-05 brief AC  
-**Scaffolded:** 2026-10-12T11:08:40Z  
-**Closed:** 2026-10-12T11:16:13Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000017-20261012-capy-mint-06-impl`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-06 · t05 · TECH §6 · MINT-05 brief AC
+**Scaffolded:** 2026-10-12T11:08:40Z
+**Closed:** 2026-10-12T11:16:13Z
 ---
 
 ## Task: Smoke AC — zero MATIC / RPC fail ≠ пустота

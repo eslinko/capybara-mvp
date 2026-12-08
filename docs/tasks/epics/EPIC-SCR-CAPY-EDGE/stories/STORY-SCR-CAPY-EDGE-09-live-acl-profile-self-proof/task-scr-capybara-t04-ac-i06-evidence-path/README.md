@@ -4,14 +4,14 @@
 - Prerequisite: t01–t03 evidence outcomes · EDGE-04 honesty pattern
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done **Pass**  
-**Wave:** `pkg-000091-20261125-capy-edge-09-live-acl-profile-self-proof`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-09 · `task-scr-capybara-t04-ac-i06-evidence-path`  
-**Scaffolded:** 2026-11-25T15:49:37Z  
-**Closed:** 2026-11-25T15:52:36Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done **Pass**
+**Wave:** `pkg-000091-20261125-capy-edge-09-live-acl-profile-self-proof`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-09 · `task-scr-capybara-t04-ac-i06-evidence-path`
+**Scaffolded:** 2026-11-25T15:49:37Z
+**Closed:** 2026-11-25T15:52:36Z
 ---
 
 ## Task: implement — AC-I06 + evidence path

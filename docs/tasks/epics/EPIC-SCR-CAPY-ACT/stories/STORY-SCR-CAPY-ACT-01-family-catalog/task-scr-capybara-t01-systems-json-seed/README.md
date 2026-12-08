@@ -4,12 +4,12 @@
 - Prerequisite: none (first task)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T13:44:06Z)  
-**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope seed/systems/activityTypes/templates; AC systems.json + docs README · [`STORY-SCR-CAPY-ACT-01-family-catalog.md`](../../../../../../backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md) · concept L15/§4  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T13:44:06Z)
+**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope seed/systems/activityTypes/templates; AC systems.json + docs README · [`STORY-SCR-CAPY-ACT-01-family-catalog.md`](../../../../../../backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md) · concept L15/§4
 ---
 
 ## Task: implement — `systems.json` seed + catalog README

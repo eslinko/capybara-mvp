@@ -4,13 +4,13 @@
 - Prerequisite: SBPORT-02 Done · SBPORT-03 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000082-20261124-capy-sbport-04-live-proof-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog SBPORT-04 · `task-scr-capybara-t02-honesty-residual-template`  
-**Scaffolded:** 2026-11-24T14:44:58Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000082-20261124-capy-sbport-04-live-proof-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog SBPORT-04 · `task-scr-capybara-t02-honesty-residual-template`
+**Scaffolded:** 2026-11-24T14:44:58Z
 ---
 
 ## Task: implement — Honesty residual template

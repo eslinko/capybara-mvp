@@ -15,8 +15,8 @@
 ## Scope
 - `.env.example` + config: `DEPLOYER_ADDRESS`, `DEPLOYER_PRIVATE_KEY` (normalize PK ±`0x`).
 - Required-keys политика:
-  - default (actions 0–4, 52): `CAPY_TOKEN_ADDRESS` по-прежнему required;
-  - **action 51:** `CAPY_TOKEN_ADDRESS` **не** required; required: RPC/chain + deployer (+ остальные child/parent keys — сохранить текущий baseline, если не разрывает boot; если bootstrap без token ломает `CapyToken` init — lazy-init token только когда address есть / не для 51).
+- default (actions 0–4, 52): `CAPY_TOKEN_ADDRESS` по-прежнему required;
+- **action 51:** `CAPY_TOKEN_ADDRESS` **не** required; required: RPC/chain + deployer (+ остальные child/parent keys — сохранить текущий baseline, если не разрывает boot; если bootstrap без token ломает `CapyToken` init — lazy-init token только когда address есть / не для 51).
 - `CapybaraActionsManager`: map entries `51`, `52` (stubs ok calling shared later); `executeAction(5)` → Error «use 51 or 52».
 - CLI precheck в `cli/capybara.js` при необходимости (парсинг 51/52; wallet precheck **не** как у 1/2/4).
 - Unit: config optional token for 51; bare 5 error; deployer normalize.
@@ -43,7 +43,7 @@
 
 ### t01 — DEPLOYER env + normalize PK
 - **AC:** keys in example; `normalizePrivateKey` applied to deployer; missing deployer → clear error when action 51/52
-- **Где:** config/build.js, .env.example
+- **Где:** config/build.js,.env.example
 
 ### t02 — CAPY_TOKEN_ADDRESS optional for action 51
 - **AC:** validate path keyed off `CAPYBARA_ACTION` or router bootstrap flag; 0–4 and 52 still require token

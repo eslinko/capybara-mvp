@@ -56,5 +56,5 @@
 ## Validation Gate
 - [x] Loader loads seeded templates without error
 - [x] `cd capybara && npm test` if tests touch catalog
-**Validated:** PASS 2026-09-28T14:27:21Z · 147 passing  
+**Validated:** PASS 2026-09-28T14:27:21Z · 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-ACT-04-catalog-template-seed.md](story-acceptance-gate-STORY-SCR-CAPY-ACT-04-catalog-template-seed.md)

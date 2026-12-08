@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-EDGE — Identity HTTP edge on host (Phase 2)
 
-> **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md)  
-> **Architecture:** [`../../architecture/08-identity-http-edge-on-host/00-overview.md`](../../architecture/08-identity-http-edge-on-host/00-overview.md)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 2  
+> **Parent REQ:** [`../../requirements/08-identity-http-edge-on-host.md`](../../requirements/08-identity-http-edge-on-host.md)
+> **Architecture:** [`../../architecture/08-identity-http-edge-on-host/00-overview.md`](../../architecture/08-identity-http-edge-on-host/00-overview.md)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 2
 > **Materialized:** `2026-11-22T11:17:55Z`
 
 ## Goal

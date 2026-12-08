@@ -4,14 +4,14 @@
 - Prerequisite: —
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27)  
-**Closed:** 2026-11-27T17:55:15Z  
-**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t01-migrations-directory`  
-**Scaffolded:** 2026-11-27T17:52:09Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27)
+**Closed:** 2026-11-27T17:55:15Z
+**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t01-migrations-directory`
+**Scaffolded:** 2026-11-27T17:52:09Z
 ---
 
 ## Task: implement — Migrations directory
@@ -21,7 +21,7 @@ Create git-owned `capybara/supabase/migrations/` Present. Filenames `YYYYMMDDHHM
 
 ### Code Facts
 - App SQL / `supabase/` — **Absent** (REQ §0) → **Present** post-P3
-- Soft: arch-12 Present
+-: arch-12 Present
 
 ### AC/DoD
 - [x] AC-M01 soft: migrations dir path locked

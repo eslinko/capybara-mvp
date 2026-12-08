@@ -5,14 +5,14 @@
 - Gap: GAP-CAPYDEBT06-L2
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `run_mode=capydebt06_audit_followup`  
-**Skill declared:** code-documenter  
-**Decision Ref:** audit DEBT-06 · L2  
-**Scaffolded:** 2026-10-27T07:26:55Z  
-**Closed:** 2026-10-27T07:29:09Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `run_mode=capydebt06_audit_followup`
+**Skill declared:** code-documenter
+**Decision Ref:** audit DEBT-06 · L2
+**Scaffolded:** 2026-10-27T07:26:55Z
+**Closed:** 2026-10-27T07:29:09Z
 ---
 
 ## Task: Fix the debtPath.js links

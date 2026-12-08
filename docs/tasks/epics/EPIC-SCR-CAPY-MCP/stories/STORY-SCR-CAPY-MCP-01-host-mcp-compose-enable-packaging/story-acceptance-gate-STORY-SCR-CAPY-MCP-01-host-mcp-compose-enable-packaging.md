@@ -9,16 +9,16 @@
 - **npm test:** **617** passing · MCP-01 harness **6/6**
 - **Lock:** Soft≠Live · `/mcp` · `CAPY_MCP_ENABLED=1` · `@modelcontextprotocol/sdk` ^1.32.2
 
-Soft Present: `host/mcp/mcpHttp.js` · enable gate · server compose · SDK Streamable · Dockerfile packaging · Soft unit enable on/off + health.
+Present: `host/mcp/mcpHttp.js` · enable gate · server compose · SDK Streamable · Dockerfile packaging · Soft unit enable on/off + health.
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
-| With `CAPY_MCP_ENABLED=1`, host serves MCP at `/mcp` (HTTP/SSE class) in-process | **PASS** | initialize Soft · `mcpHttp.js` + `server.js` |
+| With `CAPY_MCP_ENABLED=1`, host serves MCP at `/mcp` (HTTP/SSE class) in-process | **PASS** | initialize · `mcpHttp.js` + `server.js` |
 | Without enable (absent/false): MCP surface fail-closed (not mounted) | **PASS** | enable absent → 404 not_found |
 | `GET /health` still 200 open without DualAuth | **PASS** | Soft unit on/off |
-| Soft packaging: MCP runtime deps included for production `npm start` image path (HOST-02 class) | **PASS** | core deps + Dockerfile |
+| packaging: MCP runtime deps included for production `npm start` image path (HOST-02 class) | **PASS** | core deps + Dockerfile |
 | No parallel money HTTP CRUD invent as product API | **PASS** | no Express money CRUD · Soft≠Live |
 
 ## OPEN

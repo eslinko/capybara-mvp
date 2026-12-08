@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t03-list-filter-userid-mode` Soft
+## Task workspace — `task-scr-capybara-t03-list-filter-userid-mode`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-03 Soft · `task-scr-capybara-t03-list-filter-userid-mode` Soft  
-**Scaffolded Soft:** `2026-12-05T09:24:14Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-03 · `task-scr-capybara-t03-list-filter-userid-mode`
+**Scaffolded:** `2026-12-05T09:24:14Z`
 ---
 
-## Task Soft: list-filter-userid-mode Soft Soft≠Live Soft
+## Task: list-filter-userid-mode Soft≠Live
 
-### Purpose Soft
-List Soft Soft / Soft Soft filter Soft Soft by Soft Soft `user_id` Soft Soft + Soft Soft `mode` Soft Soft Soft≠Live Soft Soft (not Soft Soft solely Soft Soft payload Soft Soft child Soft Soft) Soft Soft Soft≠Live Soft Soft · Soft Soft arch Soft Soft 01 Soft Soft read Soft Soft path Soft Soft · Soft Soft AC-N07 Soft Soft.
+### Purpose
+List / filter by `user_id` + `mode` Soft≠Live (not solely payload child) Soft≠Live · arch 01 read path · AC-N07.
 
-### Code Facts Soft
-- Soft Soft Filter Soft Soft JS Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/journalListFilter.js` Soft Soft L19–28 Soft Soft (`payload.child` Soft Soft ?? Soft Soft `payload.wallet` Soft Soft) Soft Soft Soft≠Live Soft Soft
-- Soft Soft Store Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Soft Soft Soft≠Live Soft Soft
+### Code Facts
+- Filter JS Soft≠Live: `packages/core/src/journals/journalListFilter.js` L19–28 (`payload.child` ?? `payload.wallet`) Soft≠Live
+- Store Soft≠Live: `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft list Soft Soft / Soft Soft filter Soft Soft by Soft Soft `user_id` Soft Soft + Soft Soft `mode` Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live MCP Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · list / filter by `user_id` + `mode` Soft≠Live
+- [x] Soft≠Live · ≠ invent Live MCP Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/journals/journalListFilter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
+### Where to change
+- `packages/core/src/journals/journalListFilter.js` Soft≠Live
+- `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft list Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft Soft filter Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+list Soft≠Live · filter Soft≠Live · ≠ invent Live MCP Pass Soft≠Live

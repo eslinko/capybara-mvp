@@ -4,13 +4,13 @@
 - Prerequisite: EDGE-01 `/auth` Present · core `bootstrapPoolAndFounder` Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000068-20261122-capy-edge-02-bootstrap-http-pool-parent`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-02 · `task-scr-capybara-t01-bootstrap-http-handler`  
-**Scaffolded:** 2026-11-22T11:30:22Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000068-20261122-capy-edge-02-bootstrap-http-pool-parent`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-02 · `task-scr-capybara-t01-bootstrap-http-handler`
+**Scaffolded:** 2026-11-22T11:30:22Z
 ---
 
 ## Task: implement — Bootstrap HTTP handler

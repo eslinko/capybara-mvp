@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t04-debt-writer-column-bind` Soft
+## Task workspace — `task-scr-capybara-t04-debt-writer-column-bind`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-03 Soft · `task-scr-capybara-t04-debt-writer-column-bind` Soft  
-**Scaffolded Soft:** `2026-12-05T09:24:14Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-03 · `task-scr-capybara-t04-debt-writer-column-bind`
+**Scaffolded:** `2026-12-05T09:24:14Z`
 ---
 
-## Task Soft: debt-writer-column-bind Soft Soft≠Live Soft
+## Task: debt-writer-column-bind Soft≠Live
 
-### Purpose Soft
-`debtWriter` Soft Soft / Soft Soft DebtLedgerAction Soft Soft bind Soft Soft on Soft Soft append Soft Soft Soft≠Live Soft Soft · Soft Soft arch Soft Soft 01 Soft Soft.
+### Purpose
+`debtWriter` / DebtLedgerAction bind on append Soft≠Live · arch 01.
 
-### Code Facts Soft
-- Soft Soft Debt Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/debt/debtWriter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Debt Soft Soft name-only Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/actions/DebtLedgerAction.js` Soft Soft (`childName` Soft Soft L143–146 Soft Soft) Soft Soft Soft≠Live Soft Soft
-- Soft Soft MCP Soft Soft Soft≠Live Soft Soft: Soft Soft `host/mcp/actionInvoker.js` Soft Soft Soft≠Live Soft Soft
+### Code Facts
+- Debt Soft≠Live: `packages/core/src/debt/debtWriter.js` Soft≠Live
+- Debt name-only Soft≠Live: `packages/core/src/actions/DebtLedgerAction.js` (`childName` L143–146) Soft≠Live
+- MCP Soft≠Live: `host/mcp/actionInvoker.js` Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft debt Soft Soft writer Soft Soft passes Soft Soft bind Soft Soft into Soft Soft store Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live MCP Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · debt writer passes bind into store Soft≠Live
+- [x] Soft≠Live · ≠ invent Live MCP Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/debt/debtWriter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft `packages/core/src/actions/DebtLedgerAction.js` Soft Soft Soft≠Live Soft Soft
+### Where to change
+- `packages/core/src/debt/debtWriter.js` Soft≠Live
+- `packages/core/src/actions/DebtLedgerAction.js` Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft debt Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft Soft bind Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+debt Soft≠Live · bind Soft≠Live · ≠ invent Live MCP Pass Soft≠Live

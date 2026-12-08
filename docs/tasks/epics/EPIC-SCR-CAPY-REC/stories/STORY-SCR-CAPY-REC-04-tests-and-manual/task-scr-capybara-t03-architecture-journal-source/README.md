@@ -4,14 +4,14 @@
 - Prerequisite: t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000034-20261020-capy-rec-04-tests-and-manual`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog REC-04 · t03  
-**Scaffolded:** 2026-10-20T12:00:44Z  
-**Closed:** 2026-10-20T12:03:34Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000034-20261020-capy-rec-04-tests-and-manual`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog REC-04 · t03
+**Scaffolded:** 2026-10-20T12:00:44Z
+**Closed:** 2026-10-20T12:03:34Z
 ---
 
 ## Task: ARCHITECTURE journal source

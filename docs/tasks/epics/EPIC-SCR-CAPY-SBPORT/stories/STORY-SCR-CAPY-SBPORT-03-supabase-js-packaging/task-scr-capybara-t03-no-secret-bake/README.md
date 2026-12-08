@@ -4,13 +4,13 @@
 - Prerequisite: soft SBPORT-01 factory Present · SBPORT-02 host selection Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000081-20261124-capy-sbport-03-supabase-js-packaging`  
-**Skill declared:** devops-engineer  
-**Decision Ref:** backlog SBPORT-03 · `task-scr-capybara-t03-no-secret-bake`  
-**Scaffolded:** 2026-11-24T14:38:48Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000081-20261124-capy-sbport-03-supabase-js-packaging`
+**Skill declared:** devops-engineer
+**Decision Ref:** backlog SBPORT-03 · `task-scr-capybara-t03-no-secret-bake`
+**Scaffolded:** 2026-11-24T14:38:48Z
 ---
 
 ## Task: implement — No secret bake
@@ -26,7 +26,7 @@ Confirm credentials remain env-only; do not bake SUPABASE_URL/keys/Auth users in
 - [x] Secrets not committed / not baked (AC-S04 class)
 
 ### Где менять
-- capybara/Dockerfile · .dockerignore / env surfaces (env-only)
+- capybara/Dockerfile ·.dockerignore / env surfaces (env-only)
 
 ### Out of scope
 - Port algorithm (SBPORT-01) · host selection (SBPORT-02) · live MetaMask proof

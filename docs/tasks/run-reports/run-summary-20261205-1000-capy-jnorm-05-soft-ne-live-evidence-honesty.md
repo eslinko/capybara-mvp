@@ -1,10 +1,10 @@
-# Run summary Soft — STORY-SCR-CAPY-JNORM-05 Soft Soft≠Live Soft
+# Run summary — STORY-SCR-CAPY-JNORM-05 Soft≠Live
 
-- **Wave Soft:** `pkg-000127` Soft · Soft Soft≠Live Soft remigrate/normalize Soft evidence Soft honesty Soft Soft≠Live Soft
-- **Date Soft:** `2026-12-05T10:00:43Z` Soft
-- **Result Soft:** Done Soft Soft≠Live Soft · residual Present Soft · Pass evidence Absent Soft (name≠create) Soft · Soft ≠ invent Live Pass Soft / Soft ≠ invent REQ-16 Done Soft / Soft ≠ invent Phase Soft 3 Soft Done Soft
-- **Docs Soft:** Soft residual Soft `docs/manuals/evidence/jnorm-soft-ne-live-evidence-honesty-residual.md` Soft · Soft checklist Soft `docs/manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md` Soft · Soft arch Soft 06 Soft `docs/architecture/16-journal-normalized-columns-user-bind-remigration/06-verify-surface-matrix-soft-ne-live.md` Soft Soft≠Live Soft
-- **Gate Soft:** PASS Soft Soft≠Live Soft · Soft residual Soft Present Soft · Soft Pass Soft evidence Soft Absent Soft Soft≠Live Soft
-- **Tests Soft:** Soft Soft `npm test -- --grep JNORM-05` Soft Soft Soft≠Live Soft
-- **Residual Soft:** Soft Live Soft remigrate Soft / Soft Live Soft MCP Soft Pass Soft Absent Soft Soft≠Live Soft · Soft Soft ≠ invent Soft Live Soft Pass Soft Soft≠Live Soft
-- **Next Soft:** Soft Soft await Soft Soft OP Soft Soft Soft Soft P4 Soft Soft Soft≠Live Soft Soft
+- **Wave:** `pkg-000127` · Soft≠Live remigrate/normalize evidence honesty Soft≠Live
+- **Date:** `2026-12-05T10:00:43Z`
+- **Result:** Done Soft≠Live · residual Present · Pass evidence Absent (name≠create) · ≠ invent Live Pass / ≠ invent REQ-16 Done / ≠ invent Phase 3 Done
+- **Docs:** residual `docs/manuals/evidence/jnorm-soft-ne-live-evidence-honesty-residual.md` · checklist `docs/manuals/JNORM-SOFT-NE-LIVE-HONESTY-CHECKLIST.md` · arch 06 `docs/architecture/16-journal-normalized-columns-user-bind-remigration/06-verify-surface-matrix-soft-ne-live.md` Soft≠Live
+- **Gate:** PASS Soft≠Live · residual Present · Pass evidence Absent Soft≠Live
+- **Tests:** `npm test -- --grep JNORM-05` Soft≠Live
+- **Residual:** Live remigrate / Live MCP Pass Absent Soft≠Live · ≠ invent Live Pass Soft≠Live
+- **Next:** await OP P4 Soft≠Live

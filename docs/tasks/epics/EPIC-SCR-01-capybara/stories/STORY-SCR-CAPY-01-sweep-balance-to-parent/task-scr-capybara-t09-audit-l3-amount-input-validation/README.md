@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY01-L3** (audit L3)
 
 ---
-**Приоритет:** P2  
-**Сложность:** S  
-**Статус:** done (P6 2026-07-01T06:18:25Z)  
-**Wave:** `run_mode=capy01_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-01-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-01-2026-07-01.md) L3  
+**Приоритет:** P2
+**Сложность:** S
+**Статус:** done (P6 2026-07-01T06:18:25Z)
+**Wave:** `run_mode=capy01_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-01-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-01-2026-07-01.md) L3
 ---
 
 ## Task: fix — validate amount input before parseUnits

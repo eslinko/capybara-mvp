@@ -38,7 +38,7 @@ CommonJS. Host-agnostic modules + unit tests. Railway live = residual. No invent
 
 ## Точки в коде
 - Target (APPLY lock): `packages/core/src/auth/` bootstrap module
-- Soft consume: `packages/core/src/membership/` · AUTH-01 proofs · AUTH-02 bind/bearer · AUTH-03 DualAuthGate (optional seam)
+- consume: `packages/core/src/membership/` · AUTH-01 proofs · AUTH-02 bind/bearer · AUTH-03 DualAuthGate (optional seam)
 - Tests (APPLY lock): `tests/unit/auth-bootstrap-pool-founder.test.js`
 
 ## Dependencies

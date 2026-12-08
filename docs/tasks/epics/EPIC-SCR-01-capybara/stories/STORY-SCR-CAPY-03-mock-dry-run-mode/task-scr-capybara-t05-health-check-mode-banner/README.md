@@ -4,12 +4,12 @@
 - Prerequisite: t02 (`config.mode` on router)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Видимость режима; Story AC #4, #7  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Видимость режима; Story AC #4, #7
 ---
 
 ## Task: implement — health check mode output and gfl_reality warning banner

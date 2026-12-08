@@ -35,7 +35,7 @@
 - Target Absent: SignTokenStore + mint + `/sign/{token}` + `/result` + `client-event` (arch-02 path lock)
 
 ## Dependencies
-WPROOF-01. Soft: env names `CAPY_PUBLIC_BASE_URL` / mint secret — arch-02.
+WPROOF-01.: env names `CAPY_PUBLIC_BASE_URL` / mint secret — arch-02.
 
 ## Technical subtasks
 

@@ -4,14 +4,14 @@
 - Prerequisite: t01, t02, t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000019-20261013-capy-tkn-02-contract-ops`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog TKN-02 · t04  
-**Scaffolded:** 2026-10-13T11:41:27Z  
-**Closed:** 2026-10-13T12:19:50Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000019-20261013-capy-tkn-02-contract-ops`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog TKN-02 · t04
+**Scaffolded:** 2026-10-13T11:41:27Z
+**Closed:** 2026-10-13T12:19:50Z
 ---
 
 ## Task: Unit tests shared helpers

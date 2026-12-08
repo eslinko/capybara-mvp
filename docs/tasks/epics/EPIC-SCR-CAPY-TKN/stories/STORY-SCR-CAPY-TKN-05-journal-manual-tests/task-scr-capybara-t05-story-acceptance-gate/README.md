@@ -4,14 +4,14 @@
 - Prerequisite: t01, t02, t03, t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000022-20261013-capy-tkn-05-journal-manual-tests`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog TKN-05 · t05  
-**Scaffolded:** 2026-10-13T13:14:01Z  
-**Closed:** 2026-10-13T13:20:53Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000022-20261013-capy-tkn-05-journal-manual-tests`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog TKN-05 · t05
+**Scaffolded:** 2026-10-13T13:14:01Z
+**Closed:** 2026-10-13T13:20:53Z
 ---
 
 ## Task: Story/epic acceptance gate

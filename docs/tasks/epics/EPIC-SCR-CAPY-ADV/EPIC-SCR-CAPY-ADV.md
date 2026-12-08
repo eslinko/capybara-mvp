@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-ADV — Activity payout advance (Capybara CLI)
 
-> **Профиль:** advance · **Префикс story:** `STORY-SCR-CAPY-ADV-01..06`  
-> **Backlog source:** [EPIC-SCR-CAPY-ADV.md](../../backlog-stories/capybara-advance/EPIC-SCR-CAPY-ADV.md)  
-> **Parent REQ:** [`../../../requirements/02-activity-payout-advance.md`](../../../requirements/02-activity-payout-advance.md)  
-> **Architecture:** [`../../../architecture/02-activity-payout-advance/00-overview.md`](../../../architecture/02-activity-payout-advance/00-overview.md)  
+> **Профиль:** advance · **Префикс story:** `STORY-SCR-CAPY-ADV-01..06`
+> **Backlog source:** [EPIC-SCR-CAPY-ADV.md](../../backlog-stories/capybara-advance/EPIC-SCR-CAPY-ADV.md)
+> **Parent REQ:** [`../../../requirements/02-activity-payout-advance.md`](../../../requirements/02-activity-payout-advance.md)
+> **Architecture:** [`../../../architecture/02-activity-payout-advance/00-overview.md`](../../../architecture/02-activity-payout-advance/00-overview.md)
 > **Active pkg (wave ADV-06 Done P3 2026-11-10T17:58:00Z):** `pkg-000049-20261110-capy-adv-06-tests-and-manual`
 
 ## Зачем

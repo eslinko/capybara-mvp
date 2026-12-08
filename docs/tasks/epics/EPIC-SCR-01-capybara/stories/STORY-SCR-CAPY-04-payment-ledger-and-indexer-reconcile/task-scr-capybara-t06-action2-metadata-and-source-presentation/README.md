@@ -4,12 +4,12 @@
 - Prerequisite: t03 (reconcile source), t04/t05 (log paths + schema)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Презентация + Change propagation DailyPaymentsAction; Story AC #4  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Презентация + Change propagation DailyPaymentsAction; Story AC #4
 ---
 
 ## Task: implement — DailyPaymentsAction metadata + reconcile source line

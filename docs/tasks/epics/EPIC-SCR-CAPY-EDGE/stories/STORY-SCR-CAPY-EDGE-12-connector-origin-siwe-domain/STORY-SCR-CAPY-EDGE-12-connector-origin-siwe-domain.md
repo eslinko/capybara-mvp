@@ -56,4 +56,4 @@
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-EDGE-12-connector-origin-siwe-domain.md`](./story-acceptance-gate-STORY-SCR-CAPY-EDGE-12-connector-origin-siwe-domain.md) **PASS** · Date 2026-11-27T13:29:40Z · npm **567**
 
 ## Handoff
-EDGE-11+12 Soft Present → WPROOF-10 Soft-ready (Live Pass evidence-gated). Await OP **P4**. Soft≠Live.
+EDGE-11+12 Present → WPROOF-10 -ready (Live Pass evidence-gated). Await OP **P4**. Soft≠Live.

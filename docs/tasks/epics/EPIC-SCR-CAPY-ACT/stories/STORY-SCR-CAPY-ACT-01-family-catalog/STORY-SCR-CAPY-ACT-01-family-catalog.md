@@ -10,9 +10,9 @@
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md`
 - **decision_ref:**
-  - `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md`
-  - `capybara/docs/analysis/concept-activity-payouts-family-catalog-2026-09-28.md`
-  - `capybara/docs/tasks/backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md`
+- `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md`
+- `capybara/docs/analysis/concept-activity-payouts-family-catalog-2026-09-28.md`
+- `capybara/docs/tasks/backlog-stories/capybara-act/EPIC-SCR-CAPY-ACT.md`
 - **Package:** `pkg-000008-20260928-capy-act-01-family-catalog`
 
 ## Зачем простыми словами
@@ -58,5 +58,5 @@
 
 ## Validation Gate
 - [x] `cd capybara && npm test` (новые unit + без регрессии baseline) — **122 passing** (2026-09-28T13:44:06Z)
-**Validated:** PASS  
+**Validated:** PASS
 **Gate:** [story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md](story-acceptance-gate-STORY-SCR-CAPY-ACT-01-family-catalog.md) → **PASS**

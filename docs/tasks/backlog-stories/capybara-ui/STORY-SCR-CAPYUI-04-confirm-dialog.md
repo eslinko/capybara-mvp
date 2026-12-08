@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-04-confirm-dialog`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA confirm superseded Soft≠Live · MCP confirm_token Present Soft≠Live
 - **Depends:** CAPYUI-02b
 - **Closes:** C2, T6
 - **Mockup:** [mockup-05](../UX/mockups/mockup-05-capybara-ui-confirm-modal.md)

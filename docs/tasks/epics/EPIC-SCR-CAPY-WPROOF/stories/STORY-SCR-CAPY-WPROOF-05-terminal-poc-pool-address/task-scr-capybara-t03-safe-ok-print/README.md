@@ -4,13 +4,13 @@
 - Prerequisite: t02 poll ok
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000077-20261124-capy-wproof-05-terminal-poc-pool-address`  
-**Skill declared:** cli-developer  
-**Decision Ref:** backlog WPROOF-05 · `task-scr-capybara-t03-safe-ok-print`  
-**Scaffolded:** 2026-11-24T08:37:41Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000077-20261124-capy-wproof-05-terminal-poc-pool-address`
+**Skill declared:** cli-developer
+**Decision Ref:** backlog WPROOF-05 · `task-scr-capybara-t03-safe-ok-print`
+**Scaffolded:** 2026-11-24T08:37:41Z
 ---
 
 ## Task: implement — Safe OK print

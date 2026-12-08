@@ -4,12 +4,12 @@
 - Prerequisite: t03 (synthetic mock tx from `CapyToken.transfer`)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Получатель чека; Story AC #3  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Получатель чека; Story AC #3
 ---
 
 ## Task: implement — SweepToParentAction mock receipt shortcut

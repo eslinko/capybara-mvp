@@ -16,10 +16,10 @@ HTML-страница mint остаётся операторским UI, но п
 
 ## Scope
 - Обновить `capybara/scripts/capybara-mint-v2.html`:
-  - сохранить разметку/CSS/форму (PK, to, amount, gas) — T1
-  - убрать inline блок констант + submit-handler (бывший L403–499), оставить минимальный bootstrap или вызов init из mint.js
-  - подключить scripts в порядке: ethers CDN → `capybara-mint-config.js` → `capybara-mint.js`
-  - info-box Contract: **не** отдельная захардкоженная строка; заполнение из `CAPY_TOKEN_ADDRESS` (JS при load или единственный источник)
+- сохранить разметку/CSS/форму (PK, to, amount, gas) — T1
+- убрать inline блок констант + submit-handler (бывший L403–499), оставить минимальный bootstrap или вызов init из mint.js
+- подключить scripts в порядке: ethers CDN → `capybara-mint-config.js` → `capybara-mint.js`
+- info-box Contract: **не** отдельная захардкоженная строка; заполнение из `CAPY_TOKEN_ADDRESS` (JS при load или единственный источник)
 - PK textarea flow **сохранить** (G7 out of epic — не MetaMask).
 - Ручной smoke: открыть HTML (file:// или простой static serve), убедиться что форма жива; при наличии owner key + рабочего RPC — успешный mint (операторская проверка; в gate достаточно структурного + dry review если нет ключа).
 
@@ -53,5 +53,5 @@ HTML-страница mint остаётся операторским UI, но п
 - [x] HTML без inline mint; script order ok; address from config
 - [x] Manual: страница открывается, форма реагирует на invalid input
 - [x] (Optional) live mint with owner key
-**Validated:** PASS 2026-10-12T10:28:20Z · npm test 147 passing  
+**Validated:** PASS 2026-10-12T10:28:20Z · npm test 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-03-wire-html-to-module.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-03-wire-html-to-module.md)

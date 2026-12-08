@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-03-dashboard`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA dashboard superseded Soft≠Live · soft CAPY-13 core read Soft≠Live
 - **Depends:** SRV-05, CAPYUI-00
 - **Closes:** C2, T3
 - **Mockup:** [mockup-02](../UX/mockups/mockup-02-capybara-ui-app-shell.md), [mockup-02a](../UX/mockups/mockup-02a-capybara-ui-app-shell-states.md)

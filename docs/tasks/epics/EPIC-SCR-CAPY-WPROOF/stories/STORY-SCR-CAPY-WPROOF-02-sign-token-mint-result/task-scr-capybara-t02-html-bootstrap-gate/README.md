@@ -4,13 +4,13 @@
 - Prerequisite: t01 mint
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t02-html-bootstrap-gate`  
-**Scaffolded:** 2026-11-24T08:16:57Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000074-20261124-capy-wproof-02-sign-token-mint-result`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-02 · `task-scr-capybara-t02-html-bootstrap-gate`
+**Scaffolded:** 2026-11-24T08:16:57Z
 ---
 
 ## Task: implement — HTML bootstrap gate

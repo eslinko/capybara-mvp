@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY03-L1** (audit L1)
 
 ---
-**Приоритет:** P2  
-**Сложность:** S  
-**Статус:** done (P6 2026-07-01T07:07:39Z)  
-**Wave:** `run_mode=capy03_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-03-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-03-2026-07-01.md) L1  
+**Приоритет:** P2
+**Сложность:** S
+**Статус:** done (P6 2026-07-01T07:07:39Z)
+**Wave:** `run_mode=capy03_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-03-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-03-2026-07-01.md) L1
 ---
 
 ## Task: fix — fail-safe transfer gate (explicit gfl_reality only)

@@ -37,7 +37,7 @@
 ## Точки в коде
 - `docs/manuals/WALLET-ADDRESS-PROOF-OPERATOR.md`
 - `docs/manuals/WALLET-ADDRESS-PROOF-DUAL-CHANNEL-MATRIX.md`
-- Soft: Channel A/B · POC · IDENTITY EDGE manual
+-: Channel A/B · POC · IDENTITY EDGE manual
 
 ## Technical subtasks
 

@@ -18,8 +18,8 @@ Modules stay CommonJS. Do not change `projectDebtRemainder`. Do not change the D
 
 ## Scope
 - После успешного `CAPYBARA_ACTION=6` + `CAPYBARA_DEBT_OP=summary|show`:
-  - **stdout:** без изменения DEBT-08 — ровно одна JSON-строка;
-  - **stderr:** компактный human-блок (UTF-8), формат как analysis summary-cli §0.
+- **stdout:** без изменения DEBT-08 — ровно одна JSON-строка;
+- **stderr:** компактный human-блок (UTF-8), формат как analysis summary-cli §0.
 - Human-блок `summary`: заголовок `child` + `outstanding_human`; явно `read-only` / `confirmed: false`; таблица колонок `debt_id | comment | original | settled | remainder` в human (`… CAPY`); при непустых — короткие флаги overdue / pending / sanctions / unresolvedClosures.
 - Human-блок `show`: та же идея для одной карточки (+ `remainder_human` / comment).
 - Обогатить `cardFor`: `original_human`, `settled_human`, `fines_human`, `forgiven_human` через `formatRawAmount` (и JSON, и таблица).

@@ -4,14 +4,14 @@
 - Prerequisite: Soft≠Live · REQ-09 Auth project family
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27) · Live apply Residual Soft≠Live  
-**Closed:** 2026-11-27T17:55:15Z  
-**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t04-apply-existing-supabase-project`  
-**Scaffolded:** 2026-11-27T17:52:09Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27) · Live apply Residual Soft≠Live
+**Closed:** 2026-11-27T17:55:15Z
+**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t04-apply-existing-supabase-project`
+**Scaffolded:** 2026-11-27T17:52:09Z
 ---
 
 ## Task: implement — Apply existing Supabase project

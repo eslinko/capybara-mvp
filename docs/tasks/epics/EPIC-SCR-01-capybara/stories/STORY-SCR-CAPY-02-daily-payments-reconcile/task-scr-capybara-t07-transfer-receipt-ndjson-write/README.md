@@ -4,12 +4,12 @@
 - Prerequisite: t01 (parent key), t06 (confirm «да»), STORY-SCR-CAPY-03 (`CAPY_MODE` gate)
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Перевод, §Лог; Story AC #8, #11, #12  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Перевод, §Лог; Story AC #8, #11, #12
 ---
 
 ## Task: implement — transfer, receipt retry, NDJSON append

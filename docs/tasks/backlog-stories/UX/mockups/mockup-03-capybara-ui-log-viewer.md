@@ -1,12 +1,12 @@
 # mockup-03-capybara-ui-log-viewer.md
 
-**Project:** Capybara Family Wallet  
-**Artboard:** `mockup-03-capybara-ui-log-viewer`  
-**Image:** `mockup-03-capybara-ui-log-viewer.png`  
+**Project:** Capybara Family Wallet
+**Artboard:** `mockup-03-capybara-ui-log-viewer`
+**Image:** `mockup-03-capybara-ui-log-viewer.png`
 **Spec:** `mockup-03-capybara-ui-log-viewer.md`
 
-**Version:** v1  
-**Date:** 2026-07-03  
+**Version:** v1
+**Date:** 2026-07-03
 **Story:** `STORY-SCR-CAPYUI-01`
 
 **Depends on**
@@ -45,8 +45,8 @@
 ```text
 Payment · Gift for mom
 
-Tristan  -20.0 $CAPY
-Bastian  -20.0 $CAPY
+Tristan -20.0 $CAPY
+Bastian -20.0 $CAPY
 ````
 
 ---
@@ -424,8 +424,8 @@ aria-label="Open blockchain transaction"
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│ Today · 13:05  Payment  Tristan  -20.0 $CAPY  Gift for mom ↗ │
-│ Today · 13:05  Payment  Bastian  -20.0 $CAPY  Gift for mom ↗ │
+│ Today · 13:05 Payment Tristan -20.0 $CAPY Gift for mom ↗ │
+│ Today · 13:05 Payment Bastian -20.0 $CAPY Gift for mom ↗ │
 └─────────────────────────────────────────────────────────────┘
 ```
 

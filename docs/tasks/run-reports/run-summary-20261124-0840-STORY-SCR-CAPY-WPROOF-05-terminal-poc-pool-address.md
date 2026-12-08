@@ -7,8 +7,8 @@
 - **npm test:** 482 passing
 - **Skill:** cli-developer
 - **Key paths:**
-  - `capybara/cli/wallet-address-proof-poc.js`
-  - `capybara/package.json` (`wallet-proof-poc`)
-  - `capybara/tests/unit/wallet-address-proof-poc.test.js`
+- `capybara/cli/wallet-address-proof-poc.js`
+- `capybara/package.json` (`wallet-proof-poc`)
+- `capybara/tests/unit/wallet-address-proof-poc.test.js`
 - **Claims:** mint+poll+/result · safe OK · live MetaMask Residual NOT invented PASS
 - **Next:** Await OP P4 (not started) · no P8

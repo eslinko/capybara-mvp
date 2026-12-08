@@ -46,7 +46,7 @@
 - Tests: extend [`../../../../tests/unit/host-entry-health.test.js`](../../../../tests/unit/host-entry-health.test.js) and/or dedicated host-dotenv unit
 
 ## Dependencies
-EDGE-01 (auth keyMap / fail-closed Present). Soft: HOST-01 entry Present.
+EDGE-01 (auth keyMap / fail-closed Present).: HOST-01 entry Present.
 
 ## Technical subtasks
 

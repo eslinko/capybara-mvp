@@ -4,13 +4,13 @@
 - Prerequisite: AUTH-01 auth/ Present · Supabase Auth / bearer Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000055-20261120-capy-auth-02-supabase-user-session`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog AUTH-02 · `task-scr-capybara-t07-unit-aca02-aca04-failclosed`  
-**Scaffolded:** 2026-11-20T08:48:26Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000055-20261120-capy-auth-02-supabase-user-session`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog AUTH-02 · `task-scr-capybara-t07-unit-aca02-aca04-failclosed`
+**Scaffolded:** 2026-11-20T08:48:26Z
 ---
 
 ## Task: implement — Unit AC-A02/A04 + fail-closed env

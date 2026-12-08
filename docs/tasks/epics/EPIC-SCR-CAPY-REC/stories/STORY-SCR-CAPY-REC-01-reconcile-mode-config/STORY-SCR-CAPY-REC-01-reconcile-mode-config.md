@@ -29,9 +29,9 @@ Core stays CommonJS. Do not mix ESM. Q4 WARN and NDJSON read stay in REC-03 and 
 ## Scope
 - Env `CAPY_RECONCILE` optional: `auto` (default) \| `journal` \| `blockscan` \| `indexer` (если нужны явные override).
 - Effective source (Q1/Q3=A):
-  - `blockscan` если `CAPY_RECONCILE=blockscan`
-  - иначе если есть `SCANNER_API_KEY` → `indexer`
-  - иначе → `journal`
+- `blockscan` если `CAPY_RECONCILE=blockscan`
+- иначе если есть `SCANNER_API_KEY` → `indexer`
+- иначе → `journal`
 - `buildConfigFromEnv` + validate; `.env.example`.
 - Unit: matrix ключ on/off × env mode.
 
@@ -63,5 +63,5 @@ Core stays CommonJS. Do not mix ESM. Q4 WARN and NDJSON read stay in REC-03 and 
 
 ## Validation Gate
 - [x] `cd capybara && npm test`
-**Validated:** PASS 2026-10-20T11:39:35Z · npm test 204 passing  
+**Validated:** PASS 2026-10-20T11:39:35Z · npm test 204 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-REC-01-reconcile-mode-config.md](story-acceptance-gate-STORY-SCR-CAPY-REC-01-reconcile-mode-config.md)

@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY04-H1** (HIGH), **GAP-CAPY04-L2** (LOW)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** scaffold (P5 2026-07-01T20:40:48Z)  
-**Wave:** `run_mode=capy04_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) H1, L2  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** scaffold (P5 2026-07-01T20:40:48Z)
+**Wave:** `run_mode=capy04_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-04-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-04-2026-07-01.md) H1, L2
 ---
 
 ## Task: fix — Etherscan V2 API client + block-window pagination

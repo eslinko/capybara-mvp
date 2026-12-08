@@ -39,11 +39,11 @@ CommonJS. Host-agnostic modules + unit tests. DualAuthGate → RoleGate → acti
 
 ## Точки в коде
 - Target: `packages/core/src/auth/` DualAuthGate + wire helper
-- Soft consume: `packages/core/src/roleGate/` · `packages/core/src/membership/`
+- consume: `packages/core/src/roleGate/` · `packages/core/src/membership/`
 - Tests: `tests/unit/auth-dual-auth-gate.test.js`
 
 ## Dependencies
-AUTH-01+02. Soft: ROLE-02 Done.
+AUTH-01+02.: ROLE-02 Done.
 
 ## Task queue (pkg-000056-20261120-capy-auth-03-dual-auth-gate)
 

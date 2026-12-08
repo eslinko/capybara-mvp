@@ -60,5 +60,5 @@
 ## Validation Gate
 - [x] `test -f capybara/scripts/capybara-mint.js`
 - [x] Review: Contract(address from config).mint; no hardhat; deploy scripts untouched
-**Validated:** PASS 2026-10-12T10:18:04Z · npm test 147 passing  
+**Validated:** PASS 2026-10-12T10:18:04Z · npm test 147 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-MINT-02-extract-mint-module.md](story-acceptance-gate-STORY-SCR-CAPY-MINT-02-extract-mint-module.md)

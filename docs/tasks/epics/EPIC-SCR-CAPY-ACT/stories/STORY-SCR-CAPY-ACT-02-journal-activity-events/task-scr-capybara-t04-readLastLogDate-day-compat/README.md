@@ -4,12 +4,12 @@
 - Prerequisite: t01–t03 (new types may appear in same files)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-09-28T14:00:07Z)  
-**Wave:** `pkg-000009-20260928-capy-act-02-journal`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope 6 · AC readLastLogDate  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-09-28T14:00:07Z)
+**Wave:** `pkg-000009-20260928-capy-act-02-journal`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope 6 · AC readLastLogDate
 ---
 
 ## Task: verify/fix — readLastLogDate day filter compat

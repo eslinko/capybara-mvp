@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000012-20261012-capy-mint-01-constants`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-01 · t02  
-**Scaffolded:** 2026-10-12T10:07:25Z  
-**Closed:** 2026-10-12T10:10:31Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000012-20261012-capy-mint-01-constants`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-01 · t02
+**Scaffolded:** 2026-10-12T10:07:25Z
+**Closed:** 2026-10-12T10:10:31Z
 ---
 
 ## Task: data — address, RPC, explorer, decimals, chainId

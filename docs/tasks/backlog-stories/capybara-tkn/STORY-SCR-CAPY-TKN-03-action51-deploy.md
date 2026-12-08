@@ -51,7 +51,7 @@
 
 ### t03 — gfl_reality deploy + address logging
 - **AC:** address logged; instruction string includes `CAPY_TOKEN_ADDRESS`
-- **Out:** writing .env file
+- **Out:** writing.env file
 
 ### t04 — TTY confirm gate
 - **AC:** confirm before deploy in gfl; skip/auto in non-TTY per existing product pattern

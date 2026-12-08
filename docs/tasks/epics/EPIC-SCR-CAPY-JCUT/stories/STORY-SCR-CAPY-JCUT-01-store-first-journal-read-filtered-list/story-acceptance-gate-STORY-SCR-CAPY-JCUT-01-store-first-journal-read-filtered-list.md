@@ -2,25 +2,25 @@
 
 - **Story:** Store-first journal read + filtered list
 - **Package:** `pkg-000113-20261128-capy-jcut-01-store-first-journal-read-filtered-list.yaml`
-- **Result:** **PASS Soft**
+- **Result:** **PASS **
 - **Date:** 2026-11-28T09:40:48Z
 - **Skill:** javascript-pro
-- **OPEN:** 0 TASKED · Soft residual (Live Pass Absent → JCUT-05 · Host/CLI/MCP inject → JCUT-02 · filter after select Soft MVP)
-- **Lock:** Soft≠Live · store-first · filtered mode+child · Soft coexistence · ≠ invent REQ-14 Done / Live Pass / Phase 3 Done · Live → JCUT-05
-- **npm test:** **650** passing Soft
+- **OPEN:** 0 TASKED · residual (Live Pass Absent → JCUT-05 · Host/CLI/MCP inject → JCUT-02 · filter after select MVP)
+- **Lock:** Soft≠Live · store-first · filtered mode+child · coexistence · ≠ invent REQ-14 Done / Live Pass / Phase 3 Done · Live → JCUT-05
+- **npm test:** **650** passing
 
 ## AC checklist (verbatim)
 
 | AC | Status | Evidence |
 |----|--------|----------|
-| Filtered list API Present for debt/advance/(activity as needed) by mode + child | PASS Soft | `journalListFilter.js` · Memory/Postgres `list*Payloads(filter)` Soft residual after `select('*')` |
-| With store inject in Soft harness: `debt.summary` / advance show-class / daily last-payment projection reads store payloads | PASS Soft | Debt/Advance `eventsFor` · ndjsonLogReader Soft≠Live |
-| Without store in unit: file/memory path unchanged Soft coexistence | PASS Soft | jcut01 t05 Soft |
-| Soft unit green; Soft≠Live ≠ invent REQ-14 Done | PASS Soft | npm 650 · Soft≠Live |
+| Filtered list API Present for debt/advance/(activity as needed) by mode + child | PASS | `journalListFilter.js` · Memory/Postgres `list*Payloads(filter)` residual after `select('*')` |
+| With store inject in harness: `debt.summary` / advance show-class / daily last-payment projection reads store payloads | PASS | Debt/Advance `eventsFor` · ndjsonLogReader Soft≠Live |
+| Without store in unit: file/memory path unchanged coexistence | PASS | jcut01 t05 |
+| Soft unit green; Soft≠Live ≠ invent REQ-14 Done | PASS | npm 650 · Soft≠Live |
 
 ## OPEN
 
-gap IDs: none TASKED. Soft residual honesty: Live Pass Absent · Host inject Absent (JCUT-02) · Postgres pushdown Absent (Soft in-process filter).
+gap IDs: none TASKED. residual honesty: Live Pass Absent · Host inject Absent (JCUT-02) · Postgres pushdown Absent (in-process filter).
 
 ## Commands
 

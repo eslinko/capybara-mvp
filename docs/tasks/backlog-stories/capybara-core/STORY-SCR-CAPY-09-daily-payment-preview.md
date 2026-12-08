@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-09-daily-payment-preview`
 - **Epic:** `EPIC-SCR-CAPY-CORE`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · daily payments Present in core Soft≠Live · preview fence → MCP-11 Soft≠Live
 - **Depends:** CAPY-12
 - **Closes:** T2, C1 (partial)
 - **Mockup:** [mockup-04 §10](../UX/mockups/mockup-04-capybara-ui-actions-runner.md)

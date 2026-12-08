@@ -7,7 +7,7 @@
 - **npm test:** 499 passing
 - **Skill:** javascript-pro
 - **Key paths:**
-  - `capybara/host/authHttp.js`
-  - `capybara/tests/unit/host-auth-live-port-wiring.test.js`
+- `capybara/host/authHttp.js`
+- `capybara/tests/unit/host-auth-live-port-wiring.test.js`
 - **Claims:** config→live · no silent memory · secret hygiene · REQ-09 Done NOT claimed
 - **Next:** Await OP P4 (not started) · no P8

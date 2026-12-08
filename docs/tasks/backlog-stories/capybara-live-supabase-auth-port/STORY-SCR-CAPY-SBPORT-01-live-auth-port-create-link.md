@@ -37,7 +37,7 @@
 - Consumer: `packages/core/src/auth/bindAddressToAuthUser.js`
 
 ## Dependencies
-Soft: AUTH-02. Soft parallel: SBPORT-03 for runtime dep.
+: AUTH-02. parallel: SBPORT-03 for runtime dep.
 
 ## Technical subtasks
 

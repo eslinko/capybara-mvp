@@ -4,12 +4,12 @@
 - Prerequisite: t01 (config); STORY-SCR-CAPY-03 done (`CAPY_MODE`, `_warnGflRealityBeforeWrite`)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §action2; Story AC #1  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §action2; Story AC #1
 ---
 
 ## Task: implement — CAPYBARA_ACTION=2 CLI dispatch

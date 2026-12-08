@@ -30,10 +30,10 @@ Story Meta names `code-documenter`. This wave declares `javascript-pro` from the
 ## Scope
 - `USER-MANUAL.md`: env table multi-EVM; `NETWORK_SCANNER`; `SCANNER_API_*` + deprecated `POLYGONSCAN_*`; WARN action 2 (Q5).
 - Раздел **Switch network (EVM)** checklist Q7:
-  - **A:** RPC, CHAIN_ID, TOKEN, wallets/deployer, NETWORK_SCANNER, optional SCANNER_API_*
-  - **B:** `cd capybara && npm run compile` если нужны 51/52 и нет artifacts
-  - **C:** пример DogeOS (`6281971`, explorer l2scan) ↔ Polygon `137` — без секретов
-  - **не D:** WARN на blockscan допустим
+- **A:** RPC, CHAIN_ID, TOKEN, wallets/deployer, NETWORK_SCANNER, optional SCANNER_API_*
+- **B:** `cd capybara && npm run compile` если нужны 51/52 и нет artifacts
+- **C:** пример DogeOS (`6281971`, explorer l2scan) ↔ Polygon `137` — без секретов
+- **не D:** WARN на blockscan допустим
 - `ARCHITECTURE.md`: indexer optional; chainId from CAPY; blockscan fallback; не «всегда chainid=137 only».
 - Cross-link EPIC + INTERVIEW.
 
@@ -70,5 +70,5 @@ Story Meta names `code-documenter`. This wave declares `javascript-pro` from the
 ## Validation Gate
 - [x] Doc review: links resolve; no secrets
 - [x] Dry-read runbook оператором
-**Validated:** PASS 2026-10-14T14:20:07Z · docs-only, npm test not required  
+**Validated:** PASS 2026-10-14T14:20:07Z · docs-only, npm test not required
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-05-docs-switch-runbook.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-05-docs-switch-runbook.md)

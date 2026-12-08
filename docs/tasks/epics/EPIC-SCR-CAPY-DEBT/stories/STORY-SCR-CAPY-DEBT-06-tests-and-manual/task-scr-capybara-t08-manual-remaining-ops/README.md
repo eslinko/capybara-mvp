@@ -5,14 +5,14 @@
 - Gap: GAP-CAPYDEBT06-L1
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `run_mode=capydebt06_audit_followup`  
-**Skill declared:** code-documenter  
-**Decision Ref:** audit DEBT-06 · L1  
-**Scaffolded:** 2026-10-27T07:26:55Z  
-**Closed:** 2026-10-27T07:28:43Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `run_mode=capydebt06_audit_followup`
+**Skill declared:** code-documenter
+**Decision Ref:** audit DEBT-06 · L1
+**Scaffolded:** 2026-10-27T07:26:55Z
+**Closed:** 2026-10-27T07:28:43Z
 ---
 
 ## Task: Remaining §9 commands in USER-MANUAL

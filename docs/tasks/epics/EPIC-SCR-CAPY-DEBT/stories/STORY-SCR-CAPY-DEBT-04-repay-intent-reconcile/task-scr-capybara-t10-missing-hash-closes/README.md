@@ -4,13 +4,13 @@
 - Prerequisite: t09
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done (P6 2026-10-26T21:17:47Z)  
-**Wave:** `run_mode=capydebt04_audit_followup` · pkg-000038 unchanged  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit GAP-CAPYDEBT04-M1  
-**Scaffolded:** 2026-10-26T21:11:56Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done (P6 2026-10-26T21:17:47Z)
+**Wave:** `run_mode=capydebt04_audit_followup` · pkg-000038 unchanged
+**Skill declared:** javascript-pro
+**Decision Ref:** audit GAP-CAPYDEBT04-M1
+**Scaffolded:** 2026-10-26T21:11:56Z
 ---
 
 ## Task: Missing hash closes the repay

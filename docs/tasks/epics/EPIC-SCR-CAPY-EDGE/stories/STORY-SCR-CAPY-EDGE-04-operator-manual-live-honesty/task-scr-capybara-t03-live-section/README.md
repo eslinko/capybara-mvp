@@ -4,13 +4,13 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000070-20261122-capy-edge-04-operator-manual-live-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-04 · `task-scr-capybara-t03-live-section`  
-**Scaffolded:** 2026-11-22T11:41:50Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000070-20261122-capy-edge-04-operator-manual-live-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-04 · `task-scr-capybara-t03-live-section`
+**Scaffolded:** 2026-11-22T11:41:50Z
 ---
 
 ## Task: docs — Live Railway verify section / residual

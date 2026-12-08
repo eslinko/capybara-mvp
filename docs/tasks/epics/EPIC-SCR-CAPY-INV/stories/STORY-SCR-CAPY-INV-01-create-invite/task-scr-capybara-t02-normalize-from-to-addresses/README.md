@@ -4,13 +4,13 @@
 - Prerequisite: soft ROLE+AUTH Done · Invite Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000058-20261120-capy-inv-01-create-invite`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-01 · `task-scr-capybara-t02-normalize-from-to-addresses`  
-**Scaffolded:** 2026-11-20T11:29:48Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000058-20261120-capy-inv-01-create-invite`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-01 · `task-scr-capybara-t02-normalize-from-to-addresses`
+**Scaffolded:** 2026-11-20T11:29:48Z
 ---
 
 ## Task: implement — Normalize from/to addresses

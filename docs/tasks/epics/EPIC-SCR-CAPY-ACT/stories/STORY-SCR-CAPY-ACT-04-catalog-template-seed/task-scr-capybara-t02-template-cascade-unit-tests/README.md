@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000011-20260928-capy-act-04-template-seed`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** AC cascade resolve · backlog ACT-04  
-**Scaffolded:** 2026-09-28T14:23:51Z  
-**Closed:** 2026-09-28T14:27:21Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000011-20260928-capy-act-04-template-seed`
+**Skill declared:** javascript-pro
+**Decision Ref:** AC cascade resolve · backlog ACT-04
+**Scaffolded:** 2026-09-28T14:23:51Z
+**Closed:** 2026-09-28T14:27:21Z
 ---
 
 ## Task: test — template cascade resolve

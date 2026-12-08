@@ -4,12 +4,12 @@
 - Prerequisite: t01 (CLI wallet arg + action1 registration)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §balance/amount; Story AC #1, #2, #5, #7  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §balance/amount; Story AC #1, #2, #5, #7
 ---
 
 ## Task: implement — sweep amount resolution before transfer
@@ -49,5 +49,5 @@ No `SweepToParentAction` module; no parseUnits/formatUnits path for optional `CA
 ```bash
 cd /Users/eslinko/Development/DOGEstonia
 test -f scripts/lib/capybara/actions/SweepToParentAction.js || echo "create in P3"
-npm run test:unit -- --grep 'sweep.*amount'  # after t05
+npm run test:unit -- --grep 'sweep.*amount' # after t05
 ```

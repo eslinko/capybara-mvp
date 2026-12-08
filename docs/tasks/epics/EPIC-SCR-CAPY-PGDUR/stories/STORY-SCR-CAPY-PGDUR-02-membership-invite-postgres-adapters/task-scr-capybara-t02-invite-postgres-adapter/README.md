@@ -1,17 +1,17 @@
 ## Task workspace — `task-scr-capybara-t02-invite-postgres-adapter`
 
 - Story: [`../STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters.md`](../STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters.md)
-- Prerequisite: PGDUR-01 Soft
+- Prerequisite: PGDUR-01
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:22:09Z  
-**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t02-invite-postgres-adapter`  
-**Scaffolded:** 2026-11-27T18:00:07Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:22:09Z
+**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t02-invite-postgres-adapter`
+**Scaffolded:** 2026-11-27T18:00:07Z
 ---
 
 ## Task: implement — Invite Postgres adapter
@@ -22,7 +22,7 @@ Postgres Invite adapter — **same method surface** as RAM `InviteStore` → tab
 ### Code Facts
 - `packages/core/src/invite/InviteStore.js` Present (RAM)
 - `packages/core/src/invite/PostgresInviteStore.js` Present (P3)
-- Soft: PGDUR-01 migrations Present
+-: PGDUR-01 migrations Present
 
 ### AC/DoD
 - [x] AC-P02: invites in `invites` survive process restart / durable store contract

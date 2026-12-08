@@ -5,14 +5,14 @@
 - Wave: `run_mode=capyact03_audit_followup` (pkg-000010 unchanged)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `capyact03_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-03-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-03-2026-09-28.md) · GAP-CAPYACT03-M1, GAP-CAPYACT03-L1  
-**Scaffolded:** 2026-09-28T14:19:50Z  
-**Closed:** 2026-09-28T14:21:35Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `capyact03_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-03-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-03-2026-09-28.md) · GAP-CAPYACT03-M1, GAP-CAPYACT03-L1
+**Scaffolded:** 2026-09-28T14:19:50Z
+**Closed:** 2026-09-28T14:21:35Z
 ---
 
 ## Task: docs — LOGGING SSOT for action 4 (M1 + L1)

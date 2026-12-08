@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MDB-01-mongo-schema`
 - **Epic:** `EPIC-SCR-CAPY-DATA`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Mongo journals superseded by Postgres Soft≠Live
 - **Depends:** CAPY-06
 - **Blocks:** MDB-02, MDB-03
 - **Execution skill:** `javascript-pro`

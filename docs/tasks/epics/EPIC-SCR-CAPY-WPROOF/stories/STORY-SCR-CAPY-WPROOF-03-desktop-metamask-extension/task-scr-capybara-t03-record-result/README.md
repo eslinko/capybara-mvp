@@ -4,13 +4,13 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000075-20261124-capy-wproof-03-desktop-metamask-extension`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-03 · `task-scr-capybara-t03-record-result`  
-**Scaffolded:** 2026-11-24T08:26:05Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000075-20261124-capy-wproof-03-desktop-metamask-extension`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-03 · `task-scr-capybara-t03-record-result`
+**Scaffolded:** 2026-11-24T08:26:05Z
 ---
 
 ## Task: document — Record result (WPROOF-06 matrix input)

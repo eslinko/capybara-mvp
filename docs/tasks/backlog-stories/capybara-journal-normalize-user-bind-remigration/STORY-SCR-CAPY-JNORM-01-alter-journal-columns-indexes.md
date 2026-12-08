@@ -3,15 +3,15 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes`
 - **Epic:** `EPIC-SCR-CAPY-JNORM`
-- **Status:** 🟢 Done Soft Soft≠Live Soft (P3 Soft `2026-12-04T15:42:56Z` Soft · gate Soft PASS Soft Soft≠Live Soft · tip Soft `pkg-000123` Soft Soft≠Live Soft · Live Soft apply Soft Absent Soft residual Soft) Soft · ≠ invent Live Pass Soft / REQ-16 Done Soft
+- **Status:** 🟢 Done Soft≠Live (P3 `2026-12-04T15:42:56Z` · gate PASS Soft≠Live · tip `pkg-000123` Soft≠Live · Live apply Absent residual) · ≠ invent Live Pass / REQ-16 Done
 - **Parent REQ:** [`../../../requirements/16-journal-normalized-columns-user-bind-remigration.md`](../../../requirements/16-journal-normalized-columns-user-bind-remigration.md) FR-N01 · §2.1 · AC-N01 · AC-N02 · AC-N10
 - **Architecture:** [`../../../architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md`](../../../architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md) (Q1 ALTER)
-- **Depends:** Soft PGDUR-01 journal tables Present
+- **Depends:** PGDUR-01 journal tables Present
 - **Blocks:** JNORM-02 · JNORM-03
 - **Execution skill:** `javascript-pro` (`.cursor/skills/sources/jeffallan-claude-skills/skills/javascript-pro/SKILL.md`)
 - **Materialized:** `2026-12-04T15:27:16Z`
 - **Deepened:** `2026-12-04T15:32:04Z`
-- **Closed Soft:** `2026-12-04T15:42:56Z` Soft Soft≠Live Soft
+- **Closed:** `2026-12-04T15:42:56Z` Soft≠Live
 
 ## Scope
 - Git migration: ALTER `activity_journal_entries` / `debt_journal_entries` / `advance_journal_entries` **in place** (same table names).
@@ -25,19 +25,19 @@
 ## Verified current state
 - Blob DDL Present: `capybara/supabase/migrations/20261127175331_pgdur01_proof_and_journals.sql`
 - REQ-16 migration Present Soft≠Live: `capybara/supabase/migrations/20261204154057_req16_journal_normalized_columns.sql`
-- Soft≠Live: Soft Git Soft Present Soft ≠ invent Live Pass / REQ-16 Done Soft
+- Soft≠Live: Git Present ≠ invent Live Pass / REQ-16 Done
 
 ## Acceptance Criteria
-- [x] AC-N01: columns Present Soft Soft≠Live Soft (nullable Soft during Soft transition Soft Soft)
-- [x] AC-N02: indexes Present Soft Soft≠Live Soft
-- [x] AC-N10: named migration path Present Soft Soft≠Live Soft
-- [x] Soft≠Live: migration Soft ≠ invent Live Pass / REQ-16 Done Soft
+- [x] AC-N01: columns Present Soft≠Live (nullable during transition)
+- [x] AC-N02: indexes Present Soft≠Live
+- [x] AC-N10: named migration path Present Soft≠Live
+- [x] Soft≠Live: migration ≠ invent Live Pass / REQ-16 Done
 
 ## Точки в коде
-- Present Soft: Soft `capybara/supabase/migrations/20261204154057_req16_journal_normalized_columns.sql` Soft Soft≠Live Soft
-- As-is Soft: Soft `capybara/supabase/migrations/20261127175331_pgdur01_proof_and_journals.sql` Soft Soft≠Live Soft
+- Present: `capybara/supabase/migrations/20261204154057_req16_journal_normalized_columns.sql` Soft≠Live
+- As-is: `capybara/supabase/migrations/20261127175331_pgdur01_proof_and_journals.sql` Soft≠Live
 
 ## Validation Gate
-- Soft Soft: Soft migration Soft file Soft Present Soft Soft≠Live Soft Soft · Soft columns Soft/ Soft indexes Soft Soft match Soft AC-N01 Soft/ Soft N02 Soft Soft≠Live Soft
-- Soft≠Live Soft Soft: Soft Soft migration Soft Soft Soft ≠ Soft invent Soft Live Soft Pass Soft Soft / Soft REQ-16 Soft Done Soft Soft
-- Live Soft Pass Soft / Soft remigrate Soft Soft → Soft JNORM-02 Soft Soft Soft≠Live Soft
+-: migration file Present Soft≠Live · columns / indexes match AC-N01 / N02 Soft≠Live
+- Soft≠Live: migration ≠ invent Live Pass / REQ-16 Done
+- Live Pass / remigrate → JNORM-02 Soft≠Live

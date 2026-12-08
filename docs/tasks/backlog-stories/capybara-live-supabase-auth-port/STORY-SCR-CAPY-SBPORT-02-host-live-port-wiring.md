@@ -33,7 +33,7 @@
 - `host/authHttp.js` — `createAuthRuntime` · `PRODUCTION_AUTH_KEY_MAP` · `withSupabaseKeyAlias`
 
 ## Dependencies
-SBPORT-01. Soft: SBPORT-03 for image runtime.
+SBPORT-01.: SBPORT-03 for image runtime.
 
 ## Technical subtasks
 

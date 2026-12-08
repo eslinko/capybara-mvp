@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPY-CORE — Product backend (5 UX operations + journal v2)
 
-> **Профиль:** core · **Префикс story:** `STORY-SCR-CAPY-06..13`  
-> **Package:** `capybara/packages/core`  
+> **Профиль:** core · **Префикс story:** `STORY-SCR-CAPY-06..13`
+> **Package:** `capybara/packages/core`
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #12–19
 
 ## Зачем
@@ -12,11 +12,11 @@
 
 ```
 ProductActionRouter (@capybara/core)
-  ├── exchange_to_fiat  → SweepToParentAction + comment
-  ├── payment           → ChargeToPoolAction (all+split) + comment + group_id
-  ├── daily_payment     → DailyPaymentsAction + skippedDays
-  ├── pay_entrega       → parent→child transfer + entregaId
-  └── abstract_payment  → reward (+) / charge (-) + required comment
+  ├── exchange_to_fiat → SweepToParentAction + comment
+  ├── payment → ChargeToPoolAction (all+split) + comment + group_id
+  ├── daily_payment → DailyPaymentsAction + skippedDays
+  ├── pay_entrega → parent→child transfer + entregaId
+  └── abstract_payment → reward (+) / charge (-) + required comment
 ```
 
 Journal v2 tx-row: `operation`, `comment`, `group_id`, `entrega_id`; legacy `type` сохраняется. `type:day` не отдаётся в UI API (G1).
@@ -36,10 +36,10 @@ Journal v2 tx-row: `operation`, `comment`, `group_id`, `entrega_id`; legacy `typ
 
 ## Epic Goal
 
-- [ ] 5 product operations work in `CAPY_MODE=mock` via ProductActionRouter
-- [ ] Journal rows include `operation` + `comment` where mockup requires
-- [ ] CLI actions 0–3 unchanged behavior via env fallback
-- [ ] Unit tests green; no regression on 113 baseline
+- [] 5 product operations work in `CAPY_MODE=mock` via ProductActionRouter
+- [] Journal rows include `operation` + `comment` where mockup requires
+- [] CLI actions 0–3 unchanged behavior via env fallback
+- [] Unit tests green; no regression on 113 baseline
 
 ## Порядок
 

@@ -4,12 +4,12 @@
 - Prerequisite: t01 (daily rates), t03 (period)
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Сверка; Story AC #1, #5; P1 decision block→day  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Сверка; Story AC #1, #5; P1 decision block→day
 ---
 
 ## Task: implement — reconcile engine (parent→child transfers)

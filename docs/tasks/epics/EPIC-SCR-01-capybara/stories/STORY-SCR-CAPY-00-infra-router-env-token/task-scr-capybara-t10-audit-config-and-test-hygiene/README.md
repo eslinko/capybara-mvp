@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY00-L** (audit L1–L4 bundle)
 
 ---
-**Приоритет:** P2  
-**Сложность:** M  
+**Приоритет:** P2
+**Сложность:** M
 **Статус:** done (P6 2026-06-30T20:43:07Z)
-**Wave:** `run_mode=capy00_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) L1, L2, L3, L4  
+**Wave:** `run_mode=capy00_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) L1, L2, L3, L4
 ---
 
 ## Task: fix + tests — config validation and test hygiene
@@ -55,6 +55,6 @@ Invalid chainId silently becomes NaN; stale config export hides reload; tests le
 ```bash
 cd /Users/eslinko/Development/DOGEstonia
 npm run test:unit -- --grep 'capybara'
-node -e "process.env.CAPY_CHAIN_ID='not-a-number'; delete require.cache[require.resolve('./scripts/lib/capybara/config')]; try { require('./scripts/lib/capybara/config'); process.exit(0); } catch { process.exit(1); }" ; echo expect-nonzero
+node -e "process.env.CAPY_CHAIN_ID='not-a-number'; delete require.cache[require.resolve('./scripts/lib/capybara/config')]; try { require('./scripts/lib/capybara/config'); process.exit(0); } catch { process.exit(1); }"; echo expect-nonzero
 test -f scripts/tests/unit/capybara/config-exit.test.js || echo "create in P6"
 ```

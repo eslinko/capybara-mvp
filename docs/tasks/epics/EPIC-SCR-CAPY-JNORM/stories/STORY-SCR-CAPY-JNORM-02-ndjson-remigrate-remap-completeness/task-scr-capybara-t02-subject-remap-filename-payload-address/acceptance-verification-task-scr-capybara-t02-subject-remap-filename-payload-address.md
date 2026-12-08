@@ -1,7 +1,7 @@
-# Acceptance verification Soft — task-scr-capybara-t02-subject-remap-filename-payload-address Soft
+# Acceptance verification — task-scr-capybara-t02-subject-remap-filename-payload-address
 
-- **Result Soft:** PASS Soft Soft≠Live Soft
+- **Result:** PASS Soft≠Live
 - **Date:** 2026-12-05T08:58:49Z
-- **Wave Soft:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness` Soft
-- **Evidence Soft:** resolveSubjectBind Soft Soft · Soft Soft unit Soft Soft t02 Soft Soft · Soft Soft dry-run Soft Soft mapped Soft Soft 1077 Soft Soft unmapped Soft Soft 0 Soft Soft Soft Soft≠Live Soft
-- **Lock Soft:** Soft≠Live Soft · Soft Soft ≠ invent Live Pass Soft Soft / Soft Soft REQ-16 Soft Soft Done Soft Soft · Soft Soft Live Soft Soft remigrate Soft Soft Pass Soft Soft → Soft Soft JNORM-05 Soft Soft
+- **Wave:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness`
+- **Evidence:** resolveSubjectBind · Soft unit t02 · dry-run mapped 1077 unmapped 0 Soft≠Live
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-16 Done · Live remigrate Pass → JNORM-05

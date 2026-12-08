@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-09-live-acl-profile-self-proof`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done · Residual continued (founder/cast) · pkg-000091
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · pkg-000091 · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #4 Soft≠Live · REQ-08 Soft≠Live
 - **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) AC-I01/I02/I06
 - **Gap:** [`../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G9**
 - **Scenario:** post-onboarding capability check · soft family cast Present · Step 6

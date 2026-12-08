@@ -1,17 +1,17 @@
 ## Task workspace — `task-scr-capybara-t03-proof-and-journals`
 
 - Story: [`../STORY-SCR-CAPY-PGDUR-01-git-migrations-schema.md`](../STORY-SCR-CAPY-PGDUR-01-git-migrations-schema.md)
-- Prerequisite: t01 Soft
+- Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27)  
-**Closed:** 2026-11-27T17:55:15Z  
-**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t03-proof-and-journals`  
-**Scaffolded:** 2026-11-27T17:52:09Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done · P4 **Pass** (VAL 2026-11-27)
+**Closed:** 2026-11-27T17:55:15Z
+**Wave:** `pkg-000098-20261127-capy-pgdur-01-git-migrations-schema`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-01 · `task-scr-capybara-t03-proof-and-journals`
+**Scaffolded:** 2026-11-27T17:52:09Z
 ---
 
 ## Task: implement — Proof + journals

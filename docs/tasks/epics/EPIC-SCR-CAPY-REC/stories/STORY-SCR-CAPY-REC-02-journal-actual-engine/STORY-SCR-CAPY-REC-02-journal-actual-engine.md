@@ -59,5 +59,5 @@ Core stays CommonJS. Do not mix ESM. WARN copy and USER-MANUAL stay in REC-03 an
 
 ## Validation Gate
 - [x] `cd capybara && npm test`
-**Validated:** PASS 2026-10-20T11:47:54Z · npm test 208 passing  
+**Validated:** PASS 2026-10-20T11:47:54Z · npm test 208 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-REC-02-journal-actual-engine.md](story-acceptance-gate-STORY-SCR-CAPY-REC-02-journal-actual-engine.md)

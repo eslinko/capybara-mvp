@@ -5,14 +5,14 @@
 - Wave: `run_mode=capyact04_audit_followup` (pkg-000011 unchanged)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `capyact04_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-04-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-04-2026-09-28.md) · GAP-CAPYACT04-L1  
-**Scaffolded:** 2026-09-28T14:30:35Z  
-**Closed:** 2026-09-28T14:30:35Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `capyact04_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-ACT-04-2026-09-28.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-ACT-04-2026-09-28.md) · GAP-CAPYACT04-L1
+**Scaffolded:** 2026-09-28T14:30:35Z
+**Closed:** 2026-09-28T14:30:35Z
 ---
 
 ## Task: docs — concept tree templateId example sync

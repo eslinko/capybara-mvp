@@ -8,7 +8,7 @@
 - **Parent REQ:** [`../../../../../requirements/13-mcp-family-tools-and-skill.md`](../../../../../requirements/13-mcp-family-tools-and-skill.md) §4 · AC-M02 M03 M05 M08
 - **Architecture:** [`../../../../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md`](../../../../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md)
 - **Proposal:** [`../../../../../analysis/proposal-mcp-stories-2026-11-27.md`](../../../../../analysis/proposal-mcp-stories-2026-11-27.md) C4–C7
-- **Depends:** MCP-01 Soft Present
+- **Depends:** MCP-01 Present
 - **Blocks:** MCP-03, MCP-06
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools.md`
@@ -31,14 +31,14 @@
 - Child MCP later wave
 
 ## Verified current state (Code Facts post-P3)
-- MCP-01 Soft Present — `host/mcp/mcpHttp.js`
-- MCP-02 Soft Present — `host/mcp/mcpToolGate.js` · `mcpToolRegistry.js` parent-only Soft stubs
-- DualAuth / probe / catalogAliasSeed Soft Present
+- MCP-01 Present — `host/mcp/mcpHttp.js`
+- MCP-02 Present — `host/mcp/mcpToolGate.js` · `mcpToolRegistry.js` parent-only stubs
+- DualAuth / probe / catalogAliasSeed Present
 - Live ACL Residual · ≠ invent REQ-08 Accept
 
 ## Acceptance Criteria
 - [x] Unauth tool invocation denied (AC-M02) Soft unit
-- [x] Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03) Soft
+- [x] Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03)
 - [x] No child tool grants registered (AC-M05)
 - [x] Negative: client/chat privilege claim does not grant (AC-M08)
 - [x] Live Pass not invented — residual honesty → MCP-07
@@ -60,7 +60,7 @@
 | t05 | task-scr-capybara-t05-error-map-401-403-503 | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t05 Done · Soft AC PASS
+- [x] t01–t05 Done · AC PASS
 - Soft≠Live · Live Pass / REQ-08 ≠ invent (MCP-07) · ≠ Phase 4 Done
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools.md`](./story-acceptance-gate-STORY-SCR-CAPY-MCP-02-dualauth-rolegate-parent-tools.md) **PASS** · Date 2026-11-27T21:53:33Z · npm 624
 

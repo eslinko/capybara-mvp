@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-SRV-05-api-dashboard`
 - **Epic:** `EPIC-SCR-CAPY-SRV`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Express dashboard API cancelled · soft CAPY-13 Target Path retarget Soft≠Live
 - **Depends:** SRV-02, CAPY-13
 - **Blocks:** CAPYUI-03
 - **Mockup:** [mockup-02 §6–8](../UX/mockups/mockup-02-capybara-ui-app-shell.md)

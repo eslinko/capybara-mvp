@@ -41,7 +41,7 @@
 - Reuse when Present: [`normalizeAddress`](../../../../packages/core/src/membership/normalize.js); `ethers` already in core
 
 ## Dependencies
-None hard. Soft: ROLE-01…02 Done.
+None hard.: ROLE-01…02 Done.
 
 ## Technical subtasks
 

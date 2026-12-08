@@ -4,14 +4,14 @@
 - Prerequisite: t01 soft
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T13:23:08Z  
-**Wave:** `pkg-000095-20261127-capy-edge-11-connector-cors-auth`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-11 · `task-scr-capybara-t02-options-preflight-auth`  
-**Scaffolded:** 2026-11-27T13:19:47Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T13:23:08Z
+**Wave:** `pkg-000095-20261127-capy-edge-11-connector-cors-auth`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-11 · `task-scr-capybara-t02-options-preflight-auth`
+**Scaffolded:** 2026-11-27T13:19:47Z
 ---
 
 ## Task: implement — OPTIONS preflight on auth paths

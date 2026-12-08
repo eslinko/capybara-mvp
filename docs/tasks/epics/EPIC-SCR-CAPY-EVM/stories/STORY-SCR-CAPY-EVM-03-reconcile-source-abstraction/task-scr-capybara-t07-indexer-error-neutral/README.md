@@ -5,14 +5,14 @@
 - Audit: [`scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-03-2026-10-14.md`](../../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-03-2026-10-14.md)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `run_mode=capyevm03_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** GAP-CAPYEVM03-L1  
-**Scaffolded:** 2026-10-14T13:36:00Z  
-**Closed:** 2026-10-14T13:39:52Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `run_mode=capyevm03_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** GAP-CAPYEVM03-L1
+**Scaffolded:** 2026-10-14T13:36:00Z
+**Closed:** 2026-10-14T13:39:52Z
 ---
 
 ## Task: fix — indexer error text without Polygonscan

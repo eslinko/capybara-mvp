@@ -4,13 +4,13 @@
 - Prerequisite: t01 procedure
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000076-20261124-capy-wproof-04-mobile-metamask-browser-url`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-04 · `task-scr-capybara-t02-evidence-checklist`  
-**Scaffolded:** 2026-11-24T08:32:32Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000076-20261124-capy-wproof-04-mobile-metamask-browser-url`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-04 · `task-scr-capybara-t02-evidence-checklist`
+**Scaffolded:** 2026-11-24T08:32:32Z
 ---
 
 ## Task: document — Evidence checklist

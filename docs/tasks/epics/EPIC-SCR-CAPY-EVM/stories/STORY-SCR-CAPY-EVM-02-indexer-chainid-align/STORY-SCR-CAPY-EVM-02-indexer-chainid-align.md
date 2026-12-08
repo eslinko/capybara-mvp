@@ -77,5 +77,5 @@ CommonJS. Не переименовывать env (EVM-03). Не добавля�
 
 ## Validation Gate
 - [x] `cd capybara && npm test`
-**Validated:** PASS 2026-10-14T12:44:29Z · npm test 187 passing  
+**Validated:** PASS 2026-10-14T12:44:29Z · npm test 187 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-02-indexer-chainid-align.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-02-indexer-chainid-align.md)

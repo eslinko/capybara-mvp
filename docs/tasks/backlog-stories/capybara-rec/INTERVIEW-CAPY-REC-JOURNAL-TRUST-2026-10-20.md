@@ -1,8 +1,8 @@
 # Interview SSOT — CAPY reconcile: journal-trust without indexer
 
-- **Дата:** 2026-10-20  
-- **Тип:** product + tech interview (не execute до ответов на открытые Q)  
-- **Epic:** [EPIC-SCR-CAPY-REC.md](EPIC-SCR-CAPY-REC.md)  
+- **Дата:** 2026-10-20
+- **Тип:** product + tech interview (не execute до ответов на открытые Q)
+- **Epic:** [EPIC-SCR-CAPY-REC.md](EPIC-SCR-CAPY-REC.md)
 - **Триггер:** DogeOS action 2 без `SCANNER_API_KEY` → WARN + сверхмедленный blockscan (~21 дн.); оператор хочет при отсутствии API **доверять боевому NDJSON-журналу** (ручные on-chain выплаты мимо CLI не делаются).
 
 ## Решения оператора

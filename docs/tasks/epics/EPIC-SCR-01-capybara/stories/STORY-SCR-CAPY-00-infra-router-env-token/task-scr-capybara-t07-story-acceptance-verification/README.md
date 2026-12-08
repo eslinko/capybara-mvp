@@ -4,13 +4,13 @@
 - Prerequisite: t01–t06 (all implementation + unit tests)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done  
-**Wave:** `pkg-000001-20260630-capy-00-infra`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) — all Acceptance Criteria  
-**Template:** [`story-acceptance-gate-template.md`](../../../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done
+**Wave:** `pkg-000001-20260630-capy-00-infra`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) — all Acceptance Criteria
+**Template:** [`story-acceptance-gate-template.md`](../../../../../../../../../../docs/methodology/Zeya888-builder-queue/templates/story-acceptance-gate-template.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-00

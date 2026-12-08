@@ -4,13 +4,13 @@
 - Prerequisite: HOST Present · AUTH core Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000067-20261122-capy-edge-01-auth-http-session-surface`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-01 · `task-scr-capybara-t03-bearer-session-logout`  
-**Scaffolded:** 2026-11-22T11:22:04Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000067-20261122-capy-edge-01-auth-http-session-surface`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-01 · `task-scr-capybara-t03-bearer-session-logout`
+**Scaffolded:** 2026-11-22T11:22:04Z
 ---
 
 ## Task: implement — Bearer session+logout

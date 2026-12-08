@@ -4,14 +4,14 @@
 - Prerequisite: t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000018-20261013-capy-tkn-01-registry`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog TKN-01 · t04  
-**Scaffolded:** 2026-10-13T11:02:37Z  
-**Closed:** 2026-10-13T11:13:26Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000018-20261013-capy-tkn-01-registry`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog TKN-01 · t04
+**Scaffolded:** 2026-10-13T11:02:37Z
+**Closed:** 2026-10-13T11:13:26Z
 ---
 
 ## Task: CLI parse / precheck smoke

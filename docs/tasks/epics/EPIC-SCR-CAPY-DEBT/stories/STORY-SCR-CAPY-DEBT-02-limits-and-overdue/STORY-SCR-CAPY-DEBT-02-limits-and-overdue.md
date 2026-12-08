@@ -51,5 +51,5 @@ Debt modules stay CommonJS. Do not mix ESM. Do not edit `dateUtils.js` or the pa
 
 ## Validation Gate
 - [x] Unit tests for limits + overdue matrix
-**Validated:** PASS 2026-10-26T20:32:25Z · npm test 231 passing  
+**Validated:** PASS 2026-10-26T20:32:25Z · npm test 231 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-DEBT-02-limits-and-overdue.md](story-acceptance-gate-STORY-SCR-CAPY-DEBT-02-limits-and-overdue.md)

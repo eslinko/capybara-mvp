@@ -1,28 +1,28 @@
-# Acceptance gate Soft — STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness Soft
+# Acceptance gate — STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness
 
-- **Story Soft:** NDJSON Soft remigrate Soft dry-run Soft / Soft apply Soft + Soft remap Soft completeness Soft Soft≠Live Soft
-- **Package Soft:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness.yaml` Soft
-- **Result Soft:** **PASS Soft Soft≠Live Soft** Soft (Live Soft remigrate Soft Pass Soft Absent Soft residual Soft → Soft JNORM-05 Soft) Soft
+- **Story:** NDJSON remigrate dry-run / apply + remap completeness Soft≠Live
+- **Package:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness.yaml`
+- **Result:** **PASS Soft≠Live ** (Live remigrate Pass Absent residual → JNORM-05)
 - **Date:** 2026-12-05T09:02:32Z
-- **Skill Soft:** javascript-pro Soft
-- **Lock Soft:** Soft≠Live Soft · Soft Soft ≠ invent Live Pass Soft Soft / Soft Soft REQ-16 Soft Soft Done Soft Soft · Soft Soft Live Soft Soft remigrate Soft Soft Pass Soft Soft → Soft Soft JNORM-05 Soft Soft
+- **Skill:** javascript-pro
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-16 Done · Live remigrate Pass → JNORM-05
 
-| Criterion Soft | Soft Soft | Evidence Soft |
+| Criterion | | Evidence |
 |----------------|----------|---------------|
-| AC-N03 Soft dry-run Soft Soft / Soft Soft apply Soft Soft idempotent Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft dry-run Soft Soft mapped Soft Soft 1077 Soft Soft unmapped Soft Soft 0 Soft Soft · Soft Soft Soft Soft apply Soft Soft Soft Soft · Soft Soft unit Soft Soft t05 Soft Soft Soft≠Live Soft Soft |
-| AC-N04 Soft no Soft Soft identity Soft Soft writes Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft memberships Soft Soft read-only Soft Soft Soft≠Live Soft Soft |
-| AC-N05 Soft hard Soft Soft fail Soft Soft unmapped Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft unit Soft Soft EREMIGRATE_UNMAPPED Soft Soft · Soft Soft Soft Soft unmapped Soft Soft 0 Soft Soft Soft≠Live Soft Soft |
-| AC-N06 Soft Soft Soft Tristan Soft Soft SQL Soft Soft Soft≠Live Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft Tristan Soft Soft activity Soft Soft 769 Soft Soft · Soft Soft debt Soft Soft 24 Soft Soft · Soft Soft advance Soft Soft 1 Soft Soft Soft≠Live Soft Soft |
-| AC-N10 Soft remigrate Soft Soft tool Soft Soft path Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft `capybara/scripts/remigrate-journals-normalized.js` Soft Soft · Soft Soft alias Soft Soft `remigrate-journals.js` Soft Soft Soft≠Live Soft Soft |
-| Soft≠Live Soft Soft · Soft Soft ≠ invent Live Pass Soft Soft | PASS Soft Soft≠Live Soft | Soft Soft Live Soft Soft remigrate Soft Soft Pass Soft Soft Absent Soft Soft Soft≠Live Soft Soft |
+| AC-N03 dry-run / apply idempotent | PASS Soft≠Live | dry-run mapped 1077 unmapped 0 · apply · Soft unit t05 Soft≠Live |
+| AC-N04 no identity writes | PASS Soft≠Live | memberships read-only Soft≠Live |
+| AC-N05 hard fail unmapped | PASS Soft≠Live | Soft unit EREMIGRATE_UNMAPPED · unmapped 0 Soft≠Live |
+| AC-N06 Tristan SQL Soft≠Live | PASS Soft≠Live | Tristan activity 769 · debt 24 · advance 1 Soft≠Live |
+| AC-N10 remigrate tool path | PASS Soft≠Live | `capybara/scripts/remigrate-journals-normalized.js` · alias `remigrate-journals.js` Soft≠Live |
+| Soft≠Live · ≠ invent Live Pass | PASS Soft≠Live | Live remigrate Pass Absent Soft≠Live |
 
-## OPEN Soft residual Soft Soft≠Live Soft
+## OPEN residual Soft≠Live
 
-- Soft Soft Live Soft Soft remigrate Soft Soft Pass Soft Soft **Absent Soft Soft** Soft Soft Soft≠Live Soft Soft → Soft Soft JNORM-05 Soft Soft
-- Soft Soft Soft Soft activity Soft Soft mapped Soft Soft 1052 Soft Soft Soft Soft · Soft Soft Soft Soft PG Soft Soft bound Soft Soft 1036 Soft Soft Soft Soft Soft≠Live Soft Soft (Soft Soft id Soft Soft miss Soft Soft residual Soft Soft Soft Soft Soft≠Live Soft Soft)
-- Soft Soft node Soft Soft CLI Soft Soft → Soft Soft Soft Soft PostgREST Soft Soft network Soft Soft blocked Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft apply Soft Soft Soft Soft via Soft Soft Soft Soft MCP Soft Soft SQL Soft Soft Soft≠Live Soft Soft
+- Live remigrate Pass **Absent ** Soft≠Live → JNORM-05
+- activity mapped 1052 · PG bound 1036 Soft≠Live (id miss residual Soft≠Live)
+- node CLI → PostgREST network blocked Soft≠Live · apply via MCP SQL Soft≠Live
 
-## Commands Soft
+## Commands
 
 ```bash
 python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project capybara --verify --check-dates

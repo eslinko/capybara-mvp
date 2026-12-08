@@ -56,5 +56,5 @@ Action 2 передаёт режим в engine; оператор видит, ч�
 
 ## Validation Gate
 - [x] `cd capybara && npm test`
-**Validated:** PASS 2026-10-20T11:55:46Z · npm test 209 passing  
+**Validated:** PASS 2026-10-20T11:55:46Z · npm test 209 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-REC-03-action2-wire-warn.md](story-acceptance-gate-STORY-SCR-CAPY-REC-03-action2-wire-warn.md)

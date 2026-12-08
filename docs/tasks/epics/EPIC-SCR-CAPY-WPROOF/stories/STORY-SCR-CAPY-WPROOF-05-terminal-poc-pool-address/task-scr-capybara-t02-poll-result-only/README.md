@@ -4,13 +4,13 @@
 - Prerequisite: t01 mint URL
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000077-20261124-capy-wproof-05-terminal-poc-pool-address`  
-**Skill declared:** cli-developer  
-**Decision Ref:** backlog WPROOF-05 · `task-scr-capybara-t02-poll-result-only`  
-**Scaffolded:** 2026-11-24T08:37:41Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000077-20261124-capy-wproof-05-terminal-poc-pool-address`
+**Skill declared:** cli-developer
+**Decision Ref:** backlog WPROOF-05 · `task-scr-capybara-t02-poll-result-only`
+**Scaffolded:** 2026-11-24T08:37:41Z
 ---
 
 ## Task: implement — Poll `/result` only

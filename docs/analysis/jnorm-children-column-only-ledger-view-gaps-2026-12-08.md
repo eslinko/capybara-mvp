@@ -126,6 +126,22 @@ Package: [`../tasks/backlog-stories/capybara-journal-normalize-user-bind-remigra
 
 **Order Soft:** `08 → 09 → (10 ∥ 12) → 11 → 13` Soft≠Live Soft · soft JNORM-05 honesty residual Soft≠Live Soft
 
+### Downstream consumers (code-fact Soft≠Live)
+
+MCP and Actions do **not** SELECT journal columns directly. Read path:
+
+`host/mcp` → Actions → `listDebtPayloads` / `listAdvancePayloads` / `listActivityPayloads` → [`payloadPreferNormalizedColumns`](../../packages/core/src/journals/dualReadPreferColumns.js) (blob clone + narrow overlay) → projections / summaries.
+
+| Consumer | Code path | Depends on blob shape today | Soft story link |
+|----------|-----------|-----------------------------|-----------------|
+| Dual-read money overlay | overlay `amount`/`currency` — **Absent in DDL**; `amount_raw` **not** overlaid | yes (blob `amounts.amount`) | soft **JNORM-11** · JNORM-04 Done ≠ columns-primary money |
+| Debt/advance projections | [`debtProjection.js`](../../packages/core/src/debt/debtProjection.js) · [`DebtLedgerAction.js`](../../packages/core/src/actions/DebtLedgerAction.js) · [`AdvanceLedgerAction.js`](../../packages/core/src/actions/AdvanceLedgerAction.js) | `event.amounts.amount` | soft **JNORM-08** (fill `amount_raw`) + **JNORM-11** |
+| MCP-10 compose | `debt.summary` + `advance.summary` via Actions | same blob money path | soft JNORM-08 · soft JNORM-11 · [`STORY-SCR-CAPY-MCP-10-…`](../tasks/backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-10-intermediary-debt-advance-compose.md) |
+| MCP-11 payout preview period | [`ndjsonLogReader.js`](../../packages/core/src/daily-payments/ndjsonLogReader.js) `readLastLogDate` → `listActivityPayloads` | blob `type===day'`; completeness soft **JCUT-06** | [`STORY-SCR-CAPY-MCP-11-…`](../tasks/backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-11-payout-daily-phase-a-preview-fence.md) |
+| MHARD-05 Live figures | inherits MCP-10 / journal list Soft≠Live | blob until JNORM-11 | soft MCP-10 · soft JNORM-11 |
+
+**Honesty:** soft remigrate / Soft units ≠ invent Live Pass / REQ-16 Done · JCUT-06 pagination Completeness ≠ G-READ columns-primary Soft≠Live.
+
 ---
 
 ## §2 Target view contract — draft SQL (not deploy-ready)

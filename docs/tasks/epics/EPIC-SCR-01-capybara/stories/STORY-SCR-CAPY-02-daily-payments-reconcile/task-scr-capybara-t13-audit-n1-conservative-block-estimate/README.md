@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY02-N1** (reaudit N1)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P6 2026-07-01T08:26:28Z)  
-**Wave:** `run_mode=capy02_reaudit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`reaudit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/reaudit-STORY-SCR-CAPY-02-2026-07-01.md) N1  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P6 2026-07-01T08:26:28Z)
+**Wave:** `run_mode=capy02_reaudit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`reaudit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/reaudit-STORY-SCR-CAPY-02-2026-07-01.md) N1
 ---
 
 ## Task: fix — conservative block-range estimate (overpay prevention)

@@ -1,11 +1,11 @@
 # EPIC-SCR-CAPY-MCP — MCP family tools + thin Skill (Phase 4)
 
-> **Parent REQ:** [`../../requirements/13-mcp-family-tools-and-skill.md`](../../requirements/13-mcp-family-tools-and-skill.md) (Draft)  
-> **Architecture:** [`../../architecture/13-mcp-family-tools-and-skill/00-overview.md`](../../architecture/13-mcp-family-tools-and-skill/00-overview.md)  
-> **Proposal:** [`../../analysis/proposal-mcp-stories-2026-11-27.md`](../../analysis/proposal-mcp-stories-2026-11-27.md) (**Approved** `2026-11-27T21:27:20Z`)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 4  
-> **Materialized:** `2026-11-27T21:27:20Z`  
+> **Parent REQ:** [`../../requirements/13-mcp-family-tools-and-skill.md`](../../requirements/13-mcp-family-tools-and-skill.md) (Draft)
+> **Architecture:** [`../../architecture/13-mcp-family-tools-and-skill/00-overview.md`](../../architecture/13-mcp-family-tools-and-skill/00-overview.md)
+> **Proposal:** [`../../analysis/proposal-mcp-stories-2026-11-27.md`](../../analysis/proposal-mcp-stories-2026-11-27.md) (**Approved** `2026-11-27T21:27:20Z`)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 4
+> **Materialized:** `2026-11-27T21:27:20Z`
 > **Deepened:** `2026-11-27` — stories have Technical solution + subtasks; **actionInvoker** lock; confirm TTL **300s**
 
 ## Goal
@@ -16,17 +16,17 @@ MCP tool surface on the same Railway Capybara host as REQ-07/08 so a thin Skill/
 
 ## Stories
 
-`01 → 02 → (03 ∥ 06) → 04 → 05 → 07` · operator-report Soft gaps Soft `08 → 11` Soft — see package INDEX. **name≠create** epic tree Soft.
+`01 → 02 → (03 ∥ 06) → 04 → 05 → 07` · operator-report gaps `08 → 11` — see package INDEX. **name≠create** epic tree.
 
 | Key | Title | Status |
 |-----|-------|--------|
-| MCP-01 | Host MCP compose `/mcp` + enable + packaging | 🟢 Done Soft (pkg-000106) |
-| MCP-02 | DualAuth→RoleGate on tools; parent-only | 🟢 Done Soft (pkg-000107) |
-| MCP-03 | Tools 0–4 router wrap; 51/52 non-tools | Done Soft pkg-000108 |
-| MCP-04 | Debt + advance tools + journals | Done Soft pkg-000109 |
-| MCP-05 | CAPY_MODE + confirm_token RAM TTL | 🟢 Done Soft (pkg-000110) |
-| MCP-06 | Thin Skill + Bearer; keys never | 🟢 Done Soft (pkg-000111) |
-| MCP-07 | Live tool Pass honesty Soft≠Live | 🟢 Done Soft (Residual) |
+| MCP-01 | Host MCP compose `/mcp` + enable + packaging | 🟢 Done (pkg-000106) |
+| MCP-02 | DualAuth→RoleGate on tools; parent-only | 🟢 Done (pkg-000107) |
+| MCP-03 | Tools 0–4 router wrap; 51/52 non-tools | Done pkg-000108 |
+| MCP-04 | Debt + advance tools + journals | Done pkg-000109 |
+| MCP-05 | CAPY_MODE + confirm_token RAM TTL | 🟢 Done (pkg-000110) |
+| MCP-06 | Thin Skill + Bearer; keys never | 🟢 Done (pkg-000111) |
+| MCP-07 | Live tool Pass honesty Soft≠Live | 🟢 Done (Residual) |
 | MCP-08 | DualAuth Bearer MCP client (operator) | 🔵 Todo · G-AUTH-01 |
 | MCP-09 | Web3 child + pool balance operator SSOT | 🔵 Todo · G-BAL-01 |
 | MCP-10 | Intermediary debt + advance compose | 🔵 Todo · G-LEDGER-01 |

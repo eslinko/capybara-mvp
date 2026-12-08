@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T22:23:42Z
-- **Evidence:** Soft INSTRUCTIONS Bearer /auth→/mcp Soft · Soft≠Live · ≠ invent Phase 4 Done / deep Skill store
+- **Evidence:** INSTRUCTIONS Bearer /auth→/mcp · Soft≠Live · ≠ invent Phase 4 Done / deep Skill store

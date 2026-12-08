@@ -4,14 +4,14 @@
 - Prerequisite: t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000041-20261028-capy-debt-07-human-decimal-amounts`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-07 · t05  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000041-20261028-capy-debt-07-human-decimal-amounts`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-07 · t05
 **Scaffolded:** 2026-10-28T11:09:37Z
-**Closed:** 2026-10-28T11:19:34Z  
+**Closed:** 2026-10-28T11:19:34Z
 ---
 
 ## Task: Outstanding limit loads as raw

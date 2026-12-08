@@ -1,19 +1,19 @@
-# P5 Decision log — STORY-SCR-CAPY-JNORM-01 P7 residual Soft≠Live Soft
+# P5 Decision log — STORY-SCR-CAPY-JNORM-01 P7 residual Soft≠Live
 
 - **Utc APPLY:** `2026-12-05T08:40:55Z`
 - **$auditReport:** `capybara/docs/analysis/reaudit-STORY-SCR-CAPY-JNORM-01-alter-journal-columns-indexes-2026-12-05.md`
 - **Ephemeral plan:** `.cursor/plans/p5_jnorm01_p7_gap_20261205T084013Z.plan.md`
 - **activation:** `run_mode=capyjnorm01_p7_followup`
-- **Tip pkg:** `pkg-000123` immutable Soft · active pointer **не** менять Soft
-- **Lock:** Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft · ≠ P6 Soft this fence Soft
+- **Tip pkg:** `pkg-000123` immutable · active pointer **не** менять
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-16 Done · ≠ P6 this fence
 
 ## P5 Decision log (auto)
 
 | Gap | Sev | Disposition | Reason | Follow_up | Action taken |
 |-----|-----|-------------|--------|-----------|--------------|
-| F-DOC-01 | Medium | CLOSED | P7 verified Soft Soft≠Live Soft | none Soft | keep Soft · no Soft new Soft scaffold Soft |
-| F-DOC-03 | Info | CLOSED | P7 verified Soft Soft≠Live Soft | none Soft | keep Soft · no Soft new Soft scaffold Soft |
-| F-DOC-02 | Low | TASKED | persistent SSOT Soft · root Soft `backlog-stories/INDEX.md` Soft L433 Soft footer Soft broken Soft Soft≠Live Soft | none Soft | scaffold Soft `task-scr-capybara-t09-audit-f-doc-02-backlog-index-footer-links` Soft · Soft Soft safe-override Soft Soft `capyjnorm01_p7_followup` Soft Soft |
+| F-DOC-01 | Medium | CLOSED | P7 verified Soft≠Live | none | keep · no new scaffold |
+| F-DOC-03 | Info | CLOSED | P7 verified Soft≠Live | none | keep · no new scaffold |
+| F-DOC-02 | Low | TASKED | persistent SSOT · root `backlog-stories/INDEX.md` L433 footer broken Soft≠Live | none | scaffold `task-scr-capybara-t09-audit-f-doc-02-backlog-index-footer-links` · safe-override `capyjnorm01_p7_followup` |
 
 ### Counts
 
@@ -25,7 +25,7 @@
 
 | Claim | Fact |
 |-------|------|
-| Product Soft Story Done Soft (AC Soft Soft≠Live Soft) | **yes Soft Soft≠Live Soft** Soft Soft (gate Soft PASS Soft Soft `2026-12-04T15:42:56Z` Soft Soft) Soft Soft |
-| OPEN TASKED Soft | **F-DOC-02** Soft Soft → Soft Soft t09 Soft Soft |
-| activation Soft | `run_mode=capyjnorm01_p7_followup` Soft Soft |
-| P6 Soft | await Soft OP Soft Soft · Soft Soft docs-only Soft Soft Soft≠Live Soft Soft Soft · Soft Soft no Soft Soft product Soft Soft Execute Soft Soft Soft≠Live Soft Soft Soft |
+| Product Story Done (AC Soft≠Live) | **yes Soft≠Live ** (gate PASS `2026-12-04T15:42:56Z`) |
+| OPEN TASKED | **F-DOC-02** → t09 |
+| activation | `run_mode=capyjnorm01_p7_followup` |
+| P6 | await OP · docs-only Soft≠Live · no product Execute Soft≠Live |

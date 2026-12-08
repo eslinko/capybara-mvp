@@ -24,9 +24,9 @@
 ## Scope
 - Env `CAPY_RECONCILE` optional: `auto` (default) \| `journal` \| `blockscan` \| `indexer` (если нужны явные override).
 - Effective source (Q1/Q3=A):
-  - `blockscan` если `CAPY_RECONCILE=blockscan`
-  - иначе если есть `SCANNER_API_KEY` → `indexer`
-  - иначе → `journal`
+- `blockscan` если `CAPY_RECONCILE=blockscan`
+- иначе если есть `SCANNER_API_KEY` → `indexer`
+- иначе → `journal`
 - `buildConfigFromEnv` + validate; `.env.example`.
 - Unit: matrix ключ on/off × env mode.
 

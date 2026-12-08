@@ -8,7 +8,7 @@
 - **OPEN:** 0 TASKED
 - **npm test:** **611** passing · alone ≠ Live Pass
 
-Soft Present: `start.js` compose honesty · `FailClosedVerifiedAddressProofStore` · inject Memory green · residual/arch honesty. Soft≠Live — docs/unit ≠ invent Live Pass.
+Present: `start.js` compose honesty · `FailClosedVerifiedAddressProofStore` · inject Memory green · residual/arch honesty. Soft≠Live — docs/unit ≠ invent Live Pass.
 
 ## AC checklist (verbatim)
 

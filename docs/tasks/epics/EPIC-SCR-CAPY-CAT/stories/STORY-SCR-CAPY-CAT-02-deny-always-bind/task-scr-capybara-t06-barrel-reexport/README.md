@@ -4,13 +4,13 @@
 - Prerequisite: CAT-01 CatalogAlias Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000062-20261120-capy-cat-02-deny-always-bind`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog CAT-02 · `task-scr-capybara-t06-barrel-reexport`  
-**Scaffolded:** 2026-11-20T14:28:33Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000062-20261120-capy-cat-02-deny-always-bind`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog CAT-02 · `task-scr-capybara-t06-barrel-reexport`
+**Scaffolded:** 2026-11-20T14:28:33Z
 ---
 
 ## Task: implement — Barrel re-export

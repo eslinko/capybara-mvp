@@ -4,12 +4,12 @@
 - Prerequisite: CAPY-00 Done (`WalletRegistry` exists)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Список детей; Story AC #2 (implicit `all` child list)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Список детей; Story AC #2 (implicit `all` child list)
 ---
 
 ## Task: implement — `WalletRegistry.listChildren()`

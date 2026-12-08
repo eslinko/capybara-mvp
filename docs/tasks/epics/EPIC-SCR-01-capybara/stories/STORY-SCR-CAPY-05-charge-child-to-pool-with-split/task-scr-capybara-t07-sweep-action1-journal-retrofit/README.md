@@ -4,12 +4,12 @@
 - Prerequisite: t02 (typed writer `sweep`)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-02T09:39:43Z)  
-**Wave:** `pkg-000007-20260702-capy-05-charge`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Ретрофит action 1; Story AC #9  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-02T09:39:43Z)
+**Wave:** `pkg-000007-20260702-capy-05-charge`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Ретрофит action 1; Story AC #9
 ---
 
 ## Task: implement — sweep action 1 journal retrofit (`type:'sweep'`)

@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T22:17:33Z
-- **Evidence:** Soft Present host/mcp/confirmTokenStore.js · TTL 300_000 · one-shot · Soft≠Live · ≠ invent Phase 4 Done / Redis durable
+- **Evidence:** Present host/mcp/confirmTokenStore.js · TTL 300_000 · one-shot · Soft≠Live · ≠ invent Phase 4 Done / Redis durable

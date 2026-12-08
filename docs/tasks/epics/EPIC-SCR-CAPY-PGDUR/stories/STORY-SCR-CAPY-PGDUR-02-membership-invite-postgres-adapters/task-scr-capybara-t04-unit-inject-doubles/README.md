@@ -4,14 +4,14 @@
 - Prerequisite: Soft≠Live · inject hooks Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:22:09Z  
-**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t04-unit-inject-doubles`  
-**Scaffolded:** 2026-11-27T18:00:07Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:22:09Z
+**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t04-unit-inject-doubles`
+**Scaffolded:** 2026-11-27T18:00:07Z
 ---
 
 ## Task: implement — Unit inject doubles

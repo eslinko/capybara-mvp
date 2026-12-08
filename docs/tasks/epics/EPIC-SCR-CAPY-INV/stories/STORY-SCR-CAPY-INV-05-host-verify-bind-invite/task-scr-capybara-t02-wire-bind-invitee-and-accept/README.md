@@ -4,14 +4,14 @@
 - Prerequisite: t01 resolve open Invite (or same wave compose)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-25T15:32:18Z  
-**Wave:** `pkg-000088-20261125-capy-inv-05-host-verify-bind-invite`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-05 · `task-scr-capybara-t02-wire-bind-invitee-and-accept`  
-**Scaffolded:** 2026-11-25T15:28:35Z  
+**Closed:** 2026-11-25T15:32:18Z
+**Wave:** `pkg-000088-20261125-capy-inv-05-host-verify-bind-invite`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-05 · `task-scr-capybara-t02-wire-bind-invitee-and-accept`
+**Scaffolded:** 2026-11-25T15:28:35Z
 ---
 
 ## Task: implement — Wire bindInviteeAndAccept

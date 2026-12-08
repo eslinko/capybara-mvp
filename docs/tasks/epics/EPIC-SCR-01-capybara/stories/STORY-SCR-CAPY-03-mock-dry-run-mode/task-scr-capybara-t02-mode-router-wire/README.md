@@ -4,12 +4,12 @@
 - Prerequisite: t01 (`config.mode` exists)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Проброс режима  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) Scope §Проброс режима
 ---
 
 ## Task: implement — wire config.mode through CapybaraRouter to CapyToken

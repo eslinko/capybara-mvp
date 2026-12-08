@@ -4,14 +4,14 @@
 - Prerequisite: t03, t04, t05, and t06
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000040-20261026-capy-debt-06-tests-and-manual`  
-**Skill declared:** test-master  
-**Decision Ref:** backlog DEBT-06 · t07  
-**Scaffolded:** 2026-10-26T21:40:41Z  
-**Closed:** 2026-10-27T07:21:32Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000040-20261026-capy-debt-06-tests-and-manual`
+**Skill declared:** test-master
+**Decision Ref:** backlog DEBT-06 · t07
+**Scaffolded:** 2026-10-26T21:40:41Z
+**Closed:** 2026-10-27T07:21:32Z
 ---
 
 ## Task: Story acceptance gate
@@ -22,7 +22,7 @@
 ### Code Facts
 - The story gate file is `story-acceptance-gate-STORY-SCR-CAPY-DEBT-06-tests-and-manual.md` in the story folder.
 - Do not put a second gate file inside this task folder.
-- Epic goals stay `[ ]` until a later close that the story itself allows.
+- Epic goals stay `[]` until a later close that the story itself allows.
 
 ### AC/DoD
 - [ ] AC-18, AC-23, AC-24 documented + tested where possible

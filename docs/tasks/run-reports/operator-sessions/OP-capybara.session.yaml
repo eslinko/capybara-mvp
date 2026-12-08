@@ -7,15 +7,15 @@ validator_agent_id: f26211f8-aa04-4d53-90d5-dd25d595148b
 bind_mode: task
 delivery: subagent
 process_file: capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md
-working_plan: .cursor/plans/OP-capybara-jnorm07-20261207.plan.md
+working_plan: .cursor/plans/OP-capybara-jnorm08-13-20261208.plan.md
 overnight: on
 pause_after_story: false
 auto_approve_plan: true
 stop_only_on: explicit operator стоп|stop|pause|halt
-status: queue_exhausted
-queue: STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address
-Updated: 2026-12-08T10:01:29Z
+status: ready
+queue: JNORM-08,JNORM-09,JNORM-10,JNORM-11,JNORM-12,JNORM-13
+Updated: 2026-12-08T13:55:22Z
 status_note: >-
-  wave jnorm07 Soft · DONE Soft≠Live Soft · tip Soft pkg-000129 Soft ·
-  P8 Soft feat Soft 563a5ea Soft · Soft Soft test Soft Soft 9bd6f3a Soft Soft · Soft Soft no Soft Soft push Soft Soft ·
-  Soft Soft JNORM-06 Soft Soft residual Soft Soft uncommitted Soft Soft Soft≠Live Soft Soft
+  wave jnorm08-13 bootstrap Soft≠Live · tip pkg-000129 ·
+  Nested T 08…13 Absent Soft → P1.3 required ·
+  Soft≠Live · ≠ invent Live Pass / REQ-16 Done

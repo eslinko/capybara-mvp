@@ -79,5 +79,5 @@ CommonJS. `JsonRpcProvider` + `CAPY_RPC_URL` остаётся путём non-137
 
 ## Validation Gate
 - [x] `cd capybara && npm test`
-**Validated:** PASS 2026-10-14T13:56:37Z · npm test 193 passing  
+**Validated:** PASS 2026-10-14T13:56:37Z · npm test 193 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-04-provider-any-chain.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-04-provider-any-chain.md)

@@ -4,13 +4,13 @@
 - Prerequisite: t01 route surface
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000069-20261122-capy-edge-03-capability-probe-profile-self`  
-**Skill declared:** secure-code-guardian  
-**Decision Ref:** backlog EDGE-03 · `task-scr-capybara-t02-wire-dualauth-rolegate`  
-**Scaffolded:** 2026-11-22T11:35:38Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000069-20261122-capy-edge-03-capability-probe-profile-self`
+**Skill declared:** secure-code-guardian
+**Decision Ref:** backlog EDGE-03 · `task-scr-capybara-t02-wire-dualauth-rolegate`
+**Scaffolded:** 2026-11-22T11:35:38Z
 ---
 
 ## Task: implement — Wire DualAuthGate → RoleGate/CatalogAlias

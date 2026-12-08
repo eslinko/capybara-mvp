@@ -55,4 +55,4 @@
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-EDGE-11-connector-cors-auth.md`](./story-acceptance-gate-STORY-SCR-CAPY-EDGE-11-connector-cors-auth.md) **PASS** · Date 2026-11-27T13:23:08Z · npm **560**
 
 ## Handoff
-Feeds soft EDGE-12 (domain/URI). Soft WPROOF-10 Live browser path. Await OP **P4**. Soft≠Live — Live Connector Pass not claimed.
+Feeds soft EDGE-12 (domain/URI). WPROOF-10 Live browser path. Await OP **P4**. Soft≠Live — Live Connector Pass not claimed.

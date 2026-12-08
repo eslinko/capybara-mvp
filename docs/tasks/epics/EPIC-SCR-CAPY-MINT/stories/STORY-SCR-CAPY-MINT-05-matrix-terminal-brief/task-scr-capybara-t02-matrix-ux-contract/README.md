@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000016-20261012-capy-mint-05-brief`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-05 · t02  
-**Scaffolded:** 2026-10-12T11:01:52Z  
-**Closed:** 2026-10-12T11:04:32Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000016-20261012-capy-mint-05-brief`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-05 · t02
+**Scaffolded:** 2026-10-12T11:01:52Z
+**Closed:** 2026-10-12T11:04:32Z
 ---
 
 ## Task: docs — Matrix UX contract

@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-07-exchange-to-fiat`
 - **Epic:** `EPIC-SCR-CAPY-CORE`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Express/CORE track superseded Soft≠Live · reopen as new Phase5 REQ if needed
 - **Depends:** CAPY-12
 - **Closes:** C1 (partial)
 - **Mockup:** [mockup-04 §8](../UX/mockups/mockup-04-capybara-ui-actions-runner.md)

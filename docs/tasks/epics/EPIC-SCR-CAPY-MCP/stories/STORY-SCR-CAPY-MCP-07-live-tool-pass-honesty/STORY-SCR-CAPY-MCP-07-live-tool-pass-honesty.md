@@ -3,11 +3,11 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty`
 - **Epic:** `EPIC-SCR-CAPY-MCP`
-- **Status:** 🟢 Done Soft (P3 `2026-11-28T07:25:03Z`) · Soft≠Live · Residual · await OP P4
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · P3 `2026-11-28T07:25:03Z` Soft≠Live · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #6 Soft≠Live · owner → MHARD-04 Soft≠Live
 - **Parent REQ:** [`../../../../../requirements/13-mcp-family-tools-and-skill.md`](../../../../../requirements/13-mcp-family-tools-and-skill.md) AC-M09 · §10 evidence
 - **Architecture:** [`../../../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md`](../../../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md)
 - **Proposal:** [`../../../../../analysis/proposal-mcp-stories-2026-11-27.md`](../../../../../analysis/proposal-mcp-stories-2026-11-27.md) C15
-- **Depends:** MCP-01…06 Soft Present
+- **Depends:** MCP-01…06 Present
 - **Blocks:** —
 - **Execution skill:** `javascript-pro`
 - **source:** `backlog-stories/capybara-mcp-family-tools-and-skill/STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty.md`
@@ -24,24 +24,24 @@
 
 ## Out of scope
 - Invent Live Pass · invent REQ Accept · child tools Live · invent Phase 4 Done
-- Empty Pass stubs Soft
+- Empty Pass stubs
 
 ## Verified current state (Code Facts)
-- Soft checklist Present: `docs/manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`
-- Soft Residual evidence Present: `docs/manuals/evidence/mcp-live-tool-pass-residual.md` · Live Pass **Absent**
-- REQ-08 Live ACL: Residual Soft Present (`docs/manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`)
-- Soft MCP-01…06 Soft Present
-- Production entry Soft Present: `host/start.js`
+- checklist Present: `docs/manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`
+- Residual evidence Present: `docs/manuals/evidence/mcp-live-tool-pass-residual.md` · Live Pass **Absent**
+- REQ-08 Live ACL: Residual Present (`docs/manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`)
+- MCP-01…06 Present
+- Production entry Present: `host/start.js`
 
 ## Acceptance Criteria
-- [x] Operator manual / evidence checklist Present Soft describing Live gate
+- [x] Operator manual / evidence checklist Present describing Live gate
 - [x] Soft unit green alone does not mark Phase 4 Done (AC-M09)
 - [x] Live Pass recorded only with real evidence; else Residual honesty
 - [x] Dependency on REQ-08 ACL residual called out until cleared
 
 ## Точки в коде
 - Production entry: `capybara/host/start.js`
-- Soft checklist: `capybara/docs/manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`
+- checklist: `capybara/docs/manuals/MCP-LIVE-TOOL-PASS-OPERATOR-CHECKLIST.md`
 - Residual evidence: `capybara/docs/manuals/evidence/mcp-live-tool-pass-residual.md`
 - Deferred ACL: `capybara/docs/manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`
 
@@ -55,9 +55,9 @@
 | t04 | task-scr-capybara-t04-pass-vs-residual-rule | 🟢 Done |
 
 ## Validation Gate
-- [x] t01–t04 Done · Soft AC PASS (honesty Soft · Residual — no invent Live Pass)
+- [x] t01–t04 Done · AC PASS (honesty · Residual — no invent Live Pass)
 - Soft≠Live · ≠ invent Live Pass / Phase 4 Done
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty.md`](./story-acceptance-gate-STORY-SCR-CAPY-MCP-07-live-tool-pass-honesty.md) **PASS**
 
 ## Handoff
-P3 Execute Done Soft `2026-11-28T07:25:03Z` · tip pkg-000112 · gate PASS · Soft≠Live · Residual · await OP P4. No invent Live Pass this fence.
+P3 Execute Done `2026-11-28T07:25:03Z` · tip pkg-000112 · gate PASS · Soft≠Live · Residual · await OP P4. No invent Live Pass this fence.

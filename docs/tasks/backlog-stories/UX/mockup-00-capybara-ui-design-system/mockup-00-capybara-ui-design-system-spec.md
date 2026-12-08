@@ -96,7 +96,7 @@ Dark
 
 --capy-color-accent-success
 
-Soft Green
+Green
 
 Используется:
 

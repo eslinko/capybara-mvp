@@ -5,7 +5,7 @@
 - **Result:** PASS
 - **Date:** 2026-11-24T14:42:02Z
 
-`@supabase/supabase-js` Present in `@capybara/core` + lockfile; Dockerfile workspace install pulls dep; secrets env-only (no bake). `npm test` **504 passing**. Soft prior SBPORT-01/02 Present. **REQ-09 / Phase 2 Done not claimed**. P4/P8 not started.
+`@supabase/supabase-js` Present in `@capybara/core` + lockfile; Dockerfile workspace install pulls dep; secrets env-only (no bake). `npm test` **504 passing**. prior SBPORT-01/02 Present. **REQ-09 / Phase 2 Done not claimed**. P4/P8 not started.
 
 ## AC checklist (verbatim)
 

@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000085-20261125-capy-auth-06-pool-at-bootstrap-no-late-api`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog AUTH-06 · `task-scr-capybara-t02-scenario-step5-align`  
-**Scaffolded:** 2026-11-25T14:59:49Z  
-**Closed:** 2026-11-25T15:01:37Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000085-20261125-capy-auth-06-pool-at-bootstrap-no-late-api`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog AUTH-06 · `task-scr-capybara-t02-scenario-step5-align`
+**Scaffolded:** 2026-11-25T14:59:49Z
+**Closed:** 2026-11-25T15:01:37Z
 ---
 
 ## Task: docs — Scenario Step 5 align

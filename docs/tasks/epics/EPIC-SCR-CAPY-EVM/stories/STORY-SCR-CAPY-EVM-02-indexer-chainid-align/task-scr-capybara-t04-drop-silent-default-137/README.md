@@ -4,14 +4,14 @@
 - Prerequisite: t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000024-20261014-capy-evm-02-indexer-chainid-align`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EVM-02 · t04  
-**Scaffolded:** 2026-10-14T12:39:39Z  
-**Closed:** 2026-10-14T12:44:29Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000024-20261014-capy-evm-02-indexer-chainid-align`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EVM-02 · t04
+**Scaffolded:** 2026-10-14T12:39:39Z
+**Closed:** 2026-10-14T12:44:29Z
 ---
 
 ## Task: Drop silent DEFAULT 137

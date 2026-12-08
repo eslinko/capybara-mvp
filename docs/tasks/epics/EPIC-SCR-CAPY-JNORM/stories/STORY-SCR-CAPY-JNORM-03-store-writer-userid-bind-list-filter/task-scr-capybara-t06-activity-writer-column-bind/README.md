@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t06-activity-writer-column-bind` Soft
+## Task workspace — `task-scr-capybara-t06-activity-writer-column-bind`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-03 Soft · `task-scr-capybara-t06-activity-writer-column-bind` Soft  
-**Scaffolded Soft:** `2026-12-05T09:24:14Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-03 · `task-scr-capybara-t06-activity-writer-column-bind`
+**Scaffolded:** `2026-12-05T09:24:14Z`
 ---
 
-## Task Soft: activity-writer-column-bind Soft Soft≠Live Soft
+## Task: activity-writer-column-bind Soft≠Live
 
-### Purpose Soft
-`ndjsonLogWriter` Soft Soft / Soft Soft activity Soft Soft append Soft Soft bind Soft Soft Soft≠Live Soft Soft · Soft Soft arch Soft Soft 01 Soft Soft.
+### Purpose
+`ndjsonLogWriter` / activity append bind Soft≠Live · arch 01.
 
-### Code Facts Soft
-- Soft Soft Activity Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/daily-payments/ndjsonLogWriter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Store Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Soft Soft Soft Soft Soft Soft Soft Soft Soft≠Live Soft Soft: Soft Soft `host/mcp/actionInvoker.js` Soft Soft Soft≠Live Soft Soft
+### Code Facts
+- Activity Soft≠Live: `packages/core/src/daily-payments/ndjsonLogWriter.js` Soft≠Live
+- Store Soft≠Live: `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- Soft≠Live: `host/mcp/actionInvoker.js` Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft activity Soft Soft writer Soft Soft passes Soft Soft bind Soft Soft into Soft Soft store Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live MCP Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · activity writer passes bind into store Soft≠Live
+- [x] Soft≠Live · ≠ invent Live MCP Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/daily-payments/ndjsonLogWriter.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Soft Soft Soft Soft Soft Soft Soft Soft Soft≠Live Soft Soft related Soft Soft activity Soft Soft append Soft Soft Soft≠Live Soft Soft
+### Where to change
+- `packages/core/src/daily-payments/ndjsonLogWriter.js` Soft≠Live
+- Soft≠Live related activity append Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft activity Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft Soft bind Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+activity Soft≠Live · bind Soft≠Live · ≠ invent Live MCP Pass Soft≠Live

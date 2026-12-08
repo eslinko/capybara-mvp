@@ -4,13 +4,13 @@
 - Prerequisite: none
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000049-20261110-capy-adv-06-tests-and-manual`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog ADV-06 · t05  
-**Scaffolded:** 2026-11-10T17:47:58Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000049-20261110-capy-adv-06-tests-and-manual`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog ADV-06 · t05
+**Scaffolded:** 2026-11-10T17:47:58Z
 ---
 
 ## Task: docs — ARCHITECTURE pointer to the advance overview

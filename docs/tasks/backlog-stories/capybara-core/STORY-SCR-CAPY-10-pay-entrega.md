@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-10-pay-entrega`
 - **Epic:** `EPIC-SCR-CAPY-CORE`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Express/CORE track superseded Soft≠Live
 - **Depends:** CAPY-12
 - **Closes:** C4
 - **Mockup:** [mockup-04 §11](../UX/mockups/mockup-04-capybara-ui-actions-runner.md)

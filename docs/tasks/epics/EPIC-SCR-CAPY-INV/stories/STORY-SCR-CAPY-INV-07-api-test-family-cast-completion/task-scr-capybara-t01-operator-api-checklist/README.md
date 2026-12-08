@@ -4,14 +4,14 @@
 - Prerequisite: WPROOF-09 Done · INV-04/05 Done · soft INV-06
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:55:24Z  
-**Wave:** `pkg-000094-20261126-capy-inv-07-api-test-family-cast-completion`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-07 · `task-scr-capybara-t01-operator-api-checklist`  
-**Scaffolded:** 2026-11-26T10:51:18Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:55:24Z
+**Wave:** `pkg-000094-20261126-capy-inv-07-api-test-family-cast-completion`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-07 · `task-scr-capybara-t01-operator-api-checklist`
+**Scaffolded:** 2026-11-26T10:51:18Z
 ---
 
 ## Task: implement — Operator API checklist

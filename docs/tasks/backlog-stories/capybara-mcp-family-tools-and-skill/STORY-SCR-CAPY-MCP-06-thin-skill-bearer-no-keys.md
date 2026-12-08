@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MCP-06-thin-skill-bearer-no-keys`
 - **Epic:** `EPIC-SCR-CAPY-MCP`
-- **Status:** 🟢 Done Soft (P3 `2026-11-27T22:23:42Z` · pkg-000111 · gate PASS · source retained) · Soft≠Live · await OP P4
+- **Status:** 🟢 Done (P3 `2026-11-27T22:23:42Z` · pkg-000111 · gate PASS · source retained) · Soft≠Live · await OP P4
 - **Parent REQ:** [`../../requirements/13-mcp-family-tools-and-skill.md`](../../requirements/13-mcp-family-tools-and-skill.md) §7 · AC-M07 M08
 - **Architecture:** [`../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md)
 - **Proposal:** [`../../analysis/proposal-mcp-stories-2026-11-27.md`](../../analysis/proposal-mcp-stories-2026-11-27.md) C13–C14
@@ -34,21 +34,21 @@
 5. Deep Skill store packaging = deferred sibling REQ honesty (REQ-13 §7) — not blocking Phase 4 start.
 
 ## Verified current state
-- Skill pack: Soft Present `docs/manuals/mcp-thin-skill/`
-- Auth Bearer Soft Present — [`../../../../host/authHttp.js`](../../../../host/authHttp.js)
+- Skill pack: Present `docs/manuals/mcp-thin-skill/`
+- Auth Bearer Present — [`../../../../host/authHttp.js`](../../../../host/authHttp.js)
 - Money keys: server `.env` only (REQ-07)
 - MCP path lock: `/mcp` (OP); enable `CAPY_MCP_ENABLED=1` (MCP-01)
 
 ## Acceptance Criteria
-- [x] Thin Skill/MCP client config Present Soft (points at `/mcp`; Bearer secret slot)
+- [x] Thin Skill/MCP client config Present (points at `/mcp`; Bearer secret slot)
 - [x] Pack/review assert: no private keys required in client payloads (AC-M07)
 - [x] Docs state chat cannot bypass RoleGate (AC-M08)
 - [x] Deep packaging deferred honesty (not blocking Phase 4 start)
 
 ## Точки в коде
-- Soft Present: `capybara/docs/manuals/mcp-thin-skill/`
+- Present: `capybara/docs/manuals/mcp-thin-skill/`
 - Soft unit: `tests/unit/mcp06-thin-skill-bearer-no-keys.test.js`
-- Auth login out-of-band: `/auth/*` Present Soft
+- Auth login out-of-band: `/auth/*` Present
 - Arch: [`03-skill-bearer-packaging-verify-residual.md`](../../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md)
 
 ## Dependencies
@@ -64,8 +64,8 @@ MCP-02
 | t04 | Deep Skill deferred note | Document later sibling REQ; not blocking |
 
 ## Validation Gate
-- Pack content review Soft · no keys · Bearer UX documented
-- Soft≠Live: pack Soft ≠ Phase 4 Done (MCP-07)
+- Pack content review · no keys · Bearer UX documented
+- Soft≠Live: pack ≠ Phase 4 Done (MCP-07)
 
 ## Handoff
 P3 Execute Done `2026-11-27T22:23:42Z` · tip pkg-000111 · gate PASS · Soft≠Live · await OP P4 · source retained · ≠ invent Phase 4 Done.

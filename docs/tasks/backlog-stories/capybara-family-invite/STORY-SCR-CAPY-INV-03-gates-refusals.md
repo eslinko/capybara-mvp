@@ -18,7 +18,7 @@
 - Coexistence: legacy `addMembership` without Invite ≠ invite Done.
 
 ## Out of scope
-- Soft-disable/hard delete; adding `family.invite_member` RoleGate id
+- -disable/hard delete; adding `family.invite_member` RoleGate id
 
 ## Verified current state
 - Address role conflict on `addMembership`: Present (`EMEMBERSHIP_ADDRESS_ROLE_CONFLICT`)
@@ -36,7 +36,7 @@
 - MembershipStore · DualAuthGate · RoleGate
 
 ## Dependencies
-INV-01. Soft: INV-02 for pre-bind deny path.
+INV-01.: INV-02 for pre-bind deny path.
 
 ## Technical subtasks
 

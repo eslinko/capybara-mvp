@@ -9,15 +9,15 @@
 - **Gap:** [`../../analysis/gaps-mcp-operator-family-report-2026-12-04.md`](../../analysis/gaps-mcp-operator-family-report-2026-12-04.md) **G-AUTH-01**
 - **Depends:** soft MCP-06 (thin Skill + Bearer) · soft MCP-02 (DualAuth→RoleGate)
 - **Blocks:** MCP-10 / MCP-11 Live MCP reads (Bearer unlock)
-- **Execution skill:** `javascript-pro` (docs-first Soft)
+- **Execution skill:** `javascript-pro` (docs-first)
 - **Materialized:** `2026-12-04T10:30:14Z`
 - **Pipeline:** name≠create epic tree this wave · tip no flip
 
 ## Scope
-- Operator runbook Soft: out-of-band Sign → `POST /auth/challenge` → `POST /auth/verify` → place DualAuth **Bearer** in Cursor MCP env/header (`Authorization: Bearer …`).
-- Document fact Soft: Cursor `mcp_auth` ≠ host DualAuth parent Bearer; chat cannot grant role.
+- Operator runbook: out-of-band Sign → `POST /auth/challenge` → `POST /auth/verify` → place DualAuth **Bearer** in Cursor MCP env/header (`Authorization: Bearer …`).
+- Document fact: Cursor `mcp_auth` ≠ host DualAuth parent Bearer; chat cannot grant role.
 - Private keys — **never** in Skill / MCP client / chat payloads.
-- Close organic path step C for operator family report Soft (unlock `debt.*` / `advance.*` / `payout.daily`).
+- Close organic path step C for operator family report (unlock `debt.*` / `advance.*` / `payout.daily`).
 
 ## Human picture (operator auth — not MCP OAuth) Soft≠Live
 
@@ -56,38 +56,38 @@ sequenceDiagram
 Evidence: arch-13 DP5-A out-of-band ([`03-skill-bearer-…`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md)) · thin Skill ([`INSTRUCTIONS.md`](../../manuals/mcp-thin-skill/INSTRUCTIONS.md)) · [`.cursor/mcp.json`](../../../../.cursor/mcp.json) · `host/authHttp.js` `/auth/challenge|verify` · `host/mcp/` без connector redirect.
 
 ## Out of scope
-- Invent new MCP auth tools · OAuth beyond Bearer · MCP→connector redirect/callback Soft · private keys in client · tip/pkg flip · host DualAuth code rewrite · invent Live DualAuth Pass / REQ-13 Accept · epic task-tree scaffold
+- Invent new MCP auth tools · OAuth beyond Bearer · MCP→connector redirect/callback · private keys in client · tip/pkg flip · host DualAuth code rewrite · invent Live DualAuth Pass / REQ-13 Accept · epic task-tree scaffold
 
 ## Verified current state (Code Facts)
-- Cursor MCP config Soft: [`.cursor/mcp.json`](../../../../.cursor/mcp.json) → `Authorization: Bearer ${env:CAPY_MCP_BEARER_SECRET}` → `https://capybara-mvp.up.railway.app/mcp`.
-- Thin Skill Soft: [`../../manuals/mcp-thin-skill/INSTRUCTIONS.md`](../../manuals/mcp-thin-skill/INSTRUCTIONS.md).
-- Host gate Soft: DualAuth → parent RoleGate — [`../../manuals/MCP-TOOLS-REFERENCE.md`](../../manuals/MCP-TOOLS-REFERENCE.md) §1 · MCP-02 Done Soft.
-- Auth HTTP Soft Present: [`../../../../host/authHttp.js`](../../../../host/authHttp.js) `/auth/challenge` · `/auth/verify`.
-- Observed Soft symptom (gap report): MCP tools → `401` / `EAUTH_DUAL_DENY` / `EAUTH_SESSION_MISSING` without Bearer.
-- Soft≠Live: docs Soft ≠ invent Live Bearer session Pass.
+- Cursor MCP config: [`.cursor/mcp.json`](../../../../.cursor/mcp.json) → `Authorization: Bearer ${env:CAPY_MCP_BEARER_SECRET}` → `https://capybara-mvp.up.railway.app/mcp`.
+- Thin Skill: [`../../manuals/mcp-thin-skill/INSTRUCTIONS.md`](../../manuals/mcp-thin-skill/INSTRUCTIONS.md).
+- Host gate: DualAuth → parent RoleGate — [`../../manuals/MCP-TOOLS-REFERENCE.md`](../../manuals/MCP-TOOLS-REFERENCE.md) §1 · MCP-02 Done.
+- Auth HTTP Present: [`../../../../host/authHttp.js`](../../../../host/authHttp.js) `/auth/challenge` · `/auth/verify`.
+- Observed symptom (gap report): MCP tools → `401` / `EAUTH_DUAL_DENY` / `EAUTH_SESSION_MISSING` without Bearer.
+- Soft≠Live: docs ≠ invent Live Bearer session Pass.
 
 ## Acceptance Criteria
-- [ ] AC-M08-01: Operator Bearer refresh runbook Present Soft (Sign → challenge → verify → env/header) with path anchors
-- [ ] AC-M08-02: Docs state Cursor `mcp_auth` ≠ DualAuth Bearer Soft; chat cannot bypass RoleGate Soft
-- [ ] AC-M08-03: Keys-never restated Soft (no `PARENT_*` / child / deployer keys in client)
-- [ ] AC-M08-04: Soft≠Live · this story alone ≠ invent Live DualAuth Pass / REQ-13 Accepted
+- [] AC-M08-01: Operator Bearer refresh runbook Present (Sign → challenge → verify → env/header) with path anchors
+- [] AC-M08-02: Docs state Cursor `mcp_auth` ≠ DualAuth Bearer; chat cannot bypass RoleGate
+- [] AC-M08-03: Keys-never restated (no `PARENT_*` / child / deployer keys in client)
+- [] AC-M08-04: Soft≠Live · this story alone ≠ invent Live DualAuth Pass / REQ-13 Accepted
 
 ## Nested tech
-- Extend arch-13 [`03-skill-bearer-packaging-verify-residual.md`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md): Cursor MCP client Bearer refresh path Soft; `mcp_auth` ≠ DualAuth honesty Soft.
-- Optional trust footnote in [`01-components-mcp-transport-and-trust.md`](../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md): client header must carry host DualAuth Bearer Soft.
+- Extend arch-13 [`03-skill-bearer-packaging-verify-residual.md`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md): Cursor MCP client Bearer refresh path; `mcp_auth` ≠ DualAuth honesty.
+- Optional trust footnote in [`01-components-mcp-transport-and-trust.md`](../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md): client header must carry host DualAuth Bearer.
 - REQ-13 §7 footnote only — **not** a second REQ.
 
 ## Nested T + Code Facts (in STORY only — no epic trees)
 | ID | Title | Code Facts / target |
 |----|-------|---------------------|
-| t01 | Bearer refresh runbook Soft | Target: intermediary/bootstrap or thin-skill docs Soft · name≠create `docs/manuals/prompts/mcp-intermediary-bootstrap.md` until OP/P3 |
-| t02 | Cursor mcp.json + thin-skill honesty Soft | [`.cursor/mcp.json`](../../../../.cursor/mcp.json) · [`mcp-thin-skill/INSTRUCTIONS.md`](../../manuals/mcp-thin-skill/INSTRUCTIONS.md) |
-| t03 | Arch-13/03 extend Soft | [`03-skill-bearer-packaging-verify-residual.md`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md) |
-| t04 | Soft≠Live residual note Soft | Gap G-AUTH-01 · ≠ invent Live Pass |
+| t01 | Bearer refresh runbook | Target: intermediary/bootstrap or thin-skill docs · name≠create `docs/manuals/prompts/mcp-intermediary-bootstrap.md` until OP/P3 |
+| t02 | Cursor mcp.json + thin-skill honesty | [`.cursor/mcp.json`](../../../../.cursor/mcp.json) · [`mcp-thin-skill/INSTRUCTIONS.md`](../../manuals/mcp-thin-skill/INSTRUCTIONS.md) |
+| t03 | Arch-13/03 extend | [`03-skill-bearer-packaging-verify-residual.md`](../../architecture/13-mcp-family-tools-and-skill/03-skill-bearer-packaging-verify-residual.md) |
+| t04 | Soft≠Live residual note | Gap G-AUTH-01 · ≠ invent Live Pass |
 
 ## Validation Gate (when implemented)
-- [ ] t01–t04 Done Soft · AC-M08-01…04 Soft PASS
+- [] t01–t04 Done · AC-M08-01…04 PASS
 - Soft≠Live · do **not** claim Live DualAuth Pass / REQ-13 Done from docs alone
 
 ## Handoff
-Await OP P1.3 / P3 · tip no flip · source retained Soft.
+Await OP P1.3 / P3 · tip no flip · source retained.

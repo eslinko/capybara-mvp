@@ -10,7 +10,7 @@
 | AC | Status | Evidence |
 |----|--------|----------|
 | Backlog L43 is `[x]`, same text as pipeline L45 | PASS | both lines are `Non-137 provider path documented + tests (EVM-04)` |
-| Backlog L44–L45 stay `[ ]` | PASS | runbook and smoke lines remain open |
+| Backlog L44–L45 stay `[]` | PASS | runbook and smoke lines remain open |
 | No product or manual edits | PASS | checkbox-only edit of the backlog epic |
 
 Docs-only. `npm test` was not run.

@@ -7,8 +7,8 @@
 - **npm test:** 491 passing
 - **Skill:** javascript-pro
 - **Key paths:**
-  - `capybara/packages/core/src/auth/supabaseAuthPort.js`
-  - `capybara/packages/core/src/auth/index.js`
-  - `capybara/tests/unit/auth-live-supabase-auth-port.test.js`
+- `capybara/packages/core/src/auth/supabaseAuthPort.js`
+- `capybara/packages/core/src/auth/index.js`
+- `capybara/tests/unit/auth-live-supabase-auth-port.test.js`
 - **Claims:** createLiveSupabaseAuthPort · synthetic email · duplicate→link · residual labeled · REQ-09 Done NOT claimed
 - **Next:** Await OP P4 (not started) · no P8

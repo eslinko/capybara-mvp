@@ -4,12 +4,12 @@
 - Prerequisite: t01–t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T13:44:06Z)  
-**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story AC cascade · digit-scale · ru custom_only  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T13:44:06Z)
+**Wave:** `pkg-000008-20260928-capy-act-01-family-catalog`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story AC cascade · digit-scale · ru custom_only
 ---
 
 ## Task: test — family catalog unit suite

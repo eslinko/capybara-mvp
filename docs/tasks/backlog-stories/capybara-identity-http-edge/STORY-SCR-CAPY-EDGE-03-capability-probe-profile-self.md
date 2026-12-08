@@ -37,7 +37,7 @@
 - Tests: [`../../../../tests/unit/host-capability-probe.test.js`](../../../../tests/unit/host-capability-probe.test.js)
 
 ## Dependencies
-EDGE-01. Soft: AUTH-03, CAT Done.
+EDGE-01.: AUTH-03, CAT Done.
 
 ## Technical subtasks
 

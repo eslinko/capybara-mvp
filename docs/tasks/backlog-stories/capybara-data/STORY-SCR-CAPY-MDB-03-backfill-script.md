@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MDB-03-backfill-script`
 - **Epic:** `EPIC-SCR-CAPY-DATA`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Mongo track cancelled Soft≠Live
 - **Depends:** MDB-01
 - **Execution skill:** `javascript-pro`
 

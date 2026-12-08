@@ -4,12 +4,12 @@
 - Prerequisite: STORY-SCR-CAPY-00 done (config loader exists)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story «Изменения в CAPY-00»; Story AC #4, #10  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story «Изменения в CAPY-00»; Story AC #4, #10
 ---
 
 ## Task: implement — PARENT_PRIVATE_KEY + daily rates config

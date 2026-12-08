@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-07-auth-user-retest-clean`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done (pkg-000083-20261125-capy-edge-07-auth-user-retest-clean · P3 2026-11-25T14:25:24Z)
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · pkg-000083 · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #1 Soft≠Live → EDGE-10 Soft≠Live
 - **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) · soft [`09-live-supabase-auth-port.md`](../../../../../requirements/09-live-supabase-auth-port.md)
 - **Gap:** [`../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G1**
 - **Scenario:** [`../../../../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md`](../../../../../manuals/FAMILY-ONBOARDING-OPERATOR-SCENARIO.md) Step 0

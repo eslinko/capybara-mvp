@@ -4,13 +4,13 @@
 - Prerequisite: ADV-03 P3 Done · gap GAP-CAPYADV03-M1 still OPEN
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `run_mode=capyadv03_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** audit ADV-03 · GAP-CAPYADV03-M1  
-**Scaffolded:** 2026-11-10T16:33:00Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `run_mode=capyadv03_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** audit ADV-03 · GAP-CAPYADV03-M1
+**Scaffolded:** 2026-11-10T16:33:00Z
 ---
 
 ## Task: Scale outstanding cap to token raw

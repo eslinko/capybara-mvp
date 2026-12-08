@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-AUTH — Dual auth: wallet → Supabase Auth (Capybara core)
 
-> **Профиль:** dual-auth · **Префикс story:** `STORY-SCR-CAPY-AUTH-01..07`  
-> **Backlog source:** [EPIC-SCR-CAPY-AUTH.md](../../backlog-stories/capybara-dual-auth/EPIC-SCR-CAPY-AUTH.md)  
-> **Parent REQ:** [`../../../requirements/04-dual-auth-wallet-supabase-user.md`](../../../requirements/04-dual-auth-wallet-supabase-user.md)  
-> **Architecture:** [`../../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)  
+> **Профиль:** dual-auth · **Префикс story:** `STORY-SCR-CAPY-AUTH-01..07`
+> **Backlog source:** [EPIC-SCR-CAPY-AUTH.md](../../backlog-stories/capybara-dual-auth/EPIC-SCR-CAPY-AUTH.md)
+> **Parent REQ:** [`../../../requirements/04-dual-auth-wallet-supabase-user.md`](../../../requirements/04-dual-auth-wallet-supabase-user.md)
+> **Architecture:** [`../../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md`](../../../architecture/04-dual-auth-wallet-supabase-user/00-overview.md)
 > **Active pkg (AUTH-07 P3 Done Soft≠Live 2026-11-27T20:10:56Z):** `pkg-000103-20261127-capy-auth-07-bootstrap-require-verified-proof`
 
 ## Зачем

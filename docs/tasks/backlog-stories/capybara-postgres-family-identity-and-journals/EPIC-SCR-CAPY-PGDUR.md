@@ -1,10 +1,10 @@
 # EPIC-SCR-CAPY-PGDUR — Postgres family identity + journals (Phase 3)
 
-> **Parent REQ:** [`../../requirements/12-postgres-family-identity-and-journals.md`](../../requirements/12-postgres-family-identity-and-journals.md)  
-> **Architecture:** [`../../architecture/12-postgres-family-identity-and-journals/00-overview.md`](../../architecture/12-postgres-family-identity-and-journals/00-overview.md)  
-> **Proposal:** [`../../analysis/proposal-pgdur-stories-2026-11-27.md`](../../analysis/proposal-pgdur-stories-2026-11-27.md) (**Approved + Materialized**)  
-> **Package INDEX:** [INDEX.md](INDEX.md)  
-> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 3  
+> **Parent REQ:** [`../../requirements/12-postgres-family-identity-and-journals.md`](../../requirements/12-postgres-family-identity-and-journals.md)
+> **Architecture:** [`../../architecture/12-postgres-family-identity-and-journals/00-overview.md`](../../architecture/12-postgres-family-identity-and-journals/00-overview.md)
+> **Proposal:** [`../../analysis/proposal-pgdur-stories-2026-11-27.md`](../../analysis/proposal-pgdur-stories-2026-11-27.md) (**Approved + Materialized**)
+> **Package INDEX:** [INDEX.md](INDEX.md)
+> **Roadmap:** [ROADMAP.md](../ROADMAP.md) · Target Phase 3
 > **Materialized:** `2026-11-27T17:47:34Z`
 
 ## Goal

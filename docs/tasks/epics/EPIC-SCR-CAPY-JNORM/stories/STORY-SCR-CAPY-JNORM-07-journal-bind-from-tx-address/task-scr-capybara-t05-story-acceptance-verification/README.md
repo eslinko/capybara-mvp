@@ -4,14 +4,14 @@
 - Prerequisite: t01–t04 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done Soft≠Live  
-**Done Soft≠Live:** `2026-12-07T16:39:25Z`  
-**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** story Validation Gate · backlog JNORM-07  
-**Scaffolded:** `2026-12-07T16:36:19Z`  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done Soft≠Live
+**Done Soft≠Live:** `2026-12-07T16:39:25Z`
+**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`
+**Skill declared:** javascript-pro
+**Decision Ref:** story Validation Gate · backlog JNORM-07
+**Scaffolded:** `2026-12-07T16:36:19Z`
 ---
 
 ## Task: gate — story acceptance verification

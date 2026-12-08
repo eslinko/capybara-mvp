@@ -4,14 +4,14 @@
 - Prerequisite: t02–t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000073-20261124-capy-wproof-01-sign-page-personal-sign`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-01 · `task-scr-capybara-t05-account-switch-abort`  
-**Scaffolded:** 2026-11-24T08:07:50Z  
-**P3 Done:** 2026-11-24T08:13:13Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000073-20261124-capy-wproof-01-sign-page-personal-sign`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-01 · `task-scr-capybara-t05-account-switch-abort`
+**Scaffolded:** 2026-11-24T08:07:50Z
+**P3 Done:** 2026-11-24T08:13:13Z
 ---
 
 ## Task: implement — Account-switch abort

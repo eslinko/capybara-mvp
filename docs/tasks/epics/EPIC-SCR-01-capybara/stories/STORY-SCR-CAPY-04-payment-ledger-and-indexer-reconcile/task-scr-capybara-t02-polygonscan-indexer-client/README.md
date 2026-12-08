@@ -4,12 +4,12 @@
 - Prerequisite: t01 (config exposes API key)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Indexer-клиент; Story AC #1  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Indexer-клиент; Story AC #1
 ---
 
 ## Task: implement — PolygonscanClient token transfers

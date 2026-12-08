@@ -1,10 +1,10 @@
-**Project:** Capybara Family Wallet  
-**Artboard:** `mockup-05-capybara-ui-confirm-modal`  
-**Image:** `mockup-05-capybara-ui-confirm-modal.png`  
+**Project:** Capybara Family Wallet
+**Artboard:** `mockup-05-capybara-ui-confirm-modal`
+**Image:** `mockup-05-capybara-ui-confirm-modal.png`
 **Spec:** `mockup-05-capybara-ui-confirm-modal.md`
 
-**Version:** v1  
-**Date:** 2026-07-03  
+**Version:** v1
+**Date:** 2026-07-03
 **Story:** STORY-SCR-CAPYUI-02
 
 **Depends on**

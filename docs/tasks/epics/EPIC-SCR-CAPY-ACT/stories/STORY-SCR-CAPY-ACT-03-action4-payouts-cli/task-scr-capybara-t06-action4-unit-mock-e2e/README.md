@@ -4,12 +4,12 @@
 - Prerequisite: t01–t05
 
 ---
-**Приоритет:** P0  
-**Сложность:** L  
-**Статус:** done (P3 2026-09-28T14:16:37Z)  
-**Wave:** `pkg-000010-20260928-capy-act-03-action4`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope tests · AC 1–5  
+**Приоритет:** P0
+**Сложность:** L
+**Статус:** done (P3 2026-09-28T14:16:37Z)
+**Wave:** `pkg-000010-20260928-capy-act-03-action4`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope tests · AC 1–5
 ---
 
 ## Task: test — action 4 unit + mock E2E

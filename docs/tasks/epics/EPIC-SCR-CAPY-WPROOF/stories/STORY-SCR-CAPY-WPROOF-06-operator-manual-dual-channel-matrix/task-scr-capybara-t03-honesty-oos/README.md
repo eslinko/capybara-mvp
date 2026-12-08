@@ -4,13 +4,13 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t03-honesty-oos`  
-**Scaffolded:** 2026-11-24T08:43:45Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000078-20261124-capy-wproof-06-operator-manual-dual-channel-matrix`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog WPROOF-06 · `task-scr-capybara-t03-honesty-oos`
+**Scaffolded:** 2026-11-24T08:43:45Z
 ---
 
 ## Task: document — Honesty / OOS (AC-W05)
@@ -26,7 +26,7 @@ Explicit AC-W05: Phase 2 Done does **not** require full SPA or MCP; Phase 4 MCP 
 
 ### Где менять
 - Honesty section in `WALLET-ADDRESS-PROOF-OPERATOR.md` (and matrix footer if needed)
-- Soft link IDENTITY / REQ-08
+- link IDENTITY / REQ-08
 
 ### Out of scope
 - Implementing MCP · inventing Phase 2 Done claim.

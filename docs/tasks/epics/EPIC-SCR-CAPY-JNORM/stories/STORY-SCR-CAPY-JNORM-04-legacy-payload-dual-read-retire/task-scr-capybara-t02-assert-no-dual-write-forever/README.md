@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t02-assert-no-dual-write-forever` Soft
+## Task workspace — `task-scr-capybara-t02-assert-no-dual-write-forever`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md`](../STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🔵 Todo Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-04 Soft · `task-scr-capybara-t02-assert-no-dual-write-forever` Soft  
-**Scaffolded Soft:** `2026-12-05T09:39:06Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000126-20261205-capy-jnorm-04-legacy-payload-dual-read-retire`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-04 · `task-scr-capybara-t02-assert-no-dual-write-forever`
+**Scaffolded:** `2026-12-05T09:39:06Z`
 ---
 
-## Task Soft: assert-no-dual-write-forever Soft Soft≠Live Soft
+## Task: assert-no-dual-write-forever Soft≠Live
 
-### Purpose Soft
-Writers Soft: Soft Soft no Soft Soft forever Soft Soft blob+columns Soft Soft dual-write Soft Soft Soft≠Live Soft Soft. Soft Soft **Arch Soft Soft:** Soft Soft 02 Soft Soft · Soft Soft FR-N06 Soft Soft · Soft Soft AC-N08 Soft Soft
+### Purpose
+Writers: no forever blob+columns dual-write Soft≠Live. **Arch:** 02 · FR-N06 · AC-N08
 
-### Code Facts Soft
-- Soft Soft Store Soft Soft append Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Forbid Soft Soft dual-write Soft Soft blob+columns Soft Soft forever Soft Soft Soft≠Live Soft Soft (AC-N08 Soft Soft · Soft Soft overview Soft Soft lock Soft Soft)
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md` Soft Soft
+### Code Facts
+- Store append Soft≠Live: `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- Forbid dual-write blob+columns forever Soft≠Live (AC-N08 · overview lock)
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/02-schema-alter-and-column-contracts.md`
 
-### AC/DoD Soft
-- [ ] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft Writers Soft Soft must Soft Soft not Soft Soft forever Soft Soft write Soft Soft blob+columns Soft Soft in Soft Soft parallel Soft Soft Soft≠Live Soft Soft
-- [ ] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [ ] DoD Soft≠Live · Writers must not forever write blob+columns in parallel Soft≠Live
+- [ ] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft write Soft Soft path Soft Soft design Soft Soft Soft≠Live Soft Soft (dual-write Soft Soft forever Soft Soft Absent Soft Soft)
+### Where to change
+- `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- write path design Soft≠Live (dual-write forever Absent)
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+Soft≠Live · ≠ invent Live Pass Soft≠Live

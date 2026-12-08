@@ -5,14 +5,14 @@
 - Wave: `run_mode=capymint02_audit_followup` (pkg-000013 unchanged)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `capymint02_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-MINT-02-2026-10-12.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-MINT-02-2026-10-12.md) · GAP-CAPYMINT02-L1  
-**Scaffolded:** 2026-10-12T10:21:37Z  
-**Closed:** 2026-10-12T10:21:37Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `capymint02_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-MINT-02-2026-10-12.md`](../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-MINT-02-2026-10-12.md) · GAP-CAPYMINT02-L1
+**Scaffolded:** 2026-10-12T10:21:37Z
+**Closed:** 2026-10-12T10:21:37Z
 ---
 
 ## Task: docs — backlog subtask DoD checkboxes

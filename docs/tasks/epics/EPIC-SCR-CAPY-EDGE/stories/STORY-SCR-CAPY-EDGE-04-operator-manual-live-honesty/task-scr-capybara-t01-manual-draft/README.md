@@ -4,13 +4,13 @@
 - Prerequisite: EDGE-01…03 product Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000070-20261122-capy-edge-04-operator-manual-live-honesty`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog EDGE-04 · `task-scr-capybara-t01-manual-draft`  
-**Scaffolded:** 2026-11-22T11:41:50Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000070-20261122-capy-edge-04-operator-manual-live-honesty`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog EDGE-04 · `task-scr-capybara-t01-manual-draft`
+**Scaffolded:** 2026-11-22T11:41:50Z
 ---
 
 ## Task: docs — Manual draft (env + flows + residual)

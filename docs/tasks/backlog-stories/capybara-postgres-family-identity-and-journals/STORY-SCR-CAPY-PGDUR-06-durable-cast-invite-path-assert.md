@@ -12,14 +12,14 @@
 - **Materialized:** `2026-11-27T20:01:22Z`
 
 ## Scope
-- Soft-assert production compose uses Postgres stores for **all** family-write cast ops: `POST /auth/bootstrap`, `POST /auth/invite`, verify→`bindInviteeAndAccept` (+ proof persist PGDUR-03).
+- -assert production compose uses Postgres stores for **all** family-write cast ops: `POST /auth/bootstrap`, `POST /auth/invite`, verify→`bindInviteeAndAccept` (+ proof persist PGDUR-03).
 - Expose non-secret store **kind** (`postgres` | `fail-closed` | `memory-inject`) via `describeAuthEnvPresence` / startup log — operator sees SoT without guessing Table Editor vs RAM process.
 - Soft unit: `createClient` Present → `PostgresMembershipStore` / `PostgresInviteStore`; invite + bootstrap use `runtime.*Store` (not ad-hoc Memory).
 - Operator checklist Soft≠Live: ok bootstrap ⇒ `families` row; invite ⇒ `invites`; child verify ⇒ `memberships`. **Live Pass Residual OK** — link PGDUR-05 / EDGE-08; do **not** claim Done here.
 - `CAPY_POOL_ADDRESS` / `PARENT_ADDRESS` = address defaults only — **not** durability switches.
 
 ## Out of scope
-- Invent Live Pass / REQ-12 Accept · journal writer work (PGDUR-04 Done Soft) · tip flip PGDUR-05 · epic tree scaffold · treat missing pool/parent env as “fix” for empty `families`
+- Invent Live Pass / REQ-12 Accept · journal writer work (PGDUR-04 Done) · tip flip PGDUR-05 · epic tree scaffold · treat missing pool/parent env as “fix” for empty `families`
 
 ## Verified current state (Code Facts)
 - Compose: [`../../../../host/server.js`](../../../../host/server.js) → `createAuthRuntime` → [`resolveMembershipInviteStores`](../../../../host/authHttp.js) (~408–461): Postgres iff config + `createClient`; else **FailClosed** (bootstrap must not silent-ok).
@@ -36,7 +36,7 @@
 
 ## Nested tech
 - Extend arch-12 `03-runtime-env-packaging-verify.md` — cast write matrix → Postgres tables.
-- REQ-12 §0 Verified refresh: Soft adapters Present (PGDUR-02/03); production SoT = Postgres when createClient; Live Residual.
+- REQ-12 §0 Verified refresh: adapters Present (PGDUR-02/03); production SoT = Postgres when createClient; Live Residual.
 
 ## Nested T + Code Facts (in STORY only — no epic trees)
 | ID | Title | Code Facts / target |
@@ -47,7 +47,7 @@
 | t04 | Checklist honesty pointer | FAMILY / RU manuals one line Soft≠Live · no invent Pass |
 
 ## Validation Gate (when implemented)
-- [x] t01–t04 Done · AC-P06-01…05 Soft PASS
+- [x] t01–t04 Done · AC-P06-01…05 PASS
 - Soft≠Live · Live cast Residual OK · ≠ invent Pass / REQ-12 Done
 
 ## Handoff

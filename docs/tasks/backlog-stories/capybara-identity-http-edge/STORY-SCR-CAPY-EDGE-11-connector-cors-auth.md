@@ -53,7 +53,7 @@ Extend host identity HTTP composition so browser requests from Connector signing
 |------|-------------|
 | Challenge/verify handler Present | `capybara/host/authHttp.js` |
 | Server compose | `capybara/host/server.js` |
-| CORS headers as-is | **Absent** under `capybara/host/` (grep Soft) |
+| CORS headers as-is | **Absent** under `capybara/host/` (grep) |
 | Contract matrix SoT | `doge-connector/docs/ops-platform-adapter-contract.md` §3 |
 | Soft≠Live | Docs/story Todo ≠ Live CORS Present until implement wave |
 
@@ -61,4 +61,4 @@ Extend host identity HTTP composition so browser requests from Connector signing
 - [x] t01–t04 Present · AC-EDGE-11-01…05 · gate PASS 2026-11-27T13:23:08Z · npm 560
 
 ## Handoff
-Feeds soft EDGE-12 (domain/URI). Soft WPROOF-10 Live browser path. Await OP P4. Soft≠Live.
+Feeds soft EDGE-12 (domain/URI). WPROOF-10 Live browser path. Await OP P4. Soft≠Live.

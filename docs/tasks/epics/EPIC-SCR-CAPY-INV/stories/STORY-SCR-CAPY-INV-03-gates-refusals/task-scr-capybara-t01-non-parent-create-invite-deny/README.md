@@ -4,13 +4,13 @@
 - Prerequisite: INV-01 Present · soft INV-02 · refusal harness Absent
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000060-20261120-capy-inv-03-gates-refusals`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-03 · `task-scr-capybara-t01-non-parent-create-invite-deny`  
-**Scaffolded:** 2026-11-20T11:46:54Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000060-20261120-capy-inv-03-gates-refusals`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-03 · `task-scr-capybara-t01-non-parent-create-invite-deny`
+**Scaffolded:** 2026-11-20T11:46:54Z
 ---
 
 ## Task: tests — Non-parent createInvite deny
@@ -36,7 +36,7 @@ Target zone: harden/document `packages/core/src/invite/` refusal paths · reuse 
 - reuse: MembershipStore, DualAuthGate, RoleGate
 
 ### Out of scope
-- Soft-disable/hard delete; adding `family.invite_member` RoleGate id; invent DDL; claim CLI invite Done.
+- -disable/hard delete; adding `family.invite_member` RoleGate id; invent DDL; claim CLI invite Done.
 
 ### Проверка
 `cd capybara && npm test`

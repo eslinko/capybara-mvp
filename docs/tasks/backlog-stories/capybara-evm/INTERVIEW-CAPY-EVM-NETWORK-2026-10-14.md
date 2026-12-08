@@ -1,8 +1,8 @@
 # Interview SSOT — CAPY multi-EVM network portability
 
-- **Дата:** 2026-10-14  
-- **Тип:** product + tech interview (не execute)  
-- **Epic:** [EPIC-SCR-CAPY-EVM.md](EPIC-SCR-CAPY-EVM.md)  
+- **Дата:** 2026-10-14
+- **Тип:** product + tech interview (не execute)
+- **Epic:** [EPIC-SCR-CAPY-EVM.md](EPIC-SCR-CAPY-EVM.md)
 - **Триггер:** переключение `.env` на DogeOS Testnet (`CAPY_RPC_URL` + `CAPY_CHAIN_ID=6281971`); action 2 ушёл в медленный block-scan с WARN про `POLYGONSCAN_API_KEY`; в `.env` появились `NETWORK_SCANNER` / `SCANNER`, которые **код не читает**.
 
 ## Решения оператора

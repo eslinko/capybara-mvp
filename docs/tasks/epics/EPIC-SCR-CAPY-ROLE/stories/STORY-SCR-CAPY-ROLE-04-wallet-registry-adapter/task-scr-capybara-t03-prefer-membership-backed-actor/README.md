@@ -4,14 +4,14 @@
 - Prerequisite: ROLE-01 Done · ROLE-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-19T22:12:08Z  
-**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t03-prefer-membership-backed-actor`  
-**Scaffolded:** 2026-11-19T22:08:54Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-19T22:12:08Z
+**Wave:** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ROLE-04 · `task-scr-capybara-t03-prefer-membership-backed-actor`
+**Scaffolded:** 2026-11-19T22:08:54Z
 ---
 
 ## Task: implement — Prefer Membership-backed actor

@@ -4,12 +4,12 @@
 - Prerequisite: ACT-01 + ACT-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-09-28T14:16:37Z)  
-**Wave:** `pkg-000010-20260928-capy-act-03-action4`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Scope register + handler · backlog ACT-03  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-09-28T14:16:37Z)
+**Wave:** `pkg-000010-20260928-capy-act-03-action4`
+**Skill declared:** javascript-pro
+**Decision Ref:** Scope register + handler · backlog ACT-03
 ---
 
 ## Task: implement — action 4 registry + ActivityPayoutAction scaffold

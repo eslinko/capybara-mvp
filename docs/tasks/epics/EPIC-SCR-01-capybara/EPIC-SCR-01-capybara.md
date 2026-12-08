@@ -1,8 +1,8 @@
 # EPIC-SCR-01-capybara — Capybara: семейный $CAPY-эксченж на архитектуре deploy_full
 
-> **source:** `backlog-stories/capybara/EPIC-SCR-CAPYBARA.md`  
-> **Профиль:** `capybara` (Vue+Node monolith + CLI) · **Префикс story:** `STORY-SCR-CAPY-*` · **Materialize:** `capybara/docs/tasks/epics/EPIC-SCR-01-capybara/`  
-> **Shaping-источник (PA.3):** [`scripts/docs/runtime-infrastructure/`](../../../../scripts/docs/runtime-infrastructure/README.md) (01–08)  
+> **source:** `backlog-stories/capybara/EPIC-SCR-CAPYBARA.md`
+> **Профиль:** `capybara` (Vue+Node monolith + CLI) · **Префикс story:** `STORY-SCR-CAPY-*` · **Materialize:** `capybara/docs/tasks/epics/EPIC-SCR-01-capybara/`
+> **Shaping-источник (PA.3):** [`scripts/docs/runtime-infrastructure/`](../../../../scripts/docs/runtime-infrastructure/README.md) (01–08)
 > **Интервью (PA):** 2026-06-30 — решения зафиксированы в каждой story (раздел «Решения интервью»).
 
 ## Зачем простыми словами

@@ -1,34 +1,34 @@
-## Task workspace — `task-scr-capybara-t02-store-append-columnar-bind-failclosed` Soft
+## Task workspace — `task-scr-capybara-t02-store-append-columnar-bind-failclosed`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md`](../STORY-SCR-CAPY-JNORM-03-store-writer-userid-bind-list-filter.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Wave Soft:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter` Soft  
-**Skill declared:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-03 Soft · `task-scr-capybara-t02-store-append-columnar-bind-failclosed` Soft  
-**Scaffolded Soft:** `2026-12-05T09:24:14Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Wave:** `pkg-000125-20261205-capy-jnorm-03-store-writer-userid-bind-list-filter`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-03 · `task-scr-capybara-t02-store-append-columnar-bind-failclosed`
+**Scaffolded:** `2026-12-05T09:24:14Z`
 ---
 
-## Task Soft: store-append-columnar-bind-failclosed Soft Soft≠Live Soft
+## Task: store-append-columnar-bind-failclosed Soft≠Live
 
-### Purpose Soft
-`PostgresJournalStore` Soft Soft append Soft Soft columnar Soft Soft fields Soft Soft Soft≠Live Soft Soft; Soft Soft FailClosed Soft Soft without Soft Soft bind Soft Soft Soft≠Live Soft Soft (AC-N07 Soft Soft · Soft Soft arch Soft Soft 01 Soft Soft).
+### Purpose
+`PostgresJournalStore` append columnar fields Soft≠Live; FailClosed without bind Soft≠Live (AC-N07 · arch 01).
 
-### Code Facts Soft
-- Soft Soft Append Soft Soft blob Soft Soft only Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft L150–154 Soft Soft (`id` Soft Soft / Soft Soft `mode` Soft Soft / Soft Soft `payload` Soft Soft) Soft Soft Soft≠Live Soft Soft
-- Soft Soft Compose Soft Soft FailClosed Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/composeJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Soft Soft Soft≠Live Soft Soft
+### Code Facts
+- Append blob only Soft≠Live: `packages/core/src/journals/PostgresJournalStore.js` L150–154 (`id` / `mode` / `payload`) Soft≠Live
+- Compose FailClosed Soft≠Live: `packages/core/src/journals/composeJournalStore.js` Soft≠Live
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md` Soft≠Live
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft append Soft Soft columns Soft Soft Soft≠Live Soft Soft · Soft Soft FailClosed Soft Soft without Soft Soft bind Soft Soft Soft≠Live Soft Soft
-- [x] Soft≠Live Soft · ≠ invent Live MCP Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · append columns Soft≠Live · FailClosed without bind Soft≠Live
+- [x] Soft≠Live · ≠ invent Live MCP Pass / REQ-16 Done
 
-### Where to change Soft
-- Soft Soft `packages/core/src/journals/PostgresJournalStore.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft `packages/core/src/journals/composeJournalStore.js` Soft Soft Soft≠Live Soft Soft
+### Where to change
+- `packages/core/src/journals/PostgresJournalStore.js` Soft≠Live
+- `packages/core/src/journals/composeJournalStore.js` Soft≠Live
 
-### Verification Soft
-Soft Soft Soft Soft Soft Soft append Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft Soft FailClosed Soft Soft Soft Soft Soft≠Live Soft Soft · Soft Soft Soft Soft Soft ≠ invent Soft Soft Live Soft Soft MCP Soft Soft Pass Soft Soft Soft≠Live Soft Soft
+### Verification
+append Soft≠Live · FailClosed Soft≠Live · ≠ invent Live MCP Pass Soft≠Live

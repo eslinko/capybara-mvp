@@ -11,10 +11,10 @@
 
 | AC | Status |
 |----|--------|
-| npm start with filled package .env does not fail identity ops solely because .env was never loaded | PASS |
+| npm start with filled package.env does not fail identity ops solely because.env was never loaded | PASS |
 | Loader uses CAPYBARA_DOTENV_PATH (not invent a second path SSOT) | PASS |
 | Existing process.env keys are not overwritten by file values | PASS |
-| Absent .env does not crash entry (silent skip) | PASS |
+| Absent.env does not crash entry (silent skip) | PASS |
 | No secret / env dump in start logs (AC-H02 / AC-I05) | PASS |
 | Unit/wire green; do not claim Phase 2 Done from this story alone (AC-I06) | PASS |
 

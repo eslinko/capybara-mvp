@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-ROLE — Family roles & access (Capybara core)
 
-> **Профиль:** family roles · **Префикс story:** `STORY-SCR-CAPY-ROLE-01..04`  
-> **Backlog source:** [EPIC-SCR-CAPY-ROLE.md](../../backlog-stories/capybara-family-roles/EPIC-SCR-CAPY-ROLE.md)  
-> **Parent REQ:** [`../../../requirements/03-family-roles-and-capability-matrix.md`](../../../requirements/03-family-roles-and-capability-matrix.md)  
-> **Architecture:** [`../../../architecture/03-family-roles-and-capability-matrix/00-overview.md`](../../../architecture/03-family-roles-and-capability-matrix/00-overview.md)  
+> **Профиль:** family roles · **Префикс story:** `STORY-SCR-CAPY-ROLE-01..04`
+> **Backlog source:** [EPIC-SCR-CAPY-ROLE.md](../../backlog-stories/capybara-family-roles/EPIC-SCR-CAPY-ROLE.md)
+> **Parent REQ:** [`../../../requirements/03-family-roles-and-capability-matrix.md`](../../../requirements/03-family-roles-and-capability-matrix.md)
+> **Architecture:** [`../../../architecture/03-family-roles-and-capability-matrix/00-overview.md`](../../../architecture/03-family-roles-and-capability-matrix/00-overview.md)
 > **Active pkg (wave ROLE-04 Done P3 2026-11-19T22:12:08Z):** `pkg-000053-20261119-capy-role-04-wallet-registry-adapter`
 
 ## Зачем

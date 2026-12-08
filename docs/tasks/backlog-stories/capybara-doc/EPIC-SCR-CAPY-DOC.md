@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPY-DOC — Documentation hygiene
 
-> **Профиль:** docs · **Префикс story:** `STORY-SCR-CAPY-DOC-*`  
-> **Audit:** [audit-backlog-vs-migration-plan-2026-07-07.md](../../analysis/audit-backlog-vs-migration-plan-2026-07-07.md) §12.6  
+> **Профиль:** docs · **Префикс story:** `STORY-SCR-CAPY-DOC-*`
+> **Audit:** [audit-backlog-vs-migration-plan-2026-07-07.md](../../analysis/audit-backlog-vs-migration-plan-2026-07-07.md) §12.6
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #1, #8–11
 
 ## Зачем

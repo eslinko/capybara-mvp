@@ -1,5 +1,5 @@
-# BULLRUN phase log Soft — task-scr-capybara-t06-secondary-pg-blob-reconcile Soft
+# BULLRUN phase log — task-scr-capybara-t06-secondary-pg-blob-reconcile
 
-| UTC Soft | Phase Soft | Note Soft |
+| UTC | Phase | Note |
 |----------|------------|-----------|
-| 2026-12-05T08:58:49Z | P3 Soft Execute Soft Soft≠Live Soft | Soft Soft Done Soft Soft Soft≠Live Soft Soft · Soft Soft Q5 Soft Soft reconcile Soft Soft Soft Soft Soft≠Live Soft Soft |
+| 2026-12-05T08:58:49Z | P3 Execute Soft≠Live | Done Soft≠Live · Q5 reconcile Soft≠Live |

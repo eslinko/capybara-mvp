@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPYBARA — Capybara CLI: семейный $CAPY-эксченж
 
-> **Статус:** 🟢 **Closed (CLI complete)** — 2026-07-07  
-> **Следующий этап:** [EPIC-SCR-CAPY-MIG](../capybara-mig/EPIC-SCR-CAPY-MIG.md) → [EPIC-SCR-CAPY-CORE](../capybara-core/EPIC-SCR-CAPY-CORE.md) + [EPIC-SCR-CAPYUI](../capybara-ui/EPIC-SCR-CAPYUI.md)  
+> **Статус:** 🟢 **Closed (CLI complete)** — 2026-07-07
+> **Следующий этап:** [EPIC-SCR-CAPY-MIG](../capybara-mig/EPIC-SCR-CAPY-MIG.md) → [EPIC-SCR-CAPY-CORE](../capybara-core/EPIC-SCR-CAPY-CORE.md) + [EPIC-SCR-CAPYUI](../capybara-ui/EPIC-SCR-CAPYUI.md)
 > **Progress:** [ROADMAP.md](../ROADMAP.md)
 
 > **Профиль:** `capybara` (CLI) · **Префикс story:** `STORY-SCR-CAPY-*` · **Materialize:** `capybara/docs/tasks/epics/EPIC-SCR-01-capybara/`

@@ -16,9 +16,9 @@
 ## Scope
 - Добавить записи в `templates[]` (или согласованный раздел) `systems.json` / соседние JSON при необходимости.
 - Минимум из интервью:
-  1. CIDEAD · Matemáticas · T1 · control/`entrega` · `entrega-1.1` (level/curso уточнить у оператора при apply)
-  2. RU · русский · control/`dictant` · metric `error_count`
-  3. RU · алгебра · grade-8 · control/`samostoyatelnaya` · `sr-1` · metric `percent`
+1. CIDEAD · Matemáticas · T1 · control/`entrega` · `entrega-1.1` (level/curso уточнить у оператора при apply)
+2. RU · русский · control/`dictant` · metric `error_count`
+3. RU · алгебра · grade-8 · control/`samostoyatelnaya` · `sr-1` · metric `percent`
 - Документировать в concept или `family-catalog/README.md` как пополнять каталог.
 - Не блокирует минимальный ACT-03 (можно вызывать с ad-hoc templateId до seed).
 

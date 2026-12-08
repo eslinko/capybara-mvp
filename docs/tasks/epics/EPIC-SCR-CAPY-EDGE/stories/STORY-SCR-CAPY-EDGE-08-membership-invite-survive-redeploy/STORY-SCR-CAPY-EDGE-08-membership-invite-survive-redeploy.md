@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-EDGE-08-membership-invite-survive-redeploy`
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
-- **Status:** 🟢 Done (pkg-000090 · P3 2026-11-25T15:45:13Z · **Residual continued**)
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · pkg-000090 · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #3 Soft≠Live
 - **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) · soft Phase 3 journals ROADMAP · soft [`../../../../../requirements/05-family-membership-parent-adds-child.md`](../../../../../requirements/05-family-membership-parent-adds-child.md)
 - **Gap:** [`../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md`](../../../../../analysis/gap-family-onboarding-http-invite-sign-2026-11-25.md) **G8**
 - **Scenario:** multi-step family onboarding must not wipe mid-run on Railway redeploy
@@ -25,17 +25,18 @@
 ## Out of scope
 - Full journals DDL product (Phase 3 body) · MCP · invent schema in this story text · implement choice of store
 
-## Verified current state (post-P3)
-- MembershipStore + InviteStore = **in-memory** (`host/authHttp.js`) — durability **Absent**
-- Residual manuals Present: `MEMBERSHIP-INVITE-REDEPLOY-RESIDUAL.md` · IDENTITY §4 · scenario Non-claims
-- Post-redeploy verify criterion documented — not exercised · Phase 3 DDL **not** invented
-- `tests/unit/edge08-membership-invite-redeploy-residual.test.js` · `npm test` **531**
+## Verified current state Soft≠Live
+- Host compose Soft≠Live: when Supabase service client Present Soft≠Live → `PostgresMembershipStore` + `PostgresInviteStore` ([`../../../../../../host/authHttp.js`](../../../../../../host/authHttp.js) L473–474 Soft≠Live) Soft≠Live · FailClosed when client Absent Soft≠Live
+- Soft adapters Present Soft≠Live (PGDUR-02 Soft≠Live) Soft≠Live · EDGE-13 Done Soft≠Live
+- **Live redeploy Pass Soft≠Live:** Absent Soft≠Live — AC-G8-01/02 Soft≠Live · residual `MEMBERSHIP-INVITE-REDEPLOY-RESIDUAL.md` Soft≠Live
+- ≠ invent Live Pass Soft≠Live · ≠ claim durability Absent Soft≠Live (adapters Present Soft≠Live)
+- Residual manuals Present Soft≠Live · post-redeploy criterion documented Soft≠Live · not exercised Soft≠Live
 
 ## Acceptance Criteria
-- [ ] AC-G8-01: After host redeploy, previously created family memberships remain resolvable for DualAuth/RoleGate — **Residual (Absent)**
-- [ ] AC-G8-02: Open invites remain accept-able after redeploy until accepted/expired per product rules — **Residual (Absent)**
-- [x] AC-G8-03: If durability Absent, scenario/manual must Residual-label and forbid invent live multi-step Pass
-- [x] AC-G8-04: npm test / docs alone ≠ durability Done
+- [ ] AC-G8-01: After host redeploy, previously created family memberships remain resolvable for DualAuth/RoleGate — **Live Pass Absent Soft≠Live** (process-ready Soft≠Live)
+- [ ] AC-G8-02: Open invites remain accept-able after redeploy until accepted/expired per product rules — **Live Pass Absent Soft≠Live**
+- [x] AC-G8-03: Residual-label + forbid invent live multi-step Pass Soft≠Live — **PASS Soft≠Live**
+- [x] AC-G8-04: npm test / docs alone ≠ Live durability Pass Soft≠Live
 
 ## Technical subtasks
 

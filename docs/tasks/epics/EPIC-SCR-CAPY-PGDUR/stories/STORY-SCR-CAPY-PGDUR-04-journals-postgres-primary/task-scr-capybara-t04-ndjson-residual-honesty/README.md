@@ -4,14 +4,14 @@
 - Prerequisite: PGDUR-01 · t01–t03 soft
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:44:04Z  
-**Wave:** `pkg-000101-20261127-capy-pgdur-04-journals-postgres-primary`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-04 · `task-scr-capybara-t04-ndjson-residual-honesty`  
-**Scaffolded:** 2026-11-27T18:38:37Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:44:04Z
+**Wave:** `pkg-000101-20261127-capy-pgdur-04-journals-postgres-primary`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-04 · `task-scr-capybara-t04-ndjson-residual-honesty`
+**Scaffolded:** 2026-11-27T18:38:37Z
 ---
 
 ## Task: implement — NDJSON residual honesty

@@ -4,14 +4,14 @@
 - Prerequisite: REC-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000033-20261020-capy-rec-03-action2-wire-warn`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog REC-03 · t01  
-**Scaffolded:** 2026-10-20T11:52:10Z  
-**Closed:** 2026-10-20T11:55:46Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000033-20261020-capy-rec-03-action2-wire-warn`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog REC-03 · t01
+**Scaffolded:** 2026-10-20T11:52:10Z
+**Closed:** 2026-10-20T11:55:46Z
 ---
 
 ## Task: Pass mode into reconcile

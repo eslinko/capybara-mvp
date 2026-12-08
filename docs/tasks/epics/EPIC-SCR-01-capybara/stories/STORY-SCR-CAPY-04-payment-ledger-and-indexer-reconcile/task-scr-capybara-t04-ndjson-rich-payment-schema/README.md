@@ -4,12 +4,12 @@
 - Prerequisite: CAPY-02 NDJSON writer exists
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Богатый журнал; Story AC #4  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Богатый журнал; Story AC #4
 ---
 
 ## Task: implement — rich payment NDJSON schema

@@ -4,12 +4,12 @@
 - Prerequisite: t02 (dispatch wire)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T07:27:55Z)  
-**Wave:** `pkg-000004-20260701-capy-02-daily`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Период; Story AC #2, #3; P1 decision empty log  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T07:27:55Z)
+**Wave:** `pkg-000004-20260701-capy-02-daily`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Период; Story AC #2, #3; P1 decision empty log
 ---
 
 ## Task: implement — period resolver + NDJSON log reader

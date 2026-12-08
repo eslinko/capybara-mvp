@@ -1,8 +1,8 @@
 # Package INDEX — capybara-capability-catalog
 
-**Epic:** [EPIC-SCR-CAPY-CAT.md](EPIC-SCR-CAPY-CAT.md)  
-**Parent REQ:** [`../../requirements/06-role-scoped-capability-catalog.md`](../../requirements/06-role-scoped-capability-catalog.md)  
-**Architecture:** [`../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../architecture/06-role-scoped-capability-catalog/00-overview.md)  
+**Epic:** [EPIC-SCR-CAPY-CAT.md](EPIC-SCR-CAPY-CAT.md)
+**Parent REQ:** [`../../requirements/06-role-scoped-capability-catalog.md`](../../requirements/06-role-scoped-capability-catalog.md)
+**Architecture:** [`../../architecture/06-role-scoped-capability-catalog/00-overview.md`](../../architecture/06-role-scoped-capability-catalog/00-overview.md)
 **Materialized:** `2026-11-20T13:19:08Z`
 
 | Key | Title | Status | Depends |

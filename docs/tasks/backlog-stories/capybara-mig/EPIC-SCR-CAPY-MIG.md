@@ -1,7 +1,7 @@
 # EPIC-SCR-CAPY-MIG — Extract Capybara core to `capybara/` monorepo
 
-> **Профиль:** migration · **Префикс story:** `STORY-SCR-CAPY-MIG-*`  
-> **План:** [plan-migration-scripts-to-capybara-2026-07-07.md](../../analysis/plan-migration-scripts-to-capybara-2026-07-07.md)  
+> **Профиль:** migration · **Префикс story:** `STORY-SCR-CAPY-MIG-*`
+> **План:** [plan-migration-scripts-to-capybara-2026-07-07.md](../../analysis/plan-migration-scripts-to-capybara-2026-07-07.md)
 > **Roadmap:** [ROADMAP.md](../ROADMAP.md) · stories #2–7
 
 ## Зачем

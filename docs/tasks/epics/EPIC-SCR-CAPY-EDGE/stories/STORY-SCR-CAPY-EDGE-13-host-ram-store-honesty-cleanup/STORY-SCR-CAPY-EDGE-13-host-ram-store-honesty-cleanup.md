@@ -5,7 +5,7 @@
 - **Epic:** `EPIC-SCR-CAPY-EDGE`
 - **Status:** 🟢 Done (P3 2026-11-27T20:26:10Z) · gate PASS · **P4 PASS** (VAL 2026-11-27) · OPEN=0 · Soft≠Live
 - **P4 report:** [`../../../../../analysis/audit-STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup-2026-11-27.md`](../../../../../analysis/audit-STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup-2026-11-27.md)
-- **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) honesty pointer · durability Soft = REQ-12/PGDUR
+- **Parent REQ:** [`../../../../../requirements/08-identity-http-edge-on-host.md`](../../../../../requirements/08-identity-http-edge-on-host.md) honesty pointer · durability = REQ-12/PGDUR
 - **Architecture (Nested tech):** extend [`../../../../../architecture/12-postgres-family-identity-and-journals/04-migration-coexistence-residual.md`](../../../../../architecture/12-postgres-family-identity-and-journals/04-migration-coexistence-residual.md) + manual residual
 - **Depends:** soft PGDUR-02
 - **Blocks:** honest operator docs / no RAM-as-live-SoT claim
@@ -18,7 +18,7 @@
 - **Lock:** Soft≠Live · ≠ invent Live Pass · tip no flip EDGE-08 Done · Memory classes inject-only (AC-P08)
 
 ## Scope
-- `host/start.js` header matches Postgres Soft / FailClosed / memory-inject honesty.
+- `host/start.js` header matches Postgres / FailClosed / memory-inject honesty.
 - FailClosed path mounts `FailClosedVerifiedAddressProofStore` (not unlabeled Memory).
 - Memory Membership/Invite/VerifiedProof remain inject-only (AC-P08).
 
@@ -31,7 +31,7 @@
 - Live Pass / EDGE-08 tip flip **not** claimed
 
 ## Acceptance Criteria
-- [x] AC-E13-01: `start.js` comment matches compose (Postgres Soft / FailClosed / Live Residual)
+- [x] AC-E13-01: `start.js` comment matches compose (Postgres / FailClosed / Live Residual)
 - [x] AC-E13-02: production resolve without inject never claims Memory as primary SoT
 - [x] AC-E13-03: FailClosed durable path does not mount unlabeled Memory proof SoT
 - [x] AC-E13-04: unit inject Memory still green (AC-P08 class)
@@ -52,7 +52,7 @@
 | t04 | task-scr-capybara-t04-manual-residual-one-liner | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t04 Done · AC-E13-01…05 Soft PASS · Soft≠Live
+- [x] t01–t04 Done · AC-E13-01…05 PASS · Soft≠Live
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md`](./story-acceptance-gate-STORY-SCR-CAPY-EDGE-13-host-ram-store-honesty-cleanup.md) **PASS** · Date 2026-11-27T20:26:10Z · npm 611
 
 ## Handoff

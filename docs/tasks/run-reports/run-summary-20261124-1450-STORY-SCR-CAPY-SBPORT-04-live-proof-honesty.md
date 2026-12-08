@@ -8,9 +8,9 @@
 - **OPEN:** 1 — live Supabase Auth bind proof Absent (Residual labeled)
 - **Skill:** code-documenter
 - **Key paths:**
-  - `capybara/docs/manuals/LIVE-SUPABASE-AUTH-PORT-HONESTY.md`
-  - `capybara/docs/manuals/evidence/live-supabase-auth-bind-residual.md`
-  - `capybara/docs/manuals/IDENTITY-HTTP-EDGE-MANUAL.md`
-  - `capybara/docs/requirements/09-live-supabase-auth-port.md`
+- `capybara/docs/manuals/LIVE-SUPABASE-AUTH-PORT-HONESTY.md`
+- `capybara/docs/manuals/evidence/live-supabase-auth-bind-residual.md`
+- `capybara/docs/manuals/IDENTITY-HTTP-EDGE-MANUAL.md`
+- `capybara/docs/requirements/09-live-supabase-auth-port.md`
 - **Claims:** AC-S05 honesty Present · residual labeled · live PASS NOT invented · REQ-09 Done NOT claimed
 - **Next:** Await OP P4 (not started) · no P8

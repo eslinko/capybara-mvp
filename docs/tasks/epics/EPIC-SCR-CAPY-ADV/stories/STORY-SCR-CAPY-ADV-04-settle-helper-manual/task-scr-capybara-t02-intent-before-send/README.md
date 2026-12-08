@@ -4,13 +4,13 @@
 - Prerequisite: ADV-01 Done, ADV-03 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000047-20261110-capy-adv-04-settle-helper-manual`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog ADV-04 · t02  
-**Scaffolded:** 2026-11-10T16:52:55Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000047-20261110-capy-adv-04-settle-helper-manual`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog ADV-04 · t02
+**Scaffolded:** 2026-11-10T16:52:55Z
 ---
 
 ## Task: Intent before send

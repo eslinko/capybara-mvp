@@ -2,4 +2,4 @@
 
 - **Result:** PASS
 - **Date:** 2026-11-27T21:53:33Z
-- **Evidence:** Parent assert + CatalogAlias→RoleGate Soft · AC-M03 · Soft≠Live · ≠ invent Phase 4 Done
+- **Evidence:** Parent assert + CatalogAlias→RoleGate · AC-M03 · Soft≠Live · ≠ invent Phase 4 Done

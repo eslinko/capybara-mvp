@@ -4,14 +4,14 @@
 - Prerequisite: INV-04 Present · t01 soft
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:55:24Z  
-**Wave:** `pkg-000094-20261126-capy-inv-07-api-test-family-cast-completion`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-07 · `task-scr-capybara-t02-harness-invite-child-coparent`  
-**Scaffolded:** 2026-11-26T10:51:18Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:55:24Z
+**Wave:** `pkg-000094-20261126-capy-inv-07-api-test-family-cast-completion`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-07 · `task-scr-capybara-t02-harness-invite-child-coparent`
+**Scaffolded:** 2026-11-26T10:51:18Z
 ---
 
 ## Task: implement — Harness invite child/co-parent

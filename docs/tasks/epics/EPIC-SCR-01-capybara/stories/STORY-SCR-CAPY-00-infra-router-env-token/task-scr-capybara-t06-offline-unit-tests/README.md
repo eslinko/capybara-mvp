@@ -4,12 +4,12 @@
 - Prerequisite: t01–t05
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done  
-**Wave:** `pkg-000001-20260630-capy-00-infra`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Story AC #7  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done
+**Wave:** `pkg-000001-20260630-capy-00-infra`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-00-infra-router-env-token.md`](../STORY-SCR-CAPY-00-infra-router-env-token.md) Story AC #7
 ---
 
 ## Task: tests — offline unit tests for Capybara infra (mock provider + token)

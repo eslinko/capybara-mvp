@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY00-M1** (audit M1)
 
 ---
-**Приоритет:** P1  
-**Сложность:** M  
-**Статус:** done (P6 2026-06-30T20:43:07Z)  
-**Wave:** `run_mode=capy00_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) M1; pipeline story §«Вне scope» hardhat independence intent  
+**Приоритет:** P1
+**Сложность:** M
+**Статус:** done (P6 2026-06-30T20:43:07Z)
+**Wave:** `run_mode=capy00_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-00-2026-06-30.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-00-2026-06-30.md) M1; pipeline story §«Вне scope» hardhat independence intent
 ---
 
 ## Task: fix / refactor — decouple Capybara from Hardhat ethers side-effects

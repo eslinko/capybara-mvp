@@ -11,7 +11,7 @@
 - **Blocks:** soft JNORM-13
 - **Execution skill:** `javascript-pro`
 - **Materialized:** `2026-12-08T11:14:34Z`
-- **Soft≠Live:** Soft ≠ invent Live Pass / REQ-16 Done
+- **Soft≠Live:** ≠ invent Live Pass / REQ-16 Done
 
 ## Scope
 - **G-READ-01:** List/dual-read and debt/advance projections work from **columns + attrs** without requiring blob-shaped `payload.amounts.amount` / full blob SoT Soft≠Live.
@@ -23,13 +23,15 @@
 - invent Nested T · tip flip · invent Live Pass
 
 ## Verified current state
-- `payloadPreferNormalizedColumns` starts from `payloadFromRow` ([`dualReadPreferColumns.js`](../../../../packages/core/src/journals/dualReadPreferColumns.js)).
-- Debt/advance projections read nested amounts from event objects returned by store lists Soft≠Live (gap analysis §7).
-- JNORM-04 Soft Done Soft helpers ≠ consumers columns-primary Soft≠Live.
+- `payloadPreferNormalizedColumns` ([`dualReadPreferColumns.js`](../../../../packages/core/src/journals/dualReadPreferColumns.js) L43–57): starts from `payloadFromRow`; overlay `user_id|family_id|entry_type|recorded_at|amount|currency` only — **`amount`/`currency` Absent in journal DDL**; **`amount_raw` not overlaid**.
+- Store list: `list*Payloads` → `payloadPreferNormalizedColumns(row)` ([`PostgresJournalStore.js`](../../../../packages/core/src/journals/PostgresJournalStore.js)).
+- Debt/advance consumers hard-read nested `event.amounts.amount`: [`debtProjection.js`](../../../../packages/core/src/debt/debtProjection.js) · [`DebtLedgerAction.js`](../../../../packages/core/src/actions/DebtLedgerAction.js) · [`AdvanceLedgerAction.js`](../../../../packages/core/src/actions/AdvanceLedgerAction.js).
+- Soft consumers: MCP-10 compose (`debt.summary` / `advance.summary`) inherits this blob money path until AC-READ-01/02 Done Soft≠Live.
+- JNORM-04 Done helpers ≠ consumers columns-primary Soft≠Live.
 
 ## Acceptance Criteria
-- [ ] AC-READ-01: Soft: list returns usable amounts/time from columns (+ attrs) when payload Absent or minimal Soft≠Live
-- [ ] AC-READ-02: Soft: debt/advance projection Soft path does not hard-require `payload.amounts.amount` when `amount_raw` Present Soft
+- [ ] AC-READ-01:: list returns usable amounts/time from columns (+ attrs) when payload Absent or minimal Soft≠Live
+- [ ] AC-READ-02:: debt/advance projection path does not hard-require `payload.amounts.amount` when `amount_raw` Present
 - [ ] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
 ## Technical solution
@@ -54,4 +56,4 @@ soft JNORM-10 · blocks soft JNORM-13
 | t03 | soft-unit-read-path | Soft unit AC-READ-01/02 Soft≠Live |
 
 ## Validation Gate
-- Soft unit Present Soft · Soft≠Live · name≠create Nested T · ≠ invent Live Pass / REQ-16 Done
+- Soft unit Present · Soft≠Live · name≠create Nested T · ≠ invent Live Pass / REQ-16 Done

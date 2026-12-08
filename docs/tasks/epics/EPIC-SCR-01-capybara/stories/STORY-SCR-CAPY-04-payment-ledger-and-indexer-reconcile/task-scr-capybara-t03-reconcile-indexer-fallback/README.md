@@ -4,12 +4,12 @@
 - Prerequisite: t02 (PolygonscanClient), CAPY-02 reconcileEngine exists
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** done (P3 2026-07-01T20:04:01Z)  
-**Wave:** `pkg-000006-20260701-capy-04-ledger`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** Story Scope §Wire в reconcile; Story AC #1, #2, #3, #7  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** done (P3 2026-07-01T20:04:01Z)
+**Wave:** `pkg-000006-20260701-capy-04-ledger`
+**Skill declared:** javascript-pro
+**Decision Ref:** Story Scope §Wire в reconcile; Story AC #1, #2, #3, #7
 ---
 
 ## Task: implement — reconcile primary indexer + block-scan fallback

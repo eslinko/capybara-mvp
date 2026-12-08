@@ -1,15 +1,15 @@
-# P5 Decision log — STORY-SCR-CAPY-JNORM-04 Soft≠Live Soft
+# P5 Decision log — STORY-SCR-CAPY-JNORM-04 Soft≠Live
 
 - **Utc APPLY:** `2026-12-05T09:48:26Z`
 - **$auditReport:** `capybara/docs/analysis/audit-STORY-SCR-CAPY-JNORM-04-legacy-payload-dual-read-retire-2026-12-05.md`
-- **Tip pkg:** `pkg-000126` immutable Soft · active pointer **не** менять Soft
-- **Lock:** Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft · residual DROP/Live → JNORM-05 Soft
+- **Tip pkg:** `pkg-000126` immutable · active pointer **не** менять
+- **Lock:** Soft≠Live · ≠ invent Live Pass / REQ-16 Done · residual DROP/Live → JNORM-05
 
 ## P5 Decision log (auto)
 
 | Gap | Sev | Disposition | Reason | Follow_up | Action taken |
 |-----|-----|-------------|--------|-----------|--------------|
-| F-DOC-01 | Medium | TASKED | gate still Pending Soft while Soft code/tests/run-summary Soft Done Soft Present Soft | fix gate PASS Soft Soft≠Live Soft | P6 Soft update Soft `story-acceptance-gate` Soft → **PASS Soft Soft≠Live Soft** Soft |
+| F-DOC-01 | Medium | TASKED | gate still Pending while code/tests/run-summary Done Present | fix gate PASS Soft≠Live | P6 update `story-acceptance-gate` → **PASS Soft≠Live ** |
 
 ### Counts
 
@@ -17,19 +17,19 @@
 |--------|--------|--------|-----------|
 | 0 | 1 | 0 | 0 |
 
-## Residual Soft≠Live Soft honesty Soft
+## Residual Soft≠Live honesty
 
 | Claim | Fact |
 |-------|------|
-| DROP Soft timing Soft | Unknown Soft Soft≠Live Soft → Soft Soft DROP/Live Soft → Soft Soft JNORM-05 Soft |
-| Live Soft Pass Soft / Soft Soft REQ-16 Soft Soft Done Soft | Absent Soft Soft≠Live Soft → Soft Soft JNORM-05 Soft |
-| Soft Soft ≠ invent Soft Soft Live Soft Soft Pass Soft Soft Soft≠Live Soft Soft | yes Soft |
+| DROP timing | Unknown Soft≠Live → DROP/Live → JNORM-05 |
+| Live Pass / REQ-16 Done | Absent Soft≠Live → JNORM-05 |
+| ≠ invent Live Pass Soft≠Live | yes |
 
 ## Handoff
 
 | Claim | Fact |
 |-------|------|
-| Product Soft Soft Soft≠Live Soft | Soft Soft code Soft Soft · Soft Soft tests Soft Soft 4 Soft Soft · Soft Soft arch Soft Soft 05 Soft Soft Present Soft Soft≠Live Soft Soft |
-| OPEN Soft F-DOC Soft | **TASKED Soft** Soft Soft → Soft Soft P6 Soft Soft gate Soft Soft PASS Soft Soft Soft≠Live Soft Soft |
-| Soft≠Live Soft residual Soft | DROP/Live Soft → Soft Soft JNORM-05 Soft Soft |
-| P6 Soft | auto Soft Soft Soft≠Live Soft Soft · Soft Soft docs-only Soft Soft · Soft Soft no Soft Soft product Soft Soft Execute Soft Soft Soft≠Live Soft Soft |
+| Product Soft≠Live | code · tests 4 · arch 05 Present Soft≠Live |
+| OPEN F-DOC | **TASKED ** → P6 gate PASS Soft≠Live |
+| Soft≠Live residual | DROP/Live → JNORM-05 |
+| P6 | auto Soft≠Live · docs-only · no product Execute Soft≠Live |

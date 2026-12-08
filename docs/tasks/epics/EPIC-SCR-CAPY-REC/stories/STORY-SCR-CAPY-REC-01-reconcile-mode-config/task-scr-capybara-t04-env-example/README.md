@@ -4,17 +4,17 @@
 - Prerequisite: t01 names
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000029-20261020-capy-rec-01-reconcile-mode-config`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog REC-01 · t04  
-**Scaffolded:** 2026-10-20T11:36:35Z  
-**Closed:** 2026-10-20T11:39:35Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000029-20261020-capy-rec-01-reconcile-mode-config`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog REC-01 · t04
+**Scaffolded:** 2026-10-20T11:36:35Z
+**Closed:** 2026-10-20T11:39:35Z
 ---
 
-## Task: .env.example
+## Task:.env.example
 
 ### Цель
 Комментарий режимов + риск journal.

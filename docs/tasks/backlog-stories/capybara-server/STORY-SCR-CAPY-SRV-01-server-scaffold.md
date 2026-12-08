@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-SRV-01-server-scaffold`
 - **Epic:** `EPIC-SCR-CAPY-SRV`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · superseded by REQ-07 HOST Soft≠Live
 - **Depends:** MIG-01
 - **Blocks:** SRV-02..05, CAPYUI-00
 - **Execution skill:** `javascript-pro`

@@ -4,13 +4,13 @@
 - Prerequisite: CAT-01 CatalogAlias Present · CAT-02 decideWithCatalogAlias Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000063-20261120-capy-cat-03-alias-role-cases`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog CAT-03 · `task-scr-capybara-t02-harness-advance-unmapped-deny`  
-**Scaffolded:** 2026-11-20T14:39:10Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000063-20261120-capy-cat-03-alias-role-cases`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog CAT-03 · `task-scr-capybara-t02-harness-advance-unmapped-deny`
+**Scaffolded:** 2026-11-20T14:39:10Z
 ---
 
 ## Task: implement — Harness advance.* unmapped deny

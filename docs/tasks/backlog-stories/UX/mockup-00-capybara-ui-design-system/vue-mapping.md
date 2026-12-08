@@ -67,14 +67,14 @@ src/
 ├── assets/
 │
 ├── components/
-│   ├── base/
-│   ├── layout/
-│   ├── navigation/
-│   ├── feedback/
-│   ├── finance/
-│   ├── forms/
-│   ├── data-display/
-│   └── mascot/
+│ ├── base/
+│ ├── layout/
+│ ├── navigation/
+│ ├── feedback/
+│ ├── finance/
+│ ├── forms/
+│ ├── data-display/
+│ └── mascot/
 │
 ├── composables/
 │

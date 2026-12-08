@@ -30,10 +30,10 @@
 
 ## Точки в коде
 - Docs target TBD (shared with EDGE manual or sibling — pick P1.3; name ≠ create until implement)
-- Soft link EDGE-04 manual
+- link EDGE-04 manual
 
 ## Dependencies
-WPROOF-03, WPROOF-04 (evidence inputs). Soft: WPROOF-05 commands.
+WPROOF-03, WPROOF-04 (evidence inputs).: WPROOF-05 commands.
 
 ## Technical subtasks
 

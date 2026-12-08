@@ -4,13 +4,13 @@
 - Prerequisite: DEBT-01…08 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000043-20261109-capy-debt-09-human-readable-debt-summary`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-09 · t03  
-**Scaffolded:** 2026-11-09T13:22:39Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000043-20261109-capy-debt-09-human-readable-debt-summary`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-09 · t03
+**Scaffolded:** 2026-11-09T13:22:39Z
 ---
 
 ## Task: CLI stderr emit

@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPYUI-02a-actions-forms`
 - **Epic:** `EPIC-SCR-CAPYUI`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA forms superseded Soft≠Live · actions via MCP Soft≠Live
 - **Depends:** CAPYUI-00, CAPYUI-05
 - **Blocks:** CAPYUI-02b
 - **Closes:** C1 (partial), C2

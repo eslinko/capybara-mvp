@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-PGDUR-05-live-redeploy-journal-honesty`
 - **Epic:** `EPIC-SCR-CAPY-PGDUR`
-- **Status:** 🟢 Done (P3 2026-11-27T18:51:59Z) · gate PASS · **P4 PASS** (VAL 2026-11-27) · OPEN=0 · Soft≠Live · **Residual** (≠ invent Live Pass)
+- **Status:** 🟢 Done Soft≠Live · 🟡 Residual Soft≠Live · process-ready Soft≠Live · await OP Live Pass Soft≠Live · P3/P4 PASS Soft≠Live · queue [`../../../../residual-live-pass-queue.md`](../../../../residual-live-pass-queue.md) #2 Soft≠Live
 - **P4 report:** [`../../../../../analysis/audit-STORY-SCR-CAPY-PGDUR-05-live-redeploy-journal-honesty-2026-11-27.md`](../../../../../analysis/audit-STORY-SCR-CAPY-PGDUR-05-live-redeploy-journal-honesty-2026-11-27.md)
 - **Parent REQ:** [`../../../../../requirements/12-postgres-family-identity-and-journals.md`](../../../../../requirements/12-postgres-family-identity-and-journals.md) FR-P01…P05 · AC-P05,P07,P08,P09
 - **Architecture:** [`../../../../../architecture/12-postgres-family-identity-and-journals/03-runtime-env-packaging-verify.md`](../../../../../architecture/12-postgres-family-identity-and-journals/03-runtime-env-packaging-verify.md) · [`04-migration-coexistence-residual.md`](../../../../../architecture/12-postgres-family-identity-and-journals/04-migration-coexistence-residual.md)
@@ -27,7 +27,7 @@
 
 ## Verified current state
 - Checklist Present · Evidence **Residual** Present · EDGE-08 Residual continued
-- Soft product PGDUR-02…04 Present Soft≠Live · live Railway Pass **Absent**
+- product PGDUR-02…04 Present Soft≠Live · live Railway Pass **Absent**
 - Soft≠Live: ≠ invent Live Pass / REQ-12 Done / Phase 3 Done
 
 ## Acceptance Criteria

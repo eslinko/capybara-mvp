@@ -44,7 +44,7 @@
 - Target (logical): `packages/core/src/auth/` DualAuthGate + wire helper (filenames TBD P1.3)
 
 ## Dependencies
-AUTH-02. Soft: ROLE-02 Done.
+AUTH-02.: ROLE-02 Done.
 
 ## Technical subtasks
 

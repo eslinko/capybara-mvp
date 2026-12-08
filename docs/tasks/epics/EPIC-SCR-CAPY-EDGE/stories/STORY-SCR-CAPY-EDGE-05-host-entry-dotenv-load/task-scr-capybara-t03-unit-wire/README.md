@@ -4,14 +4,14 @@
 - Prerequisite: t01–t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t03-unit-wire`  
-**Scaffolded:** 2026-11-22T12:59:24Z  
-**P3 Done:** 2026-11-22T13:02:43Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t03-unit-wire`
+**Scaffolded:** 2026-11-22T12:59:24Z
+**P3 Done:** 2026-11-22T13:02:43Z
 ---
 
 ## Task: test — Call site + no-overwrite + no secret log

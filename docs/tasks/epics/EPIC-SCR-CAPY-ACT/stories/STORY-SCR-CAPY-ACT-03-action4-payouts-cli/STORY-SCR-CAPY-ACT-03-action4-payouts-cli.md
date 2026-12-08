@@ -69,5 +69,5 @@
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Manual smoke: action 4 mock + action 0 health
-**Validated:** PASS 2026-09-28T14:16:37Z · 146 passing  
+**Validated:** PASS 2026-09-28T14:16:37Z · 146 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md](story-acceptance-gate-STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md)

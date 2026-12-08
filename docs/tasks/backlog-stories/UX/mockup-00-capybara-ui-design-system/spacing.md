@@ -57,17 +57,17 @@
 
 Используется единая шкала.
 
-| Token            | Size | Использование                  |
+| Token | Size | Использование |
 | ---------------- | ---: | ------------------------------ |
-| `--capy-space-1` |  4px | минимальные расстояния         |
-| `--capy-space-2` |  8px | между иконкой и текстом        |
-| `--capy-space-3` | 12px | внутри небольших элементов     |
+| `--capy-space-1` | 4px | минимальные расстояния |
+| `--capy-space-2` | 8px | между иконкой и текстом |
+| `--capy-space-3` | 12px | внутри небольших элементов |
 | `--capy-space-4` | 16px | стандартные внутренние отступы |
-| `--capy-space-5` | 24px | карточки                       |
-| `--capy-space-6` | 32px | между крупными блоками         |
-| `--capy-space-7` | 40px | секции                         |
-| `--capy-space-8` | 48px | страницы                       |
-| `--capy-space-9` | 64px | большие пустые области         |
+| `--capy-space-5` | 24px | карточки |
+| `--capy-space-6` | 32px | между крупными блоками |
+| `--capy-space-7` | 40px | секции |
+| `--capy-space-8` | 48px | страницы |
+| `--capy-space-9` | 64px | большие пустые области |
 
 Запрещено использовать произвольные значения.
 
@@ -77,14 +77,14 @@
 
 Скругления являются частью фирменного стиля Capybara.
 
-| Token                | Использование    |
+| Token | Использование |
 | -------------------- | ---------------- |
-| `--capy-radius-xs`   | маленькие бейджи |
-| `--capy-radius-sm`   | input            |
-| `--capy-radius-md`   | кнопки           |
-| `--capy-radius-lg`   | карточки         |
-| `--capy-radius-xl`   | модальные окна   |
-| `--capy-radius-pill` | круглые бейджи   |
+| `--capy-radius-xs` | маленькие бейджи |
+| `--capy-radius-sm` | input |
+| `--capy-radius-md` | кнопки |
+| `--capy-radius-lg` | карточки |
+| `--capy-radius-xl` | модальные окна |
+| `--capy-radius-pill` | круглые бейджи |
 
 Все новые компоненты используют существующие радиусы.
 
@@ -153,14 +153,14 @@ CSS Tokens
 
 Каждый слой интерфейса имеет собственный уровень.
 
-| Token               | Использование    |
+| Token | Использование |
 | ------------------- | ---------------- |
-| `--capy-z-base`     | основной контент |
-| `--capy-z-dropdown` | выпадающие меню  |
-| `--capy-z-sticky`   | sticky header    |
-| `--capy-z-modal`    | модальные окна   |
-| `--capy-z-toast`    | уведомления      |
-| `--capy-z-tooltip`  | подсказки        |
+| `--capy-z-base` | основной контент |
+| `--capy-z-dropdown` | выпадающие меню |
+| `--capy-z-sticky` | sticky header |
+| `--capy-z-modal` | модальные окна |
+| `--capy-z-toast` | уведомления |
+| `--capy-z-tooltip` | подсказки |
 
 ---
 
@@ -210,12 +210,12 @@ Desktop Grid
 
 # 10. Breakpoints
 
-| Token                  | Назначение   |
+| Token | Назначение |
 | ---------------------- | ------------ |
-| `--capy-breakpoint-xs` | мобильные    |
-| `--capy-breakpoint-sm` | планшет      |
-| `--capy-breakpoint-md` | ноутбук      |
-| `--capy-breakpoint-lg` | desktop      |
+| `--capy-breakpoint-xs` | мобильные |
+| `--capy-breakpoint-sm` | планшет |
+| `--capy-breakpoint-md` | ноутбук |
+| `--capy-breakpoint-lg` | desktop |
 | `--capy-breakpoint-xl` | wide desktop |
 
 Все компоненты должны адаптироваться через эти точки.

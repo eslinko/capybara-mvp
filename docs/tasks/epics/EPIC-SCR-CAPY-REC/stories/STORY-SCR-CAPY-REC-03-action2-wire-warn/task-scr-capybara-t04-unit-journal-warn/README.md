@@ -4,14 +4,14 @@
 - Prerequisite: t01, t02, t03
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000033-20261020-capy-rec-03-action2-wire-warn`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog REC-03 · t04  
-**Scaffolded:** 2026-10-20T11:52:10Z  
-**Closed:** 2026-10-20T11:55:46Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000033-20261020-capy-rec-03-action2-wire-warn`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog REC-03 · t04
+**Scaffolded:** 2026-10-20T11:52:10Z
+**Closed:** 2026-10-20T11:55:46Z
 ---
 
 ## Task: Unit WARN

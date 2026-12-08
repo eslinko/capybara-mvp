@@ -1,10 +1,10 @@
-**Project:** Capybara Family Wallet  
-**Artboard:** `mockup-04-capybara-ui-actions-runner`  
-**Image:** `mockup-04-capybara-ui-actions-runner.png`  
+**Project:** Capybara Family Wallet
+**Artboard:** `mockup-04-capybara-ui-actions-runner`
+**Image:** `mockup-04-capybara-ui-actions-runner.png`
 **Spec:** `mockup-04-capybara-ui-actions-runner.md`
 
-**Version:** v1  
-**Date:** 2026-07-04  
+**Version:** v1
+**Date:** 2026-07-04
 **Story:** `STORY-SCR-CAPYUI-02`
 
 **Depends on**

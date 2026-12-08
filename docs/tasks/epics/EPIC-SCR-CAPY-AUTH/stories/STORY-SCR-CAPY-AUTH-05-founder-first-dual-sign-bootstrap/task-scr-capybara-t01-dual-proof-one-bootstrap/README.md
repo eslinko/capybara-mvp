@@ -4,14 +4,14 @@
 - Prerequisite: AUTH-04 Done · EDGE-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000084-20261125-capy-auth-05-founder-first-dual-sign-bootstrap`  
-**Skill declared:** code-documenter  
-**Decision Ref:** backlog AUTH-05 · `task-scr-capybara-t01-dual-proof-one-bootstrap`  
-**Scaffolded:** 2026-11-25T14:53:20Z  
-**Closed:** 2026-11-25T14:56:09Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000084-20261125-capy-auth-05-founder-first-dual-sign-bootstrap`
+**Skill declared:** code-documenter
+**Decision Ref:** backlog AUTH-05 · `task-scr-capybara-t01-dual-proof-one-bootstrap`
+**Scaffolded:** 2026-11-25T14:53:20Z
+**Closed:** 2026-11-25T14:56:09Z
 ---
 
 ## Task: docs — Dual-proof → one bootstrap path

@@ -4,14 +4,14 @@
 - Prerequisite: soft t02 retain verify payload · WPROOF-07 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-26T10:40:39Z  
-**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t03-copy-proof-bearer-verify-json`  
-**Scaffolded:** 2026-11-26T10:36:19Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-26T10:40:39Z
+**Wave:** `pkg-000092-20261126-capy-wproof-08-sign-poc-debug-statuses-and-copy`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-08 · `task-scr-capybara-t03-copy-proof-bearer-verify-json`
+**Scaffolded:** 2026-11-26T10:36:19Z
 ---
 
 ## Task: implement — Copy proof / Bearer / verify JSON

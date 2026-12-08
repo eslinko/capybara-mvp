@@ -14,7 +14,7 @@
 - **Package:** `pkg-000060-20261120-capy-inv-03-gates-refusals`
 - **Scaffolded:** `2026-11-20T11:46:54Z`
 
-CommonJS. Host-agnostic modules + unit refusal harness. Soft INV-02 for pre-bind deny. Do not add `family.invite_member`.
+CommonJS. Host-agnostic modules + unit refusal harness. INV-02 for pre-bind deny. Do not add `family.invite_member`.
 
 ## Scope
 - Fail-closed: non-parent createInvite; address↔role conflict with existing membership/invite rules; open Invite does not grant family caps; no role mutation on Invite or Membership.
@@ -22,7 +22,7 @@ CommonJS. Host-agnostic modules + unit refusal harness. Soft INV-02 for pre-bind
 - Coexistence: legacy `addMembership` without Invite ≠ invite Done.
 
 ## Out of scope
-- Soft-disable/hard delete; adding `family.invite_member` RoleGate id
+- -disable/hard delete; adding `family.invite_member` RoleGate id
 
 ## Verified current state (as-of-scaffold)
 - Address role conflict on `addMembership`: Present (`EMEMBERSHIP_ADDRESS_ROLE_CONFLICT`)
@@ -41,7 +41,7 @@ CommonJS. Host-agnostic modules + unit refusal harness. Soft INV-02 for pre-bind
 - MembershipStore · DualAuthGate · RoleGate
 
 ## Dependencies
-INV-01. Soft: INV-02 for pre-bind deny path.
+INV-01.: INV-02 for pre-bind deny path.
 
 ## Technical subtasks
 

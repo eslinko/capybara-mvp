@@ -4,14 +4,14 @@
 - Prerequisite: t03, t04
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000030-20261020-capy-rec-02-journal-actual-engine`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog REC-02 · t05  
-**Scaffolded:** 2026-10-20T11:45:31Z  
-**Closed:** 2026-10-20T11:47:54Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000030-20261020-capy-rec-02-journal-actual-engine`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog REC-02 · t05
+**Scaffolded:** 2026-10-20T11:45:31Z
+**Closed:** 2026-10-20T11:47:54Z
 ---
 
 ## Task: Unit gap and day overlap

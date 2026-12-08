@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-SRV-02-api-health`
 - **Epic:** `EPIC-SCR-CAPY-SRV`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · host /health Present Soft≠Live · Express /api track cancelled
 - **Depends:** SRV-01, MIG-05
 - **Blocks:** CAPYUI-00, SRV-05
 - **Mockup:** [mockup-02 connection status](../UX/mockups/mockup-02-capybara-ui-app-shell.md)

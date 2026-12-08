@@ -3,14 +3,14 @@
 - Story: [`../STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md`](../STORY-SCR-CAPY-PGDUR-06-durable-cast-invite-path-assert.md)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
+**Приоритет:** P1
+**Сложность:** S
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T20:19:13Z  
-**Wave:** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-06 · `task-scr-capybara-t04-checklist-honesty-pointer`  
-**Scaffolded:** 2026-11-27T20:15:44Z  
+**Closed:** 2026-11-27T20:19:13Z
+**Wave:** `pkg-000104-20261127-capy-pgdur-06-durable-cast-invite-path-assert`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-06 · `task-scr-capybara-t04-checklist-honesty-pointer`
+**Scaffolded:** 2026-11-27T20:15:44Z
 ---
 
 ## Task: implement — Checklist honesty pointer

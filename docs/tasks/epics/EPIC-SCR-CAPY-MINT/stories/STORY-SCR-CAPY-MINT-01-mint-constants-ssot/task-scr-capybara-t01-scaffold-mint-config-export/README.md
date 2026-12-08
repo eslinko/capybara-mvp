@@ -4,14 +4,14 @@
 - Prerequisite: none (MINT-01 first)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000012-20261012-capy-mint-01-constants`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-01 · t01  
-**Scaffolded:** 2026-10-12T10:07:25Z  
-**Closed:** 2026-10-12T10:10:31Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000012-20261012-capy-mint-01-constants`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-01 · t01
+**Scaffolded:** 2026-10-12T10:07:25Z
+**Closed:** 2026-10-12T10:10:31Z
 ---
 
 ## Task: scaffold — `capybara-mint-config.js` + browser export

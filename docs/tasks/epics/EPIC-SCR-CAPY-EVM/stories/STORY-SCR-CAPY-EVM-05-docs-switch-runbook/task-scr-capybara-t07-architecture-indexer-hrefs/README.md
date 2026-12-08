@@ -5,14 +5,14 @@
 - Audit: [`scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-05-2026-10-14.md`](../../../../../../../../scripts/docs/analysis/audit-STORY-SCR-CAPY-EVM-05-2026-10-14.md)
 
 ---
-**Приоритет:** P1  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `run_mode=capyevm05_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** GAP-CAPYEVM05-L1  
-**Scaffolded:** 2026-10-14T14:27:30Z  
-**Closed:** 2026-10-14T14:28:42Z  
+**Приоритет:** P1
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `run_mode=capyevm05_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** GAP-CAPYEVM05-L1
+**Scaffolded:** 2026-10-14T14:27:30Z
+**Closed:** 2026-10-14T14:28:42Z
 ---
 
 ## Task: Fix indexer row hrefs

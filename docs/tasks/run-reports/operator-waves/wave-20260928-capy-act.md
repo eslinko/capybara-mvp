@@ -16,10 +16,10 @@
 
 | # | story path | status | current phase | blocked_reason |
 |---|------------|--------|---------------|----------------|
-| 1 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE; product on disk |
-| 2 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-02-journal-activity-events.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE |
-| 3 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE; 146→147 tests |
-| 4 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-04-catalog-template-seed.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE; 147 passing |
+| 1 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-01-family-catalog.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE; product on disk |
+| 2 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-02-journal-activity-events.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE |
+| 3 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-03-action4-payouts-cli.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE; 146→147 tests |
+| 4 | `capybara/docs/tasks/backlog-stories/capybara-act/STORY-SCR-CAPY-ACT-04-catalog-template-seed.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE; 147 passing |
 
 ## Counts (facts)
 

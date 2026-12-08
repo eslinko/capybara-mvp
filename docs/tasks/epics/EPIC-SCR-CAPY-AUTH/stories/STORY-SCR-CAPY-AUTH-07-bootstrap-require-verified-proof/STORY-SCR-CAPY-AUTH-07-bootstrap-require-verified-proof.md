@@ -33,7 +33,7 @@
 
 ## Acceptance Criteria
 - [x] AC-A07-01: bootstrap with proof missing durable verified row → reject (`EAUTH_BOOTSTRAP_*` class)
-- [x] AC-A07-02: Soft harness — after verify row Present in store → bootstrap accepts matching address+challengeId
+- [x] AC-A07-02: harness — after verify row Present in store → bootstrap accepts matching address+challengeId
 - [x] AC-A07-03: address mismatch vs stored verified row → reject
 - [x] AC-A07-04: Soft≠Live · this story alone ≠ invent Live Pass / REQ-04 Accepted
 
@@ -52,7 +52,7 @@
 | t04 | task-scr-capybara-t04-docs-req04-arch04-extend | 🟢 Done · P4 **Pass** |
 
 ## Validation Gate
-- [x] t01–t04 Done · AC-A07-01…04 Soft PASS · Soft≠Live · ≠ invent Live Pass / REQ-04 Done
+- [x] t01–t04 Done · AC-A07-01…04 PASS · Soft≠Live · ≠ invent Live Pass / REQ-04 Done
 - Gate: [`story-acceptance-gate-STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof.md`](./story-acceptance-gate-STORY-SCR-CAPY-AUTH-07-bootstrap-require-verified-proof.md) **PASS** · Date 2026-11-27T20:10:56Z · npm 602
 
 ## Handoff

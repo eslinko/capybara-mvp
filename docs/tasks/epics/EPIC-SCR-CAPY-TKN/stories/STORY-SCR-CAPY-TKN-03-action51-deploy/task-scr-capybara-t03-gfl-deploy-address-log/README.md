@@ -4,14 +4,14 @@
 - Prerequisite: t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000020-20261013-capy-tkn-03-action51-deploy`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog TKN-03 · t03  
-**Scaffolded:** 2026-10-13T12:33:09Z  
-**Closed:** 2026-10-13T12:41:41Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done
+**Wave:** `pkg-000020-20261013-capy-tkn-03-action51-deploy`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog TKN-03 · t03
+**Scaffolded:** 2026-10-13T12:33:09Z
+**Closed:** 2026-10-13T12:41:41Z
 ---
 
 ## Task: gfl_reality deploy + address logging
@@ -34,7 +34,7 @@ In `gfl_reality`, `ContractFactory(abi, bytecode, wallet).deploy()` then `waitFo
 - `capybara/packages/core/src/actions/DeployCapybaraTokenAction.js`
 
 ### Out of scope
-- writing .env file
+- writing.env file
 - Action 52 mint
 
 ### Проверка

@@ -4,14 +4,14 @@
 - Prerequisite: EDGE-01 auth keyMap / fail-closed Present · soft HOST-01 entry Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t01-entry-loader`  
-**Scaffolded:** 2026-11-22T12:59:24Z  
-**P3 Done:** 2026-11-22T13:02:43Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000071-20261122-capy-edge-05-host-entry-dotenv-load`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-05 · `task-scr-capybara-t01-entry-loader`
+**Scaffolded:** 2026-11-22T12:59:24Z
+**P3 Done:** 2026-11-22T13:02:43Z
 ---
 
 ## Task: implement — Entry loader before `main()`

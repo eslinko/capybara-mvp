@@ -1,17 +1,17 @@
 ## Task workspace — `task-scr-capybara-t03-host-wiring-fail-closed`
 
 - Story: [`../STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters.md`](../STORY-SCR-CAPY-PGDUR-02-membership-invite-postgres-adapters.md)
-- Prerequisite: t01 Soft · t02 Soft
+- Prerequisite: t01 · t02
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-27T18:22:09Z  
-**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t03-host-wiring-fail-closed`  
-**Scaffolded:** 2026-11-27T18:00:07Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Closed:** 2026-11-27T18:22:09Z
+**Wave:** `pkg-000099-20261127-capy-pgdur-02-membership-invite-postgres-adapters`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog PGDUR-02 · `task-scr-capybara-t03-host-wiring-fail-closed`
+**Scaffolded:** 2026-11-27T18:00:07Z
 ---
 
 ## Task: implement — Host wiring fail-closed

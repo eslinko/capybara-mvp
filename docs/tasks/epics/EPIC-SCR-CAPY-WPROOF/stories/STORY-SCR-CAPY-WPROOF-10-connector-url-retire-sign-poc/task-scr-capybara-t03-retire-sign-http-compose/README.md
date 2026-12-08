@@ -4,14 +4,14 @@
 - Prerequisite: option A fence · auth edge Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T13:37:42Z  
-**Wave:** `pkg-000097-20261127-capy-wproof-10-connector-url-retire-sign-poc`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-10 · `task-scr-capybara-t03-retire-sign-http-compose`  
-**Scaffolded:** 2026-11-27T13:33:47Z  
+**Closed:** 2026-11-27T13:37:42Z
+**Wave:** `pkg-000097-20261127-capy-wproof-10-connector-url-retire-sign-poc`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-10 · `task-scr-capybara-t03-retire-sign-http-compose`
+**Scaffolded:** 2026-11-27T13:33:47Z
 ---
 
 ## Task: implement — Retire signHttp compose

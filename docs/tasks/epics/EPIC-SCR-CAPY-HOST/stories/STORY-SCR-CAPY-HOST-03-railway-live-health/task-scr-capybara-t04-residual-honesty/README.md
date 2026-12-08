@@ -4,13 +4,13 @@
 - Prerequisite: HOST-01 Present · HOST-02 Present
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000066-20261121-capy-host-03-railway-live-health`  
-**Skill declared:** devops-engineer  
-**Decision Ref:** backlog HOST-03 · `task-scr-capybara-t04-residual-honesty`  
-**Scaffolded:** 2026-11-21T13:06:55Z  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done
+**Wave:** `pkg-000066-20261121-capy-host-03-railway-live-health`
+**Skill declared:** devops-engineer
+**Decision Ref:** backlog HOST-03 · `task-scr-capybara-t04-residual-honesty`
+**Scaffolded:** 2026-11-21T13:06:55Z
 ---
 
 ## Task: implement — Residual honesty

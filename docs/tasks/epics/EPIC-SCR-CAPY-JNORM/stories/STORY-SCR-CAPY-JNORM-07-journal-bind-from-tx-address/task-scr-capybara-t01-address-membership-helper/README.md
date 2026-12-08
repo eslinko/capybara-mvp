@@ -3,20 +3,20 @@
 - Story: [`../STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md`](../STORY-SCR-CAPY-JNORM-07-journal-bind-from-tx-address.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
-**Статус:** ✅ Done Soft≠Live  
-**Done Soft≠Live:** `2026-12-07T16:39:25Z`  
-**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog JNORM-07 t01 · G-BIND-01  
-**Scaffolded:** `2026-12-07T16:36:19Z`  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** ✅ Done Soft≠Live
+**Done Soft≠Live:** `2026-12-07T16:39:25Z`
+**Wave:** `pkg-000129-20261207-capy-jnorm-07-journal-bind-from-tx-address`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-07 t01 · G-BIND-01
+**Scaffolded:** `2026-12-07T16:36:19Z`
 ---
 
 ## Task: implement — address-membership-helper
 
 ### Purpose
-Expose address→membership lookup: input = tx address (same as financial op), output = `{ user_id, family_id }` or null. Reuse `indexMembershipsByAddress` / remigrate subject bind; **address-first** over name-first.  
+Expose address→membership lookup: input = tx address (same as financial op), output = `{ user_id, family_id }` or null. Reuse `indexMembershipsByAddress` / remigrate subject bind; **address-first** over name-first.
 **Arch:** [`01-components-actions-mcp-store.md`](../../../../../../../architecture/16-journal-normalized-columns-user-bind-remigration/01-components-actions-mcp-store.md)
 
 ### Code Facts

@@ -3,14 +3,14 @@
 - Story: [`../STORY-SCR-CAPY-MCP-01-host-mcp-compose-enable-packaging.md`](../STORY-SCR-CAPY-MCP-01-host-mcp-compose-enable-packaging.md)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
+**Приоритет:** P0
+**Сложность:** S
 **Статус:** 🟢 Done
-**Closed:** 2026-11-27T21:45:34Z  
-**Wave:** `pkg-000106-20261127-capy-mcp-01-host-mcp-compose-enable-packaging`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MCP-01 · `task-scr-capybara-t02-enable-gate-capy-mcp-enabled`  
-**Scaffolded:** 2026-11-27T21:42:05Z  
+**Closed:** 2026-11-27T21:45:34Z
+**Wave:** `pkg-000106-20261127-capy-mcp-01-host-mcp-compose-enable-packaging`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MCP-01 · `task-scr-capybara-t02-enable-gate-capy-mcp-enabled`
+**Scaffolded:** 2026-11-27T21:42:05Z
 ---
 
 ## Task: implement — Enable gate CAPY_MCP_ENABLED

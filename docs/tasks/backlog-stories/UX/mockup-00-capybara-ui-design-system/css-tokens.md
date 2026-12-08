@@ -54,11 +54,11 @@ border-radius: var(--capy-radius-lg);
 
 ```
 Primitive Token
-        │
-        ▼
+│
+▼
 Semantic Token
-        │
-        ▼
+│
+▼
 Component Token
 ```
 

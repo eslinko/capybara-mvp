@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MDB-04-mongo-primary-read`
 - **Epic:** `EPIC-SCR-CAPY-DATA`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Postgres primary Soft≠Live
 - **Depends:** MDB-02, SRV-03
 - **Blocks:** MDB-05
 - **Execution skill:** `javascript-pro`

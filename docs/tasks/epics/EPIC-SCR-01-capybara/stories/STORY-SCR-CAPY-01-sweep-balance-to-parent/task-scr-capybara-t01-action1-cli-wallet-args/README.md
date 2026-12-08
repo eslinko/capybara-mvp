@@ -4,12 +4,12 @@
 - Prerequisite: STORY-SCR-CAPY-00 done (router, wallet registry, CapyToken)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done  
-**Wave:** `pkg-000002-20260630-capy-01-sweep`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §action-handler; Story AC #6  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done
+**Wave:** `pkg-000002-20260630-capy-01-sweep`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-01-sweep-balance-to-parent.md`](../STORY-SCR-CAPY-01-sweep-balance-to-parent.md) Scope §action-handler; Story AC #6
 ---
 
 ## Task: implement — action1 CLI wallet args and dispatch registration

@@ -75,5 +75,5 @@
 
 ## Validation Gate
 - [x] Unit green; mock smoke `CAPYBARA_ACTION=52 CAPYBARA_AMOUNT=1 …`
-**Validated:** PASS 2026-10-13T13:02:53Z · npm test 178 passing  
+**Validated:** PASS 2026-10-13T13:02:53Z · npm test 178 passing
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-TKN-04-action52-mint.md](story-acceptance-gate-STORY-SCR-CAPY-TKN-04-action52-mint.md)

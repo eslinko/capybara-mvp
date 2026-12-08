@@ -34,20 +34,20 @@ Reuse host gated HTTP etalon ([`capabilityProbe.js`](../../../../host/capability
 2. Explicit **`allowed.membership.role === 'parent'`** (same spirit as invite create); else `EROLEGATE_DENY` / 403.
 3. Then `runWithCatalogAliasThenRoleGate({ actor, capabilityId, resourceScope?, familyMemberships? }, fn)` — capability from tool_id → REQ-06 / catalog alias map (seed Present for debt/advance prefixes).
 4. `void` any `clientClaimedRole` / body.role — never trust Skill text (AC-M08).
-5. Error map Soft: `EAUTH_ENV_MISSING`→503 · `EAUTH_DUAL_DENY`→401 · `EROLEGATE_*`→403 (probe `mapProbeError` L56–70).
+5. Error map: `EAUTH_ENV_MISSING`→503 · `EAUTH_DUAL_DENY`→401 · `EROLEGATE_*`→403 (probe `mapProbeError` L56–70).
 6. Child tools: **not registered** (AC-M05); negative unit that child Bearer cannot run parent tools.
 7. Live founder/child ACL Residual → honesty MCP-07; do not invent REQ-08 Accept.
 
 ## Verified current state
-- DualAuth Soft Present — [`../../../../packages/core/src/auth/dualAuthGate.js`](../../../../packages/core/src/auth/dualAuthGate.js); host [`authHttp.js`](../../../../host/authHttp.js)
-- Probe gate Soft Present — [`capabilityProbe.js`](../../../../host/capabilityProbe.js) L133–169 (`dualAuthGate` then `runWithCatalogAliasThenRoleGate`)
-- CatalogAlias seed Soft Present — `packages/core/src/roleGate/catalogAliasSeed.js` (`debt.*`, `advance.*` prefixes)
+- DualAuth Present — [`../../../../packages/core/src/auth/dualAuthGate.js`](../../../../packages/core/src/auth/dualAuthGate.js); host [`authHttp.js`](../../../../host/authHttp.js)
+- Probe gate Present — [`capabilityProbe.js`](../../../../host/capabilityProbe.js) L133–169 (`dualAuthGate` then `runWithCatalogAliasThenRoleGate`)
+- CatalogAlias seed Present — `packages/core/src/roleGate/catalogAliasSeed.js` (`debt.*`, `advance.*` prefixes)
 - Live ACL evidence: **Residual** — [`../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md`](../../manuals/ROLES-ACL-AND-CATALOG-DEFERRED.md)
 - MCP gated tools: **Absent**
 
 ## Acceptance Criteria
 - [x] Unauth tool invocation denied (AC-M02) Soft unit
-- [x] Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03) Soft
+- [x] Gate order DualAuth → CatalogAlias → RoleGate; parent required (AC-M03)
 - [x] No child tool grants registered (AC-M05)
 - [x] Negative: client/chat privilege claim does not grant (AC-M08)
 - [x] Live Pass not invented — residual honesty → MCP-07
@@ -69,7 +69,7 @@ MCP-01
 | t01 | Bearer + DualAuth on tool entry | `extractBearerToken` → `dualAuthGate`; unauth deny AC-M02 |
 | t02 | Parent assert + CatalogAlias→RoleGate | role===parent; map tool_id→capability. **Arch:** [`01-…`](../../../architecture/13-mcp-family-tools-and-skill/01-components-mcp-transport-and-trust.md) |
 | t03 | Ignore clientClaimedRole | `void` body/chat role claims (AC-M08) |
-| t04 | Child empty + deny units | No child tools in registry; child Bearer denied Soft |
+| t04 | Child empty + deny units | No child tools in registry; child Bearer denied |
 | t05 | Error map 401/403/503 | Align with probe `mapProbeError` |
 
 ## Validation Gate

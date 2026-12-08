@@ -1,9 +1,9 @@
 # EPIC-SCR-CAPY-HOST — Railway family host (Phase 1)
 
-> **Профиль:** railway-host · **Префикс story:** `STORY-SCR-CAPY-HOST-01..03`  
-> **Backlog source:** [EPIC-SCR-CAPY-HOST.md](../../backlog-stories/capybara-railway-host/EPIC-SCR-CAPY-HOST.md)  
-> **Parent REQ:** [`../../../requirements/07-railway-family-host.md`](../../../requirements/07-railway-family-host.md)  
-> **Architecture:** [`../../../architecture/07-railway-family-host/00-overview.md`](../../../architecture/07-railway-family-host/00-overview.md)  
+> **Профиль:** railway-host · **Префикс story:** `STORY-SCR-CAPY-HOST-01..03`
+> **Backlog source:** [EPIC-SCR-CAPY-HOST.md](../../backlog-stories/capybara-railway-host/EPIC-SCR-CAPY-HOST.md)
+> **Parent REQ:** [`../../../requirements/07-railway-family-host.md`](../../../requirements/07-railway-family-host.md)
+> **Architecture:** [`../../../architecture/07-railway-family-host/00-overview.md`](../../../architecture/07-railway-family-host/00-overview.md)
 > **Active pkg (HOST-03 P3 Done 2026-11-21T13:13:38Z):** `pkg-000066-20261121-capy-host-03-railway-live-health`
 
 ## Зачем

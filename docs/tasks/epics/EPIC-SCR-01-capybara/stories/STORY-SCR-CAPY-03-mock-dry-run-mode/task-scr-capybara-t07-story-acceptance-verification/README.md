@@ -4,13 +4,13 @@
 - Prerequisite: t01–t06 (all implementation + unit tests)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** done (P3 2026-07-01T06:57:09Z)  
-**Wave:** `pkg-000003-20260701-capy-03-mock`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) — all Acceptance Criteria  
-**Template:** [`story-acceptance-gate-template.md`](../../../../templates/story-acceptance-gate-template.md)  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** done (P3 2026-07-01T06:57:09Z)
+**Wave:** `pkg-000003-20260701-capy-03-mock`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`STORY-SCR-CAPY-03-mock-dry-run-mode.md`](../STORY-SCR-CAPY-03-mock-dry-run-mode.md) — all Acceptance Criteria
+**Template:** [`story-acceptance-gate-template.md`](../../../../templates/story-acceptance-gate-template.md)
 ---
 
 ## Task: verify — story acceptance gate STORY-SCR-CAPY-03

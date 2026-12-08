@@ -9,7 +9,7 @@
 - **npm test:** **594** passing · alone ≠ Live Pass / REQ-12 Done (AC-P08)
 - **Disposition:** Live redeploy Pass **Absent** → evidence **Residual** · EDGE-08 **Residual continued**
 
-Operator checklist + Residual evidence Present. Soft product PGDUR-02…04 Present Soft≠Live. Soft≠Live — unit/docs ≠ invent Live Pass / REQ-12 Done / Phase 3 Done.
+Operator checklist + Residual evidence Present. product PGDUR-02…04 Present Soft≠Live. Soft≠Live — unit/docs ≠ invent Live Pass / REQ-12 Done / Phase 3 Done.
 
 ## AC checklist (verbatim)
 

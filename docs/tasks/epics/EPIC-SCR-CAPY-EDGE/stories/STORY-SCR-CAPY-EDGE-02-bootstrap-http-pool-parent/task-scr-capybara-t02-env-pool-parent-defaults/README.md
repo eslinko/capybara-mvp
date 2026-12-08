@@ -4,13 +4,13 @@
 - Prerequisite: t01 handler surface
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Wave:** `pkg-000068-20261122-capy-edge-02-bootstrap-http-pool-parent`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog EDGE-02 · `task-scr-capybara-t02-env-pool-parent-defaults`  
-**Scaffolded:** 2026-11-22T11:30:22Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Wave:** `pkg-000068-20261122-capy-edge-02-bootstrap-http-pool-parent`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog EDGE-02 · `task-scr-capybara-t02-env-pool-parent-defaults`
+**Scaffolded:** 2026-11-22T11:30:22Z
 ---
 
 ## Task: implement — Env defaults CAPY_POOL_ADDRESS / PARENT_ADDRESS

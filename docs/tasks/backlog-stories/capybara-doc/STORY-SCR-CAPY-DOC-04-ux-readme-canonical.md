@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-DOC-04-ux-readme-canonical`
 - **Epic:** `EPIC-SCR-CAPY-DOC`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · SPA UX track superseded by MCP/Skill UI channel Soft≠Live
 - **Depends:** —
 - **Closes:** D8, D9, O2
 - **Execution skill:** `code-documenter`

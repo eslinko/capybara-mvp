@@ -4,14 +4,14 @@
 - Prerequisite: MINT-01 + MINT-02 Done
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000014-20261012-capy-mint-03-wire`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog MINT-03 · t01  
-**Scaffolded:** 2026-10-12T10:23:50Z  
-**Closed:** 2026-10-12T10:28:20Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000014-20261012-capy-mint-03-wire`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog MINT-03 · t01
+**Scaffolded:** 2026-10-12T10:23:50Z
+**Closed:** 2026-10-12T10:28:20Z
 ---
 
 ## Task: script tags — ethers → config → mint

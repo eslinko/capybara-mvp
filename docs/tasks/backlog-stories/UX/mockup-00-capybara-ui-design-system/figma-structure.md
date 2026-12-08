@@ -199,15 +199,15 @@ Mascot
 Button
 
 ├── Variant
-│   ├── Primary
-│   ├── Secondary
-│   ├── Ghost
-│   └── Danger
+│ ├── Primary
+│ ├── Secondary
+│ ├── Ghost
+│ └── Danger
 │
 ├── Size
-│   ├── SM
-│   ├── MD
-│   └── LG
+│ ├── SM
+│ ├── MD
+│ └── LG
 │
 └── State
     ├── Default

@@ -4,14 +4,14 @@
 - Prerequisite: t01–t03 verify/invite branches
 
 ---
-**Приоритет:** P0  
-**Сложность:** M  
+**Приоритет:** P0
+**Сложность:** M
 **Статус:** 🟢 Done
-**Closed:** 2026-11-25T15:32:18Z  
-**Wave:** `pkg-000088-20261125-capy-inv-05-host-verify-bind-invite`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog INV-05 · `task-scr-capybara-t04-ac-m06-pre-accept`  
-**Scaffolded:** 2026-11-25T15:28:35Z  
+**Closed:** 2026-11-25T15:32:18Z
+**Wave:** `pkg-000088-20261125-capy-inv-05-host-verify-bind-invite`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog INV-05 · `task-scr-capybara-t04-ac-m06-pre-accept`
+**Scaffolded:** 2026-11-25T15:28:35Z
 ---
 
 ## Task: implement — AC-M06 pre-accept
@@ -31,7 +31,7 @@ Open Invite alone never grants family capabilities. **As-is:** `assertInviteeNoF
 - ensure open Invite without accept ≠ family caps
 
 ### Out of scope
-- Soft-disable invent · catalog invent · opaque token
+- -disable invent · catalog invent · opaque token
 
 ### Проверка
 Open Invite pre-accept → no family capability grant.

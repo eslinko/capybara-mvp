@@ -16,10 +16,10 @@
 
 | # | story path | status | current phase | blocked_reason |
 |---|------------|--------|---------------|----------------|
-| 1 | `…/STORY-SCR-CAPY-MINT-01-mint-constants-ssot.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE |
-| 2 | `…/STORY-SCR-CAPY-MINT-02-extract-mint-module.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE |
-| 3 | `…/STORY-SCR-CAPY-MINT-03-wire-html-to-module.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE; P5–P7 skipped (0 gaps) |
-| 4 | `…/STORY-SCR-CAPY-MINT-04-operator-docs.md` | DONE | P8 BLOCKED (no .git) | WAVE COMPLETE |
+| 1 | `…/STORY-SCR-CAPY-MINT-01-mint-constants-ssot.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE |
+| 2 | `…/STORY-SCR-CAPY-MINT-02-extract-mint-module.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE |
+| 3 | `…/STORY-SCR-CAPY-MINT-03-wire-html-to-module.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE; P5–P7 skipped (0 gaps) |
+| 4 | `…/STORY-SCR-CAPY-MINT-04-operator-docs.md` | DONE | P8 BLOCKED (no.git) | WAVE COMPLETE |
 
 ## Counts (facts)
 

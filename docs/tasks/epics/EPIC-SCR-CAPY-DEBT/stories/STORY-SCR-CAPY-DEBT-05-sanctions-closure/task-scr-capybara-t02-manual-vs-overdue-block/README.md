@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done (P3 2026-10-26T21:33:55Z)  
-**Wave:** `pkg-000039-20261026-capy-debt-05-sanctions-closure`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-05 · t02  
-**Scaffolded:** 2026-10-26T21:25:01Z  
-**Closed:** 2026-10-26T21:33:55Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done (P3 2026-10-26T21:33:55Z)
+**Wave:** `pkg-000039-20261026-capy-debt-05-sanctions-closure`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-05 · t02
+**Scaffolded:** 2026-10-26T21:25:01Z
+**Closed:** 2026-10-26T21:33:55Z
 ---
 
 ## Task: Manual block is not overdue

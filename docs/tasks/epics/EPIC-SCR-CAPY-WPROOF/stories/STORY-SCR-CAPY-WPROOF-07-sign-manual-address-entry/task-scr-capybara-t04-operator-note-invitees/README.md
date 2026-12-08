@@ -4,14 +4,14 @@
 - Prerequisite: t01–t03 typed address path Present (or honesty note of residual)
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** 🟢 Done  
-**Closed:** 2026-11-25T15:23:34Z  
-**Wave:** `pkg-000087-20261125-capy-wproof-07-sign-manual-address-entry`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog WPROOF-07 · `task-scr-capybara-t04-operator-note-invitees`  
-**Scaffolded:** 2026-11-25T15:16:55Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** 🟢 Done
+**Closed:** 2026-11-25T15:23:34Z
+**Wave:** `pkg-000087-20261125-capy-wproof-07-sign-manual-address-entry`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog WPROOF-07 · `task-scr-capybara-t04-operator-note-invitees`
+**Scaffolded:** 2026-11-25T15:16:55Z
 ---
 
 ## Task: docs — Operator note for invitees

@@ -1,37 +1,37 @@
-## Task workspace — `task-scr-capybara-t01-corpus-scan-gfl-tristan-bastian` Soft
+## Task workspace — `task-scr-capybara-t01-corpus-scan-gfl-tristan-bastian`
 
-- Story Soft: [`../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md`](../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md) Soft
+- Story: [`../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md`](../STORY-SCR-CAPY-JNORM-02-ndjson-remigrate-remap-completeness.md)
 
 ---
-**Приоритет Soft:** P0 Soft  
-**Сложность Soft:** M Soft  
-**Статус Soft:** 🟢 Done Soft Soft≠Live Soft  
-**Closed Soft:** `2026-12-05T08:58:49Z` Soft  
-**Wave Soft:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness` Soft  
-**Skill declared Soft:** javascript-pro Soft  
-**Decision Ref Soft:** backlog Soft JNORM-02 Soft · `task-scr-capybara-t01-corpus-scan-gfl-tristan-bastian` Soft  
-**Scaffolded Soft:** `2026-12-05T08:46:43Z` Soft  
+**Приоритет:** P0
+**Сложность:** M
+**Статус:** 🟢 Done Soft≠Live
+**Closed:** `2026-12-05T08:58:49Z`
+**Wave:** `pkg-000124-20261205-capy-jnorm-02-ndjson-remigrate-remap-completeness`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog JNORM-02 · `task-scr-capybara-t01-corpus-scan-gfl-tristan-bastian`
+**Scaffolded:** `2026-12-05T08:46:43Z`
 ---
 
-## Task Soft: corpus-scan-gfl-tristan-bastian Soft Soft≠Live Soft
+## Task: corpus-scan-gfl-tristan-bastian Soft≠Live
 
-### Цель Soft
-Scan Soft in-scope Soft `gfl_reality` Soft Tristan Soft / Soft Bastian Soft activity Soft / Soft debt Soft / Soft advance Soft under Soft `capybara/logs/capybara/` Soft Soft≠Live Soft (arch Soft Q4 Soft · Soft Soft story Soft Scope Soft).
+### Цель
+Scan in-scope `gfl_reality` Tristan / Bastian activity / debt / advance under `capybara/logs/capybara/` Soft≠Live (arch Q4 · story Scope).
 
-### Code Facts Soft
-- Soft Soft remigrate Soft Soft script Soft Soft **Present Soft Soft** Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/scripts/remigrate-journals-normalized.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft discoverRemigrateSources Soft Soft Soft≠Live Soft Soft: Soft Soft `packages/core/src/journals/remigrateNormalizedRunner.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft corpus Soft Soft root Soft Soft Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/logs/capybara/` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Scope Soft Soft Soft≠Live Soft Soft: Soft Soft `{tristan,bastian}.ndjson` Soft Soft + Soft Soft `debt/gfl_reality--*/` Soft Soft + Soft Soft `advance/gfl_reality--*/` Soft Soft Soft≠Live Soft Soft · Soft Soft mock Soft Soft / Soft Soft token_* Soft Soft / Soft Soft `scripts/logs` Soft Soft OOS Soft Soft
-- Soft Soft Arch Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/03-remap-remigrate-completeness.md` Soft Soft Q4 Soft Soft
+### Code Facts
+- remigrate script **Present ** Soft≠Live: `capybara/scripts/remigrate-journals-normalized.js` Soft≠Live
+- discoverRemigrateSources Soft≠Live: `packages/core/src/journals/remigrateNormalizedRunner.js` Soft≠Live
+- corpus root Soft≠Live: `capybara/logs/capybara/` Soft≠Live
+- Scope Soft≠Live: `{tristan,bastian}.ndjson` + `debt/gfl_reality--*/` + `advance/gfl_reality--*/` Soft≠Live · mock / token_* / `scripts/logs` OOS
+- Arch Soft≠Live: `capybara/docs/architecture/16-journal-normalized-columns-user-bind-remigration/03-remap-remigrate-completeness.md` Q4
 
-### AC/DoD Soft
-- [x] Soft Soft DoD Soft Soft Soft≠Live Soft Soft · Soft Soft in-scope Soft Soft paths Soft Soft enumerated Soft Soft Soft≠Live Soft Soft · Soft Soft Absent Soft Soft child Soft Soft file Soft Soft = Soft Soft 0 Soft Soft rows Soft Soft Soft≠Live Soft Soft (≠ Soft Soft unmapped Soft Soft)
-- [x] Soft≠Live Soft · ≠ invent Live Pass / REQ-16 Done Soft Soft
+### AC/DoD
+- [x] DoD Soft≠Live · in-scope paths enumerated Soft≠Live · Absent child file = 0 rows Soft≠Live (≠ unmapped)
+- [x] Soft≠Live · ≠ invent Live Pass / REQ-16 Done
 
-### Где менять Soft
-- Soft Soft remigrate Soft Soft CLI Soft Soft Soft Soft Soft≠Live Soft Soft — Soft Soft **Present Soft Soft** Soft Soft Soft≠Live Soft Soft: Soft Soft `scripts/remigrate-journals-normalized.js` Soft Soft Soft≠Live Soft Soft
-- Soft Soft Patterns Soft Soft Soft≠Live Soft Soft: Soft Soft `capybara/scripts/import-journals.js` Soft Soft Soft≠Live Soft Soft
+### Где менять
+- remigrate CLI Soft≠Live — **Present ** Soft≠Live: `scripts/remigrate-journals-normalized.js` Soft≠Live
+- Patterns Soft≠Live: `capybara/scripts/import-journals.js` Soft≠Live
 
-### Проверка Soft
-Soft Soft Scan Soft Soft report Soft Soft / Soft Soft path Soft Soft list Soft Soft Soft≠Live Soft Soft · Soft Soft ≠ invent Live Pass Soft Soft
+### Проверка
+Scan report / path list Soft≠Live · ≠ invent Live Pass

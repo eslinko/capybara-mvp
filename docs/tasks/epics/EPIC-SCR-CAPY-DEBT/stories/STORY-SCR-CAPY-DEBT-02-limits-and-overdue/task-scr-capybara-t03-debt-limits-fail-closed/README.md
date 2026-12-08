@@ -4,14 +4,14 @@
 - Prerequisite: t01
 
 ---
-**Приоритет:** P0  
-**Сложность:** S  
-**Статус:** ✅ Done  
-**Wave:** `pkg-000036-20261026-capy-debt-02-limits-and-overdue`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** backlog DEBT-02 · t03  
-**Scaffolded:** 2026-10-26T20:22:45Z  
-**Closed:** 2026-10-26T20:32:25Z  
+**Приоритет:** P0
+**Сложность:** S
+**Статус:** ✅ Done
+**Wave:** `pkg-000036-20261026-capy-debt-02-limits-and-overdue`
+**Skill declared:** javascript-pro
+**Decision Ref:** backlog DEBT-02 · t03
+**Scaffolded:** 2026-10-26T20:22:45Z
+**Closed:** 2026-10-26T20:32:25Z
 ---
 
 ## Task: Fail-closed max_outstanding

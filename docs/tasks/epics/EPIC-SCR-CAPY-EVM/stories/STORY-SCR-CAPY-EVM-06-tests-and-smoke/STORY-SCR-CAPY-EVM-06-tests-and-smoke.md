@@ -28,10 +28,10 @@ Story Meta names `test-master` + operator manual. This wave declares `javascript
 ## Scope
 - Свести unit coverage EVM-01..04 (дыры закрыть здесь, если не закрыты в своих story).
 - Manual smoke (verification note **создавать только на execute-волне**, name≠create сейчас):
-  1. Локальный `.env`: DogeOS RPC + `CAPY_CHAIN_ID=6281971` + token/wallets
-  2. Без `SCANNER_API_KEY` / `POLYGONSCAN_API_KEY` → нейтральный WARN (Q5)
-  3. Action 2: завершение через blockscan **или** осознанный abort по времени — зафиксировать; оба допустимы при Q2=A
-  4. Fast API path **не** требуется на DogeOS (Q2=A)
+1. Локальный `.env`: DogeOS RPC + `CAPY_CHAIN_ID=6281971` + token/wallets
+2. Без `SCANNER_API_KEY` / `POLYGONSCAN_API_KEY` → нейтральный WARN (Q5)
+3. Action 2: завершение через blockscan **или** осознанный abort по времени — зафиксировать; оба допустимы при Q2=A
+4. Fast API path **не** требуется на DogeOS (Q2=A)
 - Не коммитить `.env`; не логировать секреты.
 
 ## Acceptance Criteria
@@ -63,5 +63,5 @@ Story Meta names `test-master` + operator manual. This wave declares `javascript
 ## Validation Gate
 - [x] `cd capybara && npm test`
 - [x] Operator smoke signed
-**Validated:** PASS 2026-10-14T14:47:37Z · npm test 193 passing · smoke abort-allowed  
+**Validated:** PASS 2026-10-14T14:47:37Z · npm test 193 passing · smoke abort-allowed
 **Gate stub:** [story-acceptance-gate-STORY-SCR-CAPY-EVM-06-tests-and-smoke.md](story-acceptance-gate-STORY-SCR-CAPY-EVM-06-tests-and-smoke.md)

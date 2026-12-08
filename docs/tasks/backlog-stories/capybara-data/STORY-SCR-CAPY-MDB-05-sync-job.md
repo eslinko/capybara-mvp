@@ -3,7 +3,7 @@
 ## Meta
 - **Key:** `STORY-SCR-CAPY-MDB-05-sync-job`
 - **Epic:** `EPIC-SCR-CAPY-DATA`
-- **Status:** 🔵 Backlog
+- **Status:** ⛔ Cancelled Soft≠Live · Mongo track cancelled Soft≠Live
 - **Depends:** MDB-04
 - **Blocks:** MDB-06
 - **Closes:** T5 (partial)

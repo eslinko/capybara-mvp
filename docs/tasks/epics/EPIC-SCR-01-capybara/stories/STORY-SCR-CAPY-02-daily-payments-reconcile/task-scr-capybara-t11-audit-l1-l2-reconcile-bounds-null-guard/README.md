@@ -5,12 +5,12 @@
 - Gap: **GAP-CAPY02-L1**, **GAP-CAPY02-L2** (audit L1, L2)
 
 ---
-**Приоритет:** P1  
-**Сложность:** M  
-**Статус:** done (P6 2026-07-01T07:45:38Z)  
-**Wave:** `run_mode=capy02_audit_followup`  
-**Skill declared:** javascript-pro  
-**Decision Ref:** [`audit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-02-2026-07-01.md) L1, L2  
+**Приоритет:** P1
+**Сложность:** M
+**Статус:** done (P6 2026-07-01T07:45:38Z)
+**Wave:** `run_mode=capy02_audit_followup`
+**Skill declared:** javascript-pro
+**Decision Ref:** [`audit-STORY-SCR-CAPY-02-2026-07-01.md`](../../../../../../analysis/audit-STORY-SCR-CAPY-02-2026-07-01.md) L1, L2
 ---
 
 ## Task: fix — reconcile block bounds + getBlock null guard
