@@ -5,6 +5,9 @@ const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { getChildAdvancePath } = require('../advance/advancePath');
 const { readAdvanceEvents, projectAdvanceRemainder } = require('../advance/advanceProjection');
 const { appendAdvanceEvent } = require('../advance/advanceWriter');
+const {
+  enrichJournalAppendParams,
+} = require('../journals/journalAppendBindContext');
 const { findOpenSettleOperation, requireOpenAdvance } = require('../advance/advanceSettle');
 const { checkNewAdvance } = require('../advance/advanceAvailability');
 const { loadAdvanceLimitsFile, resolveChildAdvanceLimits, scaleAdvanceOutstandingToRaw } = require('../advance/advanceLimits');
@@ -195,9 +198,14 @@ class AdvanceLedgerAction {
    * @param {Record<string, unknown>} params
    * @returns {Promise<{ filePath?: string, event?: Record<string, unknown>, backend?: string }>}
    */
-  appendAdvance(params) {
+  async appendAdvance(params) {
+    const enriched = await enrichJournalAppendParams(
+      this.router,
+      this.journalStore,
+      params,
+    );
     return appendAdvanceEvent({
-      ...params,
+      ...enriched,
       ...(this.journalStore ? { journalStore: this.journalStore } : {}),
     });
   }

@@ -94,9 +94,13 @@ async function appendDailyPaymentsLog(params) {
     // Soft≠Live JNORM-03 — wallet name → bind Soft; FailClosed on gfl_reality Soft.
     const bind = resolveJournalBindOrNull({
       walletName: wallet,
+      txAddress: params.txAddress ?? params.walletAddress,
+      addressMap: params.addressMap,
+      membershipsByAddress: params.membershipsByAddress,
       user_id: params.user_id,
       family_id: params.family_id,
       membershipLookup: params.membershipLookup,
+      membershipLookupByAddress: params.membershipLookupByAddress,
       memberships: params.memberships,
       bind:
         params.bind ||
@@ -230,9 +234,13 @@ async function appendTypedLedgerEntries(params) {
     // Soft≠Live JNORM-03 — wallet name → bind Soft; FailClosed on gfl_reality Soft.
     const bind = resolveJournalBindOrNull({
       walletName: wallet,
+      txAddress: params.txAddress ?? params.walletAddress,
+      addressMap: params.addressMap,
+      membershipsByAddress: params.membershipsByAddress,
       user_id: params.user_id,
       family_id: params.family_id,
       membershipLookup: params.membershipLookup,
+      membershipLookupByAddress: params.membershipLookupByAddress,
       memberships: params.memberships,
       bind:
         params.bind ||

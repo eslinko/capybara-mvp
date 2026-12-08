@@ -4,6 +4,9 @@ const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { stageAndCommitActivityJournal } = require('../daily-payments/activityJournal');
 const {
+  enrichJournalAppendParams,
+} = require('../journals/journalAppendBindContext');
+const {
   loadFamilyCatalog,
   resolveMetricRule,
   resolvePayoutRule,
@@ -368,8 +371,18 @@ class ActivityPayoutAction {
       }
     }
 
+    const bindExtras = await enrichJournalAppendParams(
+      this.router,
+      this.journalStore,
+      {
+        wallet: walletKey,
+        child: walletKey,
+        txAddress: childInfo.address,
+      },
+    );
     const journalResult = await stageAndCommitActivityJournal({
       wallet: walletKey,
+      ...bindExtras,
       activity: {
         wallet: walletKey,
         system: this.system,

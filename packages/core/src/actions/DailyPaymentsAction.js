@@ -8,6 +8,9 @@ const { readLastLogDate } = require('../daily-payments/ndjsonLogReader');
 const { reconcileDailyPayments } = require('../daily-payments/reconcileEngine');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { appendDailyPaymentsLog } = require('../daily-payments/ndjsonLogWriter');
+const {
+  enrichJournalAppendParams,
+} = require('../journals/journalAppendBindContext');
 const { utcToday } = require('../daily-payments/dateUtils');
 
 const SECTION_TITLE = '🦫 Capybara · Дневные выплаты';
@@ -94,6 +97,28 @@ class DailyPaymentsAction {
     this.logDir = options.logDir;
     this.journalStore = options.journalStore ?? null;
     this.logger = router.logger;
+  }
+
+  /**
+   * @param {Record<string, unknown>} payload
+   * @param {string|null} [txAddress]
+   * @returns {Promise<string>}
+   */
+  async appendDailyPaymentsLogWithBind(payload, txAddress = null) {
+    const enriched = await enrichJournalAppendParams(
+      this.router,
+      this.journalStore,
+      {
+        wallet: payload.wallet,
+        child: payload.wallet,
+        txAddress: txAddress ?? payload.txAddress ?? null,
+      },
+    );
+    return appendDailyPaymentsLog({
+      ...payload,
+      ...enriched,
+      journalStore: this.journalStore,
+    });
   }
 
   /**
@@ -234,14 +259,16 @@ class DailyPaymentsAction {
 
     if (owedTotal === 0n) {
       this.logger.info('🎉 Всё выплачено за период — доплачивать нечего');
-      await appendDailyPaymentsLog({
-        wallet: walletKey,
-        breakdown,
-        payment: null,
-        logDir: this.logDir,
-        mode: capyMode,
-        journalStore: this.journalStore,
-      });
+      await this.appendDailyPaymentsLogWithBind(
+        {
+          wallet: walletKey,
+          breakdown,
+          payment: null,
+          logDir: this.logDir,
+          mode: capyMode,
+        },
+        childAddress,
+      );
       return {
         ok: true,
         action: 2,
@@ -296,24 +323,26 @@ class DailyPaymentsAction {
       this.logger.info(
         `✅ [MOCK] Выплачено ${owedTotalDisplay} · tx ${shortenAddress(txHash)} · 📝 записано в лог`
       );
-      await appendDailyPaymentsLog({
-        wallet: walletKey,
-        breakdown,
-        payment: this._buildPaymentMetadata({
-          paidTotal: owedTotal,
-          txHash,
-          confirmed: true,
-          mock: true,
-          period,
-          parentAddress,
-          childAddress,
+      await this.appendDailyPaymentsLogWithBind(
+        {
+          wallet: walletKey,
+          breakdown,
+          payment: this._buildPaymentMetadata({
+            paidTotal: owedTotal,
+            txHash,
+            confirmed: true,
+            mock: true,
+            period,
+            parentAddress,
+            childAddress,
+            mode: 'mock',
+            block: null,
+          }),
+          logDir: this.logDir,
           mode: 'mock',
-          block: null,
-        }),
-        logDir: this.logDir,
-        mode: 'mock',
-        journalStore: this.journalStore,
-      });
+        },
+        childAddress,
+      );
       return {
         ok: true,
         action: 2,
@@ -344,24 +373,26 @@ class DailyPaymentsAction {
       `✅ Выплачено ${owedTotalDisplay} · tx ${shortenAddress(txHash)} · 📝 записано в лог`
     );
 
-    await appendDailyPaymentsLog({
-      wallet: walletKey,
-      breakdown,
-      payment: this._buildPaymentMetadata({
-        paidTotal: owedTotal,
-        txHash,
-        confirmed: true,
-        mock: false,
-        period,
-        parentAddress,
-        childAddress,
+    await this.appendDailyPaymentsLogWithBind(
+      {
+        wallet: walletKey,
+        breakdown,
+        payment: this._buildPaymentMetadata({
+          paidTotal: owedTotal,
+          txHash,
+          confirmed: true,
+          mock: false,
+          period,
+          parentAddress,
+          childAddress,
+          mode: 'gfl_reality',
+          block: receipt?.blockNumber ?? null,
+        }),
+        logDir: this.logDir,
         mode: 'gfl_reality',
-        block: receipt?.blockNumber ?? null,
-      }),
-      logDir: this.logDir,
-      mode: 'gfl_reality',
-      journalStore: this.journalStore,
-    });
+      },
+      childAddress,
+    );
 
     return {
       ok: true,

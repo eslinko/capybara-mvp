@@ -185,14 +185,19 @@ async function discoverImportSources(logsRoot) {
  */
 async function appendByKind(args) {
   const { kind, store, id, mode, payload } = args;
+  const legacyUnbound =
+    mode === 'gfl_reality' &&
+    payload?.user_id == null &&
+    payload?.bind?.user_id == null;
+  const appendOpts = { id, mode, payload, legacyUnbound };
   if (kind === 'activity') {
-    return store.appendActivity({ id, mode, payload });
+    return store.appendActivity(appendOpts);
   }
   if (kind === 'debt') {
-    return store.appendDebt({ id, mode, payload });
+    return store.appendDebt(appendOpts);
   }
   if (kind === 'advance') {
-    return store.appendAdvance({ id, mode, payload });
+    return store.appendAdvance(appendOpts);
   }
   const err = new Error(`unknown journal kind: ${kind}`);
   err.code = 'EJOURNAL_BAD_KIND';

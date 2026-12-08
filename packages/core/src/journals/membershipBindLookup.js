@@ -51,6 +51,53 @@ function isChildWalletName(walletName) {
  *   family_id?: string,
  * }}
  */
+/**
+ * Address-first membership bind (tx / chain address).
+ * @param {unknown} address
+ * @param {{
+ *   memberships?: Array<{ address?: string, user_id?: string|null, family_id?: string|null }>,
+ *   membershipsByAddress?: Map<string, Array<object>>,
+ * }} args
+ */
+function resolveMembershipBindByAddress(address, args = {}) {
+  const addr = lower(address);
+  if (!addr) {
+    return { mapped: false, reason: 'address-empty' };
+  }
+  const membershipsByAddress =
+    args.membershipsByAddress instanceof Map
+      ? args.membershipsByAddress
+      : indexMembershipsByAddress(args.memberships || []);
+  const hits = membershipsByAddress.get(addr) || [];
+  const withUser = hits.filter(
+    (m) => typeof m.user_id === 'string' && m.user_id.trim(),
+  );
+  if (withUser.length === 0) {
+    return {
+      mapped: false,
+      reason: 'membership-user-id-absent',
+      address: addr,
+    };
+  }
+  if (withUser.length > 1) {
+    const families = new Set(withUser.map((m) => String(m.family_id || '')));
+    if (families.size > 1) {
+      return {
+        mapped: false,
+        reason: 'multi-family-address-collision',
+        address: addr,
+      };
+    }
+  }
+  const pick = withUser[0];
+  return {
+    mapped: true,
+    address: addr,
+    user_id: String(pick.user_id).trim(),
+    family_id: String(pick.family_id || '').trim() || undefined,
+  };
+}
+
 function resolveWalletNameMembershipBind(args) {
   const walletKey = lower(args?.walletName);
   if (!isChildWalletName(walletKey)) {
@@ -104,6 +151,35 @@ function resolveJournalBindOrNull(params) {
     }
   }
 
+  const txAddress = lower(params?.txAddress ?? params?.walletAddress);
+  const hasMembershipRows =
+    Array.isArray(params?.memberships) ||
+    params?.membershipsByAddress instanceof Map;
+
+  if (txAddress && hasMembershipRows) {
+    const byAddr = resolveMembershipBindByAddress(txAddress, params);
+    if (byAddr.mapped && byAddr.user_id) {
+      return {
+        user_id: byAddr.user_id,
+        ...(byAddr.family_id ? { family_id: byAddr.family_id } : {}),
+      };
+    }
+    return null;
+  }
+
+  if (typeof params?.membershipLookupByAddress === 'function' && txAddress) {
+    const got = params.membershipLookupByAddress(txAddress);
+    if (got && got.mapped && got.user_id) {
+      const family =
+        got.family_id != null ? String(got.family_id).trim() : '';
+      return {
+        user_id: String(got.user_id).trim(),
+        ...(family ? { family_id: family } : {}),
+      };
+    }
+    return null;
+  }
+
   if (typeof params?.membershipLookup === 'function') {
     const walletName = lower(params.walletName);
     const got = params.membershipLookup(walletName);
@@ -118,10 +194,26 @@ function resolveJournalBindOrNull(params) {
     return null;
   }
 
-  if (
-    Array.isArray(params?.memberships) ||
-    params?.membershipsByAddress instanceof Map
-  ) {
+  if (hasMembershipRows) {
+    const addressMap =
+      params.addressMap && typeof params.addressMap === 'object'
+        ? params.addressMap
+        : resolveAddressMap();
+    const walletKey = lower(params.walletName);
+    const mappedAddr =
+      txAddress ||
+      (walletKey && addressMap[walletKey]
+        ? lower(addressMap[walletKey])
+        : null);
+    if (mappedAddr) {
+      const byAddr = resolveMembershipBindByAddress(mappedAddr, params);
+      if (byAddr.mapped && byAddr.user_id) {
+        return {
+          user_id: byAddr.user_id,
+          ...(byAddr.family_id ? { family_id: byAddr.family_id } : {}),
+        };
+      }
+    }
     const bind = resolveWalletNameMembershipBind({
       walletName: params.walletName,
       addressMap: params.addressMap,
@@ -157,6 +249,7 @@ function throwBindRequired(reason) {
 module.exports = {
   BIND_CHILD_NAMES,
   isChildWalletName,
+  resolveMembershipBindByAddress,
   resolveWalletNameMembershipBind,
   resolveJournalBindOrNull,
   throwBindRequired,

@@ -199,6 +199,11 @@ async function countCommittedJournalLines(params) {
  *   logDir?: string,
  *   mode?: 'mock'|'gfl_reality',
  *   journalStore?: { appendActivity: Function },
+ *   txAddress?: string,
+ *   walletAddress?: string,
+ *   memberships?: Array<object>,
+ *   membershipLookup?: Function,
+ *   membershipLookupByAddress?: Function,
  * }} params
  * @returns {Promise<{
  *   committed: number,
@@ -271,6 +276,11 @@ async function stageAndCommitActivityJournal(params) {
       logDir,
       mode,
       journalStore,
+      txAddress: params.txAddress,
+      walletAddress: params.walletAddress,
+      memberships: params.memberships,
+      membershipLookup: params.membershipLookup,
+      membershipLookupByAddress: params.membershipLookupByAddress,
     });
   } catch (error) {
     return {

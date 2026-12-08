@@ -20,6 +20,7 @@ const { FailClosedJournalStore } = require('./FailClosedJournalStore');
 const {
   resolveJournalStore,
   resolveJournalStoreFromEnv,
+  withSupabaseKeyAlias,
 } = require('./composeJournalStore');
 const {
   resolveIdempotentJournalId,
@@ -49,10 +50,16 @@ const {
 const {
   BIND_CHILD_NAMES,
   isChildWalletName,
+  resolveMembershipBindByAddress,
   resolveWalletNameMembershipBind,
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('./membershipBindLookup');
+const {
+  enrichJournalAppendParams,
+  loadMembershipsForJournalAppend,
+  resolveTxAddressFromRouter,
+} = require('./journalAppendBindContext');
 const {
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
@@ -69,6 +76,7 @@ module.exports = {
   FailClosedJournalStore,
   resolveJournalStore,
   resolveJournalStoreFromEnv,
+  withSupabaseKeyAlias,
   resolveIdempotentJournalId,
   canonicalJson,
   keyFieldsMaterial,
@@ -90,9 +98,13 @@ module.exports = {
   softTristanUserIdSql,
   BIND_CHILD_NAMES,
   isChildWalletName,
+  resolveMembershipBindByAddress,
   resolveWalletNameMembershipBind,
   resolveJournalBindOrNull,
   throwBindRequired,
+  enrichJournalAppendParams,
+  loadMembershipsForJournalAppend,
+  resolveTxAddressFromRouter,
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
 };

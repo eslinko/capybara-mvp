@@ -5,6 +5,9 @@ const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { getChildDebtPath } = require('../debt/debtPath');
 const { readDebtEvents, projectDebtRemainder } = require('../debt/debtProjection');
 const { appendDebtEvent } = require('../debt/debtWriter');
+const {
+  enrichJournalAppendParams,
+} = require('../journals/journalAppendBindContext');
 const { checkNewDebt } = require('../debt/debtAvailability');
 const { appendDueChange, projectDue, isDebtOverdue, tallinnCalendarDate } = require('../debt/debtOverdue');
 const { loadDebtLimitsFile, resolveChildLimits, scaleOutstandingToRaw } = require('../debt/debtLimits');
@@ -184,9 +187,14 @@ class DebtLedgerAction {
    * @param {Record<string, unknown>} params
    * @returns {Promise<{ filePath: string, event: Record<string, unknown>, backend?: string }>}
    */
-  appendDebt(params) {
+  async appendDebt(params) {
+    const enriched = await enrichJournalAppendParams(
+      this.router,
+      this.journalStore,
+      params,
+    );
     return appendDebtEvent({
-      ...params,
+      ...enriched,
       ...(this.journalStore ? { journalStore: this.journalStore } : {}),
     });
   }

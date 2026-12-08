@@ -134,9 +134,13 @@ async function appendDebtEvent(params) {
     // Soft≠Live JNORM-03 — bind before appendDebt Soft; FailClosed on gfl_reality Soft.
     const bind = resolveJournalBindOrNull({
       walletName: params.child,
+      txAddress: params.txAddress ?? params.walletAddress,
+      addressMap: params.addressMap,
+      membershipsByAddress: params.membershipsByAddress,
       user_id: params.user_id,
       family_id: params.family_id,
       membershipLookup: params.membershipLookup,
+      membershipLookupByAddress: params.membershipLookupByAddress,
       memberships: params.memberships,
       bind:
         params.bind ||
