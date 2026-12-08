@@ -41,6 +41,15 @@ Pass matrix (minimum): family.check · debt.summary (no token) · debt mutate Ph
 | Journals | Local NDJSON Soft residual until JCUT Live cutover |
 | Confirm store | Soft RAM TTL — Live multi-instance residual unchanged (MCP-05) |
 
+## Live debt/advance limits Absent (MHARD-05 · G-OPS-01)
+
+| Item | Rule |
+|------|------|
+| Live image | `debt-limits.json` / `advance-limits.json` under `capybara/config/` **may be Absent** on Railway disk → mutating ops that call `load*LimitsFile` fail-closed (`EDEBT_LIMITS` class) — **not** the same signal as `EMCP_CONFIG_MONEY` (doc 02). |
+| Order | Close **G-AUTH-01** / MCP-08 Bearer **before** attributing journal/limit failures to limits residual. |
+| Operator SSOT | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) · evidence [`../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md`](../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md) |
+| Honesty | Documenting limits Absent residual **≠ invent Live limits Pass** · **≠ REQ-15 Accept** |
+
 ## Explicit not Done
 
-Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package
+Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package · Live limits enforcement Pass from docs alone

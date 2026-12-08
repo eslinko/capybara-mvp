@@ -8,6 +8,7 @@ Prompt for a **new chat** helping a parent operator close [`gaps-mcp-operator-fa
 - `@capybara/docs/manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`
 - `@capybara/docs/manuals/MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`
 - `@capybara/docs/manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`
+- `@capybara/docs/manuals/MCP-RAILWAY-HOST.md` (G-OPS-01 limits residual — after Bearer)
 - `@capybara/host/mcp/toolRegistry.js` (catalog honesty — read-only)
 
 ## Organic path (no new tools)
@@ -18,6 +19,7 @@ B. web3 balanceOf — children + pool (G-BAL-01) — fresh eth_call; stale dialo
 C. DualAuth Bearer in MCP client (G-AUTH-01)
 D. debt.summary + advance.summary — compose ledger view (G-LEDGER-01) — SSOT: [`../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md) · two read calls · wallet=tristan · merge debit/credit sections · ≠ ledger.combined
 E. payout.daily Phase-A preview without confirm_token per wallet (G-PAY-01) — SSOT: [`../MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md`](../MCP-PAYOUT-DAILY-PHASE-A-PREVIEW-FENCE.md) · fence: do not repeat with confirm_token unless OP · ≠ payout.summary
+F. limits residual honesty (G-OPS-01) — **after C (Bearer)** only — SSOT: [`../MCP-RAILWAY-HOST.md`](../MCP-RAILWAY-HOST.md) · debt/advance limits JSON may be Absent on Live · ≠ invent Live limits Pass
 ```
 
 ## Rules

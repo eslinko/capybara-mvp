@@ -43,6 +43,16 @@ Preflight **before** side effects: if money tool selected and required env Absen
 | AC-H05 | Soft stubs Absent / separated from Action family tools |
 | AC-H06 | Money miss → `EMCP_CONFIG_MONEY` |
 
+## Limits files vs money preflight (MHARD-05 footnote)
+
+| Signal | Meaning |
+|--------|---------|
+| `EMCP_CONFIG_MONEY` | CAPY money / pool / payout **env** incomplete for a money-class tool (this doc §Money config error). |
+| `EDEBT_LIMITS` / advance limits loader errors | **Limits JSON** missing or invalid on disk (`config/*-limits.json` or explicit `limitsPath`) — may be **Absent on Live image**; document in [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md). |
+| Operator order | Bearer / DualAuth (arch-03 Bearer wipe residual) **before** limits residual interpretation (G-OPS-01). |
+
+Soft≠Live: fixing money preflight codes (MHARD-03) **does not** imply Live limits files Present or Pass.
+
 ## Explicit not here
 
-Invent new capability enum · rewrite full catalog taxonomy · change DualAuth algorithm
+Invent new capability enum · rewrite full catalog taxonomy · change DualAuth algorithm · invent Live limits Pass from footnote alone

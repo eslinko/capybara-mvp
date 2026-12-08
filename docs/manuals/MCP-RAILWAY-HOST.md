@@ -1,0 +1,52 @@
+# MCP Railway host — debt/advance limits residual (Soft≠Live)
+
+**Story:** STORY-SCR-CAPY-MHARD-05 · closes gap **G-OPS-01** (docs note) Soft≠Live.  
+**≠ invent** Live limits Pass · **≠ invent** REQ-15 Accepted / Done from this manual alone.
+
+## Role
+
+Operator SSOT for the **Railway family host** surface (`REQ-07`) when closing the organic family-report path ([`../analysis/gaps-mcp-operator-family-report-2026-12-04.md`](../analysis/gaps-mcp-operator-family-report-2026-12-04.md)). This file names **residual honesty** for debt/advance **limits** files on Live — not a second money-preflight story (see MHARD-03 `EMCP_CONFIG_MONEY`).
+
+## Order (G-OPS-01 — mandatory)
+
+| Step | Gap | Action |
+|------|-----|--------|
+| 1 | **G-AUTH-01** | DualAuth Bearer in MCP client **first** — [`MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`](./MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md) · organic path **C** |
+| 2 | G-BAL / G-LEDGER / G-PAY | web3 balances · debt/advance compose · payout preview — only **after** Bearer unlock |
+| 3 | **G-OPS-01** (this doc) | Interpret limit-related failures as **secondary** Live residual — **do not** treat docs closure as Live limits Pass |
+
+Limits honesty is **downstream** of Bearer. A `401` / `EAUTH_*` on MCP is **not** a limits-file defect.
+
+## Live limits — Absent residual
+
+| Layer | Soft local | Live Railway image (typical) |
+|-------|------------|----------------------------|
+| Debt limits file | `capybara/config/debt-limits.json` (gitignore; example `debt-limits.example.json`) | **May be Absent** on disk in container |
+| Advance limits file | `capybara/config/advance-limits.json` (gitignore; example `advance-limits.example.json`) — see [`USER-MANUAL.md`](./USER-MANUAL.md) § advance limits | **May be Absent** on disk in container |
+| MCP wire | [`../../host/mcp/actionInvoker.js`](../../host/mcp/actionInvoker.js) passes optional `limitsPath` into action 6 / 7 ctors **when caller supplies it** | Host MCP invoke path may **omit** `limitsPath` → core defaults to `CAPYBARA_ROOT/config/*-limits.json` |
+| Mutating ops needing limits | `loadDebtLimitsFile` / advance loader — `ENOENT` → `EDEBT_LIMITS` class (fail-closed) | Same code path on Live — missing file ≠ “limits passed QA” |
+| Money env miss | — | **`EMCP_CONFIG_MONEY`** (MHARD-03) — **distinct** from limits-file residual |
+
+**Honesty lock:** documenting that limits **may be Absent** on Live ≠ claiming Live journal mutators with limits enforcement **Pass**. Read-only `debt.summary` / `advance.summary` (MHARD-01 carve-out) may still be useful after Bearer even when limits files are missing; **mutating** journal ops that load limits remain **Blocked** or fail-closed until operator supplies limits (product/volume story — name ≠ create here).
+
+## Journal numbers path (Soft≠Live)
+
+Live debt/advance **figures** for operator reports inherit MCP-10 compose: two read tools · wallet `tristan` · [`MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](./MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). Under the hood, journal amounts may flow via Actions → store/list → blob / `amounts.amount` Soft≠Live; column `amount_raw` is **not** SSOT until soft JNORM-11 Accept — do not overclaim column-primary list Pass from this residual note.
+
+## Related evidence (≠ Live Pass)
+
+- MCP Live hardening Pass target name (Absent until OP U3): [`evidence/live-mcp-hardening-pass-result.md`](./evidence/live-mcp-hardening-pass-result.md)
+- Current Soft residual owner: [`evidence/live-mcp-hardening-pass-residual.md`](./evidence/live-mcp-hardening-pass-residual.md) (MHARD-04)
+- MHARD-05 closure residual: [`evidence/mhard05-limits-soft-ne-live-residual.md`](./evidence/mhard05-limits-soft-ne-live-residual.md)
+
+## REQ-15 footnote
+
+Parent REQ stays **Draft** ([`../requirements/15-mcp-live-hardening.md`](../requirements/15-mcp-live-hardening.md)). This manual is a **residual/coexistence footnote** only — **not** a second REQ and **not** REQ-15 Accept.
+
+## Verify (Soft)
+
+```bash
+test -f capybara/docs/manuals/MCP-RAILWAY-HOST.md
+rg -n "G-AUTH-01|Bearer first|limits.*Absent|≠ invent Live limits Pass" capybara/docs/manuals/MCP-RAILWAY-HOST.md
+cd capybara && npm test -- --grep MHARD-05
+```

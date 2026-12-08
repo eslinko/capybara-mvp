@@ -78,6 +78,7 @@ Operator SSOT balances: [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../
 |--|--|
 | **Note** | [`../manuals/MCP-RAILWAY-HOST.md`](../manuals/MCP-RAILWAY-HOST.md): debt/advance limits могут быть Absent в Live image Soft → residual на Live journal ops. |
 | **Order** | Сначала G-AUTH-01; limits — вторичный Soft residual, не invent Pass. |
+| **Close (docs)** | **G-AUTH-01 / Bearer first** — limits secondary; Soft≠Live limits note ≠ Live limits Pass. **Manual (MHARD-05 Soft):** [`../manuals/MCP-RAILWAY-HOST.md`](../manuals/MCP-RAILWAY-HOST.md) · bootstrap limits honesty · evidence [`../manuals/evidence/mhard05-limits-soft-ne-live-residual.md`](../manuals/evidence/mhard05-limits-soft-ne-live-residual.md). |
 
 ---
 

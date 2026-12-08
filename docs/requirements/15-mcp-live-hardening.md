@@ -139,3 +139,13 @@ Also verified Soft≠Live: Soft MCP-01…07 Present; Live `family.check` Pass af
 - Does **not** Accept REQ-13/14 or invent Phase 4 Done.  
 - Does **not** make Bearer durable.  
 - Soft≠Live: materialize REQ ≠ invent Live MCP hardening Pass.
+
+### Footnote — Live limits residual (MHARD-05 · no second REQ)
+
+| Artifact | Role |
+|----------|------|
+| [`../manuals/MCP-RAILWAY-HOST.md`](../manuals/MCP-RAILWAY-HOST.md) | Operator note: debt/advance limits files **may be Absent** on Live Railway image; G-AUTH-01 **before** limits interpretation. |
+| [`../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md`](../architecture/15-mcp-live-hardening/03-verify-residual-coexistence.md) | Arch residual coexistence extend. |
+| Evidence | [`../manuals/evidence/mhard05-limits-soft-ne-live-residual.md`](../manuals/evidence/mhard05-limits-soft-ne-live-residual.md) |
+
+Closing MHARD-05 docs **≠** this REQ **Accepted** / Live limits Pass.
