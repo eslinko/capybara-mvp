@@ -8,7 +8,7 @@
 
 | Component | Boundary | Trust |
 |-----------|----------|-------|
-| Thin Skill / MCP client | External | No privilege; may hold **Bearer secret** only (operator-supplied) |
+| Thin Skill / MCP client | External | No privilege; may hold **Bearer secret** only (operator-supplied). Cursor: env `CAPY_MCP_BEARER_SECRET` + header — `mcp_auth` ≠ DualAuth ([`../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md`](../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md)) |
 | `GET /health` | Host | Open; no DualAuth; no secrets in body (REQ-07/08 class) |
 | `/auth/*` identity edge | Host | Issues/validates Bearer (REQ-08 Soft Present) |
 | MCP HTTP/SSE surface | Host (same process) | Requires DualAuth before tools; enable fail-closed |

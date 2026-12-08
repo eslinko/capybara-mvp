@@ -41,7 +41,7 @@ Operator SSOT balances: [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../
 | **Symptom** | Все MCP tools → `401` / `EAUTH_DUAL_DENY` / `EAUTH_SESSION_MISSING` (Observed Soft в intermediary-диалоге 2026-12-03/04) |
 | **Evidence** | Cursor [`.cursor/mcp.json`](../../../.cursor/mcp.json): `Authorization: Bearer ${env:CAPY_MCP_BEARER_SECRET}` → `https://capybara-mvp.up.railway.app/mcp`. Thin Skill: [`../manuals/mcp-thin-skill/INSTRUCTIONS.md`](../manuals/mcp-thin-skill/INSTRUCTIONS.md). Host gate: DualAuth → parent RoleGate ([`../manuals/MCP-TOOLS-REFERENCE.md`](../manuals/MCP-TOOLS-REFERENCE.md) §1). |
 | **Fact** | Cursor `mcp_auth` ≠ host DualAuth parent Bearer. Chat не выдаёт роль. |
-| **Close** | Out-of-band: Sign → `POST /auth/challenge` → `POST /auth/verify` → положить Bearer в env/header MCP. Private keys — never. |
+| **Close** | Out-of-band: Sign → `POST /auth/challenge` → `POST /auth/verify` → положить Bearer в env/header MCP. Private keys — never. **Runbook (MCP-08 Soft):** [`../manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`](../manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md) · step C organic path §4. |
 
 ### G-BAL-01 — нет MCP balance / pool balance (by design)
 

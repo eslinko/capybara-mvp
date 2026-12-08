@@ -12,9 +12,11 @@ You help a **parent** operator drive Capybara family tools over MCP.
 
 ## Setup (out-of-band Bearer)
 
+Full runbook: [`../MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`](../MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md) (MCP-08 · G-AUTH-01).
+
 1. On the Capybara host with `CAPY_MCP_ENABLED=1`, open the wallet/Connector Sign path (REQ-10).
 2. Call `POST /auth/challenge` then `POST /auth/verify` Soft Present (`host/authHttp.js`).
-3. Copy the returned **Bearer** into the Skill secret slot named in `mcp-client.config.json` (or your MCP client `Authorization: Bearer` header).
+3. Copy the returned **Bearer** into the Skill secret slot named in `mcp-client.config.json` (or your MCP client `Authorization: Bearer` header). For Cursor use env `CAPY_MCP_BEARER_SECRET` — see [`../CURSOR-MCP-DUALAUTH-HONESTY.md`](../CURSOR-MCP-DUALAUTH-HONESTY.md): Cursor `mcp_auth` ≠ host DualAuth Bearer.
 4. MCP base path is **`/mcp`** Soft Present (MCP-01). Full URL: `https://<HOST>/mcp`.
 
 Bearer wipe on redeploy is expected Soft — re-login is UX, not a packaging defect (arch-13 §Skill).

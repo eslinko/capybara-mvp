@@ -15,6 +15,18 @@
 
 Bearer wipe on redeploy remains **allowed** (REQ-12 ephemeral session carve-out) — re-login is expected UX, not a packaging defect.
 
+### Cursor MCP client Bearer refresh (MCP-08 · REQ-13 §7 footnote)
+
+Operator runbook Present Soft≠Live: [`../../manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`](../../manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md).
+
+| Step | Surface |
+|------|---------|
+| Sign → challenge → verify | Out-of-band · `host/authHttp.js` |
+| Place Bearer | Cursor `CAPY_MCP_BEARER_SECRET` + `.cursor/mcp.json` header · Thin Skill secret slot |
+| MCP calls | `Authorization: Bearer` on `/mcp` → DualAuth → RoleGate |
+
+**Honesty:** Cursor IDE `mcp_auth` ≠ host DualAuth parent Bearer — [`../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md`](../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md). Soft docs ≠ Live DualAuth Pass / REQ-13 Accepted alone.
+
 Deep Skill store packaging = optional **later sibling REQ** (REQ-13 §7) — not blocking this arch package.
 
 ## Packaging seam (mandatory — applied)
