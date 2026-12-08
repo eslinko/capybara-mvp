@@ -74,6 +74,9 @@ const {
 const {
   resolveJournalStore,
 } = require('../packages/core/src/journals/composeJournalStore');
+const {
+  withSupabaseKeyAlias,
+} = require('../packages/core/src/supabase/withSupabaseKeyAlias');
 
 /** @type {{ supabaseUrl: string, supabaseKey: string, bearerSecret: string }} */
 const PRODUCTION_AUTH_KEY_MAP = {
@@ -229,25 +232,6 @@ function assertConnectorSiweMessageNotDefault(message, siweOpts) {
 }
 
 /**
- * Apply optional SUPABASE_SERVICE_ROLE_KEY → supabaseKey alias (arch DP5-A).
- *
- * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
- * @returns {Record<string, string | undefined>}
- */
-function withSupabaseKeyAlias(env) {
-  const bag = { ...(env || {}) };
-  const secret = typeof bag.SUPABASE_SECRET_KEY === 'string' ? bag.SUPABASE_SECRET_KEY.trim() : '';
-  const alias =
-    typeof bag.SUPABASE_SERVICE_ROLE_KEY === 'string'
-      ? bag.SUPABASE_SERVICE_ROLE_KEY.trim()
-      : '';
-  if (!secret && alias) {
-    bag.SUPABASE_SECRET_KEY = alias;
-  }
-  return bag;
-}
-
-/**
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
  * @param {{
  *   supabaseUrl: string,
@@ -257,6 +241,7 @@ function withSupabaseKeyAlias(env) {
  * @returns {import('../packages/core/src/auth/loadAuthEnvConfig').AuthEnvConfig}
  */
 function loadHostAuthEnvConfig(env, keyMap = PRODUCTION_AUTH_KEY_MAP) {
+  // Shared helper Soft≠Live: packages/core/src/supabase/withSupabaseKeyAlias.js
   return loadAuthEnvConfig(withSupabaseKeyAlias(env), keyMap);
 }
 

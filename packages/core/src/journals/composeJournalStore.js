@@ -11,6 +11,9 @@ const { FailClosedJournalStore } = require('./FailClosedJournalStore');
 const {
   createServiceSupabaseClient,
 } = require('../supabase/createServiceClient');
+const {
+  withSupabaseKeyAlias,
+} = require('../supabase/withSupabaseKeyAlias');
 
 /**
  * @param {{
@@ -85,7 +88,8 @@ function resolveJournalStore(config, opts = {}) {
  * }} [opts]
  */
 function resolveJournalStoreFromEnv(env = process.env, opts = {}) {
-  const bag = env || {};
+  // Same contract as host Auth Soft≠Live (shared withSupabaseKeyAlias).
+  const bag = withSupabaseKeyAlias(env || {});
   const url =
     typeof bag.SUPABASE_URL === 'string' ? bag.SUPABASE_URL.trim() : '';
   const key =
@@ -119,4 +123,5 @@ function resolveJournalStoreFromEnv(env = process.env, opts = {}) {
 module.exports = {
   resolveJournalStore,
   resolveJournalStoreFromEnv,
+  withSupabaseKeyAlias,
 };
