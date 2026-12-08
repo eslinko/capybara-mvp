@@ -27,6 +27,17 @@ Operator runbook Present Soft≠Live: [`../../manuals/MCP-DUALAUTH-BEARER-REFRES
 
 **Honesty:** Cursor IDE `mcp_auth` ≠ host DualAuth parent Bearer — [`../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md`](../../manuals/CURSOR-MCP-DUALAUTH-HONESTY.md). Soft docs ≠ Live DualAuth Pass / REQ-13 Accepted alone.
 
+### Operator web3 balance SSOT (MCP-09 · REQ-13 catalog footnote)
+
+| Topic | Decision |
+|-------|----------|
+| MCP tool for balances | **Absent by design** — not in `FAMILY_MCP_TOOLS` |
+| Operator read path | Out-of-band `eth_call` / cast / ethers `balanceOf` on children + `CAPY_POOL_ADDRESS` |
+| Env | `CAPY_RPC_URL` · `CAPY_TOKEN_ADDRESS` · NETWORK wallet vars |
+| Honesty | Fresh call required; stale dialog ≠ current; `NETWORK_SCANNER` ≠ SSOT sum |
+
+Runbook: [`../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md). Soft≠Live · ≠ invent MCP balance tool / Live balance Pass.
+
 Deep Skill store packaging = optional **later sibling REQ** (REQ-13 §7) — not blocking this arch package.
 
 ## Packaging seam (mandatory — applied)

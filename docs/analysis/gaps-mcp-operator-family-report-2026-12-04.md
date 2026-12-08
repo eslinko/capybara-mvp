@@ -50,7 +50,7 @@ Operator SSOT balances: [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../
 | **Symptom** | Ask п.1 и п.4 нельзя закрыть одним MCP tool. |
 | **Evidence** | `FAMILY_MCP_TOOLS` — нет `balance` / `pool.balance`. `family.check` = health/mode/wallets/symbol, **не** сумма `$CAPY` (bootstrap §«Балансы Soft = web3 Soft only Soft»). `pool.charge` = mutate action 3. |
 | **Fact** | Soft Present by design ≠ invent Live Pass на «MCP balance tool». |
-| **Close** | `eth_call` / ethers / cast: `balanceOf(TRISTAN_ADDRESS \| BASTIAN_ADDRESS \| CAPY_POOL_ADDRESS)` через `CAPY_RPC_URL` + `CAPY_TOKEN_ADDRESS`. `NETWORK_SCANNER` — для человека, не SSOT суммы. |
+| **Close** | `eth_call` / ethers / cast: `balanceOf(TRISTAN_ADDRESS \| BASTIAN_ADDRESS \| CAPY_POOL_ADDRESS)` через `CAPY_RPC_URL` + `CAPY_TOKEN_ADDRESS`. `NETWORK_SCANNER` — для человека, не SSOT суммы. **Runbook (MCP-09 Soft):** [`../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md) · intermediary [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../manuals/prompts/mcp-intermediary-bootstrap.md) · step B organic path §4. |
 | **Dialog note** | В том же диалоге path web3 уже отрабатывал Soft (decimals=8); **не** цитировать те числа как «текущие» без fresh eth_call. |
 
 ### G-LEDGER-01 — нет одного tool «дебит+кредит»

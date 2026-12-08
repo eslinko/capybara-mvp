@@ -1,0 +1,26 @@
+# MCP intermediary bootstrap — operator family report (Soft≠Live)
+
+Prompt for a **new chat** helping a parent operator close [`gaps-mcp-operator-family-report-2026-12-04.md`](../../analysis/gaps-mcp-operator-family-report-2026-12-04.md) without inventing MCP tools.
+
+## Attach SSOT
+
+- `@capybara/docs/manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`
+- `@capybara/docs/manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`
+- `@capybara/host/mcp/toolRegistry.js` (catalog honesty — read-only)
+
+## Organic path (no new tools)
+
+```text
+A. NETWORK block (CAPY_RPC_URL, CAPY_TOKEN_ADDRESS, wallets, CAPY_POOL_ADDRESS)
+B. web3 balanceOf — children + pool (G-BAL-01) — fresh eth_call; stale dialog numbers ≠ «current»
+C. DualAuth Bearer in MCP client (G-AUTH-01)
+D. debt.summary + advance.summary — compose ledger view (G-LEDGER-01)
+E. payout.daily preview without confirm_token when appropriate (G-PAY-01) — Soft≠Live fence
+```
+
+## Rules
+
+1. **Do not invent** `balance`, `pool.balance`, or `ledger.combined` MCP tools.
+2. `family.check` ≠ `$CAPY` amount; `NETWORK_SCANNER` ≠ SSOT sum.
+3. Operator runs cast/ethers — agent does not fabricate on-chain numbers.
+4. Soft≠Live · ≠ invent Live balance Pass / Phase 4 Done.

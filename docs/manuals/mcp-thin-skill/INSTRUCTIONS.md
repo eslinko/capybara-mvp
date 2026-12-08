@@ -27,6 +27,10 @@ For tool parameter gaps, reuse the P1/P2 style from [`../USER-MANUAL.md`](../USE
 
 Money-class tools may require two-phase `confirm_token` Soft (MCP-05). Do not invent `confirm: true` as sole policy.
 
+## Child + pool `$CAPY` balances (MCP-09 · G-BAL-01)
+
+**No MCP balance tool.** `family.check` does **not** return token amounts. For Tristan/Bastian/pool `$CAPY` balances use **fresh** web3 `balanceOf` — SSOT: [`../MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md). Do not cite stale chat numbers as «current». `NETWORK_SCANNER` is human aid only.
+
 ## Soft≠Live honesty
 
-This thin pack Soft Present ≠ Phase 4 Done · ≠ Live tool Pass evidence (MCP-07). Deep Skill store packaging is deferred — see [`DEEP-SKILL-DEFERRED.md`](./DEEP-SKILL-DEFERRED.md).
+This thin pack Soft Present ≠ Phase 4 Done · ≠ Live tool Pass evidence (MCP-07). Balance docs ≠ Live balance Pass (MCP-09). Deep Skill store packaging is deferred — see [`DEEP-SKILL-DEFERRED.md`](./DEEP-SKILL-DEFERRED.md).

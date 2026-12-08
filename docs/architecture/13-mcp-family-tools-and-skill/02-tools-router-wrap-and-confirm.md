@@ -21,6 +21,8 @@ Logical `tool_id` set = REQ-13 §3.1–§3.4 (actions **0, 1, 2, 3, 4, 6, 7** op
 
 **Explicit non-tools (AC-M04):** actions **51/52**, browser mint, root shim — not registered as family MCP tools; Soft RoleGate deny-always Present for mint/deploy class.
 
+**Balances out of catalog (MCP-09 · G-BAL-01):** child/pool `$CAPY` **amounts** are **not** `FAMILY_MCP_TOOLS` entries — no `balance` / `pool.balance` tool_id. `family.check` (action 0) = health/mode/wallets/symbol only. Operator SSOT = web3 `ERC20.balanceOf` via `CAPY_RPC_URL` + `CAPY_TOKEN_ADDRESS` + NETWORK addresses — [`../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md). Soft≠Live · ≠ invent Live balance Pass.
+
 ## Confirm policy (decided)
 
 | Mode | Behavior |
