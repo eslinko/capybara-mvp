@@ -7,6 +7,10 @@ const {
   payloadFromRow,
 } = require('./journalListFilter');
 const { throwBindRequired } = require('./membershipBindLookup');
+const {
+  assertNoDualWriteForever,
+  hasUsefulNormalizedColumns,
+} = require('./dualReadPreferColumns');
 
 /**
  * Soft extract Soft user_id Soft Soft≠Live Soft.
@@ -80,9 +84,16 @@ class MemoryJournalStore {
   }
 
   /**
-   * Soft≠Live JNORM-02 — memory upsert Soft columns Soft.
+   * Soft≠Live JNORM-02 Soft / Soft JNORM-10 Soft — memory upsert Soft columns Soft.
+   * Soft≠Live Soft: Soft payload optional Soft when Soft columns-primary Soft Present Soft.
    * @param {'activity'|'debt'|'advance'} kind
-   * @param {{ id: string, mode: unknown, payload: object, columns: object }} input
+   * @param {{
+   *   id: string,
+   *   mode: unknown,
+   *   payload?: object|null,
+   *   columns?: object,
+   *   writerFlags?: { blobPrimary?: boolean, columnPrimary?: boolean, forever?: boolean },
+   * }} input
    */
   upsertNormalized(kind, input) {
     const map =
@@ -91,13 +102,39 @@ class MemoryJournalStore {
         : kind === 'debt'
           ? this._debt
           : this._advance;
+    const writerFlags =
+      input?.writerFlags && typeof input.writerFlags === 'object'
+        ? input.writerFlags
+        : {
+            blobPrimary: input?.blobPrimary === true,
+            columnPrimary: input?.columnPrimary === true,
+            forever: input?.forever === true,
+          };
+    assertNoDualWriteForever(writerFlags);
+    const columns =
+      input?.columns && typeof input.columns === 'object' ? input.columns : {};
+    const hasPayload =
+      input?.payload != null && typeof input.payload === 'object';
+    const useful = hasUsefulNormalizedColumns({
+      ...columns,
+      user_id: extractUserId(input) ?? columns.user_id,
+      family_id: extractFamilyId(input) ?? columns.family_id,
+    });
+    if (!hasPayload && !useful) {
+      const err = new Error(
+        'journal payload object required Soft or columns-primary Soft≠Live Soft',
+      );
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
     const mode = assertJournalMode(input.mode);
     const id = String(input.id).trim();
     const prev = map.get(id) || {};
+    const payload = hasPayload ? input.payload : null;
     const row = {
       id,
       mode,
-      payload: input.payload,
+      payload,
       ...(input.columns || {}),
       table:
         kind === 'activity'
@@ -108,7 +145,7 @@ class MemoryJournalStore {
       ...prev,
       id,
       mode,
-      payload: input.payload,
+      payload,
       ...(input.columns || {}),
     };
     map.set(id, row);
@@ -207,23 +244,50 @@ class MemoryJournalStore {
   }
 
   /**
-   * Soft≠Live JNORM-03 — bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
+   * Soft≠Live JNORM-03 Soft / Soft JNORM-10 Soft — bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
+   * Soft≠Live Soft: Soft payload optional Soft when Soft columns-primary Soft Present Soft.
    * @param {Map<string, object>} map
    * @param {string} table
    * @param {{
    *   id?: string,
    *   mode: unknown,
-   *   payload: object,
+   *   payload?: object|null,
    *   user_id?: unknown,
    *   family_id?: unknown,
    *   bind?: { user_id?: unknown, family_id?: unknown },
    *   columns?: object,
    *   legacyUnbound?: boolean,
+   *   writerFlags?: { blobPrimary?: boolean, columnPrimary?: boolean, forever?: boolean },
    * }} input
    */
   _append(map, table, input) {
-    if (!input || !input.payload || typeof input.payload !== 'object') {
-      const err = new Error('journal payload object required');
+    if (!input || typeof input !== 'object') {
+      const err = new Error('journal append input object required Soft≠Live Soft');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    const writerFlags =
+      input?.writerFlags && typeof input.writerFlags === 'object'
+        ? input.writerFlags
+        : {
+            blobPrimary: input?.blobPrimary === true,
+            columnPrimary: input?.columnPrimary === true,
+            forever: input?.forever === true,
+          };
+    assertNoDualWriteForever(writerFlags);
+    const columns =
+      input?.columns && typeof input.columns === 'object' ? input.columns : {};
+    const hasPayload =
+      input?.payload != null && typeof input.payload === 'object';
+    const useful = hasUsefulNormalizedColumns({
+      ...columns,
+      user_id: extractUserId(input) ?? columns.user_id,
+      family_id: extractFamilyId(input) ?? columns.family_id,
+    });
+    if (!hasPayload && !useful) {
+      const err = new Error(
+        'journal payload object required Soft or columns-primary Soft≠Live Soft',
+      );
       err.code = 'EJOURNAL_BAD_PAYLOAD';
       throw err;
     }
@@ -248,7 +312,8 @@ class MemoryJournalStore {
     const row = {
       id,
       mode,
-      payload: { ...input.payload },
+      payload: hasPayload ? { ...input.payload } : null,
+      ...columns,
       table,
       user_id: userId,
       family_id: familyId,

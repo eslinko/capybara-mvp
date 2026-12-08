@@ -3,7 +3,11 @@
 const crypto = require('crypto');
 const { assertJournalMode } = require('./journalMode');
 const { matchJournalListFilter } = require('./journalListFilter');
-const { payloadPreferNormalizedColumns } = require('./dualReadPreferColumns');
+const {
+  payloadPreferNormalizedColumns,
+  assertNoDualWriteForever,
+  hasUsefulNormalizedColumns,
+} = require('./dualReadPreferColumns');
 const { throwBindRequired } = require('./membershipBindLookup');
 const { buildNormalizedColumns } = require('./remigrateNormalizedRunner');
 
@@ -51,6 +55,49 @@ function extractFamilyId(input) {
   if (raw == null) return null;
   const s = String(raw).trim();
   return s || null;
+}
+
+/**
+ * Soft≠Live JNORM-10 Soft — resolve payload Soft vs columns-primary Soft.
+ * Soft≠Live Soft: payload optional Soft when useful columns Present Soft.
+ * Soft dual-write forever Soft FailClosed Soft via assertNoDualWriteForever Soft.
+ * @param {object} input
+ * @returns {{ payload: object|null, columns: object, hasPayload: boolean }}
+ */
+function resolveColumnsPrimaryWrite(input) {
+  const writerFlags =
+    input?.writerFlags && typeof input.writerFlags === 'object'
+      ? input.writerFlags
+      : {
+          blobPrimary: input?.blobPrimary === true,
+          columnPrimary: input?.columnPrimary === true,
+          forever: input?.forever === true,
+        };
+  assertNoDualWriteForever(writerFlags);
+
+  const columns =
+    input?.columns && typeof input.columns === 'object' ? { ...input.columns } : {};
+  const hasPayload =
+    input?.payload != null && typeof input.payload === 'object';
+  const useful = hasUsefulNormalizedColumns({
+    ...columns,
+    user_id: extractUserId(input) ?? columns.user_id,
+    family_id: extractFamilyId(input) ?? columns.family_id,
+  });
+
+  if (!hasPayload && !useful) {
+    const err = new Error(
+      'journal payload object required Soft or columns-primary Soft≠Live Soft',
+    );
+    err.code = 'EJOURNAL_BAD_PAYLOAD';
+    throw err;
+  }
+
+  return {
+    payload: hasPayload ? input.payload : null,
+    columns,
+    hasPayload,
+  };
 }
 
 /**
@@ -200,10 +247,17 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft≠Live JNORM-02 — upsert normalized columns Soft (idempotent Soft).
-   * Soft≠Live ≠ invent Live Pass / REQ-16 Done Soft.
+   * Soft≠Live JNORM-02 Soft / Soft JNORM-10 Soft — upsert normalized columns Soft (idempotent Soft).
+   * Soft≠Live Soft: Soft payload optional Soft when Soft columns-primary Soft Present Soft.
+   * Soft≠Live ≠ invent Live Pass Soft / Soft DROP Soft / Soft REQ-16 Done Soft.
    * @param {'activity'|'debt'|'advance'} kind
-   * @param {{ id: string, mode: unknown, payload: object, columns: object }} input
+   * @param {{
+   *   id: string,
+   *   mode: unknown,
+   *   payload?: object|null,
+   *   columns?: object,
+   *   writerFlags?: { blobPrimary?: boolean, columnPrimary?: boolean, forever?: boolean },
+   * }} input
    * @returns {Promise<object>}
    */
   async upsertNormalized(kind, input) {
@@ -218,19 +272,13 @@ class PostgresJournalStore {
       err.code = 'EJOURNAL_BAD_ID';
       throw err;
     }
-    if (!input.payload || typeof input.payload !== 'object') {
-      const err = new Error('journal payload object required');
-      err.code = 'EJOURNAL_BAD_PAYLOAD';
-      throw err;
-    }
+    const { payload, columns } = resolveColumnsPrimaryWrite(input);
     const mode = assertJournalMode(input.mode);
     const id = input.id.trim();
-    const columns =
-      input.columns && typeof input.columns === 'object' ? input.columns : {};
     const row = {
       id,
       mode,
-      payload: input.payload,
+      payload,
       ...columns,
     };
     const { data, error } = await this._client
@@ -310,26 +358,30 @@ class PostgresJournalStore {
   }
 
   /**
-   * Soft≠Live JNORM-03 — columnar bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
+   * Soft≠Live JNORM-03 Soft / Soft JNORM-10 Soft — columnar bind Soft + FailClosed Soft without Soft user_id Soft on Soft gfl_reality Soft.
+   * Soft≠Live Soft: Soft payload optional Soft when Soft columns-primary Soft Present Soft.
    * @param {string} table
    * @param {{
    *   id?: string,
    *   mode: unknown,
-   *   payload: object,
+   *   payload?: object|null,
    *   user_id?: unknown,
    *   family_id?: unknown,
    *   bind?: { user_id?: unknown, family_id?: unknown },
    *   columns?: object,
    *   legacyUnbound?: boolean,
+   *   writerFlags?: { blobPrimary?: boolean, columnPrimary?: boolean, forever?: boolean },
    * }} input
    * @returns {Promise<object>}
    */
   async _append(table, input) {
-    if (!input || !input.payload || typeof input.payload !== 'object') {
-      const err = new Error('journal payload object required');
+    if (!input || typeof input !== 'object') {
+      const err = new Error('journal append input object required Soft≠Live Soft');
       err.code = 'EJOURNAL_BAD_PAYLOAD';
       throw err;
     }
+    const { payload, columns: extra, hasPayload } =
+      resolveColumnsPrimaryWrite(input);
     const mode = assertJournalMode(input.mode);
     const id =
       typeof input.id === 'string' && input.id.trim()
@@ -347,25 +399,23 @@ class PostgresJournalStore {
 
     const kind = kindFromTable(table);
     let normalized = {};
-    try {
-      normalized = userId
-        ? buildNormalizedColumns({
-            kind,
-            payload: input.payload,
-            mode,
-            bind: { user_id: userId, family_id: familyId },
-          })
-        : {};
-    } catch (_e) {
-      normalized = {};
+    if (hasPayload && userId) {
+      try {
+        normalized = buildNormalizedColumns({
+          kind,
+          payload,
+          mode,
+          bind: { user_id: userId, family_id: familyId },
+        });
+      } catch (_e) {
+        normalized = {};
+      }
     }
-    const extra =
-      input.columns && typeof input.columns === 'object' ? input.columns : {};
 
     const row = {
       id,
       mode,
-      payload: input.payload,
+      payload,
       ...normalized,
       ...extra,
       user_id: userId,
@@ -396,7 +446,7 @@ class PostgresJournalStore {
     return {
       id: data.id,
       mode: data.mode,
-      payload: data.payload,
+      payload: data.payload ?? null,
       user_id: data.user_id ?? userId,
       family_id: data.family_id ?? familyId,
       table,
