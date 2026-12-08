@@ -308,11 +308,16 @@ function resolveSubjectBind(args) {
  * @returns {string|null}
  */
 function resolveRecordedAt(payload) {
+  const timestamps =
+    payload.timestamps && typeof payload.timestamps === 'object'
+      ? payload.timestamps
+      : null;
   const raw =
     payload.timestamp ??
     payload.ts ??
     payload.date ??
     payload.recorded_at ??
+    timestamps?.recorded_at ??
     null;
   if (raw == null || raw === '') return null;
   if (typeof raw === 'number' && Number.isFinite(raw)) {
@@ -351,6 +356,13 @@ function buildNormalizedColumns(args) {
     recorded_at: resolveRecordedAt(payload),
   };
 
+  const txHashCol =
+    payload.txHash != null
+      ? String(payload.txHash)
+      : payload.tx_hash != null
+        ? String(payload.tx_hash)
+        : null;
+
   if (kind === 'activity') {
     return {
       ...base,
@@ -364,7 +376,7 @@ function buildNormalizedColumns(args) {
         payload.amount_human != null ? String(payload.amount_human) : null,
       from_addr: payload.from != null ? String(payload.from) : null,
       to_addr: payload.to != null ? String(payload.to) : null,
-      tx_hash: payload.txHash != null ? String(payload.txHash) : null,
+      tx_hash: txHashCol,
       block: payload.block != null ? String(payload.block) : null,
       submission_id:
         payload.submission_id != null ? String(payload.submission_id) : null,
@@ -373,6 +385,8 @@ function buildNormalizedColumns(args) {
   }
 
   const scope = payload.scope && typeof payload.scope === 'object' ? payload.scope : {};
+  const amounts =
+    payload.amounts && typeof payload.amounts === 'object' ? payload.amounts : null;
   const flat = {
     ...base,
     amount_raw:
@@ -380,12 +394,14 @@ function buildNormalizedColumns(args) {
         ? String(payload.amount)
         : payload.amount_raw != null
           ? String(payload.amount_raw)
-          : null,
+          : amounts?.amount != null
+            ? String(amounts.amount)
+            : null,
     remainder_before:
       payload.remainder_before != null ? String(payload.remainder_before) : null,
     remainder_after:
       payload.remainder_after != null ? String(payload.remainder_after) : null,
-    tx_hash: payload.txHash != null ? String(payload.txHash) : null,
+    tx_hash: txHashCol,
     comment: payload.comment != null ? String(payload.comment) : null,
     operation_id:
       payload.operation_id != null ? String(payload.operation_id) : null,
