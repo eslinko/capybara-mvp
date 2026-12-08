@@ -24,6 +24,8 @@ As-is blob only: [`supabase/migrations/20261127175331_pgdur01_proof_and_journals
 
 **Activity:** shared nullable money/address columns + `attrs` jsonb for type-specific tail (`period`, `days`, `metricDef`, `split`, day expected/actual/owed, …). No per-type physical tables in this REQ.
 
+**Attrs residual inventory Soft≠Live (JNORM-09 Soft≠Live / G-COL-01 Soft≠Live):** field allowlists live in pipeline story [`STORY-SCR-CAPY-JNORM-09-attrs-residual-population.md`](../../tasks/epics/EPIC-SCR-CAPY-JNORM/stories/STORY-SCR-CAPY-JNORM-09-attrs-residual-population/STORY-SCR-CAPY-JNORM-09-attrs-residual-population.md) Soft≠Live + code `ACTIVITY_ATTRS_KEYS_BY_TYPE` / `DEBT_ADVANCE_ATTRS_KEYS` Soft≠Live in `packages/core/src/journals/remigrateNormalizedRunner.js` Soft≠Live · residual → `attrs` · ≠ invent per-type tables Soft≠Live · Live Pass Absent Soft≠Live.
+
 Addresses in `from_addr`/`to_addr` = chain evidence columns, **not** subject FK.
 
 ## Legacy `payload`
