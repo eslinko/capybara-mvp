@@ -334,6 +334,97 @@ function resolveRecordedAt(payload) {
 }
 
 /**
+ * JNORM-09 Soft≠Live — residual key inventory → `attrs` jsonb Soft.
+ * Contract G-COL-01 Soft≠Live: residual lives in `attrs` · ≠ invent per-type tables Soft≠Live.
+ * SSOT inventory: story STORY-SCR-CAPY-JNORM-09 · arch-02 Soft≠Live.
+ * Writers Soft≠Live: ndjsonLogWriter.js · activityJournal.js · debtWriter.js · advanceWriter.js.
+ */
+const ACTIVITY_ATTRS_KEYS_BY_TYPE = Object.freeze({
+  day: Object.freeze(['expected', 'actual', 'match', 'owed', 'wallet']),
+  payment: Object.freeze([
+    'period',
+    'days',
+    'confirmed',
+    'mock',
+    'launched_by',
+    'wallet',
+  ]),
+  activity_validated: Object.freeze([
+    'system',
+    'level',
+    'subject',
+    'activityType',
+    'subtype',
+    'templateId',
+    'metricDef',
+    'value',
+    'direction',
+    'validatedBy',
+    'period',
+    'wallet',
+  ]),
+  payout: Object.freeze(['mock', 'wallet']),
+});
+
+/** Debt / advance sanction-style + obligation residual Soft≠Live (not flat columns Soft). */
+const DEBT_ADVANCE_ATTRS_KEYS = Object.freeze([
+  'sanction_id',
+  'sanction_type',
+  'override',
+  'override_reason',
+  'violated_rules',
+  'dates',
+  'gadget_minutes',
+  'decisions',
+  'event_id',
+  'child',
+  'amount_unit',
+  'schema_version',
+]);
+
+/**
+ * Pick residual keys from payload into attrs Soft≠Live.
+ * @param {object} payload
+ * @param {readonly string[]} keys
+ * @returns {object|null} null when no residual Soft≠Live
+ */
+function pickAttrsKeys(payload, keys) {
+  if (!payload || typeof payload !== 'object' || !keys || keys.length === 0) {
+    return null;
+  }
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  let found = false;
+  for (const key of keys) {
+    if (Object.prototype.hasOwnProperty.call(payload, key) && payload[key] != null) {
+      out[key] = payload[key];
+      found = true;
+    }
+  }
+  return found ? out : null;
+}
+
+/**
+ * Build attrs residual Soft≠Live for remigrate / columnar write Soft.
+ * @param {{ kind: 'activity'|'debt'|'advance', payload: object }} args
+ * @returns {object|null}
+ */
+function buildAttrsResidual(args) {
+  const { kind, payload } = args;
+  if (!payload || typeof payload !== 'object') return null;
+  if (kind === 'activity') {
+    const entryType =
+      typeof payload.type === 'string' ? payload.type.trim() : '';
+    const keys = ACTIVITY_ATTRS_KEYS_BY_TYPE[entryType] || null;
+    return keys ? pickAttrsKeys(payload, keys) : null;
+  }
+  if (kind === 'debt' || kind === 'advance') {
+    return pickAttrsKeys(payload, DEBT_ADVANCE_ATTRS_KEYS);
+  }
+  return null;
+}
+
+/**
  * Build normalized column patch Soft≠Live Soft (dual-write forever forbidden Soft —
  * remigrate sets columns Soft; payload kept for dual-read Soft).
  * @param {{
@@ -363,6 +454,8 @@ function buildNormalizedColumns(args) {
         ? String(payload.tx_hash)
         : null;
 
+  const attrs = buildAttrsResidual({ kind, payload });
+
   if (kind === 'activity') {
     return {
       ...base,
@@ -380,7 +473,7 @@ function buildNormalizedColumns(args) {
       block: payload.block != null ? String(payload.block) : null,
       submission_id:
         payload.submission_id != null ? String(payload.submission_id) : null,
-      attrs: null,
+      attrs,
     };
   }
 
@@ -413,7 +506,7 @@ function buildNormalizedColumns(args) {
           : null,
     scope_token: scope.token != null ? String(scope.token) : null,
     scope_pool: scope.pool != null ? String(scope.pool) : null,
-    attrs: null,
+    attrs,
   };
   if (kind === 'debt') {
     return {
@@ -748,6 +841,9 @@ module.exports = {
   discoverRemigrateSources,
   resolveSubjectBind,
   buildNormalizedColumns,
+  buildAttrsResidual,
+  ACTIVITY_ATTRS_KEYS_BY_TYPE,
+  DEBT_ADVANCE_ATTRS_KEYS,
   runRemigrateNormalized,
   loadMembershipsReadonly,
   resolveRecordedAt,
