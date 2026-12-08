@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Soft≠Live JNORM-04 — dual-READ prefer normalized columns Soft.
+ * Soft≠Live JNORM-04 / JNORM-11 — dual-READ prefer normalized columns Soft.
  * Soft dual-read OK Soft · Soft dual-write forever Forbidden Soft.
  * Soft≠Live ≠ invent Live Pass / DROP / REQ-16 Done Soft.
  */
@@ -21,7 +21,8 @@ function isPresentSoft(v) {
 
 /**
  * Soft whether Soft row Soft has Soft useful Soft normalized Soft columns Soft Present Soft.
- * Soft≠Live Soft: Soft user_id Soft | Soft entry_type Soft | Soft recorded_at Soft.
+ * Soft≠Live Soft write Soft FailClosed Soft: Soft user_id Soft | Soft entry_type Soft | Soft recorded_at Soft.
+ * Soft≠Live Soft: Soft amount_raw Soft alone Soft ≠ Soft columns-primary Soft write Soft (JNORM-10 Soft).
  * @param {object|null|undefined} row
  * @returns {boolean}
  */
@@ -37,23 +38,67 @@ function hasUsefulNormalizedColumns(row) {
 /**
  * Soft prefer Soft columnar Soft Soft≠Live Soft when Soft Present Soft;
  * Soft else Soft dual-READ Soft fallback Soft to Soft payloadFromRow Soft.
+ * Soft≠Live JNORM-11 Soft: Soft synthesize Soft amounts.amount Soft from Soft amount_raw Soft
+ * Soft + Soft type Soft from Soft entry_type Soft + Soft merge Soft attrs Soft when Soft blob Soft thin Soft.
  * @param {object|null|undefined} row
  * @returns {object|undefined}
  */
 function payloadPreferNormalizedColumns(row) {
-  if (!hasUsefulNormalizedColumns(row)) {
+  const hasAmountRaw = isPresentSoft(row?.amount_raw);
+  if (!hasUsefulNormalizedColumns(row) && !hasAmountRaw) {
     return payloadFromRow(row);
   }
   const base = payloadFromRow(row);
   const payload =
     base && typeof base === 'object' ? { ...base } : {};
+
+  if (row.attrs && typeof row.attrs === 'object' && !Array.isArray(row.attrs)) {
+    Object.assign(payload, row.attrs);
+  }
+
   /** Soft preferred Soft columnar Soft Soft≠Live Soft (overlay Soft on Soft blob Soft). */
   if (isPresentSoft(row.user_id)) payload.user_id = row.user_id;
   if (isPresentSoft(row.family_id)) payload.family_id = row.family_id;
-  if (isPresentSoft(row.entry_type)) payload.entry_type = row.entry_type;
-  if (isPresentSoft(row.recorded_at)) payload.recorded_at = row.recorded_at;
+  if (isPresentSoft(row.entry_type)) {
+    payload.entry_type = row.entry_type;
+    if (payload.type == null) payload.type = row.entry_type;
+  }
+  if (isPresentSoft(row.recorded_at)) {
+    payload.recorded_at = row.recorded_at;
+    const timestamps =
+      payload.timestamps && typeof payload.timestamps === 'object'
+        ? { ...payload.timestamps }
+        : {};
+    if (timestamps.recorded_at == null) {
+      timestamps.recorded_at = row.recorded_at;
+    }
+    payload.timestamps = timestamps;
+  }
   if (isPresentSoft(row.amount)) payload.amount = row.amount;
   if (isPresentSoft(row.currency)) payload.currency = row.currency;
+  if (isPresentSoft(row.amount_raw)) {
+    payload.amount_raw = row.amount_raw;
+    const amounts =
+      payload.amounts && typeof payload.amounts === 'object'
+        ? { ...payload.amounts }
+        : {};
+    if (amounts.amount == null) {
+      amounts.amount = String(row.amount_raw);
+    }
+    payload.amounts = amounts;
+  }
+  if (isPresentSoft(row.debt_id) && payload.debt_id == null) {
+    payload.debt_id = row.debt_id;
+  }
+  if (isPresentSoft(row.advance_id) && payload.advance_id == null) {
+    payload.advance_id = row.advance_id;
+  }
+  if (isPresentSoft(row.comment) && payload.comment == null) {
+    payload.comment = row.comment;
+  }
+  if (isPresentSoft(row.tx_hash) && payload.tx_hash == null) {
+    payload.tx_hash = row.tx_hash;
+  }
   return payload;
 }
 

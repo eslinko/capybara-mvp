@@ -39,6 +39,19 @@ function readIntegerAmount(raw, lineNumber) {
 }
 
 /**
+ * Soft≠Live JNORM-11 Soft — prefer Soft nested Soft amounts.amount Soft else Soft amount_raw Soft.
+ * Soft≠Live Soft: Soft ≠ invent Soft Live Pass Soft / Soft REQ-16 Done Soft.
+ * @param {Record<string, unknown>|null|undefined} event
+ * @returns {unknown}
+ */
+function resolveAdvanceEventAmount(event) {
+  const nested = event?.amounts?.amount;
+  if (nested != null) return nested;
+  if (event?.amount_raw != null) return event.amount_raw;
+  return undefined;
+}
+
+/**
  * Open remainder equals the issue amount until settle-settled or forgive, which close it.
  * settle-intent, settle-pending, and settle-failed do not close.
  * @param {Array<Record<string, unknown>>} events
@@ -67,7 +80,7 @@ function projectAdvanceRemainder(events, advanceId) {
       open = 0n;
       continue;
     }
-    open += readIntegerAmount(event.amounts?.amount, lineNumber);
+    open += readIntegerAmount(resolveAdvanceEventAmount(event), lineNumber);
   }
   return open;
 }
@@ -113,6 +126,7 @@ async function readAdvanceEvents(filePath) {
 module.exports = {
   ZERO_DELTA_TYPES,
   CLOSING_TYPES,
+  resolveAdvanceEventAmount,
   projectAdvanceRemainder,
   readAdvanceEvents,
 };

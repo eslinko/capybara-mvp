@@ -3,7 +3,11 @@
 const crypto = require('crypto');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { getChildDebtPath } = require('../debt/debtPath');
-const { readDebtEvents, projectDebtRemainder } = require('../debt/debtProjection');
+const {
+  readDebtEvents,
+  projectDebtRemainder,
+  resolveDebtEventAmount,
+} = require('../debt/debtProjection');
 const { appendDebtEvent } = require('../debt/debtWriter');
 const {
   enrichJournalAppendParams,
@@ -333,7 +337,7 @@ class DebtLedgerAction {
       if (event?.debt_id !== debtId) {
         continue;
       }
-      const raw = event.amounts?.amount;
+      const raw = resolveDebtEventAmount(event);
       const amount = typeof raw === 'string' ? BigInt(raw) : 0n;
       if (event.type === 'create') {
         original += amount;
@@ -755,7 +759,7 @@ class DebtLedgerAction {
     if (events.some((event) => event.type === 'cancel-fine' && event.operation_id === fineId)) {
       throw validationError('fine is already cancelled');
     }
-    const amount = String(events[fineIndex].amounts.amount);
+    const amount = String(resolveDebtEventAmount(events[fineIndex]));
     await this.confirmMutation(`Отменить штраф ${fineId} на ${amount} (${reason})`);
     const written = await this.appendDebt({
       child,

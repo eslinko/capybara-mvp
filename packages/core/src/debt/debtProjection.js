@@ -46,6 +46,19 @@ function readIntegerAmount(raw, lineNumber) {
 }
 
 /**
+ * Soft≠Live JNORM-11 Soft — prefer Soft nested Soft amounts.amount Soft else Soft amount_raw Soft.
+ * Soft≠Live Soft: Soft ≠ invent Soft Live Pass Soft / Soft REQ-16 Done Soft.
+ * @param {Record<string, unknown>|null|undefined} event
+ * @returns {unknown}
+ */
+function resolveDebtEventAmount(event) {
+  const nested = event?.amounts?.amount;
+  if (nested != null) return nested;
+  if (event?.amount_raw != null) return event.amount_raw;
+  return undefined;
+}
+
+/**
  * REQ §3: исходная + действующие штрафы − подтверждённые погашения − прощённые суммы.
  * Bare intent/pending and other zero-delta kinds do not change the remainder.
  * @param {Array<Record<string, unknown>>} events
@@ -69,12 +82,13 @@ function projectDebtRemainder(events, debtId) {
       throw corruptLineError('debt event type is missing', lineNumber);
     }
     if (ZERO_DELTA_TYPES.has(type)) {
-      if (event.amounts != null && event.amounts.amount != null) {
-        readIntegerAmount(event.amounts.amount, lineNumber);
+      const zeroRaw = resolveDebtEventAmount(event);
+      if (zeroRaw != null) {
+        readIntegerAmount(zeroRaw, lineNumber);
       }
       continue;
     }
-    const amount = readIntegerAmount(event.amounts?.amount, lineNumber);
+    const amount = readIntegerAmount(resolveDebtEventAmount(event), lineNumber);
     if (type === 'create') {
       original += amount;
     } else if (type === 'fine') {
@@ -146,6 +160,7 @@ async function projectDebtRemainderFromFile(filePath, debtId) {
 
 module.exports = {
   ZERO_DELTA_TYPES,
+  resolveDebtEventAmount,
   projectDebtRemainder,
   readDebtEvents,
   projectDebtRemainderFromFile,

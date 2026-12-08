@@ -2,14 +2,12 @@
 
 const crypto = require('crypto');
 const { assertJournalMode } = require('./journalMode');
-const {
-  matchJournalListFilter,
-  payloadFromRow,
-} = require('./journalListFilter');
+const { matchJournalListFilter } = require('./journalListFilter');
 const { throwBindRequired } = require('./membershipBindLookup');
 const {
   assertNoDualWriteForever,
   hasUsefulNormalizedColumns,
+  payloadPreferNormalizedColumns,
 } = require('./dualReadPreferColumns');
 
 /**
@@ -238,7 +236,8 @@ class MemoryJournalStore {
       if (!matchJournalListFilter(row.mode, row.payload, filter, row)) {
         continue;
       }
-      out.push(payloadFromRow(row));
+      // Soft≠Live JNORM-04 / JNORM-11 dual-READ prefer columns Soft when Present Soft.
+      out.push(payloadPreferNormalizedColumns(row));
     }
     return out;
   }

@@ -3,7 +3,11 @@
 const crypto = require('crypto');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { getChildAdvancePath } = require('../advance/advancePath');
-const { readAdvanceEvents, projectAdvanceRemainder } = require('../advance/advanceProjection');
+const {
+  readAdvanceEvents,
+  projectAdvanceRemainder,
+  resolveAdvanceEventAmount,
+} = require('../advance/advanceProjection');
 const { appendAdvanceEvent } = require('../advance/advanceWriter');
 const {
   enrichJournalAppendParams,
@@ -253,7 +257,8 @@ class AdvanceLedgerAction {
     const mine = events.filter((event) => event.advance_id === advanceId);
     const issue = mine.find((event) => event.type === 'issue');
     const remainder = projectAdvanceRemainder(events, advanceId);
-    const original = issue?.amounts?.amount != null ? BigInt(String(issue.amounts.amount)) : 0n;
+    const issueAmount = resolveAdvanceEventAmount(issue);
+    const original = issueAmount != null ? BigInt(String(issueAmount)) : 0n;
     return {
       advanceId,
       comment: issue?.comment ?? '',
@@ -642,7 +647,9 @@ class AdvanceLedgerAction {
       throw validationError(`advance settle ${operationId} already failed`);
     }
     const txHash = typeof openEvent.tx_hash === 'string' ? openEvent.tx_hash : '';
-    const amount = openEvent.amounts?.amount ?? projectAdvanceRemainder(events, advanceId).toString();
+    const amount =
+      resolveAdvanceEventAmount(openEvent) ??
+      projectAdvanceRemainder(events, advanceId).toString();
     if (!txHash) {
       const decimals = await this.tokenDecimals();
       await this.confirmSettle(child, formatRawAmount(BigInt(amount), decimals));
