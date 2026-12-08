@@ -60,7 +60,7 @@ Operator SSOT balances: [`../manuals/prompts/mcp-intermediary-bootstrap.md`](../
 | **Symptom** | Ask п.2 ждёт одну сводную таблицу; реестр даёт два read tool. |
 | **Evidence** | `debt.summary` / `advance.summary` — read-only, без confirm (`READ_ONLY_DEBT_OPS` / `READ_ONLY_ADVANCE_OPS` в `actionInvoker.js`). USER-MANUAL: отдельные журналы action 6 / 7. |
 | **Fact** | Семантика OP: аванс = кредит; debt = дебит. Combined tool Absent Soft. |
-| **Close** | `debt.summary` + `advance.summary` с `wallet=tristan` → intermediary склеивает таблицу (две секции / два `outstanding_human`). Не invent `ledger.combined`. |
+| **Close** | `debt.summary` + `advance.summary` с `wallet=tristan` → intermediary склеивает таблицу (две секции / два `outstanding_human`). Не invent `ledger.combined`. **Runbook (MCP-10 Soft):** [`../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md) · bootstrap §D · Bearer MCP-08 prerequisite. |
 
 ### G-PAY-01 — нет read-only payout summary
 

@@ -23,6 +23,8 @@ Logical `tool_id` set = REQ-13 §3.1–§3.4 (actions **0, 1, 2, 3, 4, 6, 7** op
 
 **Balances out of catalog (MCP-09 · G-BAL-01):** child/pool `$CAPY` **amounts** are **not** `FAMILY_MCP_TOOLS` entries — no `balance` / `pool.balance` tool_id. `family.check` (action 0) = health/mode/wallets/symbol only. Operator SSOT = web3 `ERC20.balanceOf` via `CAPY_RPC_URL` + `CAPY_TOKEN_ADDRESS` + NETWORK addresses — [`../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`](../../manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md). Soft≠Live · ≠ invent Live balance Pass.
 
+**Ledger compose out of catalog (MCP-10 · G-LEDGER-01):** Tristan debit+credit view is **not** a single MCP tool — no `ledger.combined` tool_id. Operator compose = two read calls: `debt.summary` + `advance.summary` (same `wallet`; advance=credit · debt=debit) → intermediary merges two sections / `outstanding_human` fields. Read-only: `READ_ONLY_DEBT_OPS` / `READ_ONLY_ADVANCE_OPS` in `actionInvoker.js`. Runbook: [`../../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../../manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). REQ-13 debt/advance footnote only — **not** a second REQ. Soft≠Live · ≠ invent Live journal Pass.
+
 ## Confirm policy (decided)
 
 | Mode | Behavior |

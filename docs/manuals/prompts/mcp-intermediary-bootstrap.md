@@ -5,6 +5,7 @@ Prompt for a **new chat** helping a parent operator close [`gaps-mcp-operator-fa
 ## Attach SSOT
 
 - `@capybara/docs/manuals/MCP-WEB3-CHILD-POOL-BALANCE-OPERATOR-SSOT.md`
+- `@capybara/docs/manuals/MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`
 - `@capybara/docs/manuals/MCP-DUALAUTH-BEARER-REFRESH-RUNBOOK.md`
 - `@capybara/host/mcp/toolRegistry.js` (catalog honesty — read-only)
 
@@ -14,7 +15,7 @@ Prompt for a **new chat** helping a parent operator close [`gaps-mcp-operator-fa
 A. NETWORK block (CAPY_RPC_URL, CAPY_TOKEN_ADDRESS, wallets, CAPY_POOL_ADDRESS)
 B. web3 balanceOf — children + pool (G-BAL-01) — fresh eth_call; stale dialog numbers ≠ «current»
 C. DualAuth Bearer in MCP client (G-AUTH-01)
-D. debt.summary + advance.summary — compose ledger view (G-LEDGER-01)
+D. debt.summary + advance.summary — compose ledger view (G-LEDGER-01) — SSOT: [`../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](../MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md) · two read calls · wallet=tristan · merge debit/credit sections · ≠ ledger.combined
 E. payout.daily preview without confirm_token when appropriate (G-PAY-01) — Soft≠Live fence
 ```
 
