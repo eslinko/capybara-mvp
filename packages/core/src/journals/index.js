@@ -67,6 +67,17 @@ const {
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
 } = require('./dualReadPreferColumns');
+const {
+  CLASS_MOCK_OOS,
+  CLASS_BINDABLE,
+  CLASS_ACCEPT_UNBOUND,
+  isMockOosResidual,
+  residualAddressCandidates,
+  classifyResidualActivityRow,
+  classifyResidualActivityInventory,
+  bindOrAcceptResidualActivity,
+  residualPostCountHonesty,
+} = require('./residualUnboundActivityBind');
 
 module.exports = {
   JOURNAL_MODES,
@@ -113,4 +124,13 @@ module.exports = {
   resolveTxAddressFromRouter,
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
+  CLASS_MOCK_OOS,
+  CLASS_BINDABLE,
+  CLASS_ACCEPT_UNBOUND,
+  isMockOosResidual,
+  residualAddressCandidates,
+  classifyResidualActivityRow,
+  classifyResidualActivityInventory,
+  bindOrAcceptResidualActivity,
+  residualPostCountHonesty,
 };
