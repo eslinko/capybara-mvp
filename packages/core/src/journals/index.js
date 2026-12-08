@@ -78,6 +78,12 @@ const {
   bindOrAcceptResidualActivity,
   residualPostCountHonesty,
 } = require('./residualUnboundActivityBind');
+const {
+  projectChildLedgerColumnsSoft,
+  softChildLedgerDebtAdvanceFidelity,
+  softChildLedgerAttrsSummary,
+  childLedgerViewHonestySoft,
+} = require('./childLedgerColumnsViewSoft');
 
 module.exports = {
   JOURNAL_MODES,
@@ -133,4 +139,8 @@ module.exports = {
   classifyResidualActivityInventory,
   bindOrAcceptResidualActivity,
   residualPostCountHonesty,
+  projectChildLedgerColumnsSoft,
+  softChildLedgerDebtAdvanceFidelity,
+  softChildLedgerAttrsSummary,
+  childLedgerViewHonestySoft,
 };
