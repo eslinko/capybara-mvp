@@ -117,12 +117,22 @@ describe('PGDUR-04 journals Postgres primary Soft≠Live', () => {
   it('AC-P04 advance: PostgresJournalStore insert + mode gfl_reality', async () => {
     const client = createMemoryTableClient();
     const store = new PostgresJournalStore({ client });
+    const { DEFAULT_ADDRESS_MAP } = require('../../packages/core/src/journals');
     const written = await appendAdvanceEvent({
       child: 'tristan',
+      txAddress: DEFAULT_ADDRESS_MAP.tristan,
+      memberships: [
+        {
+          address: DEFAULT_ADDRESS_MAP.tristan,
+          user_id: 'user-tristan-soft',
+          family_id: 'fam-soft',
+        },
+      ],
       scope: { ...SCOPE, mode: 'gfl_reality' },
       advanceId: 'adv-1',
       type: 'issue',
       amount: '100',
+      mode: 'gfl_reality',
       journalStore: store,
     });
     expect(written.backend).to.equal('postgres');

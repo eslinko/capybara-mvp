@@ -9,7 +9,10 @@ const { expect } = require('chai');
 const fs = require('fs/promises');
 const os = require('os');
 const path = require('path');
-const { MemoryJournalStore } = require('../../packages/core/src/journals');
+const {
+  MemoryJournalStore,
+  DEFAULT_ADDRESS_MAP,
+} = require('../../packages/core/src/journals');
 const { DebtLedgerAction } = require('../../packages/core/src/actions/DebtLedgerAction');
 const { AdvanceLedgerAction } = require('../../packages/core/src/actions/AdvanceLedgerAction');
 const { appendDebtEvent } = require('../../packages/core/src/debt/debtWriter');
@@ -59,10 +62,19 @@ describe('JCUT-01 store-first journal read Soft≠Live', () => {
     });
     await appendDebtEvent({
       child: 'tristan',
+      txAddress: DEFAULT_ADDRESS_MAP.tristan,
+      memberships: [
+        {
+          address: DEFAULT_ADDRESS_MAP.tristan,
+          user_id: 'user-tristan-soft',
+          family_id: 'fam-soft',
+        },
+      ],
       scope: { ...SCOPE, mode: 'gfl_reality' },
       debtId: 'd-live',
       type: 'create',
       amount: '30',
+      mode: 'gfl_reality',
       journalStore: store,
     });
 
@@ -100,6 +112,8 @@ describe('JCUT-01 store-first journal read Soft≠Live', () => {
     advStore.appendActivity({
       id: 'act-1',
       mode: 'gfl_reality',
+      user_id: 'user-tristan-soft',
+      family_id: 'fam-soft',
       payload: {
         type: 'day',
         date: '2026-07-01',
@@ -110,6 +124,8 @@ describe('JCUT-01 store-first journal read Soft≠Live', () => {
     advStore.appendActivity({
       id: 'act-2',
       mode: 'gfl_reality',
+      user_id: 'user-bastian-soft',
+      family_id: 'fam-soft',
       payload: {
         type: 'day',
         date: '2026-07-01',
@@ -179,6 +195,8 @@ describe('JCUT-01 store-first journal read Soft≠Live', () => {
     store.appendActivity({
       id: 'day-1',
       mode: 'gfl_reality',
+      user_id: 'user-tristan-soft',
+      family_id: 'fam-soft',
       payload: {
         type: 'day',
         date: '2026-07-01',
@@ -189,6 +207,8 @@ describe('JCUT-01 store-first journal read Soft≠Live', () => {
     store.appendActivity({
       id: 'pay-1',
       mode: 'gfl_reality',
+      user_id: 'user-tristan-soft',
+      family_id: 'fam-soft',
       payload: {
         type: 'payment',
         date: '2026-07-01',
