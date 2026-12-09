@@ -15,6 +15,9 @@ const {
 const {
   matchJournalListFilter,
   payloadFromRow,
+  normalizeChildToken,
+  childTokenFromPayloadOrRow,
+  childMatchesViaAddressMap,
 } = require('./journalListFilter');
 const { FailClosedJournalStore } = require('./FailClosedJournalStore');
 const {
@@ -104,6 +107,9 @@ module.exports = {
   JOURNAL_TABLES,
   matchJournalListFilter,
   payloadFromRow,
+  normalizeChildToken,
+  childTokenFromPayloadOrRow,
+  childMatchesViaAddressMap,
   FailClosedJournalStore,
   resolveJournalStore,
   resolveJournalStoreFromEnv,
