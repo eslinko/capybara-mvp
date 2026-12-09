@@ -99,6 +99,30 @@ function payloadPreferNormalizedColumns(row) {
   if (isPresentSoft(row.tx_hash) && payload.tx_hash == null) {
     payload.tx_hash = row.tx_hash;
   }
+  if (
+    (row.entry_type === 'day' || row.entry_type === 'payment') &&
+    payload.date == null &&
+    isPresentSoft(row.recorded_at)
+  ) {
+    const d = String(row.recorded_at);
+    if (/^\d{4}-\d{2}-\d{2}/.test(d)) {
+      payload.date = d.slice(0, 10);
+    }
+  }
+  if (
+    row.entry_type === 'payment' &&
+    payload.paid_total == null &&
+    isPresentSoft(row.amount_raw)
+  ) {
+    payload.paid_total = String(row.amount_raw);
+  }
+  if (
+    row.entry_type === 'day' &&
+    payload.actual == null &&
+    isPresentSoft(row.amount_raw)
+  ) {
+    payload.actual = String(row.amount_raw);
+  }
   return payload;
 }
 

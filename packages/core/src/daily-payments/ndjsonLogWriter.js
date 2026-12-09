@@ -13,6 +13,7 @@ const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
+const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
 
 /**
  * @param {string} logDir
@@ -120,22 +121,28 @@ async function appendDailyPaymentsLog(params) {
       : {};
     for (const row of dayRows) {
       await Promise.resolve(
-        journalStore.appendActivity({
-          id: `day:${row.wallet}:${row.date}`,
-          mode: journalMode,
-          payload: row,
-          ...bindFields,
-        }),
+        journalStore.appendActivity(
+          prepareColumnsPrimaryJournalAppend({
+            kind: 'activity',
+            id: `day:${row.wallet}:${row.date}`,
+            mode: journalMode,
+            payload: row,
+            ...bindFields,
+          }),
+        ),
       );
     }
     if (paymentRow) {
       await Promise.resolve(
-        journalStore.appendActivity({
-          id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
-          mode: journalMode,
-          payload: paymentRow,
-          ...bindFields,
-        }),
+        journalStore.appendActivity(
+          prepareColumnsPrimaryJournalAppend({
+            kind: 'activity',
+            id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
+            mode: journalMode,
+            payload: paymentRow,
+            ...bindFields,
+          }),
+        ),
       );
     }
     return `postgres:activity_journal_entries:${wallet}:daily`;
@@ -191,12 +198,39 @@ function serializeTypedLedgerEntry(entry) {
  * @returns {Promise<string>}
  */
 async function appendTypedLedgerEntry(params) {
-  const { wallet, entry, logDir = DEFAULT_LOG_DIR, mode = 'gfl_reality' } = params;
+  const {
+    wallet,
+    entry,
+    logDir = DEFAULT_LOG_DIR,
+    mode = 'gfl_reality',
+    journalStore = null,
+    txAddress,
+    walletAddress,
+    addressMap,
+    membershipsByAddress,
+    user_id,
+    family_id,
+    membershipLookup,
+    membershipLookupByAddress,
+    memberships,
+    bind,
+  } = params;
   return appendTypedLedgerEntries({
     wallet,
     entries: [entry],
     logDir,
     mode,
+    journalStore,
+    txAddress,
+    walletAddress,
+    addressMap,
+    membershipsByAddress,
+    user_id,
+    family_id,
+    membershipLookup,
+    membershipLookupByAddress,
+    memberships,
+    bind,
   });
 }
 
@@ -265,12 +299,15 @@ async function appendTypedLedgerEntries(params) {
         (typeof plain.event_id === 'string' && plain.event_id) ||
         `act-${crypto.randomBytes(8).toString('hex')}`;
       await Promise.resolve(
-        journalStore.appendActivity({
-          id: `${id}:${plain.type || 'entry'}`,
-          mode: journalMode,
-          payload: plain,
-          ...bindFields,
-        }),
+        journalStore.appendActivity(
+          prepareColumnsPrimaryJournalAppend({
+            kind: 'activity',
+            id: `${id}:${plain.type || 'entry'}`,
+            mode: journalMode,
+            payload: plain,
+            ...bindFields,
+          }),
+        ),
       );
     }
     return `postgres:activity_journal_entries:${wallet}:${entries.length}`;

@@ -10,6 +10,7 @@ const fs = require('fs/promises');
 const path = require('path');
 const { assertJournalMode } = require('./journalMode');
 const { resolveIdempotentJournalId } = require('./importJournalId');
+const { prepareColumnsPrimaryJournalAppend } = require('./columnsPrimaryWrite');
 
 /**
  * @param {unknown} err
@@ -189,7 +190,20 @@ async function appendByKind(args) {
     mode === 'gfl_reality' &&
     payload?.user_id == null &&
     payload?.bind?.user_id == null;
-  const appendOpts = { id, mode, payload, legacyUnbound };
+  const userId = payload?.user_id ?? payload?.bind?.user_id ?? null;
+  const appendOpts = prepareColumnsPrimaryJournalAppend({
+    kind,
+    id,
+    mode,
+    payload,
+    legacyUnbound,
+    ...(userId != null
+      ? {
+          user_id: userId,
+          family_id: payload?.family_id ?? payload?.bind?.family_id,
+        }
+      : {}),
+  });
   if (kind === 'activity') {
     return store.appendActivity(appendOpts);
   }

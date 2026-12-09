@@ -9,6 +9,7 @@ const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
+const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
 
 const DEBT_SCHEMA_VERSION = 1;
 
@@ -152,18 +153,21 @@ async function appendDebtEvent(params) {
       throwBindRequired();
     }
     await Promise.resolve(
-      journalStore.appendDebt({
-        id: String(event.event_id),
-        mode: journalMode,
-        payload: event,
-        ...(bind?.user_id
-          ? {
-              user_id: bind.user_id,
-              ...(bind.family_id ? { family_id: bind.family_id } : {}),
-              bind,
-            }
-          : {}),
-      }),
+      journalStore.appendDebt(
+        prepareColumnsPrimaryJournalAppend({
+          kind: 'debt',
+          id: String(event.event_id),
+          mode: journalMode,
+          payload: event,
+          ...(bind?.user_id
+            ? {
+                user_id: bind.user_id,
+                ...(bind.family_id ? { family_id: bind.family_id } : {}),
+                bind,
+              }
+            : {}),
+        }),
+      ),
     );
     return {
       filePath: `postgres:debt_journal_entries/${event.event_id}`,

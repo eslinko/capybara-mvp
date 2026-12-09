@@ -308,15 +308,39 @@ class MemoryJournalStore {
         'journal append FailClosed: user_id bind required for gfl_reality Soft≠Live Soft',
       );
     }
+    const kind =
+      table === 'debt_journal_entries'
+        ? 'debt'
+        : table === 'advance_journal_entries'
+          ? 'advance'
+          : 'activity';
+    let normalized = {};
+    if (hasPayload && userId) {
+      try {
+        const { buildNormalizedColumns } = require('./remigrateNormalizedRunner');
+        normalized = buildNormalizedColumns({
+          kind,
+          payload: input.payload,
+          mode,
+          bind: { user_id: userId, family_id: familyId },
+        });
+      } catch (_e) {
+        normalized = {};
+      }
+    }
     const row = {
       id,
       mode,
       payload: hasPayload ? { ...input.payload } : null,
+      ...normalized,
       ...columns,
       table,
       user_id: userId,
       family_id: familyId,
     };
+    if (!hasPayload && userId && hasUsefulNormalizedColumns(row)) {
+      row.payload = null;
+    }
     map.set(id, row);
     return { ...row };
   }

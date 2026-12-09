@@ -94,6 +94,7 @@ const {
   runPgPayloadColumnsBackfill,
   attrsMissKeysForRow,
 } = require('./pgPayloadColumnsBackfillRunner');
+const { prepareColumnsPrimaryJournalAppend } = require('./columnsPrimaryWrite');
 
 module.exports = {
   JOURNAL_MODES,
@@ -161,4 +162,5 @@ module.exports = {
   rowOrphanEmpty,
   runPgPayloadColumnsBackfill,
   attrsMissKeysForRow,
+  prepareColumnsPrimaryJournalAppend,
 };

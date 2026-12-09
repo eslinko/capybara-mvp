@@ -421,6 +421,9 @@ class PostgresJournalStore {
       user_id: userId,
       family_id: familyId,
     };
+    if (!hasPayload && userId && hasUsefulNormalizedColumns(row)) {
+      row.payload = null;
+    }
 
     const { data, error } = await this._client
       .from(table)

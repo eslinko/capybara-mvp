@@ -9,6 +9,7 @@ const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
+const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
 
 const ADVANCE_SCHEMA_VERSION = 1;
 const EVENT_TYPES = new Set([
@@ -157,18 +158,21 @@ async function appendAdvanceEvent(params) {
       throwBindRequired();
     }
     await Promise.resolve(
-      journalStore.appendAdvance({
-        id: String(event.event_id),
-        mode: journalMode,
-        payload: event,
-        ...(bind?.user_id
-          ? {
-              user_id: bind.user_id,
-              ...(bind.family_id ? { family_id: bind.family_id } : {}),
-              bind,
-            }
-          : {}),
-      }),
+      journalStore.appendAdvance(
+        prepareColumnsPrimaryJournalAppend({
+          kind: 'advance',
+          id: String(event.event_id),
+          mode: journalMode,
+          payload: event,
+          ...(bind?.user_id
+            ? {
+                user_id: bind.user_id,
+                ...(bind.family_id ? { family_id: bind.family_id } : {}),
+                bind,
+              }
+            : {}),
+        }),
+      ),
     );
     return {
       filePath: `postgres:advance_journal_entries/${event.event_id}`,

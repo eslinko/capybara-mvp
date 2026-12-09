@@ -9,6 +9,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const { assertJournalMode } = require('./journalMode');
+const { hasUsefulNormalizedColumns } = require('./dualReadPreferColumns');
 const { resolveIdempotentJournalId } = require('./importJournalId');
 const {
   readNdjsonLines,
@@ -340,7 +341,7 @@ function resolveRecordedAt(payload) {
  * Writers Soft≠Live: ndjsonLogWriter.js · activityJournal.js · debtWriter.js · advanceWriter.js.
  */
 const ACTIVITY_ATTRS_KEYS_BY_TYPE = Object.freeze({
-  day: Object.freeze(['expected', 'actual', 'match', 'owed', 'wallet']),
+  day: Object.freeze(['expected', 'actual', 'match', 'owed', 'wallet', 'child']),
   payment: Object.freeze([
     'period',
     'days',
@@ -586,28 +587,58 @@ function buildNormalizedColumns(args) {
  */
 async function upsertNormalized(args) {
   const { kind, store, id, mode, payload, columns } = args;
+  const col = columns && typeof columns === 'object' ? { ...columns } : {};
+  const columnsPrimary =
+    hasUsefulNormalizedColumns(col) && col.user_id != null;
+  const upsertPayload = columnsPrimary ? null : payload;
   if (typeof store.upsertNormalizedActivity === 'function') {
     if (kind === 'activity') {
-      return store.upsertNormalizedActivity({ id, mode, payload, columns });
+      return store.upsertNormalizedActivity({
+        id,
+        mode,
+        payload: upsertPayload,
+        columns: col,
+      });
     }
     if (kind === 'debt') {
-      return store.upsertNormalizedDebt({ id, mode, payload, columns });
+      return store.upsertNormalizedDebt({
+        id,
+        mode,
+        payload: upsertPayload,
+        columns: col,
+      });
     }
     if (kind === 'advance') {
-      return store.upsertNormalizedAdvance({ id, mode, payload, columns });
+      return store.upsertNormalizedAdvance({
+        id,
+        mode,
+        payload: upsertPayload,
+        columns: col,
+      });
     }
   }
   // Fallback Soft: append-or-skip Soft then updateNormalized Soft if Present Soft
   if (typeof store.updateNormalizedColumns === 'function') {
     try {
-      return await store.updateNormalizedColumns({ kind, id, columns });
+      return await store.updateNormalizedColumns({ kind, id, columns: col });
     } catch (err) {
       if (err && err.code === 'EJOURNAL_NOT_FOUND') {
-        // insert blob+columns Soft via append + update Soft
-        if (kind === 'activity') await store.appendActivity({ id, mode, payload });
-        else if (kind === 'debt') await store.appendDebt({ id, mode, payload });
-        else await store.appendAdvance({ id, mode, payload });
-        return store.updateNormalizedColumns({ kind, id, columns });
+        const { prepareColumnsPrimaryJournalAppend } = require('./columnsPrimaryWrite');
+        const appendInput = columnsPrimary
+          ? prepareColumnsPrimaryJournalAppend({
+              kind,
+              id,
+              mode,
+              payload,
+              user_id: col.user_id,
+              family_id: col.family_id,
+              columns: col,
+            })
+          : { id, mode, payload };
+        if (kind === 'activity') await store.appendActivity(appendInput);
+        else if (kind === 'debt') await store.appendDebt(appendInput);
+        else await store.appendAdvance(appendInput);
+        return store.updateNormalizedColumns({ kind, id, columns: col });
       }
       throw err;
     }
