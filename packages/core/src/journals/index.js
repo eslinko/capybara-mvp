@@ -45,6 +45,8 @@ const {
   buildNormalizedColumns,
   buildAttrsResidual,
   ACTIVITY_ATTRS_KEYS_BY_TYPE,
+  ACTIVITY_FLAT_PAYLOAD_KEYS,
+  pickActivityAttrsFallback,
   DEBT_ADVANCE_ATTRS_KEYS,
   runRemigrateNormalized,
   loadMembershipsReadonly,
@@ -84,6 +86,14 @@ const {
   softChildLedgerAttrsSummary,
   childLedgerViewHonestySoft,
 } = require('./childLedgerColumnsViewSoft');
+const {
+  INVENTORY_COLUMNS_BY_KIND,
+  buildBackfillPatch,
+  rowNeedsBackfill,
+  rowOrphanEmpty,
+  runPgPayloadColumnsBackfill,
+  attrsMissKeysForRow,
+} = require('./pgPayloadColumnsBackfillRunner');
 
 module.exports = {
   JOURNAL_MODES,
@@ -115,6 +125,8 @@ module.exports = {
   buildNormalizedColumns,
   buildAttrsResidual,
   ACTIVITY_ATTRS_KEYS_BY_TYPE,
+  ACTIVITY_FLAT_PAYLOAD_KEYS,
+  pickActivityAttrsFallback,
   DEBT_ADVANCE_ATTRS_KEYS,
   runRemigrateNormalized,
   loadMembershipsReadonly,
@@ -143,4 +155,10 @@ module.exports = {
   softChildLedgerDebtAdvanceFidelity,
   softChildLedgerAttrsSummary,
   childLedgerViewHonestySoft,
+  INVENTORY_COLUMNS_BY_KIND,
+  buildBackfillPatch,
+  rowNeedsBackfill,
+  rowOrphanEmpty,
+  runPgPayloadColumnsBackfill,
+  attrsMissKeysForRow,
 };

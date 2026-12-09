@@ -364,7 +364,40 @@ const ACTIVITY_ATTRS_KEYS_BY_TYPE = Object.freeze({
     'wallet',
   ]),
   payout: Object.freeze(['mock', 'wallet']),
+  charge: Object.freeze([
+    'requested',
+    'shortfall',
+    'split',
+    'batch_id',
+    'launched_by',
+    'mock',
+    'wallet',
+  ]),
+  sweep: Object.freeze(['launched_by', 'mock', 'wallet']),
 });
+
+/** Payload keys consumed by flat activity columns (JNORM-14 fallback Soft≠Live). */
+const ACTIVITY_FLAT_PAYLOAD_KEYS = Object.freeze(
+  new Set([
+    'type',
+    'amount',
+    'amount_human',
+    'paid_total',
+    'from',
+    'to',
+    'from_addr',
+    'to_addr',
+    'txHash',
+    'tx_hash',
+    'block',
+    'submission_id',
+    'date',
+    'timestamp',
+    'recorded_at',
+    'timestamps',
+    'mode',
+  ]),
+);
 
 /** Debt / advance sanction-style + obligation residual Soft≠Live (not flat columns Soft). */
 const DEBT_ADVANCE_ATTRS_KEYS = Object.freeze([
@@ -405,6 +438,26 @@ function pickAttrsKeys(payload, keys) {
 }
 
 /**
+ * Unknown activity entry_type → copy unconsumed payload keys into attrs Soft≠Live.
+ * @param {object} payload
+ * @returns {object|null}
+ */
+function pickActivityAttrsFallback(payload) {
+  if (!payload || typeof payload !== 'object') return null;
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  let found = false;
+  for (const key of Object.keys(payload)) {
+    if (ACTIVITY_FLAT_PAYLOAD_KEYS.has(key)) continue;
+    const val = payload[key];
+    if (val == null) continue;
+    out[key] = val;
+    found = true;
+  }
+  return found ? out : null;
+}
+
+/**
  * Build attrs residual Soft≠Live for remigrate / columnar write Soft.
  * @param {{ kind: 'activity'|'debt'|'advance', payload: object }} args
  * @returns {object|null}
@@ -416,7 +469,8 @@ function buildAttrsResidual(args) {
     const entryType =
       typeof payload.type === 'string' ? payload.type.trim() : '';
     const keys = ACTIVITY_ATTRS_KEYS_BY_TYPE[entryType] || null;
-    return keys ? pickAttrsKeys(payload, keys) : null;
+    if (keys) return pickAttrsKeys(payload, keys);
+    return pickActivityAttrsFallback(payload);
   }
   if (kind === 'debt' || kind === 'advance') {
     return pickAttrsKeys(payload, DEBT_ADVANCE_ATTRS_KEYS);
@@ -843,6 +897,8 @@ module.exports = {
   buildNormalizedColumns,
   buildAttrsResidual,
   ACTIVITY_ATTRS_KEYS_BY_TYPE,
+  ACTIVITY_FLAT_PAYLOAD_KEYS,
+  pickActivityAttrsFallback,
   DEBT_ADVANCE_ATTRS_KEYS,
   runRemigrateNormalized,
   loadMembershipsReadonly,
