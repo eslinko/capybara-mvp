@@ -140,7 +140,8 @@ describe('PGDUR-04 journals Postgres primary Soft≠Live', () => {
     expect(client._tables[JOURNAL_TABLES.advance].size).to.equal(1);
     const row = [...client._tables[JOURNAL_TABLES.advance].values()][0];
     expect(row.mode).to.equal('gfl_reality');
-    expect(row.payload.advance_id).to.equal('adv-1');
+    expect(row.advance_id).to.equal('adv-1');
+    expect(row.payload).to.equal(null);
   });
 
   it('AC-P04 debt: MemoryJournalStore primary; mode mock', async () => {
