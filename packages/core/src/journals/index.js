@@ -105,6 +105,16 @@ const {
   runPgPayloadNullStrip,
 } = require('./pgPayloadNullStripRunner');
 const { prepareColumnsPrimaryJournalAppend } = require('./columnsPrimaryWrite');
+const {
+  JOURNAL_ENTRY_ATTRS_TABLE,
+  explodeObjectToAttrRows,
+  collectAttrsMapForExplode,
+  assembleAttrsMapFromRows,
+  resolveEntryAttrsOverlay,
+  fetchEntryAttrsMapsForKind,
+  upsertJournalEntryAttrs,
+  runPgJournalEntryAttrsExplodeBackfill,
+} = require('./journalEntryAttrs');
 
 module.exports = {
   JOURNAL_MODES,
@@ -181,4 +191,12 @@ module.exports = {
   classifyStripRow,
   runPgPayloadNullStrip,
   prepareColumnsPrimaryJournalAppend,
+  JOURNAL_ENTRY_ATTRS_TABLE,
+  explodeObjectToAttrRows,
+  collectAttrsMapForExplode,
+  assembleAttrsMapFromRows,
+  resolveEntryAttrsOverlay,
+  fetchEntryAttrsMapsForKind,
+  upsertJournalEntryAttrs,
+  runPgJournalEntryAttrsExplodeBackfill,
 };

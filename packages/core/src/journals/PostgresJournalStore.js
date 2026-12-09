@@ -64,6 +64,26 @@ function extractFamilyId(input) {
  * @param {object} input
  * @returns {{ payload: object|null, columns: object, hasPayload: boolean }}
  */
+/**
+ * Route residual attrs jsonb to attr-row table (JNORM-18).
+ * @param {object} columns
+ * @returns {{ columns: object, attrsForRowTable: Record<string, unknown>|null }}
+ */
+function routeAttrsJsonbToRowTable(columns) {
+  const next = columns && typeof columns === 'object' ? { ...columns } : {};
+  let attrsForRowTable = null;
+  if (
+    next.attrs &&
+    typeof next.attrs === 'object' &&
+    !Array.isArray(next.attrs) &&
+    Object.keys(next.attrs).length > 0
+  ) {
+    attrsForRowTable = next.attrs;
+    next.attrs = null;
+  }
+  return { columns: next, attrsForRowTable };
+}
+
 function resolveColumnsPrimaryWrite(input) {
   const writerFlags =
     input?.writerFlags && typeof input.writerFlags === 'object'
@@ -235,13 +255,38 @@ class PostgresJournalStore {
       }
       offset += PAGE;
     }
+    const kind = kindFromTable(table);
+    const entryIds = allRows.map((r) => r.id).filter(Boolean);
+    const {
+      fetchEntryAttrsMapsForKind,
+    } = require('./journalEntryAttrs');
+    const attrsByEntry = await fetchEntryAttrsMapsForKind(
+      this._client,
+      kind,
+      entryIds,
+    );
+
     const out = [];
     for (const row of allRows) {
       if (!matchJournalListFilter(row.mode, row.payload, filter, row)) {
         continue;
       }
+      /** @type {object} */
+      let hydrated = row;
+      const jsonbAttrsEmpty =
+        row.attrs == null ||
+        (typeof row.attrs === 'object' &&
+          !Array.isArray(row.attrs) &&
+          Object.keys(row.attrs).length === 0);
+      const eid = row.id != null ? String(row.id) : '';
+      if (jsonbAttrsEmpty && eid && attrsByEntry.has(eid)) {
+        hydrated = {
+          ...row,
+          entry_attrs_map: attrsByEntry.get(eid),
+        };
+      }
       // Soft≠Live JNORM-04 dual-READ prefer columns Soft when Present Soft.
-      out.push(payloadPreferNormalizedColumns(row));
+      out.push(payloadPreferNormalizedColumns(hydrated));
     }
     return out;
   }
@@ -273,14 +318,17 @@ class PostgresJournalStore {
       throw err;
     }
     const { payload, columns } = resolveColumnsPrimaryWrite(input);
+    const { columns: colsRouted, attrsForRowTable } =
+      routeAttrsJsonbToRowTable(columns);
     const mode = assertJournalMode(input.mode);
     const id = input.id.trim();
     const row = {
       id,
       mode,
       payload,
-      ...columns,
+      ...colsRouted,
     };
+    if (attrsForRowTable) row.attrs = null;
     const { data, error } = await this._client
       .from(table)
       .upsert(row, { onConflict: 'id' })
@@ -290,6 +338,12 @@ class PostgresJournalStore {
       const err = new Error(error.message || `${table} upsert failed Soft`);
       err.code = 'EJOURNAL_PERSIST_FAILED';
       throw err;
+    }
+    if (attrsForRowTable) {
+      const { upsertJournalEntryAttrs } = require('./journalEntryAttrs');
+      await upsertJournalEntryAttrs(this, kind, id, attrsForRowTable, {
+        dryRun: false,
+      });
     }
     return data;
   }
@@ -310,6 +364,46 @@ class PostgresJournalStore {
    * Soft≠Live JNORM-02 — patch normalized columns Soft by id Soft.
    * @param {{ kind: 'activity'|'debt'|'advance', id: string, columns: object }} input
    */
+  /**
+   * Soft≠Live JNORM-18 — replace attr rows for one journal entry.
+   * @param {{ kind: 'activity'|'debt'|'advance', entryId: string, rows: Array<{ attr_key: string, attr_value: unknown }> }} input
+   */
+  async replaceJournalEntryAttrs(input) {
+    const { JOURNAL_ENTRY_ATTRS_TABLE } = require('./journalEntryAttrs');
+    const kind = input.kind;
+    const entry_id = String(input.entryId || '').trim();
+    if (!entry_id) {
+      const err = new Error('entryId required Soft≠Live');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    const { error: delErr } = await this._client
+      .from(JOURNAL_ENTRY_ATTRS_TABLE)
+      .delete()
+      .eq('journal_kind', kind)
+      .eq('entry_id', entry_id);
+    if (delErr) {
+      const err = new Error(delErr.message || 'journal_entry_attrs delete failed Soft');
+      err.code = 'EJOURNAL_PERSIST_FAILED';
+      throw err;
+    }
+    const rows = Array.isArray(input.rows) ? input.rows : [];
+    if (rows.length === 0) return { entry_id, upserted: 0 };
+    const payload = rows.map((r) => ({
+      journal_kind: kind,
+      entry_id,
+      attr_key: r.attr_key,
+      attr_value: r.attr_value,
+    }));
+    const { error } = await this._client.from(JOURNAL_ENTRY_ATTRS_TABLE).insert(payload);
+    if (error) {
+      const err = new Error(error.message || 'journal_entry_attrs insert failed Soft');
+      err.code = 'EJOURNAL_PERSIST_FAILED';
+      throw err;
+    }
+    return { entry_id, upserted: rows.length };
+  }
+
   async updateNormalizedColumns(input) {
     const table = TABLES[input.kind];
     if (!table) {
@@ -412,15 +506,24 @@ class PostgresJournalStore {
       }
     }
 
+    const routedNorm = routeAttrsJsonbToRowTable(normalized);
+    normalized = routedNorm.columns;
+    let attrsForRowTable = routedNorm.attrsForRowTable;
+    const routedExtra = routeAttrsJsonbToRowTable(extra);
+    if (!attrsForRowTable && routedExtra.attrsForRowTable) {
+      attrsForRowTable = routedExtra.attrsForRowTable;
+    }
+
     const row = {
       id,
       mode,
       payload,
       ...normalized,
-      ...extra,
+      ...routedExtra.columns,
       user_id: userId,
       family_id: familyId,
     };
+    if (attrsForRowTable) row.attrs = null;
     if (!hasPayload && userId && hasUsefulNormalizedColumns(row)) {
       row.payload = null;
     }
@@ -446,6 +549,11 @@ class PostgresJournalStore {
       err.code = 'EJOURNAL_PERSIST_FAILED';
       throw err;
     }
+    if (attrsForRowTable) {
+      const { upsertJournalEntryAttrs } = require('./journalEntryAttrs');
+      await upsertJournalEntryAttrs(this, kind, id, attrsForRowTable, { dryRun: false });
+    }
+
     return {
       id: data.id,
       mode: data.mode,

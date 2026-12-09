@@ -7,6 +7,7 @@
  */
 
 const { payloadFromRow } = require('./journalListFilter');
+const { resolveEntryAttrsOverlay } = require('./journalEntryAttrs');
 
 /**
  * Soft Present Soft check Soft for Soft useful Soft normalized Soft columnar Soft field Soft.
@@ -52,9 +53,8 @@ function payloadPreferNormalizedColumns(row) {
   const payload =
     base && typeof base === 'object' ? { ...base } : {};
 
-  if (row.attrs && typeof row.attrs === 'object' && !Array.isArray(row.attrs)) {
-    Object.assign(payload, row.attrs);
-  }
+  const attrsOverlay = resolveEntryAttrsOverlay(row);
+  if (attrsOverlay) Object.assign(payload, attrsOverlay);
 
   /** Soft preferred Soft columnar Soft Soft≠Live Soft (overlay Soft on Soft blob Soft). */
   if (isPresentSoft(row.user_id)) payload.user_id = row.user_id;
