@@ -71,6 +71,7 @@ const {
 const {
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
+  corpusPayloadNullSoft,
 } = require('./dualReadPreferColumns');
 const {
   CLASS_MOCK_OOS,
@@ -97,6 +98,12 @@ const {
   runPgPayloadColumnsBackfill,
   attrsMissKeysForRow,
 } = require('./pgPayloadColumnsBackfillRunner');
+const {
+  rowHasPayload,
+  rowInventoryFilled,
+  classifyStripRow,
+  runPgPayloadNullStrip,
+} = require('./pgPayloadNullStripRunner');
 const { prepareColumnsPrimaryJournalAppend } = require('./columnsPrimaryWrite');
 
 module.exports = {
@@ -149,6 +156,7 @@ module.exports = {
   resolveTxAddressFromRouter,
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
+  corpusPayloadNullSoft,
   CLASS_MOCK_OOS,
   CLASS_BINDABLE,
   CLASS_ACCEPT_UNBOUND,
@@ -168,5 +176,9 @@ module.exports = {
   rowOrphanEmpty,
   runPgPayloadColumnsBackfill,
   attrsMissKeysForRow,
+  rowHasPayload,
+  rowInventoryFilled,
+  classifyStripRow,
+  runPgPayloadNullStrip,
   prepareColumnsPrimaryJournalAppend,
 };

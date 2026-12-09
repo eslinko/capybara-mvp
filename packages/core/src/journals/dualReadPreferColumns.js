@@ -148,8 +148,18 @@ function assertNoDualWriteForever(writerFlags) {
   return { ok: true };
 }
 
+/**
+ * Soft≠Live JNORM-17 / arch-05 — row corpus has no payload blob; dual-read is column-only Soft.
+ * @param {object|null|undefined} row
+ * @returns {boolean}
+ */
+function corpusPayloadNullSoft(row) {
+  return row?.payload == null;
+}
+
 module.exports = {
   payloadPreferNormalizedColumns,
   assertNoDualWriteForever,
   hasUsefulNormalizedColumns,
+  corpusPayloadNullSoft,
 };
