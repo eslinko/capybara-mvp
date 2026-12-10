@@ -77,7 +77,8 @@ describe('LPOST-03 migrate CLI Soft≠Live', () => {
     const src = await fs.readFile(scriptPath, 'utf8');
     expect(src).to.include('SUPABASE_SECRET_KEY');
     expect(src).to.include('stop before write');
-    expect(src).to.include('--drop-old is out of scope');
+    expect(src).to.include('ledgerMigrateDropOld');
+    expect(src).to.include('stop before DROP');
   });
 
   it('t04 AC-LPOST-03d no REQ §8 archive import in script', async () => {
