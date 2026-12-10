@@ -1,6 +1,6 @@
 # Capybara requirements index
 
-**Updated:** `2026-12-04T14:42:59Z` (REQ-16 Draft · journal normalize + user_id remigration) · prior REQ-14/15 · REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
+**Updated:** `2026-12-10` (REQ-17 Draft · triage, сложность высокая) · prior `2026-12-04T14:42:59Z` (REQ-16 Draft) · REQ-14/15 · REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
 **Profile:** `capybara` · focus `capybara/`  
 **Target roadmap:** [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md)  
 **Parent product:** [`../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)  
@@ -32,6 +32,7 @@
 | REQ-14 | [`14-live-journals-supabase-cutover.md`](14-live-journals-supabase-cutover.md) | **Draft** — arch-14 Present · JCUT-01…05 Todo · implement Absent | **Phase 3** |
 | REQ-15 | [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) | **Draft** — Live MCP confirm/schema/alias/env retrospective · after REQ-14 · implement Absent | **Phase 4** |
 | REQ-16 | [`16-journal-normalized-columns-user-bind-remigration.md`](16-journal-normalized-columns-user-bind-remigration.md) | **Draft** — normalize columns · `user_id` bind · remigration · arch-16 Present Soft · SQL/stories Absent | **Phase 3** |
+| REQ-17 | [`17-ledger-postings-and-documents.md`](17-ledger-postings-and-documents.md) | **Draft** — схема и перенос · triage: сложность высокая, неясности закрыты в REQ · скрипт и DROP ещё не выполнены | **Phase 3** |
 
 ---
 
