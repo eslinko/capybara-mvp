@@ -152,25 +152,23 @@ async function appendDebtEvent(params) {
     if (journalMode === 'gfl_reality' && !bind?.user_id) {
       throwBindRequired();
     }
-    await Promise.resolve(
-      journalStore.appendDebt(
-        prepareColumnsPrimaryJournalAppend({
-          kind: 'debt',
-          id: String(event.event_id),
-          mode: journalMode,
-          payload: event,
-          ...(bind?.user_id
-            ? {
-                user_id: bind.user_id,
-                ...(bind.family_id ? { family_id: bind.family_id } : {}),
-                bind,
-              }
-            : {}),
-        }),
-      ),
-    );
+    const debtAppend = prepareColumnsPrimaryJournalAppend({
+      kind: 'debt',
+      id: String(event.event_id),
+      mode: journalMode,
+      payload: event,
+      ...(bind?.user_id
+        ? {
+            user_id: bind.user_id,
+            ...(bind.family_id ? { family_id: bind.family_id } : {}),
+            bind,
+          }
+        : {}),
+    });
+    if (!debtAppend.payload) debtAppend.payload = event;
+    await Promise.resolve(journalStore.appendDebt(debtAppend));
     return {
-      filePath: `postgres:debt_journal_entries/${event.event_id}`,
+      filePath: `postgres:debt_event/${event.event_id}`,
       event,
       backend: 'postgres',
     };

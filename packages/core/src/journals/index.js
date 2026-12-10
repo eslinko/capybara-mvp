@@ -136,6 +136,11 @@ const {
   countMergedEventsWithPosting,
 } = require('./ledgerMigrateApply');
 const { runLedgerMigrate, formatDryRunReport } = require('./ledgerMigrateRunner');
+const {
+  writeActivityJournalPayload,
+  writeDebtJournalPayload,
+  writeAdvanceJournalPayload,
+} = require('./ledgerWriterFromJournalPayload');
 
 module.exports = {
   JOURNAL_MODES,
@@ -236,4 +241,7 @@ module.exports = {
   countMergedEventsWithPosting,
   runLedgerMigrate,
   formatDryRunReport,
+  writeActivityJournalPayload,
+  writeDebtJournalPayload,
+  writeAdvanceJournalPayload,
 };

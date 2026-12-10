@@ -11,11 +11,14 @@ const {
 const { throwBindRequired } = require('./membershipBindLookup');
 const { buildNormalizedColumns } = require('./remigrateNormalizedRunner');
 
-const TABLES = Object.freeze({
+/** Legacy journal blobs (read / remigrate upsert). LPOST-04 writers use §4 tables via ledgerWriterFromJournalPayload. */
+const LEGACY_JOURNAL_TABLES = Object.freeze({
   activity: 'activity_journal_entries',
   advance: 'advance_journal_entries',
   debt: 'debt_journal_entries',
 });
+
+const TABLES = LEGACY_JOURNAL_TABLES;
 
 /**
  * Soft≠Live JNORM-03 — table → kind Soft for Soft columnar Soft Soft≠Live Soft.
@@ -156,7 +159,20 @@ class PostgresJournalStore {
    * @returns {Promise<object>}
    */
   appendActivity(input) {
-    return this._append(TABLES.activity, input);
+    const {
+      writeActivityJournalPayload,
+    } = require('./ledgerWriterFromJournalPayload');
+    let payload = input?.payload;
+    if (!payload || typeof payload !== 'object') {
+      const resolved = resolveColumnsPrimaryWrite(input);
+      payload = resolved.payload;
+    }
+    if (!payload || typeof payload !== 'object') {
+      const err = new Error('LPOST-04: activity append requires payload Soft≠Live');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    return writeActivityJournalPayload(this._client, { ...input, payload });
   }
 
   /**
@@ -173,7 +189,20 @@ class PostgresJournalStore {
    * @returns {Promise<object>}
    */
   appendAdvance(input) {
-    return this._append(TABLES.advance, input);
+    const {
+      writeAdvanceJournalPayload,
+    } = require('./ledgerWriterFromJournalPayload');
+    let payload = input?.payload;
+    if (!payload || typeof payload !== 'object') {
+      const resolved = resolveColumnsPrimaryWrite(input);
+      payload = resolved.payload;
+    }
+    if (!payload || typeof payload !== 'object') {
+      const err = new Error('LPOST-04: advance append requires payload Soft≠Live');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    return writeAdvanceJournalPayload(this._client, { ...input, payload });
   }
 
   /**
@@ -190,7 +219,20 @@ class PostgresJournalStore {
    * @returns {Promise<object>}
    */
   appendDebt(input) {
-    return this._append(TABLES.debt, input);
+    const {
+      writeDebtJournalPayload,
+    } = require('./ledgerWriterFromJournalPayload');
+    let payload = input?.payload;
+    if (!payload || typeof payload !== 'object') {
+      const resolved = resolveColumnsPrimaryWrite(input);
+      payload = resolved.payload;
+    }
+    if (!payload || typeof payload !== 'object') {
+      const err = new Error('LPOST-04: debt append requires payload Soft≠Live');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    return writeDebtJournalPayload(this._client, { ...input, payload });
   }
 
   /**

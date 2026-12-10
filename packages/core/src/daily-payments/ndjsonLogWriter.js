@@ -120,32 +120,28 @@ async function appendDailyPaymentsLog(params) {
         }
       : {};
     for (const row of dayRows) {
-      await Promise.resolve(
-        journalStore.appendActivity(
-          prepareColumnsPrimaryJournalAppend({
-            kind: 'activity',
-            id: `day:${row.wallet}:${row.date}`,
-            mode: journalMode,
-            payload: row,
-            ...bindFields,
-          }),
-        ),
-      );
+      const dayAppend = prepareColumnsPrimaryJournalAppend({
+        kind: 'activity',
+        id: `day:${row.wallet}:${row.date}`,
+        mode: journalMode,
+        payload: row,
+        ...bindFields,
+      });
+      if (!dayAppend.payload) dayAppend.payload = row;
+      await Promise.resolve(journalStore.appendActivity(dayAppend));
     }
     if (paymentRow) {
-      await Promise.resolve(
-        journalStore.appendActivity(
-          prepareColumnsPrimaryJournalAppend({
-            kind: 'activity',
-            id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
-            mode: journalMode,
-            payload: paymentRow,
-            ...bindFields,
-          }),
-        ),
-      );
+      const payAppend = prepareColumnsPrimaryJournalAppend({
+        kind: 'activity',
+        id: `pay:${paymentRow.wallet}:${paymentRow.txHash || paymentRow.date}`,
+        mode: journalMode,
+        payload: paymentRow,
+        ...bindFields,
+      });
+      if (!payAppend.payload) payAppend.payload = paymentRow;
+      await Promise.resolve(journalStore.appendActivity(payAppend));
     }
-    return `postgres:activity_journal_entries:${wallet}:daily`;
+    return `postgres:ledger:${wallet}:daily`;
   }
 
   const targetLogDir = resolveLogDirForMode(logDir, mode);
@@ -298,19 +294,17 @@ async function appendTypedLedgerEntries(params) {
         (typeof plain.submission_id === 'string' && plain.submission_id) ||
         (typeof plain.event_id === 'string' && plain.event_id) ||
         `act-${crypto.randomBytes(8).toString('hex')}`;
-      await Promise.resolve(
-        journalStore.appendActivity(
-          prepareColumnsPrimaryJournalAppend({
-            kind: 'activity',
-            id: `${id}:${plain.type || 'entry'}`,
-            mode: journalMode,
-            payload: plain,
-            ...bindFields,
-          }),
-        ),
-      );
+      const actAppend = prepareColumnsPrimaryJournalAppend({
+        kind: 'activity',
+        id: `${id}:${plain.type || 'entry'}`,
+        mode: journalMode,
+        payload: plain,
+        ...bindFields,
+      });
+      if (!actAppend.payload) actAppend.payload = plain;
+      await Promise.resolve(journalStore.appendActivity(actAppend));
     }
-    return `postgres:activity_journal_entries:${wallet}:${entries.length}`;
+    return `postgres:ledger:${wallet}:${entries.length}`;
   }
 
   const targetLogDir = resolveLogDirForMode(logDir, mode);

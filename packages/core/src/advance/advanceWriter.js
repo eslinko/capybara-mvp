@@ -157,25 +157,23 @@ async function appendAdvanceEvent(params) {
     if (journalMode === 'gfl_reality' && !bind?.user_id) {
       throwBindRequired();
     }
-    await Promise.resolve(
-      journalStore.appendAdvance(
-        prepareColumnsPrimaryJournalAppend({
-          kind: 'advance',
-          id: String(event.event_id),
-          mode: journalMode,
-          payload: event,
-          ...(bind?.user_id
-            ? {
-                user_id: bind.user_id,
-                ...(bind.family_id ? { family_id: bind.family_id } : {}),
-                bind,
-              }
-            : {}),
-        }),
-      ),
-    );
+    const advAppend = prepareColumnsPrimaryJournalAppend({
+      kind: 'advance',
+      id: String(event.event_id),
+      mode: journalMode,
+      payload: event,
+      ...(bind?.user_id
+        ? {
+            user_id: bind.user_id,
+            ...(bind.family_id ? { family_id: bind.family_id } : {}),
+            bind,
+          }
+        : {}),
+    });
+    if (!advAppend.payload) advAppend.payload = event;
+    await Promise.resolve(journalStore.appendAdvance(advAppend));
     return {
-      filePath: `postgres:advance_journal_entries/${event.event_id}`,
+      filePath: `postgres:advance/${event.event_id}`,
       event,
       backend: 'postgres',
     };
