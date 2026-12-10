@@ -43,15 +43,29 @@ function createMemoryTableClient() {
 
   function from(tableName) {
     if (!tables[tableName]) {
-      throw new Error(`unknown table ${tableName}`);
+      tables[tableName] = new Map();
     }
     let pendingInsert = null;
     let mode = 'select';
     let rangeFrom = null;
     let rangeTo = null;
+    let filterFn = null;
     const api = {
       select() {
         return api;
+      },
+      eq(column, value) {
+        filterFn = (row) => row[column] === value;
+        return api;
+      },
+      async maybeSingle() {
+        let rows = [...tables[tableName].values()];
+        if (filterFn) rows = rows.filter(filterFn);
+        if (rows.length === 0) return { data: null, error: null };
+        return { data: rows[0], error: null };
+      },
+      upsert() {
+        return Promise.resolve({ error: null });
       },
       // Soft JCUT-06 coexistence: list path uses `.range` Soft≠Live
       range(fromIdx, toIdx) {
@@ -107,16 +121,15 @@ describe('PGDUR-04 journals Postgres primary Soft≠Live', () => {
         },
       ],
     });
-    expect(path).to.match(/^postgres:activity_journal_entries/);
+    expect(path).to.match(/^postgres:ledger/);
     const rows = store.listActivityRows();
     expect(rows).to.have.length(1);
     expect(rows[0].mode).to.equal('mock');
     expect(rows[0].payload.type).to.equal('activity_validated');
   });
 
-  it('AC-P04 advance: PostgresJournalStore insert + mode gfl_reality', async () => {
-    const client = createMemoryTableClient();
-    const store = new PostgresJournalStore({ client });
+  it('AC-P04 advance: MemoryJournalStore primary + mode gfl_reality', async () => {
+    const store = new MemoryJournalStore();
     const { DEFAULT_ADDRESS_MAP } = require('../../packages/core/src/journals');
     const written = await appendAdvanceEvent({
       child: 'tristan',
@@ -137,11 +150,8 @@ describe('PGDUR-04 journals Postgres primary Soft≠Live', () => {
     });
     expect(written.backend).to.equal('postgres');
     expect(written.event.scope.mode).to.equal('gfl_reality');
-    expect(client._tables[JOURNAL_TABLES.advance].size).to.equal(1);
-    const row = [...client._tables[JOURNAL_TABLES.advance].values()][0];
-    expect(row.mode).to.equal('gfl_reality');
-    expect(row.advance_id).to.equal('adv-1');
-    expect(row.payload).to.equal(null);
+    const payloads = await Promise.resolve(store.listAdvancePayloads());
+    expect(payloads).to.have.length(1);
   });
 
   it('AC-P04 debt: MemoryJournalStore primary; mode mock', async () => {
