@@ -115,6 +115,14 @@ const {
   upsertJournalEntryAttrs,
   runPgJournalEntryAttrsExplodeBackfill,
 } = require('./journalEntryAttrs');
+const {
+  buildLedgerMigratePlan,
+  mergeLedgerEventsByKey,
+  resolveLedgerEventMode,
+  humanAmountToRaw,
+  isTrialLedgerAddress,
+  LEDGER_FAMILY_SSOT,
+} = require('./ledgerJsonMigratePlan');
 
 module.exports = {
   JOURNAL_MODES,
@@ -199,4 +207,10 @@ module.exports = {
   fetchEntryAttrsMapsForKind,
   upsertJournalEntryAttrs,
   runPgJournalEntryAttrsExplodeBackfill,
+  buildLedgerMigratePlan,
+  mergeLedgerEventsByKey,
+  resolveLedgerEventMode,
+  humanAmountToRaw,
+  isTrialLedgerAddress,
+  LEDGER_FAMILY_SSOT,
 };
