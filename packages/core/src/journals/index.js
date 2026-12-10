@@ -123,6 +123,19 @@ const {
   isTrialLedgerAddress,
   LEDGER_FAMILY_SSOT,
 } = require('./ledgerJsonMigratePlan');
+const {
+  loadLedgerMigrateSources,
+  loadLedgerFileEvents,
+  loadLedgerPayloadEvents,
+} = require('./ledgerMigrateSources');
+const {
+  MemoryLedgerMigrateStore,
+  createSupabaseLedgerMigrateStore,
+  applyLedgerMigratePlan,
+  countPostingSourceEvents,
+  countMergedEventsWithPosting,
+} = require('./ledgerMigrateApply');
+const { runLedgerMigrate, formatDryRunReport } = require('./ledgerMigrateRunner');
 
 module.exports = {
   JOURNAL_MODES,
@@ -213,4 +226,14 @@ module.exports = {
   humanAmountToRaw,
   isTrialLedgerAddress,
   LEDGER_FAMILY_SSOT,
+  loadLedgerMigrateSources,
+  loadLedgerFileEvents,
+  loadLedgerPayloadEvents,
+  MemoryLedgerMigrateStore,
+  createSupabaseLedgerMigrateStore,
+  applyLedgerMigratePlan,
+  countPostingSourceEvents,
+  countMergedEventsWithPosting,
+  runLedgerMigrate,
+  formatDryRunReport,
 };
