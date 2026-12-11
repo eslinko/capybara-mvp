@@ -17,7 +17,6 @@ const { appendDueChange, projectDue, isDebtOverdue, tallinnCalendarDate } = requ
 const { loadDebtLimitsFile, resolveChildLimits, scaleOutstandingToRaw } = require('../debt/debtLimits');
 const { resolveDebtPortion } = require('../debt/debtPortion');
 const { parseHumanToRaw, formatRawAmount, AMOUNT_UNIT_RAW } = require('../debt/debtAmount');
-const { migrateHumanWholeJournal } = require('../debt/debtMigrate');
 const { openRepayOperations, findRepayEvent } = require('../debt/debtRepay');
 const { activeSanctions, unresolvedSanctions, hasManualBlock, mergedGadgets, parseDecisionList, SANCTION_TYPES } = require('../debt/debtSanctions');
 
@@ -178,13 +177,10 @@ class DebtLedgerAction {
     if (this.journalStore) {
       return;
     }
-    const filePath = getChildDebtPath({
-      child,
-      scope: this.scope(),
-      debtRoot: this.debtRoot,
-      mode: this.scope().mode,
-    });
-    await migrateHumanWholeJournal(filePath, await this.tokenDecimals());
+    const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
+    throwJournalStoreRequired(
+      'Debt journal preparation requires journalStore (§4 tables) Soft≠Live',
+    );
   }
 
   /**
@@ -582,6 +578,7 @@ class DebtLedgerAction {
         due: dueText,
         reason,
         now: this.now,
+        journalStore: this.journalStore,
       });
     }
     return {
@@ -668,6 +665,7 @@ class DebtLedgerAction {
       due: clearDue ? null : dueText,
       reason,
       now: this.now,
+      journalStore: this.journalStore,
     });
     return {
       ok: true,

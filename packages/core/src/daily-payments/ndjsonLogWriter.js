@@ -14,6 +14,7 @@ const {
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
 const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
+const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
 /**
  * @param {string} logDir
@@ -144,25 +145,9 @@ async function appendDailyPaymentsLog(params) {
     return `postgres:ledger:${wallet}:daily`;
   }
 
-  const targetLogDir = resolveLogDirForMode(logDir, mode);
-  await ensureLogDir(targetLogDir);
-  const filePath = getWalletLogPath(wallet, targetLogDir);
-  const existingDates = await readExistingDayDates(wallet, targetLogDir);
-
-  const lines = dayRows
-    .filter((day) => !existingDates.has(day.date))
-    .map((day) => {
-      const { wallet: _w, ...rest } = day;
-      return JSON.stringify(rest);
-    });
-
-  if (paymentRow) {
-    const { wallet: _w, ...rest } = paymentRow;
-    lines.push(JSON.stringify(rest));
-  }
-
-  await fs.appendFile(filePath, lines.length > 0 ? `${lines.join('\n')}\n` : '', 'utf8');
-  return filePath;
+  throwJournalStoreRequired(
+    'Activity journal writes require journalStore (§4 tables) Soft≠Live',
+  );
 }
 
 /**
@@ -307,13 +292,9 @@ async function appendTypedLedgerEntries(params) {
     return `postgres:ledger:${wallet}:${entries.length}`;
   }
 
-  const targetLogDir = resolveLogDirForMode(logDir, mode);
-  await ensureLogDir(targetLogDir);
-  const filePath = getWalletLogPath(wallet, targetLogDir);
-
-  const payload = `${entries.map(serializeTypedLedgerEntry).join('\n')}\n`;
-  await fs.appendFile(filePath, payload, 'utf8');
-  return filePath;
+  throwJournalStoreRequired(
+    'Activity journal writes require journalStore (§4 tables) Soft≠Live',
+  );
 }
 
 module.exports = {

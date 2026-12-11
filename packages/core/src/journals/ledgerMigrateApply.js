@@ -112,6 +112,15 @@ class MemoryLedgerMigrateStore {
     return { id: row.id, inserted: true };
   }
 
+  async updateDebtDueOn(debtId, dueOn) {
+    const row = await this.findDebtById(debtId);
+    if (row) {
+      row.due_on = dueOn;
+      return { updated: true };
+    }
+    return { updated: false };
+  }
+
   async findDebtEventByMigrateKey(key) {
     return (
       this.debtEvents.find((e) => e._migrate_key === key)?.id || null
@@ -495,6 +504,12 @@ function createSupabaseLedgerMigrateStore(client) {
       const { error } = await client.from('debt').insert(row);
       if (error) throw new Error(`LPOST-03: debt insert: ${error.message}`);
       return { id: row.id, inserted: true };
+    },
+
+    async updateDebtDueOn(debtId, dueOn) {
+      const { error } = await client.from('debt').update({ due_on: dueOn }).eq('id', debtId);
+      if (error) throw new Error(`LPOST-04: debt due_on update: ${error.message}`);
+      return { updated: true };
     },
 
     async findDebtEventByMigrateKey(key) {

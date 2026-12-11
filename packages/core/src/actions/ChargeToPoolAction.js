@@ -73,6 +73,7 @@ class ChargeToPoolAction {
     this.isTty = options.isTty;
     this.logDir = options.logDir;
     this.logger = router.logger;
+    this.journalStore = router.journalStore ?? null;
   }
 
   /**
@@ -408,6 +409,7 @@ class ChargeToPoolAction {
       entry,
       logDir: this.logDir,
       mode,
+      journalStore: this.journalStore,
     });
   }
 }

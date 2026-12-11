@@ -42,6 +42,20 @@ class FailClosedJournalStore {
   }
 }
 
+/**
+ * @param {string} [reason]
+ * @returns {never}
+ */
+function throwJournalStoreRequired(reason) {
+  const err = new Error(
+    reason ||
+      'Durable journalStore unavailable — production journal path FailClosed Soft',
+  );
+  err.code = 'EJOURNAL_STORE_REQUIRED';
+  throw err;
+}
+
 module.exports = {
   FailClosedJournalStore,
+  throwJournalStoreRequired,
 };

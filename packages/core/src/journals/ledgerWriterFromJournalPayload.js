@@ -20,6 +20,9 @@ function lower(value) {
 }
 
 function ledgerStoreForClient(client) {
+  if (client && typeof client.insertDebt === 'function') {
+    return client;
+  }
   if (client && typeof client.from === 'function') {
     return createSupabaseLedgerMigrateStore(client);
   }
@@ -133,7 +136,23 @@ async function writeDebtJournalPayload(client, input) {
       comment: payload.comment || null,
       status: 'open',
       opened_at: payload.timestamps?.recorded_at || new Date().toISOString(),
+      due_on: null,
     });
+  }
+
+  if (type === 'set-due') {
+    const dueOn =
+      payload.due === null || payload.due === undefined || payload.due === ''
+        ? null
+        : String(payload.due);
+    if (typeof store.updateDebtDueOn === 'function') {
+      await store.updateDebtDueOn(debtId, dueOn);
+    } else {
+      const debtRow = await store.findDebtById(debtId);
+      if (debtRow) {
+        debtRow.due_on = dueOn;
+      }
+    }
   }
 
   const kindMap = {

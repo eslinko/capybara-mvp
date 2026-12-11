@@ -1,15 +1,13 @@
 'use strict';
 
 const crypto = require('crypto');
-const fs = require('fs/promises');
-const { getChildAdvancePath } = require('./advancePath');
-const { withAdvanceFileLock } = require('./advanceLock');
-const { projectAdvanceRemainder, readAdvanceEvents } = require('./advanceProjection');
+const { projectAdvanceRemainder } = require('./advanceProjection');
 const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
 const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
+const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
 const ADVANCE_SCHEMA_VERSION = 1;
 const EVENT_TYPES = new Set([
@@ -179,66 +177,9 @@ async function appendAdvanceEvent(params) {
     };
   }
 
-  const filePath = getChildAdvancePath({
-    child: params.child,
-    scope: params.scope,
-    advanceRoot: params.advanceRoot,
-    mode,
-  });
-
-  return withAdvanceFileLock(filePath, async () => {
-    const events = await readAdvanceEvents(filePath);
-    const remainderBefore = projectAdvanceRemainder(events, advanceId);
-    const event = {
-      schema_version: ADVANCE_SCHEMA_VERSION,
-      event_id: params.eventId ?? crypto.randomUUID(),
-      advance_id: advanceId,
-      child: String(params.child).trim().toLowerCase(),
-      scope: {
-        mode: scopeMode,
-        chainId: String(params.scope.chainId).trim().toLowerCase(),
-        token: String(params.scope.token).trim().toLowerCase(),
-        pool: String(params.scope.pool).trim().toLowerCase(),
-      },
-      timestamps: {
-        recorded_at: params.recordedAt ?? new Date().toISOString(),
-      },
-      type,
-      amount_unit: 'token_raw',
-      remainder_before: remainderBefore.toString(),
-      remainder_after: remainderBefore.toString(),
-    };
-    if (type === 'issue' && params.amount == null) {
-      throw new Error('issue amount is required');
-    }
-    if (params.amount != null) {
-      event.amounts = {
-        amount: amountToIntegerString(params.amount),
-        amount_unit: 'token_raw',
-      };
-    }
-    if (params.comment != null) {
-      event.comment = params.comment;
-    }
-    if (params.operationId != null) {
-      event.operation_id = params.operationId;
-    }
-    if (params.txHash != null) {
-      event.tx_hash = String(params.txHash);
-    }
-    if (params.system != null) {
-      event.system = params.system;
-    }
-    if (params.subject != null) {
-      event.subject = params.subject;
-    }
-    if (Array.isArray(params.violations) && params.violations.length > 0) {
-      event.violations = params.violations;
-    }
-    event.remainder_after = projectAdvanceRemainder([...events, event], advanceId).toString();
-    await fs.appendFile(filePath, `${JSON.stringify(event)}\n`, 'utf8');
-    return { filePath, event };
-  });
+  throwJournalStoreRequired(
+    'Advance journal writes require journalStore (§4 tables) Soft≠Live',
+  );
 }
 
 module.exports = {

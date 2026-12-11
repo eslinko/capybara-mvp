@@ -71,6 +71,7 @@ class SweepToParentAction {
     this.amountHuman = options.amountHuman;
     this.logDir = options.logDir;
     this.logger = router.logger;
+    this.journalStore = router.journalStore ?? null;
   }
 
   /**
@@ -327,6 +328,7 @@ class SweepToParentAction {
       },
       logDir: this.logDir,
       mode: capyMode,
+      journalStore: this.journalStore,
     });
   }
 }

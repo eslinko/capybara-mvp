@@ -1,11 +1,8 @@
 'use strict';
 
-const crypto = require('crypto');
-const fs = require('fs/promises');
-const { getChildDebtPath } = require('./debtPath');
-const { withDebtFileLock } = require('./debtLock');
-const { projectDebtRemainder, readDebtEvents } = require('./debtProjection');
-const { DEBT_SCHEMA_VERSION } = require('./debtWriter');
+const { projectDebtRemainder } = require('./debtProjection');
+const { appendDebtEvent } = require('./debtWriter');
+const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
 const TALLINN_TIME_ZONE = 'Europe/Tallinn';
 const DUE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -101,7 +98,7 @@ function projectDue(events, debtId) {
 }
 
 /**
- * Append a set-due line. Remainder does not change.
+ * Append a set-due line via journalStore (§4 debt + debt_event). Remainder does not change.
  * @param {{
  *   child: unknown,
  *   scope: { mode?: unknown, chainId?: unknown, token?: unknown, pool?: unknown },
@@ -112,6 +109,8 @@ function projectDue(events, debtId) {
  *   mode?: string,
  *   eventId?: string,
  *   recordedAt?: string,
+ *   now?: Date,
+ *   journalStore?: { appendDebt?: Function, listDebtPayloads?: Function },
  * }} params
  * @returns {Promise<{ filePath: string, event: Record<string, unknown>, overdue: boolean, history: Array<Record<string, unknown>> }>}
  */
@@ -126,51 +125,47 @@ async function appendDueChange(params) {
   if (mode !== scopeMode) {
     throw new Error('debt scope.mode must match the journal mode');
   }
-  const filePath = getChildDebtPath({
+
+  const journalStore = params.journalStore;
+  if (!journalStore || typeof journalStore.appendDebt !== 'function') {
+    throwJournalStoreRequired(
+      'Debt due changes require journalStore (§4 tables) Soft≠Live',
+    );
+  }
+
+  let prior = [];
+  if (typeof journalStore.listDebtPayloads === 'function') {
+    prior = await Promise.resolve(journalStore.listDebtPayloads());
+  }
+  const remainder = projectDebtRemainder(prior, params.debtId);
+  const previous = projectDue(prior, params.debtId);
+
+  const written = await appendDebtEvent({
     child: params.child,
     scope: params.scope,
     debtRoot: params.debtRoot,
     mode,
+    debtId: params.debtId,
+    type: 'set-due',
+    due: nextDue,
+    previous_due: previous.due,
+    comment: reason,
+    eventId: params.eventId,
+    recordedAt: params.recordedAt,
+    journalStore,
   });
 
-  return withDebtFileLock(filePath, async () => {
-    const events = await readDebtEvents(filePath);
-    const remainder = projectDebtRemainder(events, params.debtId);
-    const previous = projectDue(events, params.debtId);
-    const event = {
-      schema_version: DEBT_SCHEMA_VERSION,
-      event_id: params.eventId ?? crypto.randomUUID(),
-      debt_id: params.debtId,
-      child: String(params.child).trim().toLowerCase(),
-      scope: {
-        mode: scopeMode,
-        chainId: String(params.scope.chainId).trim().toLowerCase(),
-        token: String(params.scope.token).trim().toLowerCase(),
-        pool: String(params.scope.pool).trim().toLowerCase(),
-      },
-      timestamps: {
-        recorded_at: params.recordedAt ?? new Date().toISOString(),
-      },
-      type: 'set-due',
-      due: nextDue,
-      previous_due: previous.due,
-      comment: reason,
-      remainder_before: remainder.toString(),
-      remainder_after: remainder.toString(),
-    };
-    await fs.appendFile(filePath, `${JSON.stringify(event)}\n`, 'utf8');
-    const history = projectDue([...events, event], params.debtId);
-    return {
-      filePath,
-      event,
-      history: history.history,
-      overdue: isDebtOverdue({
-        due: history.due,
-        now: params.now ?? new Date(),
-        remainder,
-      }),
-    };
-  });
+  const history = projectDue([...prior, written.event], params.debtId);
+  return {
+    filePath: written.filePath,
+    event: written.event,
+    history: history.history,
+    overdue: isDebtOverdue({
+      due: history.due,
+      now: params.now ?? new Date(),
+      remainder,
+    }),
+  };
 }
 
 module.exports = {

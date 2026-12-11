@@ -1,15 +1,13 @@
 'use strict';
 
 const crypto = require('crypto');
-const fs = require('fs/promises');
-const { getChildDebtPath } = require('./debtPath');
-const { withDebtFileLock } = require('./debtLock');
-const { projectDebtRemainder, readDebtEvents } = require('./debtProjection');
+const { projectDebtRemainder } = require('./debtProjection');
 const {
   resolveJournalBindOrNull,
   throwBindRequired,
 } = require('../journals/membershipBindLookup');
 const { prepareColumnsPrimaryJournalAppend } = require('../journals/columnsPrimaryWrite');
+const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
 const DEBT_SCHEMA_VERSION = 1;
 
@@ -120,6 +118,18 @@ async function appendDebtEvent(params) {
     if (params.decisions != null) {
       event.decisions = params.decisions.map((item) => ({ ...item }));
     }
+    if (params.type === 'set-due') {
+      event.due =
+        params.due === null || params.due === undefined || params.due === ''
+          ? null
+          : String(params.due);
+      if (params.previous_due !== undefined) {
+        event.previous_due =
+          params.previous_due === null || params.previous_due === ''
+            ? null
+            : String(params.previous_due);
+      }
+    }
     if (params.override === true) {
       const reason = String(params.overrideReason ?? '').trim();
       if (!reason) {
@@ -174,80 +184,9 @@ async function appendDebtEvent(params) {
     };
   }
 
-  const filePath = getChildDebtPath({
-    child: params.child,
-    scope: params.scope,
-    debtRoot: params.debtRoot,
-    mode,
-  });
-
-  return withDebtFileLock(filePath, async () => {
-    const events = await readDebtEvents(filePath);
-    const remainderBefore = projectDebtRemainder(events, params.debtId);
-    const event = {
-      schema_version: DEBT_SCHEMA_VERSION,
-      event_id: params.eventId ?? crypto.randomUUID(),
-      debt_id: params.debtId,
-      child: String(params.child).trim().toLowerCase(),
-      scope: {
-        mode: scopeMode,
-        chainId: String(params.scope.chainId).trim().toLowerCase(),
-        token: String(params.scope.token).trim().toLowerCase(),
-        pool: String(params.scope.pool).trim().toLowerCase(),
-      },
-      timestamps: {
-        recorded_at: params.recordedAt ?? new Date().toISOString(),
-      },
-      type: params.type,
-      amount_unit: 'token_raw',
-      remainder_before: remainderBefore.toString(),
-      remainder_after: remainderBefore.toString(),
-    };
-    if (params.amount != null) {
-      event.amounts = {
-        amount: amountToIntegerString(params.amount),
-        amount_unit: 'token_raw',
-      };
-    }
-    if (params.comment != null) {
-      event.comment = params.comment;
-    }
-    if (params.operationId != null) {
-      event.operation_id = params.operationId;
-    }
-    if (params.txHash != null) {
-      event.tx_hash = String(params.txHash);
-    }
-    if (params.sanctionId != null) {
-      event.sanction_id = String(params.sanctionId);
-    }
-    if (params.sanctionType != null) {
-      event.sanction_type = String(params.sanctionType);
-    }
-    if (params.dates != null) {
-      event.dates = [...params.dates];
-    }
-    if (params.gadgetMinutes != null) {
-      event.gadget_minutes = String(params.gadgetMinutes);
-    }
-    if (params.decisions != null) {
-      event.decisions = params.decisions.map((item) => ({ ...item }));
-    }
-    if (params.override === true) {
-      const reason = String(params.overrideReason ?? '').trim();
-      if (!reason) {
-        throw new Error('debt override reason is required');
-      }
-      event.override = true;
-      event.override_reason = reason;
-      event.violated_rules = [...(params.violatedRules ?? [])];
-    }
-
-    const remainderAfter = projectDebtRemainder([...events, event], params.debtId);
-    event.remainder_after = remainderAfter.toString();
-    await fs.appendFile(filePath, `${JSON.stringify(event)}\n`, 'utf8');
-    return { filePath, event };
-  });
+  throwJournalStoreRequired(
+    'Debt journal writes require journalStore (§4 tables) Soft≠Live',
+  );
 }
 
 module.exports = {
