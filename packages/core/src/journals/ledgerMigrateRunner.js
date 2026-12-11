@@ -42,7 +42,8 @@ function formatDryRunReport(plan) {
  */
 async function runLedgerMigrate(opts) {
   const logsRoot = opts.logsRoot || DEFAULT_LOGS_ROOT;
-  const includePayload = Boolean(opts.client);
+  // LPOST-13: client writes §4 on apply; plan input is files-only on this runner path.
+  const includePayload = false;
   const events = await loadLedgerMigrateSources({
     logsRoot,
     client: opts.client || null,
