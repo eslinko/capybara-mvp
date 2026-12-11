@@ -281,6 +281,38 @@ function planFail(partial, error) {
   };
 }
 
+/**
+ * @param {unknown} d payment.days element (date string or day-shaped object)
+ * @returns {string|null}
+ */
+function paymentDayYmd(d) {
+  if (typeof d === 'string') {
+    const trimmed = d.trim();
+    return trimmed || null;
+  }
+  if (d && typeof d === 'object') {
+    const ymd = d.date || d.day;
+    return typeof ymd === 'string' && ymd.trim() ? ymd.trim() : null;
+  }
+  return null;
+}
+
+/**
+ * @param {Array<{ childName?: string, fileBasename?: string, json: object }>} merged
+ * @returns {Map<string, object>}
+ */
+function buildDayRowIndex(merged) {
+  const index = new Map();
+  for (const entry of merged) {
+    if (lower(entry.json.type) !== 'day') continue;
+    const childName = entry.childName || resolveChildName(entry.json, entry.fileBasename);
+    const dayYmd = entry.json.date || entry.json.day;
+    if (!childName || !dayYmd) continue;
+    index.set(`${childName}:${dayYmd}`, entry.json);
+  }
+  return index;
+}
+
 function collectPaymentDaysByChild(merged, partial) {
   const paymentDaysByChild = new Map();
   for (const entry of merged) {
@@ -289,7 +321,7 @@ function collectPaymentDaysByChild(merged, partial) {
     if (!childName) continue;
     const days = Array.isArray(entry.json.days) ? entry.json.days : [];
     for (const d of days) {
-      const day = d.date || d.day;
+      const day = paymentDayYmd(d);
       if (!day) continue;
       const set = paymentDaysByChild.get(childName) || new Set();
       if (set.has(day)) {
@@ -363,6 +395,7 @@ function buildLedgerMigratePlan(events) {
     return planFail(partial, paymentDaysCollect.error);
   }
   const paymentDaysByChild = paymentDaysCollect.paymentDaysByChild;
+  const dayRowIndex = buildDayRowIndex(merged);
   const orphanDayEntries = [];
 
   for (const entry of merged) {
@@ -389,7 +422,18 @@ function buildLedgerMigratePlan(events) {
       return { ok: false, error: err.message, skipped, postings, allowances, allowanceLines, assessments, debts, debtEvents, debtSanctionDays, advances };
     }
 
-    const postedAt = resolveRecordedAt(json);
+  /** @type {string|null} */
+    let postedAt;
+    if (type === 'day') {
+      const dayYmd = json.date || json.day;
+      const paySet = childName && paymentDaysByChild.get(childName);
+      if (paySet && dayYmd && paySet.has(dayYmd)) {
+        continue;
+      }
+      postedAt = null;
+    } else {
+      postedAt = resolveRecordedAt(json);
+    }
     let handled = false;
 
     if (type === 'sweep' || type === 'charge') {
@@ -423,8 +467,23 @@ function buildLedgerMigratePlan(events) {
       let rateRaw = null;
       let debtSum = 0n;
       for (const d of days) {
-        const exp = parseTokenRawString(d.expected);
-        const act = parseNonNegativeTokenRaw(d.actual);
+        const dayYmd = paymentDayYmd(d);
+        if (!dayYmd) {
+          return planFail(partial, 'LPOST-02: payment days entry missing date');
+        }
+        let exp;
+        let act;
+        if (typeof d === 'string') {
+          const dayJson = dayRowIndex.get(`${childName}:${dayYmd}`);
+          if (!dayJson) {
+            return planFail(partial, 'LPOST-02: payment day missing matching day row');
+          }
+          exp = parseTokenRawString(dayJson.expected);
+          act = parseNonNegativeTokenRaw(dayJson.actual);
+        } else {
+          exp = parseTokenRawString(d.expected);
+          act = parseNonNegativeTokenRaw(d.actual);
+        }
         if (rateRaw === null) rateRaw = exp;
         else if (rateRaw !== exp) {
           return {
@@ -445,7 +504,7 @@ function buildLedgerMigratePlan(events) {
         debtSum += owed;
         allowanceLines.push({
           allowance_key: `pay:${entry._key}`,
-          day: d.date || d.day,
+          day: dayYmd,
           expected_raw: exp.toString(),
           actual_raw: act.toString(),
         });
