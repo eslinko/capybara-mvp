@@ -129,7 +129,7 @@ describe('LPOST-03 migrate CLI Soft≠Live', () => {
     expect(store.postings).to.have.length(1);
   });
 
-  it('t07 F-CLI-01 dry-run merges journal payload when client Present', async () => {
+  it('t07 F-CLI-01 dry-run with client ignores journal payload (LPOST-13 files-only)', async () => {
     const payloadSweep = {
       type: 'sweep',
       wallet: 'tristan',
@@ -151,8 +151,8 @@ describe('LPOST-03 migrate CLI Soft≠Live', () => {
       client,
     });
     expect(result.ok).to.equal(true);
-    expect(result.payloadIncluded).to.equal(true);
-    expect(result.dryRunText).to.include('проводок: 1');
+    expect(result.payloadIncluded).to.equal(false);
+    expect(result.dryRunText).to.include('проводок: 0');
   });
 
   it('t08 F-CLI-02 posting recount matches transfer events', async () => {
