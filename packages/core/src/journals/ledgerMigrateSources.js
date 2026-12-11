@@ -15,6 +15,9 @@ const PAYLOAD_TABLES = Object.freeze([
   'advance_journal_entries',
 ]);
 
+/** @type {number} LPOST-12 — PostgREST page size for payload reads */
+const PAYLOAD_PAGE_SIZE = 1000;
+
 /**
  * @param {string} logsRoot
  * @returns {Promise<Array<{ source: 'file', fileBasename: string, pathMock: boolean, json: object }>>}
@@ -59,16 +62,29 @@ async function loadLedgerPayloadEvents(client) {
   /** @type {Array<{ source: 'payload', json: object }>} */
   const events = [];
   for (const table of PAYLOAD_TABLES) {
-    const { data, error } = await client.from(table).select('payload').not('payload', 'is', null);
-    if (error) {
-      const err = new Error(`LPOST-03: payload read ${table}: ${error.message}`);
-      err.code = 'ELPOST_PAYLOAD_READ';
-      throw err;
-    }
-    for (const row of data || []) {
-      if (row.payload && typeof row.payload === 'object') {
-        events.push({ source: 'payload', json: row.payload });
+    let offset = 0;
+    for (;;) {
+      const { data, error } = await client
+        .from(table)
+        .select('payload')
+        .not('payload', 'is', null)
+        .order('id', { ascending: true })
+        .range(offset, offset + PAYLOAD_PAGE_SIZE - 1);
+      if (error) {
+        const err = new Error(`LPOST-03: payload read ${table}: ${error.message}`);
+        err.code = 'ELPOST_PAYLOAD_READ';
+        throw err;
       }
+      const page = data || [];
+      for (const row of page) {
+        if (row.payload && typeof row.payload === 'object') {
+          events.push({ source: 'payload', json: row.payload });
+        }
+      }
+      if (page.length < PAYLOAD_PAGE_SIZE) {
+        break;
+      }
+      offset += PAYLOAD_PAGE_SIZE;
     }
   }
   return events;
@@ -88,6 +104,7 @@ async function loadLedgerMigrateSources(opts) {
 
 module.exports = {
   PAYLOAD_TABLES,
+  PAYLOAD_PAGE_SIZE,
   loadLedgerFileEvents,
   loadLedgerPayloadEvents,
   loadLedgerMigrateSources,
