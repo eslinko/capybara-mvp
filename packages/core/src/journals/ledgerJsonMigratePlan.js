@@ -66,6 +66,15 @@ function childNameFromBasename(fileBasename) {
   return null;
 }
 
+function childNameFromTransferSideAddress(addr) {
+  const a = lower(addr);
+  if (!a || isTrialLedgerAddress(a)) return null;
+  for (const [name, row] of Object.entries(LEDGER_FAMILY_SSOT.children)) {
+    if (a === row.address) return name;
+  }
+  return null;
+}
+
 function resolveChildName(json, fileBasename) {
   const w = lower(json.wallet || json.child);
   if (CHILD_NAMES.has(w)) return w;
@@ -75,7 +84,23 @@ function resolveChildName(json, fileBasename) {
   for (const [name, row] of Object.entries(LEDGER_FAMILY_SSOT.children)) {
     if (addr === row.address) return name;
   }
+  const type = lower(json.type);
+  let side = null;
+  if (type === 'payment' || type === 'payout') {
+    side = json.to;
+  } else if (type === 'charge' || type === 'sweep') {
+    side = json.from;
+  }
+  if (side) {
+    return childNameFromTransferSideAddress(side);
+  }
   return null;
+}
+
+function paymentTxHash(json) {
+  const h = json.txHash ?? json.tx_hash;
+  if (h == null || !String(h).trim()) return null;
+  return String(h).trim();
 }
 
 function resolveMembershipIdForAddress(address) {
@@ -199,9 +224,12 @@ function computeEventKey(json, childName, fileBasename) {
     return eventDayKey(childName, day);
   }
   if (type === 'payment' || type === 'payout' || type === 'sweep' || type === 'charge') {
-    if (type === 'payment' && json.txHash) {
-      if (!childName) throw new Error('LPOST-02: payment txHash without child');
-      return eventPaymentTxKey(childName, json.txHash);
+    if (type === 'payment') {
+      const tx = paymentTxHash(json);
+      if (tx) {
+        if (!childName) throw new Error('LPOST-02: payment txHash without child');
+        return eventPaymentTxKey(childName, tx);
+      }
     }
     if (json.submission_id) return eventSubmissionKey(json.submission_id);
   }
@@ -243,9 +271,6 @@ function transferTouchesTrial(json) {
 }
 
 function assertKnownTransferEndpoints(json, childName) {
-  if (!childName && !resolveChildName(json, null)) {
-    throw new Error('LPOST-02: unknown child');
-  }
   const from = lower(json.from);
   const to = lower(json.to);
   if (from && !isTrialLedgerAddress(from) && !resolveMembershipIdForAddress(from)) {
@@ -253,6 +278,9 @@ function assertKnownTransferEndpoints(json, childName) {
   }
   if (to && !isTrialLedgerAddress(to) && !resolveMembershipIdForAddress(to)) {
     throw new Error(`LPOST-02: unknown to address ${to}`);
+  }
+  if (!childName && !resolveChildName(json, null)) {
+    throw new Error('LPOST-02: unknown child');
   }
 }
 
@@ -335,16 +363,26 @@ function collectPaymentDaysByChild(merged, partial) {
 }
 
 function assertNoDuplicatePaymentTxHash(events) {
+  /** @type {Map<string, 'file'|'payload'|'merged-pair'>} */
   const seen = new Map();
   for (const entry of events) {
-    if (lower(entry.json.type) !== 'payment' || !entry.json.txHash) continue;
+    const tx = paymentTxHash(entry.json);
+    if (lower(entry.json.type) !== 'payment' || !tx) continue;
     const childName = resolveChildName(entry.json, entry.fileBasename);
     if (!childName) continue;
-    const slot = `${childName}:${lower(entry.json.txHash)}`;
-    if (seen.has(slot)) {
+    const eventKey = computeEventKey(entry.json, childName, entry.fileBasename);
+    const prev = seen.get(eventKey);
+    if (prev === 'file' && entry.source === 'payload') {
+      seen.set(eventKey, 'merged-pair');
+      continue;
+    }
+    if (prev === 'merged-pair' && entry.source === 'file') {
+      continue;
+    }
+    if (prev) {
       throw new Error('LPOST-02: duplicate payment txHash for child');
     }
-    seen.set(slot, true);
+    seen.set(eventKey, entry.source === 'payload' ? 'payload' : 'file');
   }
 }
 
@@ -437,7 +475,11 @@ function buildLedgerMigratePlan(events) {
     let handled = false;
 
     if (type === 'sweep' || type === 'charge') {
-      assertKnownTransferEndpoints(json, childName);
+      try {
+        assertKnownTransferEndpoints(json, childName);
+      } catch (err) {
+        return planFail(partial, err.message);
+      }
       const childM = LEDGER_FAMILY_SSOT.children[childName].membershipId;
       const parentM = LEDGER_FAMILY_SSOT.parent.membershipId;
       const amountRaw = parseTokenRawString(json.amount);
@@ -520,7 +562,7 @@ function buildLedgerMigratePlan(events) {
               from_membership_id: parentM,
               to_membership_id: childM,
               amount_raw: paidTotal,
-              tx_hash: json.txHash || null,
+              tx_hash: paymentTxHash(json),
               block_no: json.block ?? null,
               posted_at: postedAt,
               mode,
@@ -543,6 +585,11 @@ function buildLedgerMigratePlan(events) {
     }
 
     if (type === 'payout') {
+      try {
+        assertKnownTransferEndpoints(json, childName);
+      } catch (err) {
+        return planFail(partial, err.message);
+      }
       const childM = LEDGER_FAMILY_SSOT.children[childName].membershipId;
       const parentM = LEDGER_FAMILY_SSOT.parent.membershipId;
       const amountRaw = humanAmountToRaw(json.amount);
