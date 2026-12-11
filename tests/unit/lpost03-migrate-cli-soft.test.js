@@ -20,20 +20,36 @@ const {
 
 /** @param {Record<string, Array<{ payload: object }>>} rowsByTable */
 function mockPayloadClient(rowsByTable) {
-  return {
-    from(table) {
-      const rows = rowsByTable[table] || [];
-      return {
-        select() {
-          return {
-            not() {
-              return Promise.resolve({ data: rows, error: null });
-            },
-          };
-        },
-      };
-    },
-  };
+  function from(table) {
+    const all = rowsByTable[table] || [];
+    let rangeFrom = null;
+    let rangeTo = null;
+    const api = {
+      select() {
+        return api;
+      },
+      not() {
+        return api;
+      },
+      order() {
+        return api;
+      },
+      range(fromIdx, toIdx) {
+        rangeFrom = fromIdx;
+        rangeTo = toIdx;
+        return api;
+      },
+      then(resolve, reject) {
+        let slice = all;
+        if (rangeFrom != null && rangeTo != null) {
+          slice = all.slice(rangeFrom, rangeTo + 1);
+        }
+        return Promise.resolve({ data: slice, error: null }).then(resolve, reject);
+      },
+    };
+    return api;
+  }
+  return { from };
 }
 
 const TS = '2026-10-01T12:00:00.000Z';
