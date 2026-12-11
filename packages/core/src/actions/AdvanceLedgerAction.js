@@ -184,18 +184,21 @@ class AdvanceLedgerAction {
    * @returns {Promise<Array<Record<string, unknown>>>}
    */
   async eventsFor(child) {
+    const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
     if (
-      this.journalStore &&
-      typeof this.journalStore.listAdvancePayloads === 'function'
+      !this.journalStore ||
+      typeof this.journalStore.listAdvancePayloads !== 'function'
     ) {
-      return Promise.resolve(
-        this.journalStore.listAdvancePayloads({
-          mode: this.scope().mode,
-          child: String(child).trim().toLowerCase(),
-        }),
+      throwJournalStoreRequired(
+        'AdvanceLedgerAction eventsFor requires journalStore listAdvancePayloads Soft≠Live',
       );
     }
-    return readAdvanceEvents(this.journalFile(child));
+    return Promise.resolve(
+      this.journalStore.listAdvancePayloads({
+        mode: this.scope().mode,
+        child: String(child).trim().toLowerCase(),
+      }),
+    );
   }
 
   /**
@@ -429,6 +432,7 @@ class AdvanceLedgerAction {
       newAdvanceId: advanceId,
       newAmount: amountRaw,
       limits,
+      journalStore: this.journalStore,
       override: hasText(this.env.CAPYBARA_ADVANCE_OVERRIDE_REASON) ? { reason: overrideReason } : undefined,
     });
     if (!gate.allowed) {

@@ -3,6 +3,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const { CAPYBARA_ROOT } = require('../env-path');
+const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
 const DEFAULT_LOG_DIR = path.join(CAPYBARA_ROOT, 'logs', 'capybara');
 const MOCK_LOG_SUBDIR = 'mock';
@@ -43,56 +44,33 @@ function getWalletLogPath(wallet, logDir = DEFAULT_LOG_DIR) {
 }
 
 /**
- * Soft≠Live JCUT-01: store-first day dates when journalStore Present.
+ * LPOST-08 — §4 allowance_line cursor; no ndjson file read.
  * @param {string} wallet
  * @param {string} [logDir]
- * @param {{ journalStore?: { listActivityPayloads?: Function }|null, mode?: string }} [opts]
- * @returns {Promise<string|null>} latest YYYY-MM-DD from day rows (prod journal only)
+ * @param {{ journalStore?: { listAllowanceLines?: Function }|null, mode?: string }} [opts]
+ * @returns {Promise<string|null>} latest YYYY-MM-DD
  */
 async function readLastLogDate(wallet, logDir = DEFAULT_LOG_DIR, opts = {}) {
+  void logDir;
   const journalStore = opts?.journalStore ?? null;
   const mode = opts?.mode ?? 'gfl_reality';
   if (
-    journalStore &&
-    typeof journalStore.listActivityPayloads === 'function'
+    !journalStore ||
+    typeof journalStore.listAllowanceLines !== 'function'
   ) {
-    const payloads = await Promise.resolve(
-      journalStore.listActivityPayloads({
-        mode,
-        child: String(wallet).toLowerCase().trim(),
-      }),
+    throwJournalStoreRequired(
+      'readLastLogDate requires journalStore with listAllowanceLines Soft≠Live',
     );
-    let lastDate = null;
-    for (const row of payloads) {
-      if (row?.type === 'day' && row.date && (!lastDate || row.date > lastDate)) {
-        lastDate = row.date;
-      }
-    }
-    return lastDate;
   }
-
-  const filePath = getWalletLogPath(wallet, getProdLogDir(logDir));
-  let content;
-  try {
-    content = await fs.readFile(filePath, 'utf8');
-  } catch (error) {
-    if (error && error.code === 'ENOENT') {
-      return null;
-    }
-    throw error;
-  }
-
-  const lines = content.split('\n').map((line) => line.trim()).filter(Boolean);
+  const child = String(wallet).toLowerCase().trim();
+  const rows = await Promise.resolve(
+    journalStore.listAllowanceLines({ mode, child }),
+  );
   let lastDate = null;
-  for (const line of lines) {
-    let row;
-    try {
-      row = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    if (row.type === 'day' && row.date && (!lastDate || row.date > lastDate)) {
-      lastDate = row.date;
+  for (const row of rows) {
+    const date = row?.date ?? row?.day;
+    if (date && (!lastDate || date > lastDate)) {
+      lastDate = date;
     }
   }
   return lastDate;
@@ -130,14 +108,11 @@ async function readExistingDayDates(wallet, logDir = DEFAULT_LOG_DIR) {
 }
 
 /**
- * Sum prod-journal amounts for period dates (Q5=A).
- * day.actual on day.date, plus payment.paid_total on payment.date.
- * paid_total is not split across payment.days. Missing date stays 0.
- * Soft≠Live JCUT-01: when journalStore Present → store-first Soft (not file SoT).
+ * LPOST-08 — actual_raw from allowance_line per day; no ndjson file read.
  * @param {string} wallet
  * @param {string[]} periodDays
  * @param {string} [logDir]
- * @param {{ journalStore?: { listActivityPayloads?: Function }|null, mode?: string }} [opts]
+ * @param {{ journalStore?: { listAllowanceLines?: Function }|null, mode?: string }} [opts]
  * @returns {Promise<Record<string, bigint>>}
  */
 async function actualByDayFromJournal(
@@ -146,6 +121,7 @@ async function actualByDayFromJournal(
   logDir = DEFAULT_LOG_DIR,
   opts = {},
 ) {
+  void logDir;
   const periodSet = new Set(periodDays);
   /** @type {Record<string, bigint>} */
   const actualByDay = {};
@@ -156,50 +132,24 @@ async function actualByDayFromJournal(
   const journalStore = opts?.journalStore ?? null;
   const mode = opts?.mode ?? 'gfl_reality';
   if (
-    journalStore &&
-    typeof journalStore.listActivityPayloads === 'function'
+    !journalStore ||
+    typeof journalStore.listAllowanceLines !== 'function'
   ) {
-    const payloads = await Promise.resolve(
-      journalStore.listActivityPayloads({
-        mode,
-        child: String(wallet).toLowerCase().trim(),
-      }),
+    throwJournalStoreRequired(
+      'actualByDayFromJournal requires journalStore with listAllowanceLines Soft≠Live',
     );
-    for (const row of payloads) {
-      if (row?.type === 'day') {
-        addJournalAmount(actualByDay, periodSet, row.date, row.actual);
-      } else if (row?.type === 'payment') {
-        addJournalAmount(actualByDay, periodSet, row.date, row.paid_total);
-      }
-    }
-    return actualByDay;
   }
-
-  const filePath = getWalletLogPath(wallet, getProdLogDir(logDir));
-  let content;
-  try {
-    content = await fs.readFile(filePath, 'utf8');
-  } catch (error) {
-    if (error && error.code === 'ENOENT') {
-      return actualByDay;
-    }
-    throw error;
-  }
-
-  for (const line of content.split('\n').map((entry) => entry.trim()).filter(Boolean)) {
-    let row;
-    try {
-      row = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    if (row.type === 'day') {
-      addJournalAmount(actualByDay, periodSet, row.date, row.actual);
-    } else if (row.type === 'payment') {
-      addJournalAmount(actualByDay, periodSet, row.date, row.paid_total);
+  const child = String(wallet).toLowerCase().trim();
+  const rows = await Promise.resolve(
+    journalStore.listAllowanceLines({ mode, child }),
+  );
+  for (const row of rows) {
+    const date = row?.date ?? row?.day;
+    const actual = row?.actual ?? row?.actual_raw;
+    if (date) {
+      addJournalAmount(actualByDay, periodSet, date, actual);
     }
   }
-
   return actualByDay;
 }
 

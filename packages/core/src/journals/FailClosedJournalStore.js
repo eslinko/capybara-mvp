@@ -40,6 +40,9 @@ class FailClosedJournalStore {
   listActivityPayloads() {
     return this._deny();
   }
+  listAllowanceLines() {
+    return this._deny();
+  }
 }
 
 /**

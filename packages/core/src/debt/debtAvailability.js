@@ -1,7 +1,6 @@
 'use strict';
 
-const { getChildDebtPath } = require('./debtPath');
-const { projectDebtRemainder, readDebtEvents } = require('./debtProjection');
+const { projectDebtRemainder } = require('./debtProjection');
 const { isDebtOverdue, projectDue } = require('./debtOverdue');
 const { appendDebtEvent } = require('./debtWriter');
 
@@ -67,6 +66,7 @@ function debtIds(events) {
  *   now: Date,
  *   manualBlock?: boolean,
  *   override?: { reason?: string }|null,
+ *   journalStore?: { listDebtPayloads?: Function }|null,
  * }} params
  * @returns {Promise<{
  *   allowed: boolean,
@@ -82,13 +82,20 @@ async function checkNewDebt(params) {
   if (!newDebtId) {
     throw availabilityError('new debt_id is required');
   }
-  const filePath = getChildDebtPath({
-    child: params.child,
-    scope: params.scope,
-    debtRoot: params.debtRoot,
-    mode: params.mode,
-  });
-  const events = await readDebtEvents(filePath);
+  if (
+    !params.journalStore ||
+    typeof params.journalStore.listDebtPayloads !== 'function'
+  ) {
+    throw availabilityError(
+      'checkNewDebt requires journalStore listDebtPayloads Soft≠Live',
+    );
+  }
+  const events = await Promise.resolve(
+    params.journalStore.listDebtPayloads({
+      mode: params.mode,
+      child: String(params.child).trim().toLowerCase(),
+    }),
+  );
   if (debtIds(events).includes(newDebtId)) {
     throw availabilityError(`debt_id already exists: ${newDebtId}`);
   }

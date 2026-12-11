@@ -1,7 +1,6 @@
 'use strict';
 
-const { getChildAdvancePath } = require('./advancePath');
-const { projectAdvanceRemainder, readAdvanceEvents } = require('./advanceProjection');
+const { projectAdvanceRemainder } = require('./advanceProjection');
 
 /**
  * @param {string} message
@@ -61,6 +60,7 @@ function advanceIds(events) {
  *     maxOpenAdvances: { kind: string, amount?: bigint },
  *   },
  *   override?: { reason?: string },
+ *   journalStore?: { listAdvancePayloads?: Function }|null,
  * }} params
  * @returns {Promise<{
  *   allowed: boolean,
@@ -75,13 +75,20 @@ async function checkNewAdvance(params) {
   if (!newAdvanceId) {
     throw availabilityError('advance_id is required');
   }
-  const filePath = getChildAdvancePath({
-    child: params.child,
-    scope: params.scope,
-    advanceRoot: params.advanceRoot,
-    mode: params.mode,
-  });
-  const events = await readAdvanceEvents(filePath);
+  if (
+    !params.journalStore ||
+    typeof params.journalStore.listAdvancePayloads !== 'function'
+  ) {
+    throw availabilityError(
+      'checkNewAdvance requires journalStore listAdvancePayloads Soft≠Live',
+    );
+  }
+  const events = await Promise.resolve(
+    params.journalStore.listAdvancePayloads({
+      mode: params.mode,
+      child: String(params.child).trim().toLowerCase(),
+    }),
+  );
   let outstanding = 0n;
   let openCount = 0n;
   let alreadyOpen = false;

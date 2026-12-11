@@ -4,7 +4,6 @@ const crypto = require('crypto');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { getChildDebtPath } = require('../debt/debtPath');
 const {
-  readDebtEvents,
   projectDebtRemainder,
   resolveDebtEventAmount,
 } = require('../debt/debtProjection');
@@ -263,24 +262,21 @@ class DebtLedgerAction {
    * @returns {Promise<Array<Record<string, unknown>>>}
    */
   async eventsFor(child) {
+    const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
     if (
-      this.journalStore &&
-      typeof this.journalStore.listDebtPayloads === 'function'
+      !this.journalStore ||
+      typeof this.journalStore.listDebtPayloads !== 'function'
     ) {
-      return Promise.resolve(
-        this.journalStore.listDebtPayloads({
-          mode: this.scope().mode,
-          child: String(child).trim().toLowerCase(),
-        }),
+      throwJournalStoreRequired(
+        'DebtLedgerAction eventsFor requires journalStore listDebtPayloads Soft≠Live',
       );
     }
-    const filePath = getChildDebtPath({
-      child,
-      scope: this.scope(),
-      debtRoot: this.debtRoot,
-      mode: this.scope().mode,
-    });
-    return readDebtEvents(filePath);
+    return Promise.resolve(
+      this.journalStore.listDebtPayloads({
+        mode: this.scope().mode,
+        child: String(child).trim().toLowerCase(),
+      }),
+    );
   }
 
   /**
@@ -529,6 +525,7 @@ class DebtLedgerAction {
       newAmount: amountText,
       now: this.now,
       manualBlock,
+      journalStore: this.journalStore,
     });
     const overrideReason = String(this.env.CAPYBARA_DEBT_OVERRIDE_REASON ?? '').trim();
     if (!preview.allowed && !overrideReason) {
@@ -550,6 +547,7 @@ class DebtLedgerAction {
       newAmount: amountText,
       now: this.now,
       manualBlock: hasManualBlock(await this.eventsFor(child)),
+      journalStore: this.journalStore,
     });
     const useOverride = !again.allowed;
     if (useOverride && !overrideReason) {
