@@ -41,7 +41,12 @@ describe('LPOST-04 writers Soft≠Live', () => {
     expect(pgSrc).to.include('writeActivityJournalPayload');
     expect(pgSrc).to.include('writeDebtJournalPayload');
     expect(pgSrc).to.include('writeAdvanceJournalPayload');
-    expect(pgSrc).to.include('LEGACY_JOURNAL_TABLES');
+    expect(pgSrc).to.include('RUNTIME_LEDGER_ENTITY_TABLES');
+    const archiveSrc = await require('fs/promises').readFile(
+      path.join(journalsDir, 'archiveLegacyJournalTableNames.js'),
+      'utf8',
+    );
+    expect(archiveSrc).to.include('activity_journal_entries');
     expect(pgSrc).to.match(/append path.*ledgerWriterFromJournalPayload|writers use §4 tables via ledgerWriterFromJournalPayload/s);
   });
 
