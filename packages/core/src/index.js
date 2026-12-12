@@ -8,4 +8,5 @@ module.exports = {
   membership: require('./membership'),
   roleGate: require('./roleGate'),
   auth: require('./auth'),
+  soa: require('./soa'),
 };
