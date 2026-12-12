@@ -286,6 +286,22 @@ const FAMILY_MCP_TOOLS = Object.freeze([
     description: 'USER-MANUAL action 7 — advance settle (≠ action 3 charge)',
     inputSchema: { ...ADVANCE_COMMON_ARGS },
   },
+  // REQ-18 / SOA-02 — parent statement three-view report (read-only · ≠ debt.summary)
+  {
+    name: 'statement.report',
+    action: 8,
+    statementOp: 'report',
+    capabilityId: 'statement.view',
+    description:
+      'Parent statement report — movement, debt, advance sections (read-only structured data)',
+    inputSchema: {
+      ...GATE_ARGS,
+      child_membership_id: z.string(),
+      mode: z.string(),
+      date_from: z.string().optional(),
+      date_to: z.string().optional(),
+    },
+  },
 ]);
 
 /**
@@ -392,6 +408,20 @@ function mapArgsToCapybaraEnv(toolName, args) {
       putEnv(env, 'CAPYBARA_WALLET', a.wallet);
       putEnv(env, 'CAPYBARA_AMOUNT', a.amount);
       putEnv(env, 'CAPYBARA_SPLIT', a.split);
+      break;
+    case 'statement.report':
+      putEnv(
+        env,
+        'CAPYBARA_STATEMENT_CHILD_MEMBERSHIP_ID',
+        a.child_membership_id ?? a.childMembershipId,
+      );
+      putEnv(env, 'CAPYBARA_STATEMENT_MODE', a.mode);
+      putEnv(
+        env,
+        'CAPYBARA_STATEMENT_DATE_FROM',
+        a.date_from ?? a.dateFrom,
+      );
+      putEnv(env, 'CAPYBARA_STATEMENT_DATE_TO', a.date_to ?? a.dateTo);
       break;
     case 'activity.validate_payout':
       putEnv(env, 'CAPYBARA_WALLET', a.wallet);

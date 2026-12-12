@@ -12,6 +12,10 @@ const {
   withSupabaseKeyAlias,
 } = require('../journals/composeJournalStore');
 const { SoaMappingStore } = require('./SoaMappingStore');
+const {
+  registerStatementReportMapping,
+  STATEMENT_REPORT_CONTRACT,
+} = require('./statementReportService');
 
 const FAIL_CLOSED_MSG =
   'SOA compose fail-closed: SUPABASE_URL and SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY alias) required — NDJSON is not runtime SoT';
@@ -63,6 +67,9 @@ function composeSharedSoaServicesFromEnv(env = process.env, opts = {}) {
   }
 
   const mappingStore = opts.mappingStore || new SoaMappingStore();
+  if (!mappingStore.resolve(STATEMENT_REPORT_CONTRACT)) {
+    registerStatementReportMapping(mappingStore);
+  }
 
   /**
    * Durable SOA DB path — throws if compose invalid (no NDJSON fallback).

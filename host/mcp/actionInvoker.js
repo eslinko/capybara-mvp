@@ -115,6 +115,7 @@ function actionNeedsConfirmToken(actionOrTool, mode) {
     tool && typeof tool.advanceOp === 'string' ? tool.advanceOp : '';
 
   if (action === 0 || action === 1) return false;
+  if (tool && tool.statementOp === 'report') return false;
 
   // Soft MHARD-01 carve-out Soft≠Live
   if (action === 6 && debtOp) {
@@ -308,6 +309,10 @@ function createFamilyActionInstance(input) {
     };
   }
 
+  if (tool.statementOp === 'report') {
+    return { kind: 'statement_report' };
+  }
+
   if (tool.action === 7) {
     return {
       kind: 'action',
@@ -496,6 +501,13 @@ async function executeFamilyAction(input) {
   let result;
   if (built.kind === 'health') {
     result = await executeHealthCheck(router);
+  } else if (built.kind === 'statement_report') {
+    const { executeStatementReportTool } = require('./statementReportInvoke');
+    result = await executeStatementReportTool({
+      args: input.args,
+      baseEnv: input.baseEnv || process.env,
+      createClient: input.createClient,
+    });
   } else {
     result = await built.instance.execute();
   }

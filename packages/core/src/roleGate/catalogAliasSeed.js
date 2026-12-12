@@ -42,6 +42,7 @@ const CATALOG_ALIAS_SEED = Object.freeze({
   'cashout.view_family': CAPABILITIES.CASHOUT_REQUEST,
   'history.family': CAPABILITIES.FAMILY_JOURNAL,
   'history.self': CAPABILITIES.FAMILY_JOURNAL,
+  'statement.view': CAPABILITIES.FAMILY_JOURNAL,
 
   // advance → coarse family.journal (MHARD-02 · AC-H04 · Q4)
   // Do **not** invent CAPABILITIES.ADVANCE Soft≠Live
