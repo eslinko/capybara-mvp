@@ -1,6 +1,6 @@
 # Capybara requirements index
 
-**Updated:** `2026-12-10` (REQ-17 Draft · triage, сложность высокая) · prior `2026-12-04T14:42:59Z` (REQ-16 Draft) · REQ-14/15 · REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
+**Updated:** `2026-12-12T15:30:23Z` (REQ-18 Draft · parent SOA + statement MCP + tail removal) · prior `2026-12-10` (REQ-17 Draft) · REQ-16 · REQ-14/15 · REQ-13 · REQ-12 · `2026-11-24` (REQ-10 Accepted)  
 **Profile:** `capybara` · focus `capybara/`  
 **Target roadmap:** [`../tasks/backlog-stories/ROADMAP.md`](../tasks/backlog-stories/ROADMAP.md)  
 **Parent product:** [`../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md`](../product/CAPYBARA-FAMILY-MVP-PRODUCT-REQUIREMENTS.md)  
@@ -33,6 +33,7 @@
 | REQ-15 | [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) | **Draft** — Live MCP confirm/schema/alias/env retrospective · after REQ-14 · implement Absent | **Phase 4** |
 | REQ-16 | [`16-journal-normalized-columns-user-bind-remigration.md`](16-journal-normalized-columns-user-bind-remigration.md) | **Draft** — normalize columns · `user_id` bind · remigration · arch-16 Present Soft · SQL/stories Absent | **Phase 3** |
 | REQ-17 | [`17-ledger-postings-and-documents.md`](17-ledger-postings-and-documents.md) | **Draft** — схема и перенос · triage: сложность высокая, неясности закрыты в REQ · скрипт и DROP ещё не выполнены | **Phase 3** |
+| REQ-18 | [`18-parent-soa-statement-wave.md`](18-parent-soa-statement-wave.md) | **Draft** — parent SOA + statement MCP + journal tails · arch Present Soft≠Live · stories SOA-01…04 Todo Soft≠Live | **Phase 4** |
 
 ---
 
@@ -92,6 +93,7 @@
 | Verified AddressProof durable (pending challenge ephemeral) | Soft Present Soft≠Live |
 | Activity / advance / debt journals Postgres primary | Soft adapters Present · Live NDJSON SoT + PG 0 rows → **REQ-14** |
 | Journal columns + `user_id` bind (vs blob payload) | **Absent** → **REQ-16** |
+| Legacy journal / NDJSON runtime SoT tails | **Present** in code/manual → honesty close in **REQ-18** (Phase 4 wave; указатель) |
 | Operator accept REQ-12/14/16 AC + live redeploy/journal evidence | Pending |
 
 **Phase 3 Done** when AC-P01…P09 and REQ-14 AC-J* and REQ-16 AC-N* accepted and ROADMAP Phase 3 → Done. REQ Draft alone ≠ Done.
@@ -104,9 +106,11 @@
 |------|--------|
 | REQ-13 MCP family tools + thin Skill | **Draft** Present — Soft MCP Soft≠Live · Live Pass Residual |
 | REQ-15 MCP Live hardening | **Draft** Present — [`15-mcp-live-hardening.md`](15-mcp-live-hardening.md) · after REQ-14 · implement Absent |
+| REQ-18 Parent SOA + statement MCP + journal tails | **Draft** Present — [`18-parent-soa-statement-wave.md`](18-parent-soa-statement-wave.md) · arch Present Soft≠Live · stories [`../tasks/backlog-stories/capybara-parent-soa-statement-wave/`](../tasks/backlog-stories/capybara-parent-soa-statement-wave/) SOA-01…04 Todo Soft≠Live · wire Absent |
 | MCP server Soft on host | **Present** Soft≠Live (`host/mcp/*`) |
 | Live MCP confirm/schema/alias Pass | **Absent** → REQ-15 |
 | Live MCP tool Pass evidence (full) | **Absent** / partial smoke Residual |
-| Operator accept REQ-13/15 AC | Pending |
+| Parent statement MCP + shared SOA facades | **Absent** → REQ-18 |
+| Operator accept REQ-13/15/18 AC | Pending |
 
-**Phase 4 Done** when AC-M01…M10 and REQ-15 AC-H* accepted and ROADMAP Phase 4 → Done. REQ Draft alone ≠ Done. Soft≠Live.
+**Phase 4 Done** when AC-M01…M10 and REQ-15 AC-H* and REQ-18 AC-S* accepted and ROADMAP Phase 4 → Done. REQ Draft alone ≠ Done. Soft≠Live.
