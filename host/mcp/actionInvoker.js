@@ -502,8 +502,10 @@ async function executeFamilyAction(input) {
   if (built.kind === 'health') {
     result = await executeHealthCheck(router);
   } else if (built.kind === 'statement_report') {
-    const { executeStatementReportTool } = require('./statementReportInvoke');
-    result = await executeStatementReportTool({
+    const {
+      executeStatementReportFromEnv,
+    } = require('../../packages/core/src/soa/executeStatementReportFromEnv');
+    result = await executeStatementReportFromEnv({
       args: input.args,
       baseEnv: input.baseEnv || process.env,
       createClient: input.createClient,

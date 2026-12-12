@@ -35,6 +35,25 @@ async function main() {
     process.exit(1);
   }
 
+  const {
+    STATEMENT_REPORT_CLI_ACTION,
+    runStatementReportCli,
+  } = require('./statementReportCli');
+  if (action === STATEMENT_REPORT_CLI_ACTION) {
+    try {
+      const result = await runStatementReportCli(process.env);
+      process.stdout.write(`${JSON.stringify(result)}\n`);
+    } catch (error) {
+      const code =
+        error && error.code
+          ? String(error.code)
+          : 'ESTATEMENT_CLI';
+      logger.error(`statement.report CLI failed (${code}):`, error.message);
+      process.exit(1);
+    }
+    return;
+  }
+
   if (action === 6 || action === 7) {
     const wallet = process.env.CAPYBARA_WALLET;
     const walletKey = wallet === undefined || wallet === null ? '' : String(wallet).trim().toLowerCase();

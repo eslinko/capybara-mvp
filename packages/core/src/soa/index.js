@@ -7,11 +7,15 @@ const {
 } = require('./composeSharedSoaServices');
 const { SoaMappingStore } = require('./SoaMappingStore');
 const statementReport = require('./statementReportService');
+const {
+  executeStatementReportFromEnv,
+} = require('./executeStatementReportFromEnv');
 
 module.exports = {
   composeSharedSoaServicesFromEnv,
   readSupabaseConfigFromEnv,
   FAIL_CLOSED_MSG,
   SoaMappingStore,
+  executeStatementReportFromEnv,
   ...statementReport,
 };

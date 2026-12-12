@@ -2,19 +2,12 @@
 
 /**
  * SOA-02 thin MCP invoke → statement service (read-only).
- * Soft≠Live · uses SOA-01 compose · DualAuth/RoleGate run in mcpHttp before invoke.
+ * Soft≠Live · delegates to shared SOA-03 core facade (≠ duplicate query logic).
  */
 
 const {
-  composeSharedSoaServicesFromEnv,
-} = require('../../packages/core/src/soa');
-const {
-  parseStatementReportFilters,
-  fetchStatementReport,
-  assertStatementReportMapping,
-  registerStatementReportMapping,
-  STATEMENT_REPORT_CONTRACT,
-} = require('../../packages/core/src/soa/statementReportService');
+  executeStatementReportFromEnv,
+} = require('../../packages/core/src/soa/executeStatementReportFromEnv');
 
 /**
  * @param {{
@@ -24,38 +17,7 @@ const {
  * }} input
  */
 async function executeStatementReportTool(input) {
-  const filters = parseStatementReportFilters(input.args);
-  const bag = input.baseEnv || process.env;
-  const createClient =
-    input.createClient ||
-    ((url, key) => {
-      const { createClient: supa } = require('@supabase/supabase-js');
-      return supa(url, key);
-    });
-
-  const svc = composeSharedSoaServicesFromEnv(bag, {
-    createClient: (url, key) => createClient(url, key),
-  });
-  if (!svc.mappingStore.resolve(STATEMENT_REPORT_CONTRACT)) {
-    registerStatementReportMapping(svc.mappingStore);
-  }
-  assertStatementReportMapping(svc.mappingStore);
-  svc.assertSoaCompose();
-
-  const cfg = svc.readSupabaseConfigFromEnv();
-  if (!cfg) {
-    throw Object.assign(new Error('SOA compose required for statement.report'), {
-      code: 'ESOA_COMPOSE_REQUIRED',
-    });
-  }
-  const client = createClient(cfg.supabaseUrl, cfg.supabaseKey);
-  const report = await fetchStatementReport(client, filters);
-  return {
-    ok: true,
-    soft: true,
-    toolId: STATEMENT_REPORT_CONTRACT,
-    statement: report,
-  };
+  return executeStatementReportFromEnv(input);
 }
 
 module.exports = {
