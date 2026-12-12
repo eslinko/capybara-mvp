@@ -2,6 +2,10 @@
 'use strict';
 
 /**
+ * АРХИВ REQ-17. Не запускать и не вызывать из нового переноса.
+ * След неудачной нормализации трёх широких журналов.
+ * Требуемый перенос: capybara/docs/requirements/17-ledger-postings-and-documents.md
+ *
  * Soft≠Live JNORM-02 — canonical remigrate CLI alias Soft.
  * Delegates to remigrate-journals-normalized.js Soft≠Live Soft.
  * Soft≠Live ≠ invent Live Pass / REQ-16 Done · Live → JNORM-05.

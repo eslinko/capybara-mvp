@@ -6,11 +6,15 @@ const {
   assertNoDualWriteForever,
   hasUsefulNormalizedColumns,
 } = require('./dualReadPreferColumns');
-/** Legacy journal table names — export only; LPOST-08 reads/writes §4 via ledgerWriterFromJournalPayload. */
-const LEGACY_JOURNAL_TABLES = Object.freeze({
-  activity: 'activity_journal_entries',
-  advance: 'advance_journal_entries',
-  debt: 'debt_journal_entries',
+const {
+  ARCHIVE_LEGACY_JOURNAL_TABLE_NAMES,
+} = require('./archiveLegacyJournalTableNames');
+
+/** Runtime SoT entity tables (§4 posting model) — not legacy journal table names. */
+const RUNTIME_LEDGER_ENTITY_TABLES = Object.freeze({
+  activity: 'allowance_line',
+  debt: 'debt_event',
+  advance: 'advance',
 });
 
 const {
@@ -400,5 +404,7 @@ PostgresJournalStore.LIST_PAGE_SIZE = 1000;
 
 module.exports = {
   PostgresJournalStore,
-  JOURNAL_TABLES: LEGACY_JOURNAL_TABLES,
+  RUNTIME_LEDGER_ENTITY_TABLES,
+  /** @deprecated archive/backfill runners only — use RUNTIME_LEDGER_ENTITY_TABLES for runtime SoT */
+  JOURNAL_TABLES: ARCHIVE_LEGACY_JOURNAL_TABLE_NAMES,
 };

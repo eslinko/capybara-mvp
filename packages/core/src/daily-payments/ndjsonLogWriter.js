@@ -5,6 +5,7 @@ const fs = require('fs/promises');
 const {
   DEFAULT_LOG_DIR,
   getWalletLogPath,
+  ARCHIVE_NDJSON_LOG_DIR,
   readExistingDayDates,
   resolveLogDirForMode,
 } = require('./ndjsonLogReader');
@@ -297,10 +298,14 @@ async function appendTypedLedgerEntries(params) {
   );
 }
 
+/** Runtime ledger writes require journalStore; NDJSON file append removed from SoT path (SOA-04). */
+const RUNTIME_LEDGER_WRITES_REQUIRE_JOURNAL_STORE = true;
+
 module.exports = {
   ensureLogDir,
   appendDailyPaymentsLog,
   appendTypedLedgerEntry,
   appendTypedLedgerEntries,
   serializeTypedLedgerEntry,
+  RUNTIME_LEDGER_WRITES_REQUIRE_JOURNAL_STORE,
 };

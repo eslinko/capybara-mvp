@@ -2,6 +2,10 @@
 'use strict';
 
 /**
+ * АРХИВ REQ-17. Не запускать и не вызывать из нового переноса.
+ * След неудачной загрузки в три широких журнала.
+ * Требуемый перенос: capybara/docs/requirements/17-ledger-postings-and-documents.md
+ *
  * Soft≠Live JCUT-03 — operator NDJSON → journal tables (dry-run / apply).
  * Workstation → Live/local Supabase service-role Soft.
  * Soft≠Live ≠ invent Live Pass / REQ-14 Done · Live apply evidence → JCUT-05.

@@ -15,7 +15,9 @@ const {
   createSupabaseLedgerMigrateStore,
 } = require('./ledgerMigrateApply');
 
-const DEFAULT_LOGS_ROOT = path.join(__dirname, '../../../../logs/capybara');
+/** Archive migrate input — `*.ndjson` under logs; outside runtime host/MCP/CLI path (SOA-04 DP9). */
+const ARCHIVE_LOGS_ROOT = path.join(__dirname, '../../../../logs/capybara');
+const DEFAULT_LOGS_ROOT = ARCHIVE_LOGS_ROOT;
 
 /**
  * @param {object} plan
@@ -114,6 +116,7 @@ async function runLedgerMigrate(opts) {
 }
 
 module.exports = {
+  ARCHIVE_LOGS_ROOT,
   DEFAULT_LOGS_ROOT,
   formatDryRunReport,
   runLedgerMigrate,

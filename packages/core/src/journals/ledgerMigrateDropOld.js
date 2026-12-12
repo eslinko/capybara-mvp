@@ -80,7 +80,7 @@ function assertActionWriteSeamClearOfLegacyNames() {
 function collectLegacyJournalStoreWriteHits() {
   const storePath = path.join(JOURNALS_DIR, 'PostgresJournalStore.js');
   const src = fs.readFileSync(storePath, 'utf8');
-  if (!/const TABLES = LEGACY_JOURNAL_TABLES/.test(src)) {
+  if (!/activity_journal_entries/.test(src)) {
     return [];
   }
   const hits = [];

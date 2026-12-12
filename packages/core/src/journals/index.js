@@ -3,7 +3,7 @@
 /**
  * PGDUR-04 journal seam — Postgres primary for activity/advance/debt.
  * Soft≠Live: unit/adapters ≠ invent Live Pass / REQ-12 Done (→ PGDUR-05).
- * NDJSON under logs/capybara/ = archive residual when journalStore Present.
+ * NDJSON under logs/capybara/ = archive only (SOA-04); runtime SoT = §4 posting tables via journalStore.
  */
 
 const { JOURNAL_MODES, assertJournalMode } = require('./journalMode');

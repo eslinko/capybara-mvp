@@ -2,6 +2,10 @@
 'use strict';
 
 /**
+ * АРХИВ REQ-17. Не запускать и не вызывать из нового переноса.
+ * След неудачного выноса attrs из трёх широких журналов.
+ * Требуемый перенос: capybara/docs/requirements/17-ledger-postings-and-documents.md
+ *
  * Soft≠Live JNORM-18 — explode jsonb attrs into journal_entry_attrs rows.
  * Soft≠Live · ≠ invent Live Pass / DROP attrs Done Soft≠Live.
  *

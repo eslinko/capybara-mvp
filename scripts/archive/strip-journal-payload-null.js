@@ -2,12 +2,16 @@
 'use strict';
 
 /**
- * Soft≠Live JNORM-14 — PG payload → empty inventory columns backfill CLI.
- * Soft≠Live · ≠ invent Live PG backfill Pass / REQ-16 Done Soft≠Live.
+ * АРХИВ REQ-17. Не запускать и не вызывать из нового переноса.
+ * След неудачной очистки payload в трёх широких журналах.
+ * Требуемый перенос: capybara/docs/requirements/17-ledger-postings-and-documents.md
+ *
+ * Soft≠Live JNORM-17 — SET payload = NULL strip CLI (inventory + attrs-miss gate).
+ * Soft≠Live · ≠ invent Live strip Pass / DROP Done / REQ-16 Done Soft≠Live.
  *
  * Usage:
- *   node scripts/backfill-journal-payload-columns.js --dry-run
- *   node scripts/backfill-journal-payload-columns.js --apply [--kind activity|debt|advance]
+ *   node scripts/strip-journal-payload-null.js --dry-run
+ *   node scripts/strip-journal-payload-null.js --apply [--kind activity|debt|advance]
  */
 
 const {
@@ -21,7 +25,7 @@ try {
 }
 
 const { PostgresJournalStore } = require('../packages/core/src/journals');
-const { runPgPayloadColumnsBackfill } = require('../packages/core/src/journals/pgPayloadColumnsBackfillRunner');
+const { runPgPayloadNullStrip } = require('../packages/core/src/journals/pgPayloadNullStripRunner');
 
 function tryLoadCreateClient() {
   try {
@@ -36,17 +40,14 @@ function tryCreateSoftClient() {
   const bag = process.env;
   const url = typeof bag.SUPABASE_URL === 'string' ? bag.SUPABASE_URL.trim() : '';
   const key =
-    typeof bag.SUPABASE_SECRET_KEY === 'string'
-      ? bag.SUPABASE_SECRET_KEY.trim()
-      : typeof bag.SUPABASE_SERVICE_ROLE_KEY === 'string'
-        ? bag.SUPABASE_SERVICE_ROLE_KEY.trim()
+    typeof bag.SUPABASE_SERVICE_ROLE_KEY === 'string'
+      ? bag.SUPABASE_SERVICE_ROLE_KEY.trim()
+      : typeof bag.SUPABASE_SECRET_KEY === 'string'
+        ? bag.SUPABASE_SECRET_KEY.trim()
         : '';
   const createClient = tryLoadCreateClient();
   if (!url || !key || !createClient) return null;
-  return {
-    client: createClient(url, key, { auth: { persistSession: false } }),
-    url,
-  };
+  return { client: createClient(url, key, { auth: { persistSession: false } }) };
 }
 
 /**
@@ -71,9 +72,7 @@ function parseArgs(argv) {
       out.dryRun = false;
     } else if (a === '--kind') {
       const k = String(argv[++i] || '').trim();
-      if (k === 'activity' || k === 'debt' || k === 'advance') {
-        out.kinds = [k];
-      }
+      if (k === 'activity' || k === 'debt' || k === 'advance') out.kinds = [k];
     } else if (a === '--page-size') {
       const n = Number(argv[++i]);
       if (Number.isFinite(n) && n > 0) out.pageSize = n;
@@ -87,12 +86,12 @@ async function main() {
   if (args.help) {
     process.stdout.write(
       [
-        'backfill-journal-payload-columns.js — Soft≠Live JNORM-14',
-        '  --dry-run              counts + sample (default)',
-        '  --apply                update empty inventory only',
+        'strip-journal-payload-null.js — Soft≠Live JNORM-17',
+        '  --dry-run              eligible / blocked / orphan / attrs-miss (default)',
+        '  --apply                SET payload = NULL when eligible',
         '  --kind activity|debt|advance',
         '  --page-size N          default 500',
-        'Soft≠Live · Live PG backfill Pass → OP · ≠ invent REQ-16 Done',
+        'Soft≠Live · Live strip/DROP → OP checklist · ≠ invent REQ-16 Done',
         '',
       ].join('\n'),
     );
@@ -102,14 +101,14 @@ async function main() {
   const soft = tryCreateSoftClient();
   if (!soft) {
     process.stderr.write(
-      'Supabase client Absent Soft≠Live · set SUPABASE_URL + service key · dry-run stats need DB Soft\n',
+      'Supabase client Absent Soft≠Live · set SUPABASE_URL + service key · unit tests cover runner Soft\n',
     );
     process.exitCode = 2;
     return;
   }
 
   const store = new PostgresJournalStore({ client: soft.client });
-  const result = await runPgPayloadColumnsBackfill({
+  const result = await runPgPayloadNullStrip({
     store,
     kinds: args.kinds || undefined,
     dryRun: args.dryRun,

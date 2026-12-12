@@ -5,8 +5,14 @@ const path = require('path');
 const { CAPYBARA_ROOT } = require('../env-path');
 const { throwJournalStoreRequired } = require('../journals/FailClosedJournalStore');
 
-const DEFAULT_LOG_DIR = path.join(CAPYBARA_ROOT, 'logs', 'capybara');
+/** Archive NDJSON tree — migrate / operator tooling only; ≠ runtime SoT (SOA-04). */
+const ARCHIVE_NDJSON_LOG_DIR = path.join(CAPYBARA_ROOT, 'logs', 'capybara');
+/** @deprecated use ARCHIVE_NDJSON_LOG_DIR — same path, archive semantics */
+const DEFAULT_LOG_DIR = ARCHIVE_NDJSON_LOG_DIR;
 const MOCK_LOG_SUBDIR = 'mock';
+
+/** Runtime reconcile/writes require journalStore (§4 tables); NDJSON files are not SoT. */
+const RUNTIME_NDJSON_NOT_SOT = true;
 
 /**
  * @param {string} [logDir]
@@ -81,6 +87,7 @@ async function readLastLogDate(wallet, logDir = DEFAULT_LOG_DIR, opts = {}) {
  * @param {string} [logDir]
  * @returns {Promise<Set<string>>}
  */
+/** Archive-only: reads historical `*.ndjson` for migrate/operator; not runtime SoT path. */
 async function readExistingDayDates(wallet, logDir = DEFAULT_LOG_DIR) {
   const filePath = getWalletLogPath(wallet, logDir);
   const dates = new Set();
@@ -176,7 +183,9 @@ function addJournalAmount(actualByDay, periodSet, date, raw) {
 }
 
 module.exports = {
+  ARCHIVE_NDJSON_LOG_DIR,
   DEFAULT_LOG_DIR,
+  RUNTIME_NDJSON_NOT_SOT,
   MOCK_LOG_SUBDIR,
   getProdLogDir,
   getMockLogDir,

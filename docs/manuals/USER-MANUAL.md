@@ -18,7 +18,9 @@
 | **Запрещённый shim** | `scripts/capybara.js` (корень репо) | **не** использовать в примерах/промптах |
 | **Браузерный mint (не CLI)** | `capybara/scripts/` (`README-mint.md`, HTML) | отдельно; не путать с `scripts/` в корне |
 | **Env** | `capybara/.env` | шаблон: `capybara/.env.example` |
-| **Журналы** | `capybara/logs/capybara/` | долг: `…/debt/<scope>/` · аванс: `…/advance/<scope>/` |
+| **Журналы (archive)** | `capybara/logs/capybara/` | **не SoT** для runtime CLI/MCP/host · исторические `*.ndjson` и migrate-only; SoT = Postgres §4 (`allowance_line`, posting/documents). Долг/аванс archive-пути: `…/debt/…`, `…/advance/…` |
+
+> **SoT (Soft≠Live, REQ-17 / SOA-04):** боевой runtime **не** опирается на файловый NDJSON и **не** на имена таблиц `activity_journal_entries` / `advance_journal_entries` / `debt_journal_entries` (сняты в Live). Операции пишут/читают через **journalStore** (§4 таблицы). Файлы под `logs/capybara/` — только **архив** (migrate, операторский разбор); `migrate-ledger-from-json` вне product runtime path.
 
 ---
 
@@ -659,8 +661,7 @@ CAPY_MODE=gfl_reality CAPYBARA_ACTION=52 CAPYBARA_AMOUNT=1 CAPYBARA_TO=0x… nod
 
 ## 4. Где логи операций
 
-`capybara/logs/capybara/<кошелёк>.ndjson` (например `capybara/logs/capybara/tristan.ndjson`) — боевой
-журнал; тестовые (mock) записи лежат отдельно в `capybara/logs/capybara/mock/<кошелёк>.ndjson`. Папки
+`capybara/logs/capybara/<кошелёк>.ndjson` — **архив** исторических NDJSON (≠ SoT после SOA-04); runtime сверка/запись идёт через Postgres §4. Mock-копии: `capybara/logs/capybara/mock/<кошелёк>.ndjson`. Папки
 создаются сами. Одна строка — одна запись; поле `type` показывает вид: `day`/`payment` (действие 2),
 `sweep` (действие 1), `charge` (действие 3), `activity_validated`/`payout` (действие 4),
 `token_deployed` (действие 51), `token_minted` (действие 52). Файл 51/52 назван адресом deployer. Журнал долга (действие 6) лежит отдельно: `capybara/logs/capybara/debt/<scope>/<ребёнок>.ndjson`, mock — в `capybara/logs/capybara/debt/mock/`. Журнал аванса (действие 7) — `capybara/logs/capybara/advance/…`, mock — `capybara/logs/capybara/advance/mock/`. Из боевого журнала выплат берётся «последняя выплата», когда в
