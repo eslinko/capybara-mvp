@@ -80,6 +80,14 @@ class ChargeToPoolAction {
    * @returns {Promise<object>}
    */
   async execute() {
+    const { dispatchPoolCharge } = require('../soa/poolChargeService');
+    return dispatchPoolCharge(this);
+  }
+
+  /**
+   * @returns {Promise<object>}
+   */
+  async runCore() {
     this.logger.section(SECTION_TITLE);
 
     const walletKey = String(this.walletName ?? '').toLowerCase().trim();

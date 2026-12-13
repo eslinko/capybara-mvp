@@ -92,6 +92,8 @@ async function main() {
   const isDebtAdvanceMutate =
     (action === 6 && debtOp && !isDebtAdvanceRead) ||
     (action === 7 && advanceOp && !isDebtAdvanceRead);
+  const isMoneyToolsSoa =
+    action === 2 || action === 3 || action === 4;
 
   const router = new CapybaraRouter();
   // Soft≠Live JCUT-02: Actions 2/6/7 receive journalStore via router compose Soft.
@@ -109,6 +111,14 @@ async function main() {
       const { runDebtAdvanceMutateCli } = require('./debtAdvanceMutateCli');
       await router.initialize();
       const payload = await runDebtAdvanceMutateCli(process.env, {
+        router,
+        journalStore: router.journalStore,
+      });
+      result = payload.ledger;
+    } else if (isMoneyToolsSoa) {
+      const { runMoneyToolsCli } = require('./moneyToolsCli');
+      await router.initialize();
+      const payload = await runMoneyToolsCli(process.env, {
         router,
         journalStore: router.journalStore,
       });

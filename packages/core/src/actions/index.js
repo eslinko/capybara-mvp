@@ -76,36 +76,43 @@ class CapybaraActionsManager {
   /** @returns {Promise<object>} */
   async action2DailyPayments() {
     this._warnGflRealityBeforeWrite();
-    const walletName = process.env.CAPYBARA_WALLET;
-    const from = process.env.CAPYBARA_FROM;
-    const to = process.env.CAPYBARA_TO;
-    const daily = new DailyPaymentsAction(this.router, {
-      walletName,
-      from,
-      to,
+    const { executeMoneyToolsFromEnv } = require('../soa/executeMoneyToolsFromEnv');
+    const { PAYOUT_DAILY_CONTRACT } = require('../soa/moneyToolsContracts');
+    const out = await executeMoneyToolsFromEnv({
+      toolId: PAYOUT_DAILY_CONTRACT,
+      baseEnv: process.env,
+      router: this.router,
       journalStore: this.router.journalStore ?? null,
     });
-    return daily.execute();
+    return out.ledger;
   }
 
   /** @returns {Promise<object>} */
   async action3ChargeToPool() {
     this._warnGflRealityBeforeWrite();
-    const walletName = process.env.CAPYBARA_WALLET;
-    const amountHuman = process.env.CAPYBARA_AMOUNT;
-    const splitRaw = process.env.CAPYBARA_SPLIT ?? null;
-    if (!amountHuman || String(amountHuman).trim() === '') {
-      throw new Error('🚫 CAPYBARA_AMOUNT не задан — укажите сумму списания');
-    }
-    const charge = new ChargeToPoolAction(this.router, { walletName, amountHuman, splitRaw });
-    return charge.execute();
+    const { executeMoneyToolsFromEnv } = require('../soa/executeMoneyToolsFromEnv');
+    const { POOL_CHARGE_CONTRACT } = require('../soa/moneyToolsContracts');
+    const out = await executeMoneyToolsFromEnv({
+      toolId: POOL_CHARGE_CONTRACT,
+      baseEnv: process.env,
+      router: this.router,
+      journalStore: this.router.journalStore ?? null,
+    });
+    return out.ledger;
   }
 
   /** @returns {Promise<object>} */
   async action4ActivityPayout() {
     this._warnGflRealityBeforeWrite();
-    const payout = new ActivityPayoutAction(this.router);
-    return payout.execute();
+    const { executeMoneyToolsFromEnv } = require('../soa/executeMoneyToolsFromEnv');
+    const { ACTIVITY_VALIDATE_PAYOUT_CONTRACT } = require('../soa/moneyToolsContracts');
+    const out = await executeMoneyToolsFromEnv({
+      toolId: ACTIVITY_VALIDATE_PAYOUT_CONTRACT,
+      baseEnv: process.env,
+      router: this.router,
+      journalStore: this.router.journalStore ?? null,
+    });
+    return out.ledger;
   }
 
   /**

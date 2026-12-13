@@ -243,54 +243,8 @@ function createFamilyActionInstance(input) {
     };
   }
 
-  if (tool.action === 2) {
-    return {
-      kind: 'action',
-      instance: new DailyPaymentsAction(router, {
-        walletName: isolatedEnv.CAPYBARA_WALLET,
-        from: isolatedEnv.CAPYBARA_FROM ?? null,
-        to: isolatedEnv.CAPYBARA_TO ?? null,
-        confirmFn,
-        isTty,
-        journalStore: store,
-      }),
-    };
-  }
-
-  if (tool.action === 3) {
-    return {
-      kind: 'action',
-      instance: new ChargeToPoolAction(router, {
-        walletName: isolatedEnv.CAPYBARA_WALLET,
-        amountHuman: isolatedEnv.CAPYBARA_AMOUNT,
-        splitRaw: isolatedEnv.CAPYBARA_SPLIT ?? null,
-        confirmFn,
-        isTty,
-      }),
-    };
-  }
-
-  if (tool.action === 4) {
-    return {
-      kind: 'action',
-      instance: new ActivityPayoutAction(router, {
-        walletName: isolatedEnv.CAPYBARA_WALLET,
-        system: isolatedEnv.CAPYBARA_SYSTEM,
-        level: isolatedEnv.CAPYBARA_LEVEL,
-        period: isolatedEnv.CAPYBARA_PERIOD ?? null,
-        subject: isolatedEnv.CAPYBARA_SUBJECT,
-        activityType: isolatedEnv.CAPYBARA_ACTIVITY_TYPE,
-        subtype: isolatedEnv.CAPYBARA_SUBTYPE ?? null,
-        templateId: isolatedEnv.CAPYBARA_TEMPLATE_ID ?? null,
-        metricValue: isolatedEnv.CAPYBARA_METRIC_VALUE,
-        amountRaw: isolatedEnv.CAPYBARA_AMOUNT,
-        skipPayout: isolatedEnv.CAPYBARA_SKIP_PAYOUT === '1',
-        advanceId: isolatedEnv.CAPYBARA_ADVANCE_ID,
-        confirmFn,
-        isTty,
-        journalStore: store,
-      }),
-    };
+  if (tool.action === 2 || tool.action === 3 || tool.action === 4) {
+    return { kind: 'money_tools' };
   }
 
   if (tool.action === 6 && tool.debtOp && READ_ONLY_DEBT_OPS.has(tool.debtOp)) {
@@ -562,6 +516,20 @@ async function executeFamilyAction(input) {
       limitsPath: input.limitsPath,
       decimals: input.decimals,
       now: input.now,
+      confirmFn,
+      isTty,
+    });
+    result = payload.ledger;
+  } else if (built.kind === 'money_tools') {
+    const {
+      executeMoneyToolsFromEnv,
+    } = require('../../packages/core/src/soa/executeMoneyToolsFromEnv');
+    const payload = await executeMoneyToolsFromEnv({
+      toolId: tool.name,
+      args: input.args,
+      baseEnv: { ...(input.baseEnv || process.env), ...isolatedEnv },
+      router,
+      journalStore: input.journalStore ?? router.journalStore ?? null,
       confirmFn,
       isTty,
     });

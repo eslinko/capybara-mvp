@@ -251,6 +251,14 @@ class ActivityPayoutAction {
    * @returns {Promise<object>}
    */
   async execute() {
+    const { dispatchActivityValidatePayout } = require('../soa/activityValidatePayoutService');
+    return dispatchActivityValidatePayout(this);
+  }
+
+  /**
+   * @returns {Promise<object>}
+   */
+  async runCore() {
     this.logger.section(SECTION_TITLE);
 
     const walletKey = String(this.walletName ?? '')

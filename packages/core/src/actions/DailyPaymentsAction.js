@@ -157,6 +157,14 @@ class DailyPaymentsAction {
    * @returns {Promise<object>}
    */
   async execute() {
+    const { dispatchPayoutDaily } = require('../soa/payoutDailyService');
+    return dispatchPayoutDaily(this);
+  }
+
+  /**
+   * @returns {Promise<object>}
+   */
+  async runCore() {
     this.logger.section(SECTION_TITLE);
 
     const { config, walletRegistry, capyToken, provider, rpcManager } = this.router;
