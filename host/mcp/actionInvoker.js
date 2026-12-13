@@ -13,7 +13,6 @@ const {
 const {
   loadAndValidateConfig,
 } = require('../../packages/core/src/config/build');
-const SweepToParentAction = require('../../packages/core/src/actions/SweepToParentAction');
 const DailyPaymentsAction = require('../../packages/core/src/actions/DailyPaymentsAction');
 const ChargeToPoolAction = require('../../packages/core/src/actions/ChargeToPoolAction');
 const ActivityPayoutAction = require('../../packages/core/src/actions/ActivityPayoutAction');
@@ -234,13 +233,7 @@ function createFamilyActionInstance(input) {
   }
 
   if (tool.action === 1) {
-    return {
-      kind: 'action',
-      instance: new SweepToParentAction(router, {
-        walletName: isolatedEnv.CAPYBARA_WALLET,
-        amountHuman: isolatedEnv.CAPYBARA_AMOUNT,
-      }),
-    };
+    return { kind: 'sweep_soa' };
   }
 
   if (tool.action === 2 || tool.action === 3 || tool.action === 4) {
@@ -532,6 +525,18 @@ async function executeFamilyAction(input) {
       journalStore: input.journalStore ?? router.journalStore ?? null,
       confirmFn,
       isTty,
+    });
+    result = payload.ledger;
+  } else if (built.kind === 'sweep_soa') {
+    const {
+      executeSweepFromEnv,
+    } = require('../../packages/core/src/soa/executeSweepFromEnv');
+    const payload = await executeSweepFromEnv({
+      toolId: tool.name,
+      args: input.args,
+      baseEnv: { ...(input.baseEnv || process.env), ...isolatedEnv },
+      router,
+      journalStore: input.journalStore ?? router.journalStore ?? null,
     });
     result = payload.ledger;
   } else {

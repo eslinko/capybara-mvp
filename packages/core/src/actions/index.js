@@ -67,10 +67,15 @@ class CapybaraActionsManager {
   /** @returns {Promise<object>} */
   async action1SweepToParent() {
     this._warnGflRealityBeforeWrite();
-    const walletName = process.env.CAPYBARA_WALLET;
-    const amountHuman = process.env.CAPYBARA_AMOUNT;
-    const sweep = new SweepToParentAction(this.router, { walletName, amountHuman });
-    return sweep.execute();
+    const { executeSweepFromEnv } = require('../soa/executeSweepFromEnv');
+    const { CAPY_SWEEP_CONTRACT } = require('../soa/sweepContracts');
+    const out = await executeSweepFromEnv({
+      toolId: CAPY_SWEEP_CONTRACT,
+      baseEnv: process.env,
+      router: this.router,
+      journalStore: this.router.journalStore ?? null,
+    });
+    return out.ledger;
   }
 
   /** @returns {Promise<object>} */

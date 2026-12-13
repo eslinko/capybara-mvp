@@ -28,6 +28,10 @@ const {
   registerMoneyToolsMappings,
   PAYOUT_DAILY_CONTRACT,
 } = require('./moneyToolsContracts');
+const {
+  registerSweepMapping,
+  CAPY_SWEEP_CONTRACT,
+} = require('./sweepContracts');
 
 const FAIL_CLOSED_MSG =
   'SOA compose fail-closed: SUPABASE_URL and SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY alias) required — NDJSON is not runtime SoT';
@@ -90,6 +94,9 @@ function composeSharedSoaServicesFromEnv(env = process.env, opts = {}) {
   }
   if (!mappingStore.resolve(PAYOUT_DAILY_CONTRACT)) {
     registerMoneyToolsMappings(mappingStore);
+  }
+  if (!mappingStore.resolve(CAPY_SWEEP_CONTRACT)) {
+    registerSweepMapping(mappingStore);
   }
 
   /**

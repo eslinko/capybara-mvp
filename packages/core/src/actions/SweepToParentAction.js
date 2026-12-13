@@ -78,6 +78,14 @@ class SweepToParentAction {
    * @returns {Promise<object>}
    */
   async execute() {
+    const { dispatchSweep } = require('../soa/sweepSoaService');
+    return dispatchSweep(this);
+  }
+
+  /**
+   * @returns {Promise<object>}
+   */
+  async runCore() {
     this.logger.section(SECTION_TITLE);
 
     const { config, walletRegistry, capyToken, provider, rpcManager } = this.router;

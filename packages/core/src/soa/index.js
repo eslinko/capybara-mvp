@@ -19,9 +19,11 @@ const {
 const {
   executeMoneyToolsFromEnv,
 } = require('./executeMoneyToolsFromEnv');
+const { executeSweepFromEnv } = require('./executeSweepFromEnv');
 const debtAdvanceReadContracts = require('./debtAdvanceReadContracts');
 const debtAdvanceMutateContracts = require('./debtAdvanceMutateContracts');
 const moneyToolsContracts = require('./moneyToolsContracts');
+const sweepContracts = require('./sweepContracts');
 
 module.exports = {
   composeSharedSoaServicesFromEnv,
@@ -32,8 +34,10 @@ module.exports = {
   executeDebtAdvanceReadFromEnv,
   executeDebtAdvanceMutateFromEnv,
   executeMoneyToolsFromEnv,
+  executeSweepFromEnv,
   ...statementReport,
   ...debtAdvanceReadContracts,
   ...debtAdvanceMutateContracts,
   ...moneyToolsContracts,
+  ...sweepContracts,
 };
