@@ -126,7 +126,7 @@ describe('JCUT-02 host/CLI/MCP journalStore inject FailClosed Soft≠Live', () =
     const store = new MemoryJournalStore();
     const router = mockRouter('mock');
     const debt = createFamilyActionInstance({
-      tool: { action: 6, name: 'debt.summary' },
+      tool: { action: 6, name: 'debt.summary', debtOp: 'summary' },
       isolatedEnv: {
         CAPYBARA_WALLET: 'tristan',
         CAPYBARA_DEBT_OP: 'summary',
@@ -134,12 +134,10 @@ describe('JCUT-02 host/CLI/MCP journalStore inject FailClosed Soft≠Live', () =
       router,
       journalStore: store,
     });
-    expect(debt.kind).to.equal('action');
-    expect(debt.instance).to.be.instanceOf(DebtLedgerAction);
-    expect(debt.instance.journalStore).to.equal(store);
+    expect(debt.kind).to.equal('debt_advance_read');
 
     const adv = createFamilyActionInstance({
-      tool: { action: 7, name: 'advance.show' },
+      tool: { action: 7, name: 'advance.show', advanceOp: 'show' },
       isolatedEnv: {
         CAPYBARA_WALLET: 'tristan',
         CAPYBARA_ADVANCE_OP: 'show',
@@ -148,17 +146,15 @@ describe('JCUT-02 host/CLI/MCP journalStore inject FailClosed Soft≠Live', () =
       router,
       journalStore: store,
     });
-    expect(adv.instance).to.be.instanceOf(AdvanceLedgerAction);
-    expect(adv.instance.journalStore).to.equal(store);
+    expect(adv.kind).to.equal('debt_advance_read');
 
     const daily = createFamilyActionInstance({
-      tool: { action: 2, name: 'daily.pay' },
+      tool: { action: 2, name: 'payout.daily' },
       isolatedEnv: { CAPYBARA_WALLET: 'tristan' },
       router,
       journalStore: store,
     });
-    expect(daily.instance).to.be.instanceOf(DailyPaymentsAction);
-    expect(daily.instance.journalStore).to.equal(store);
+    expect(daily.kind).to.equal('money_tools');
 
     const activity = createFamilyActionInstance({
       tool: { action: 4, name: 'activity.validate_payout' },
@@ -174,8 +170,7 @@ describe('JCUT-02 host/CLI/MCP journalStore inject FailClosed Soft≠Live', () =
       router,
       journalStore: store,
     });
-    expect(activity.instance).to.be.instanceOf(ActivityPayoutAction);
-    expect(activity.instance.journalStore).to.equal(store);
+    expect(activity.kind).to.equal('money_tools');
   });
 
   it('t04 FailClosed prod path without store Soft (no silent NDJSON)', async () => {

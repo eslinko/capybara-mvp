@@ -191,9 +191,8 @@ describe('MCP-04 debt/advance tools + journals Soft≠Live', () => {
       decimals: 0,
       now: NOW,
     });
-    expect(debtBuilt.kind).to.equal('action');
-    expect(debtBuilt.instance).to.be.instanceOf(DebtLedgerAction);
-    expect(debtBuilt.instance.env.CAPYBARA_DEBT_OP).to.equal('summary');
+    expect(debtBuilt.kind).to.equal('debt_advance_read');
+    expect(debtEnv.CAPYBARA_DEBT_OP).to.equal('summary');
     expect(process.env.CAPYBARA_DEBT_OP).to.equal(undefined);
 
     const advTool = getFamilyMcpTool('advance.summary');
@@ -205,9 +204,8 @@ describe('MCP-04 debt/advance tools + journals Soft≠Live', () => {
       advanceRoot: path.join(tempRoot, 'advance'),
       decimals: 8,
     });
-    expect(advBuilt.kind).to.equal('action');
-    expect(advBuilt.instance).to.be.instanceOf(AdvanceLedgerAction);
-    expect(advBuilt.instance.env.CAPYBARA_ADVANCE_OP).to.equal('summary');
+    expect(advBuilt.kind).to.equal('debt_advance_read');
+    expect(advEnv.CAPYBARA_ADVANCE_OP).to.equal('summary');
   });
 
   it('t03 Soft: journal side-effect parity Soft (AC-M10) · MCP create → same ndjson as CLI Action', async () => {

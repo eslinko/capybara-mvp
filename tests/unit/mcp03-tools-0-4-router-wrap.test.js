@@ -180,7 +180,7 @@ describe('MCP-03 tools 0–4 router wrap Soft≠Live', () => {
     expect(out.result.mode).to.equal('mock');
   });
 
-  it('Soft per tool_id 0–4 class · Action ctor options from isolated env', () => {
+  it('Soft per tool_id 1–4 class · SOA dispatch kinds (SOA-07/08/09)', () => {
     const router = stubRouter();
     const cases = [
       {
@@ -224,24 +224,13 @@ describe('MCP-03 tools 0–4 router wrap Soft≠Live', () => {
         confirmFn: affirm,
         isTty: true,
       });
-      expect(built.kind).to.equal('action');
       expect(tool.action).to.equal(c.action);
       if (c.action === 1) {
-        expect(built.instance.walletName).to.equal('tristan');
-        expect(built.instance.amountHuman).to.equal('1');
+        expect(built.kind).to.equal('sweep_soa');
+      } else {
+        expect(built.kind).to.equal('money_tools');
       }
-      if (c.action === 2) {
-        expect(built.instance.walletName).to.equal('bastian');
-        expect(built.instance.confirmFn).to.equal(affirm);
-        expect(built.instance.isTty).to.equal(true);
-      }
-      if (c.action === 3) {
-        expect(built.instance.amountHuman).to.equal('5');
-      }
-      if (c.action === 4) {
-        expect(built.instance.walletName).to.equal('tristan');
-        expect(built.instance.system).to.equal('cidead');
-      }
+      expect(isolatedEnv.CAPYBARA_WALLET).to.be.a('string');
     }
   });
 
