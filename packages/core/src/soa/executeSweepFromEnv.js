@@ -1,6 +1,7 @@
 'use strict';
 
 const { composeSharedSoaServicesFromEnv } = require('./composeSharedSoaServices');
+const { sweepCommandFromEnv } = require('./sweepCommand');
 const {
   registerSweepMapping,
   assertSweepMapping,
@@ -66,6 +67,7 @@ async function executeSweepFromEnv(input) {
 
   const ledger = await require('./sweepSoaService').runSweepOp({
     env: isolatedEnv,
+    command: sweepCommandFromEnv(isolatedEnv),
     router,
     journalStore,
   });
