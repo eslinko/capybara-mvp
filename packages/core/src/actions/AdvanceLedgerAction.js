@@ -227,8 +227,28 @@ class AdvanceLedgerAction {
         `unknown CAPYBARA_ADVANCE_OP: ${op || '(empty)'}. Available: ${LEDGER_OPS.join(', ')}`
       );
     }
-    if (op === 'summary') return this.summary();
-    if (op === 'show') return this.show();
+    if (op === 'summary') {
+      const { runAdvanceSummaryRead } = require('../soa/advanceLedgerReadService');
+      return runAdvanceSummaryRead({
+        env: this.env,
+        router: this.router,
+        journalStore: this.journalStore,
+        advanceRoot: this.advanceRoot,
+        limitsPath: this.limitsPath,
+        decimals: this.decimals,
+      });
+    }
+    if (op === 'show') {
+      const { runAdvanceShowRead } = require('../soa/advanceLedgerReadService');
+      return runAdvanceShowRead({
+        env: this.env,
+        router: this.router,
+        journalStore: this.journalStore,
+        advanceRoot: this.advanceRoot,
+        limitsPath: this.limitsPath,
+        decimals: this.decimals,
+      });
+    }
     if (op === 'issue') return this.issue();
     if (op === 'settle') return this.settle();
     return this.forgive();

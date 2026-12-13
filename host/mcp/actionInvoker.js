@@ -293,6 +293,10 @@ function createFamilyActionInstance(input) {
     };
   }
 
+  if (tool.action === 6 && tool.debtOp && READ_ONLY_DEBT_OPS.has(tool.debtOp)) {
+    return { kind: 'debt_advance_read' };
+  }
+
   if (tool.action === 6) {
     return {
       kind: 'action',
@@ -311,6 +315,14 @@ function createFamilyActionInstance(input) {
 
   if (tool.statementOp === 'report') {
     return { kind: 'statement_report' };
+  }
+
+  if (
+    tool.action === 7 &&
+    tool.advanceOp &&
+    READ_ONLY_ADVANCE_OPS.has(tool.advanceOp)
+  ) {
+    return { kind: 'debt_advance_read' };
   }
 
   if (tool.action === 7) {
@@ -510,6 +522,23 @@ async function executeFamilyAction(input) {
       baseEnv: input.baseEnv || process.env,
       createClient: input.createClient,
     });
+  } else if (built.kind === 'debt_advance_read') {
+    const {
+      executeDebtAdvanceReadFromEnv,
+    } = require('../../packages/core/src/soa/executeDebtAdvanceReadFromEnv');
+    const payload = await executeDebtAdvanceReadFromEnv({
+      toolId: tool.name,
+      args: input.args,
+      baseEnv: { ...(input.baseEnv || process.env), ...isolatedEnv },
+      router,
+      journalStore: input.journalStore ?? router.journalStore ?? null,
+      debtRoot: input.debtRoot,
+      advanceRoot: input.advanceRoot,
+      limitsPath: input.limitsPath,
+      decimals: input.decimals,
+      now: input.now,
+    });
+    result = payload.ledger;
   } else {
     result = await built.instance.execute();
   }

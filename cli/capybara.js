@@ -82,10 +82,29 @@ async function main() {
     }
   }
 
+  const debtOp =
+    action === 6 ? String(process.env.CAPYBARA_DEBT_OP ?? '').trim() : '';
+  const advanceOp =
+    action === 7 ? String(process.env.CAPYBARA_ADVANCE_OP ?? '').trim() : '';
+  const isDebtAdvanceRead =
+    (action === 6 && (debtOp === 'summary' || debtOp === 'show')) ||
+    (action === 7 && (advanceOp === 'summary' || advanceOp === 'show'));
+
   const router = new CapybaraRouter();
   // Soft≠Live JCUT-02: Actions 2/6/7 receive journalStore via router compose Soft.
   try {
-    const result = await router.route(action);
+    let result;
+    if (isDebtAdvanceRead) {
+      const { runDebtAdvanceReadCli } = require('./debtAdvanceReadCli');
+      await router.initialize();
+      const payload = await runDebtAdvanceReadCli(process.env, {
+        router,
+        journalStore: router.journalStore,
+      });
+      result = payload.ledger;
+    } else {
+      result = await router.route(action);
+    }
     if (action === 6 && result && (result.op === 'summary' || result.op === 'show')) {
       process.stdout.write(`${JSON.stringify(result)}\n`);
       const human = formatHumanBlock(result);

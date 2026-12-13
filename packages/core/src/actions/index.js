@@ -170,6 +170,23 @@ class CapybaraActionsManager {
    * @returns {Promise<object>}
    */
   async action6DebtLedger() {
+    const op = String(process.env.CAPYBARA_DEBT_OP ?? '').trim();
+    if (op === 'summary' || op === 'show') {
+      const {
+        executeDebtAdvanceReadFromEnv,
+      } = require('../soa/executeDebtAdvanceReadFromEnv');
+      const {
+        DEBT_SUMMARY_CONTRACT,
+        DEBT_SHOW_CONTRACT,
+      } = require('../soa/debtAdvanceReadContracts');
+      const out = await executeDebtAdvanceReadFromEnv({
+        toolId: op === 'summary' ? DEBT_SUMMARY_CONTRACT : DEBT_SHOW_CONTRACT,
+        baseEnv: process.env,
+        router: this.router,
+        journalStore: this.router.journalStore ?? null,
+      });
+      return out.ledger;
+    }
     this._warnGflRealityBeforeWrite();
     const action = new DebtLedgerAction(this.router, {
       journalStore: this.router.journalStore ?? null,
@@ -209,6 +226,24 @@ class CapybaraActionsManager {
    * @returns {Promise<object>}
    */
   async action7AdvanceLedger() {
+    const op = String(process.env.CAPYBARA_ADVANCE_OP ?? '').trim();
+    if (op === 'summary' || op === 'show') {
+      const {
+        executeDebtAdvanceReadFromEnv,
+      } = require('../soa/executeDebtAdvanceReadFromEnv');
+      const {
+        ADVANCE_SUMMARY_CONTRACT,
+        ADVANCE_SHOW_CONTRACT,
+      } = require('../soa/debtAdvanceReadContracts');
+      const out = await executeDebtAdvanceReadFromEnv({
+        toolId:
+          op === 'summary' ? ADVANCE_SUMMARY_CONTRACT : ADVANCE_SHOW_CONTRACT,
+        baseEnv: process.env,
+        router: this.router,
+        journalStore: this.router.journalStore ?? null,
+      });
+      return out.ledger;
+    }
     this._warnGflRealityBeforeWrite();
     const action = new AdvanceLedgerAction(this.router, {
       journalStore: this.router.journalStore ?? null,

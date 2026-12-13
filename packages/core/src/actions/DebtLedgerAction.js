@@ -388,10 +388,28 @@ class DebtLedgerAction {
     }
     await this.prepareJournal(this.childName());
     if (op === 'summary') {
-      return this.summary();
+      const { runDebtSummaryRead } = require('../soa/debtLedgerReadService');
+      return runDebtSummaryRead({
+        env: this.env,
+        router: this.router,
+        journalStore: this.journalStore,
+        debtRoot: this.debtRoot,
+        limitsPath: this.limitsPath,
+        decimals: this.decimals,
+        now: this.now,
+      });
     }
     if (op === 'show') {
-      return this.show();
+      const { runDebtShowRead } = require('../soa/debtLedgerReadService');
+      return runDebtShowRead({
+        env: this.env,
+        router: this.router,
+        journalStore: this.journalStore,
+        debtRoot: this.debtRoot,
+        limitsPath: this.limitsPath,
+        decimals: this.decimals,
+        now: this.now,
+      });
     }
     if (op === 'create') {
       return this.create();

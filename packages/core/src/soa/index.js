@@ -10,6 +10,10 @@ const statementReport = require('./statementReportService');
 const {
   executeStatementReportFromEnv,
 } = require('./executeStatementReportFromEnv');
+const {
+  executeDebtAdvanceReadFromEnv,
+} = require('./executeDebtAdvanceReadFromEnv');
+const debtAdvanceReadContracts = require('./debtAdvanceReadContracts');
 
 module.exports = {
   composeSharedSoaServicesFromEnv,
@@ -17,5 +21,7 @@ module.exports = {
   FAIL_CLOSED_MSG,
   SoaMappingStore,
   executeStatementReportFromEnv,
+  executeDebtAdvanceReadFromEnv,
   ...statementReport,
+  ...debtAdvanceReadContracts,
 };
