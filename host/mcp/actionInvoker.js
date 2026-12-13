@@ -13,15 +13,6 @@ const {
 const {
   loadAndValidateConfig,
 } = require('../../packages/core/src/config/build');
-const DailyPaymentsAction = require('../../packages/core/src/actions/DailyPaymentsAction');
-const ChargeToPoolAction = require('../../packages/core/src/actions/ChargeToPoolAction');
-const ActivityPayoutAction = require('../../packages/core/src/actions/ActivityPayoutAction');
-const {
-  DebtLedgerAction,
-} = require('../../packages/core/src/actions/DebtLedgerAction');
-const {
-  AdvanceLedgerAction,
-} = require('../../packages/core/src/actions/AdvanceLedgerAction');
 const {
   defaultConfirmTokenStore,
   hashPreviewPayload,
@@ -209,7 +200,7 @@ function resolveConfirmTokenArg(args) {
  *   now?: Date,
  *   journalStore?: object|null,
  * }} input
- * @returns {{ kind: 'health' } | { kind: 'action', instance: { execute: () => Promise<object> } }}
+ * @returns {{ kind: 'health' | 'sweep_soa' | 'money_tools' | 'debt_advance_read' | 'debt_advance_mutate' | 'statement_report' }}
  */
 function createFamilyActionInstance(input) {
   const {
@@ -225,8 +216,6 @@ function createFamilyActionInstance(input) {
     now,
     journalStore = null,
   } = input;
-  // Soft≠Live JCUT-02: MCP Action ctors receive store when Present Soft.
-  const store = journalStore ?? router?.journalStore ?? null;
 
   if (tool.action === 0) {
     return { kind: 'health' };
@@ -249,19 +238,12 @@ function createFamilyActionInstance(input) {
   }
 
   if (tool.action === 6) {
-    return {
-      kind: 'action',
-      instance: new DebtLedgerAction(router, {
-        env: isolatedEnv,
-        confirmFn,
-        isTty,
-        debtRoot,
-        limitsPath,
-        decimals,
-        now,
-        journalStore: store,
-      }),
-    };
+    throw Object.assign(
+      new Error(
+        'debt MCP tool requires debtOp metadata (SOA-09 dual-ctor path retired)',
+      ),
+      { code: 'ESOA_DUAL_CTOR_RETIRED' },
+    );
   }
 
   if (tool.statementOp === 'report') {
@@ -281,18 +263,12 @@ function createFamilyActionInstance(input) {
   }
 
   if (tool.action === 7) {
-    return {
-      kind: 'action',
-      instance: new AdvanceLedgerAction(router, {
-        env: isolatedEnv,
-        confirmFn,
-        isTty,
-        advanceRoot,
-        limitsPath,
-        decimals,
-        journalStore: store,
-      }),
-    };
+    throw Object.assign(
+      new Error(
+        'advance MCP tool requires advanceOp metadata (SOA-09 dual-ctor path retired)',
+      ),
+      { code: 'ESOA_DUAL_CTOR_RETIRED' },
+    );
   }
 
   throw Object.assign(
@@ -321,7 +297,7 @@ async function executeHealthCheck(router) {
 }
 
 /**
- * Execute family MCP tool via Action ctor + isolated env.
+ * Execute family MCP tool via shared SOA facades + isolated env (SOA-09: no Action.execute hot path).
  * **Never** calls `router.route` · **never** assigns tool args onto process.env.
  * MCP-05 Soft: tools that need confirmPayment → two-phase preview + confirm_token
  * (single-shot `confirm: true` is NOT sole policy).
@@ -540,7 +516,10 @@ async function executeFamilyAction(input) {
     });
     result = payload.ledger;
   } else {
-    result = await built.instance.execute();
+    throw Object.assign(
+      new Error('Unexpected MCP dispatch kind (SOA-09: no Action.execute hot path)'),
+      { code: 'ESOA_DUAL_CTOR_RETIRED', kind: built.kind },
+    );
   }
 
   if (process.env.CAPYBARA_WALLET !== priorWallet) {
