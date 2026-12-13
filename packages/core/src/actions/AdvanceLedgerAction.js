@@ -249,9 +249,8 @@ class AdvanceLedgerAction {
         decimals: this.decimals,
       });
     }
-    if (op === 'issue') return this.issue();
-    if (op === 'settle') return this.settle();
-    return this.forgive();
+    const { dispatchAdvanceMutateMethod } = require('../soa/advanceLedgerMutateService');
+    return dispatchAdvanceMutateMethod(this, op);
   }
 
   /**

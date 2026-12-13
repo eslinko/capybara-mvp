@@ -13,7 +13,11 @@ const {
 const {
   executeDebtAdvanceReadFromEnv,
 } = require('./executeDebtAdvanceReadFromEnv');
+const {
+  executeDebtAdvanceMutateFromEnv,
+} = require('./executeDebtAdvanceMutateFromEnv');
 const debtAdvanceReadContracts = require('./debtAdvanceReadContracts');
+const debtAdvanceMutateContracts = require('./debtAdvanceMutateContracts');
 
 module.exports = {
   composeSharedSoaServicesFromEnv,
@@ -22,6 +26,8 @@ module.exports = {
   SoaMappingStore,
   executeStatementReportFromEnv,
   executeDebtAdvanceReadFromEnv,
+  executeDebtAdvanceMutateFromEnv,
   ...statementReport,
   ...debtAdvanceReadContracts,
+  ...debtAdvanceMutateContracts,
 };

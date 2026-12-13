@@ -297,6 +297,10 @@ function createFamilyActionInstance(input) {
     return { kind: 'debt_advance_read' };
   }
 
+  if (tool.action === 6 && tool.debtOp) {
+    return { kind: 'debt_advance_mutate' };
+  }
+
   if (tool.action === 6) {
     return {
       kind: 'action',
@@ -323,6 +327,10 @@ function createFamilyActionInstance(input) {
     READ_ONLY_ADVANCE_OPS.has(tool.advanceOp)
   ) {
     return { kind: 'debt_advance_read' };
+  }
+
+  if (tool.action === 7 && tool.advanceOp) {
+    return { kind: 'debt_advance_mutate' };
   }
 
   if (tool.action === 7) {
@@ -537,6 +545,25 @@ async function executeFamilyAction(input) {
       limitsPath: input.limitsPath,
       decimals: input.decimals,
       now: input.now,
+    });
+    result = payload.ledger;
+  } else if (built.kind === 'debt_advance_mutate') {
+    const {
+      executeDebtAdvanceMutateFromEnv,
+    } = require('../../packages/core/src/soa/executeDebtAdvanceMutateFromEnv');
+    const payload = await executeDebtAdvanceMutateFromEnv({
+      toolId: tool.name,
+      args: input.args,
+      baseEnv: { ...(input.baseEnv || process.env), ...isolatedEnv },
+      router,
+      journalStore: input.journalStore ?? router.journalStore ?? null,
+      debtRoot: input.debtRoot,
+      advanceRoot: input.advanceRoot,
+      limitsPath: input.limitsPath,
+      decimals: input.decimals,
+      now: input.now,
+      confirmFn,
+      isTty,
     });
     result = payload.ledger;
   } else {

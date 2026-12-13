@@ -187,11 +187,22 @@ class CapybaraActionsManager {
       });
       return out.ledger;
     }
+    const {
+      executeDebtAdvanceMutateFromEnv,
+    } = require('../soa/executeDebtAdvanceMutateFromEnv');
+    const { DEBT_OP_TO_CONTRACT } = require('../soa/debtAdvanceMutateContracts');
+    const contract = DEBT_OP_TO_CONTRACT[op];
+    if (!contract) {
+      throw new Error(`Unknown CAPYBARA_DEBT_OP for SOA mutate: ${op}`);
+    }
     this._warnGflRealityBeforeWrite();
-    const action = new DebtLedgerAction(this.router, {
+    const out = await executeDebtAdvanceMutateFromEnv({
+      toolId: contract,
+      baseEnv: process.env,
+      router: this.router,
       journalStore: this.router.journalStore ?? null,
     });
-    return action.execute();
+    return out.ledger;
   }
 
   /**
@@ -244,11 +255,22 @@ class CapybaraActionsManager {
       });
       return out.ledger;
     }
+    const {
+      executeDebtAdvanceMutateFromEnv,
+    } = require('../soa/executeDebtAdvanceMutateFromEnv');
+    const { ADVANCE_OP_TO_CONTRACT } = require('../soa/debtAdvanceMutateContracts');
+    const contract = ADVANCE_OP_TO_CONTRACT[op];
+    if (!contract) {
+      throw new Error(`Unknown CAPYBARA_ADVANCE_OP for SOA mutate: ${op}`);
+    }
     this._warnGflRealityBeforeWrite();
-    const action = new AdvanceLedgerAction(this.router, {
+    const out = await executeDebtAdvanceMutateFromEnv({
+      toolId: contract,
+      baseEnv: process.env,
+      router: this.router,
       journalStore: this.router.journalStore ?? null,
     });
-    return action.execute();
+    return out.ledger;
   }
 
   /**

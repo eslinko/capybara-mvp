@@ -411,34 +411,8 @@ class DebtLedgerAction {
         now: this.now,
       });
     }
-    if (op === 'create') {
-      return this.create();
-    }
-    if (op === 'forgive') {
-      return this.forgive();
-    }
-    if (op === 'set-due') {
-      return this.setDue();
-    }
-    if (op === 'fine') {
-      return this.fine();
-    }
-    if (op === 'repay') {
-      return this.repay();
-    }
-    if (op === 'reconcile') {
-      return this.reconcile();
-    }
-    if (op === 'sanction-add') {
-      return this.sanctionAdd();
-    }
-    if (op === 'sanction-cancel') {
-      return this.sanctionCancel();
-    }
-    if (op === 'resolve-closure') {
-      return this.resolveClosure();
-    }
-    return this.cancelFine();
+    const { dispatchDebtMutateMethod } = require('../soa/debtLedgerMutateService');
+    return dispatchDebtMutateMethod(this, op);
   }
 
   /**
