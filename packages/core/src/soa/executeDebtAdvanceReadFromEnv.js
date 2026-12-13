@@ -17,10 +17,8 @@ const {
 } = require('./debtAdvanceReadContracts');
 const { debtLedgerCommandFromEnv } = require('./debtLedgerCommand');
 const { runDebtLedgerOpFromCommand } = require('./debtLedgerOrchestratorService');
-const {
-  runAdvanceSummaryRead,
-  runAdvanceShowRead,
-} = require('./advanceLedgerReadService');
+const { advanceLedgerCommandFromEnv } = require('./advanceLedgerCommand');
+const { runAdvanceLedgerOpFromCommand } = require('./advanceLedgerOrchestratorService');
 
 /**
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
@@ -122,9 +120,21 @@ async function executeDebtAdvanceReadFromEnv(input) {
       }),
     });
   } else if (contract === ADVANCE_SUMMARY_CONTRACT) {
-    ledger = await runAdvanceSummaryRead(readDeps);
+    ledger = await runAdvanceLedgerOpFromCommand({
+      ...readDeps,
+      command: advanceLedgerCommandFromEnv({
+        ...isolatedEnv,
+        CAPYBARA_ADVANCE_OP: 'summary',
+      }),
+    });
   } else {
-    ledger = await runAdvanceShowRead(readDeps);
+    ledger = await runAdvanceLedgerOpFromCommand({
+      ...readDeps,
+      command: advanceLedgerCommandFromEnv({
+        ...isolatedEnv,
+        CAPYBARA_ADVANCE_OP: 'show',
+      }),
+    });
   }
 
   return {

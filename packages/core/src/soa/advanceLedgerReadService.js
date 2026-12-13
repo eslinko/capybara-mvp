@@ -11,6 +11,7 @@ const {
   resolveAdvanceEventAmount,
 } = require('../advance/advanceProjection');
 const { formatRawAmount, AMOUNT_UNIT_RAW } = require('../debt/debtAmount');
+const { advanceLedgerCommandToEnvShim } = require('./advanceLedgerCommand');
 
 /**
  * @param {string} message
@@ -36,10 +37,12 @@ function advanceReadScope(deps) {
 }
 
 /**
- * @param {{ env?: NodeJS.ProcessEnv }} deps
+ * @param {{ env?: NodeJS.ProcessEnv, command?: { child?: string } }} deps
  */
 function advanceReadChildName(deps) {
-  const wallet = String(deps.env?.CAPYBARA_WALLET ?? '').trim().toLowerCase();
+  const wallet = String(
+    deps.command?.child ?? deps.env?.CAPYBARA_WALLET ?? '',
+  ).trim().toLowerCase();
   if (wallet !== 'tristan' && wallet !== 'bastian') {
     throw validationError('CAPYBARA_WALLET must be tristan or bastian for action 7');
   }
@@ -167,7 +170,11 @@ async function runAdvanceSummaryRead(deps) {
  */
 async function runAdvanceShowRead(deps) {
   const child = advanceReadChildName(deps);
-  const advanceId = String(deps.env?.CAPYBARA_ADVANCE_ID ?? '').trim();
+  const envBag =
+    deps.env ?? (deps.command ? advanceLedgerCommandToEnvShim(deps.command) : {});
+  const advanceId = String(
+    deps.command?.advanceId ?? envBag.CAPYBARA_ADVANCE_ID ?? '',
+  ).trim();
   if (!advanceId) {
     throw validationError('CAPYBARA_ADVANCE_ID is required');
   }
