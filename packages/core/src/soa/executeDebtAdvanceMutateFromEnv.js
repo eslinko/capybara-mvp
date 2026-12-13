@@ -16,6 +16,7 @@ const {
 } = require('./debtAdvanceMutateContracts');
 const { DEBT_CREATE_CONTRACT } = require('./debtAdvanceMutateContracts');
 const { runDebtLedgerMutateOp } = require('./debtLedgerMutateService');
+const { debtLedgerCommandFromEnv } = require('./debtLedgerCommand');
 const { runAdvanceLedgerMutateOp } = require('./advanceLedgerMutateService');
 
 /**
@@ -118,7 +119,10 @@ async function executeDebtAdvanceMutateFromEnv(input) {
   if (DEBT_CONTRACT_TO_OP[contract]) {
     isolatedEnv.CAPYBARA_DEBT_OP = DEBT_CONTRACT_TO_OP[contract];
     ledger = await runDebtLedgerMutateOp({
-      env: isolatedEnv,
+      command: debtLedgerCommandFromEnv({
+        ...isolatedEnv,
+        CAPYBARA_DEBT_OP: DEBT_CONTRACT_TO_OP[contract],
+      }),
       router,
       journalStore,
       debtRoot: input.debtRoot,

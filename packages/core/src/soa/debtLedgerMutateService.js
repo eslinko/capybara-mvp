@@ -1,48 +1,28 @@
 'use strict';
 
 /**
- * SOA-06 — debt ledger mutate domain under SOA (excludes summary/show reads).
- * Dispatches to DebtLedgerAction op methods — does not call Action.execute().
+ * SOA-10 — debt ledger mutate facade → family orchestrator (≠ DebtLedgerAction wrap).
  */
 
-const { DebtLedgerAction } = require('../actions/DebtLedgerAction');
+const { debtLedgerCommandFromEnv } = require('./debtLedgerCommand');
+const {
+  dispatchDebtOrchestratorMutateMethod,
+  runDebtLedgerMutateFromCommand,
+  DebtLedgerOrchestrator,
+} = require('./debtLedgerOrchestratorService');
 
 /**
- * @param {DebtLedgerAction} action
+ * @param {DebtLedgerOrchestrator} orchestrator
  * @param {string} op
  */
-async function dispatchDebtMutateMethod(action, op) {
-  switch (op) {
-    case 'create':
-      return action.create();
-    case 'forgive':
-      return action.forgive();
-    case 'set-due':
-      return action.setDue();
-    case 'fine':
-      return action.fine();
-    case 'repay':
-      return action.repay();
-    case 'reconcile':
-      return action.reconcile();
-    case 'sanction-add':
-      return action.sanctionAdd();
-    case 'sanction-cancel':
-      return action.sanctionCancel();
-    case 'resolve-closure':
-      return action.resolveClosure();
-    case 'cancel-fine':
-      return action.cancelFine();
-    default:
-      throw Object.assign(new Error(`unsupported debt mutate op: ${op}`), {
-        code: 'ESOA_DEBT_MUTATE_OP',
-      });
-  }
+async function dispatchDebtMutateMethod(orchestrator, op) {
+  return dispatchDebtOrchestratorMutateMethod(orchestrator, op);
 }
 
 /**
  * @param {{
- *   env: NodeJS.ProcessEnv | Record<string, string | undefined>,
+ *   env?: NodeJS.ProcessEnv | Record<string, string | undefined>,
+ *   command?: ReturnType<typeof debtLedgerCommandFromEnv>,
  *   router: object,
  *   journalStore?: object | null,
  *   debtRoot?: string,
@@ -59,23 +39,19 @@ async function dispatchDebtMutateMethod(action, op) {
  * }} deps
  */
 async function runDebtLedgerMutateOp(deps) {
-  const op = String(deps.debtOp ?? '').trim();
-  const action = new DebtLedgerAction(deps.router, {
-    env: deps.env,
-    debtRoot: deps.debtRoot,
-    limitsPath: deps.limitsPath,
-    confirmFn: deps.confirmFn,
-    isTty: deps.isTty,
-    now: deps.now,
-    journalStore: deps.journalStore ?? null,
-    decimals: deps.decimals ?? null,
-    balanceFn: deps.balanceFn,
-    transferFn: deps.transferFn,
-    receiptFn: deps.receiptFn,
-    afterPending: deps.afterPending,
+  const command =
+    deps.command ??
+    (deps.env ? debtLedgerCommandFromEnv(deps.env) : undefined);
+  if (!command) {
+    throw Object.assign(new Error('debt mutate requires command or env bag'), {
+      code: 'ESOA_DEBT_COMMAND',
+    });
+  }
+  return runDebtLedgerMutateFromCommand({
+    ...deps,
+    command,
+    debtOp: deps.debtOp,
   });
-  await action.prepareJournal(action.childName());
-  return dispatchDebtMutateMethod(action, op);
 }
 
 module.exports = {

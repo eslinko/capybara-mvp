@@ -15,7 +15,8 @@ const {
   assertDebtAdvanceReadMapping,
   isDebtAdvanceReadContract,
 } = require('./debtAdvanceReadContracts');
-const { runDebtSummaryRead, runDebtShowRead } = require('./debtLedgerReadService');
+const { debtLedgerCommandFromEnv } = require('./debtLedgerCommand');
+const { runDebtLedgerOpFromCommand } = require('./debtLedgerOrchestratorService');
 const {
   runAdvanceSummaryRead,
   runAdvanceShowRead,
@@ -105,9 +106,21 @@ async function executeDebtAdvanceReadFromEnv(input) {
   /** @type {Record<string, unknown>} */
   let ledger;
   if (contract === DEBT_SUMMARY_CONTRACT) {
-    ledger = await runDebtSummaryRead(readDeps);
+    ledger = await runDebtLedgerOpFromCommand({
+      ...readDeps,
+      command: debtLedgerCommandFromEnv({
+        ...isolatedEnv,
+        CAPYBARA_DEBT_OP: 'summary',
+      }),
+    });
   } else if (contract === DEBT_SHOW_CONTRACT) {
-    ledger = await runDebtShowRead(readDeps);
+    ledger = await runDebtLedgerOpFromCommand({
+      ...readDeps,
+      command: debtLedgerCommandFromEnv({
+        ...isolatedEnv,
+        CAPYBARA_DEBT_OP: 'show',
+      }),
+    });
   } else if (contract === ADVANCE_SUMMARY_CONTRACT) {
     ledger = await runAdvanceSummaryRead(readDeps);
   } else {

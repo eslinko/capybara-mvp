@@ -14,6 +14,7 @@ const { appendDueChange, projectDue, isDebtOverdue, tallinnCalendarDate } = requ
 const { loadDebtLimitsFile, resolveChildLimits } = require('../debt/debtLimits');
 const { formatRawAmount, AMOUNT_UNIT_RAW } = require('../debt/debtAmount');
 const { openRepayOperations } = require('../debt/debtRepay');
+const { debtLedgerCommandToEnvShim } = require('./debtLedgerCommand');
 const {
   activeSanctions,
   unresolvedSanctions,
@@ -52,11 +53,15 @@ function debtReadScope(deps) {
 }
 
 /**
- * @param {{ env?: NodeJS.ProcessEnv }} deps
+ * @param {{ env?: NodeJS.ProcessEnv, command?: { child?: string } }} deps
  * @returns {string}
  */
 function debtReadChildName(deps) {
-  const wallet = String(deps.env?.CAPYBARA_WALLET ?? '').trim().toLowerCase();
+  const wallet = String(
+    deps.command?.child ?? deps.env?.CAPYBARA_WALLET ?? '',
+  )
+    .trim()
+    .toLowerCase();
   if (wallet !== 'tristan' && wallet !== 'bastian') {
     throw validationError('CAPYBARA_WALLET must be tristan or bastian for action 6');
   }
@@ -183,8 +188,11 @@ function debtCardFor(events, debtId, decimals, now) {
  * @param {object} deps
  */
 async function runDebtSummaryRead(deps) {
-  const child = debtReadChildName(deps);
-  const events = await debtReadEventsFor(deps, child);
+  const envBag =
+    deps.env ?? (deps.command ? debtLedgerCommandToEnvShim(deps.command) : {});
+  const readDeps = { ...deps, env: envBag };
+  const child = debtReadChildName(readDeps);
+  const events = await debtReadEventsFor(readDeps, child);
   const ids = [];
   const seen = new Set();
   for (const event of events) {
@@ -193,12 +201,12 @@ async function runDebtSummaryRead(deps) {
       ids.push(event.debt_id);
     }
   }
-  const decimals = await debtReadTokenDecimals(deps);
-  const now = deps.now ?? new Date();
+  const decimals = await debtReadTokenDecimals(readDeps);
+  const now = readDeps.now ?? new Date();
   const debts = ids.map((debtId) => debtCardFor(events, debtId, decimals, now));
   const outstanding = debts.reduce((sum, card) => sum + BigInt(card.remainder), 0n);
-  const loaded = await loadDebtLimitsFile(deps.limitsPath);
-  const limits = resolveChildLimits(loaded, child, deps.env);
+  const loaded = await loadDebtLimitsFile(readDeps.limitsPath);
+  const limits = resolveChildLimits(loaded, child, envBag);
   const gadgets = mergedGadgets(events, tallinnCalendarDate(now), limits.gadgetMinutes.toString());
   return {
     ok: true,
@@ -209,9 +217,9 @@ async function runDebtSummaryRead(deps) {
     amount_unit: AMOUNT_UNIT_RAW,
     outstanding: outstanding.toString(),
     outstanding_human: formatRawAmount(outstanding, decimals),
-    journalPath: debtReadJournalFile(deps, child),
-    scope: debtReadScope(deps),
-    mode: debtReadScope(deps).mode,
+    journalPath: debtReadJournalFile(readDeps, child),
+    scope: debtReadScope(readDeps),
+    mode: debtReadScope(readDeps).mode,
     debts,
     gadgets: gadgets.current,
     gadgetHistory: gadgets.history,
@@ -223,17 +231,22 @@ async function runDebtSummaryRead(deps) {
  * @param {object} deps
  */
 async function runDebtShowRead(deps) {
-  const child = debtReadChildName(deps);
-  const debtId = String(deps.env?.CAPYBARA_DEBT_ID ?? '').trim();
+  const envBag =
+    deps.env ?? (deps.command ? debtLedgerCommandToEnvShim(deps.command) : {});
+  const readDeps = { ...deps, env: envBag };
+  const child = debtReadChildName(readDeps);
+  const debtId = String(
+    readDeps.command?.debtId ?? envBag.CAPYBARA_DEBT_ID ?? '',
+  ).trim();
   if (!debtId) {
     throw validationError('CAPYBARA_DEBT_ID is required');
   }
-  const events = await debtReadEventsFor(deps, child);
+  const events = await debtReadEventsFor(readDeps, child);
   if (!events.some((event) => event.debt_id === debtId)) {
     throw validationError(`debt_id not found: ${debtId}`);
   }
-  const decimals = await debtReadTokenDecimals(deps);
-  const now = deps.now ?? new Date();
+  const decimals = await debtReadTokenDecimals(readDeps);
+  const now = readDeps.now ?? new Date();
   return {
     ok: true,
     action: 6,
@@ -241,9 +254,9 @@ async function runDebtShowRead(deps) {
     confirmed: false,
     child,
     amount_unit: AMOUNT_UNIT_RAW,
-    journalPath: debtReadJournalFile(deps, child),
-    scope: debtReadScope(deps),
-    mode: debtReadScope(deps).mode,
+    journalPath: debtReadJournalFile(readDeps, child),
+    scope: debtReadScope(readDeps),
+    mode: debtReadScope(readDeps).mode,
     card: debtCardFor(events, debtId, decimals, now),
   };
 }
