@@ -1,8 +1,16 @@
 'use strict';
 
+/**
+ * SOA-12 — pool charge facade → family orchestrator (≠ ChargeToPoolAction wrap).
+ */
+
+const { poolChargeCommandFromEnv } = require('./moneyFamilyCommand');
+const { runPoolChargeFromCommand } = require('./poolChargeOrchestratorService');
 
 /**
- * @param {ChargeToPoolAction} action
+ * Legacy Action bridge for SOA-07 F-COV-02. Hot path: `runPoolChargeOp` → U1 orchestrator (SOA-12).
+ *
+ * @param {import('../actions/ChargeToPoolAction')} action
  */
 async function dispatchPoolCharge(action) {
   return action.runCore();
@@ -11,26 +19,21 @@ async function dispatchPoolCharge(action) {
 /**
  * @param {{
  *   env: NodeJS.ProcessEnv | Record<string, string | undefined>,
+ *   command?: ReturnType<typeof poolChargeCommandFromEnv>,
  *   router: object,
  *   confirmFn?: (question: string) => Promise<string>,
  *   isTty?: boolean,
  * }} deps
  */
 async function runPoolChargeOp(deps) {
-  const bag = deps.env || {};
-  const amountHuman = String(bag.CAPYBARA_AMOUNT ?? '').trim();
-  if (!amountHuman) {
-    throw new Error('🚫 CAPYBARA_AMOUNT не задан — укажите сумму списания');
-  }
-  const ChargeToPoolAction = require('../actions/ChargeToPoolAction');
-  const action = new ChargeToPoolAction(deps.router, {
-    walletName: String(bag.CAPYBARA_WALLET ?? '').trim(),
-    amountHuman,
-    splitRaw: bag.CAPYBARA_SPLIT ?? null,
+  const command =
+    deps.command ?? poolChargeCommandFromEnv(deps.env || {});
+  return runPoolChargeFromCommand({
+    command,
+    router: deps.router,
     confirmFn: deps.confirmFn,
     isTty: deps.isTty,
   });
-  return dispatchPoolCharge(action);
 }
 
 module.exports = {

@@ -1,8 +1,16 @@
 'use strict';
 
+/**
+ * SOA-12 — activity payout facade → family orchestrator (≠ ActivityPayoutAction wrap).
+ */
+
+const { activityPayoutCommandFromEnv } = require('./moneyFamilyCommand');
+const { runActivityPayoutFromCommand } = require('./activityPayoutOrchestratorService');
 
 /**
- * @param {ActivityPayoutAction} action
+ * Legacy Action bridge for SOA-07 F-COV-02. Hot path: `runActivityValidatePayoutOp` → U1 (SOA-12).
+ *
+ * @param {import('../actions/ActivityPayoutAction')} action
  */
 async function dispatchActivityValidatePayout(action) {
   return action.runCore();
@@ -11,38 +19,27 @@ async function dispatchActivityValidatePayout(action) {
 /**
  * @param {{
  *   env: NodeJS.ProcessEnv | Record<string, string | undefined>,
+ *   command?: ReturnType<typeof activityPayoutCommandFromEnv>,
  *   router: object,
  *   journalStore?: object | null,
  *   confirmFn?: (question: string) => Promise<string>,
  *   isTty?: boolean,
+ *   actor?: object | null,
+ *   actionOptions?: object,
  * }} deps
  */
 async function runActivityValidatePayoutOp(deps) {
-  const ActivityPayoutAction = require('../actions/ActivityPayoutAction');
-  const bag = deps.env || {};
-  const parsed = ActivityPayoutAction.parseActivityPayoutEnv(bag);
-  const actionOptions = deps.actionOptions && typeof deps.actionOptions === 'object'
-    ? deps.actionOptions
-    : {};
-  /** @type {Record<string, unknown>} */
-  const ctorOptions = {
-    ...parsed,
-    ...actionOptions,
-    actor:
-      actionOptions.actor !== undefined
-        ? actionOptions.actor
-        : deps.actor !== undefined
-          ? deps.actor
-          : null,
+  const command =
+    deps.command ?? activityPayoutCommandFromEnv(deps.env || {});
+  return runActivityPayoutFromCommand({
+    command,
+    router: deps.router,
+    journalStore: deps.journalStore ?? null,
     confirmFn: deps.confirmFn,
     isTty: deps.isTty,
-    advanceId: bag.CAPYBARA_ADVANCE_ID ?? actionOptions.advanceId,
-  };
-  if (deps.journalStore !== undefined && deps.journalStore !== null) {
-    ctorOptions.journalStore = deps.journalStore;
-  }
-  const action = new ActivityPayoutAction(deps.router, ctorOptions);
-  return dispatchActivityValidatePayout(action);
+    actor: deps.actor,
+    actionOptions: deps.actionOptions,
+  });
 }
 
 module.exports = {

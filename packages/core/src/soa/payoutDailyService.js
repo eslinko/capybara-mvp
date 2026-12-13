@@ -1,8 +1,17 @@
 'use strict';
 
+/**
+ * SOA-12 — daily payout facade → family orchestrator (≠ DailyPaymentsAction wrap).
+ */
+
+const { payoutDailyCommandFromEnv } = require('./moneyFamilyCommand');
+const { runPayoutDailyFromCommand } = require('./payoutDailyOrchestratorService');
 
 /**
- * @param {DailyPaymentsAction} action
+ * Legacy Action bridge for SOA-07 F-COV-02 (`dispatchPayoutDaily` → thin Action `runCore`).
+ * Hot path for MCP/CLI/FromEnv: `runPayoutDailyOp` → U1 `runPayoutDailyFromCommand` (SOA-12).
+ *
+ * @param {import('../actions/DailyPaymentsAction')} action
  */
 async function dispatchPayoutDaily(action) {
   return action.runCore();
@@ -11,6 +20,7 @@ async function dispatchPayoutDaily(action) {
 /**
  * @param {{
  *   env: NodeJS.ProcessEnv | Record<string, string | undefined>,
+ *   command?: ReturnType<typeof payoutDailyCommandFromEnv>,
  *   router: object,
  *   journalStore?: object | null,
  *   confirmFn?: (question: string) => Promise<string>,
@@ -18,17 +28,15 @@ async function dispatchPayoutDaily(action) {
  * }} deps
  */
 async function runPayoutDailyOp(deps) {
-  const bag = deps.env || {};
-  const DailyPaymentsAction = require('../actions/DailyPaymentsAction');
-  const action = new DailyPaymentsAction(deps.router, {
-    walletName: String(bag.CAPYBARA_WALLET ?? '').trim(),
-    from: bag.CAPYBARA_FROM ?? null,
-    to: bag.CAPYBARA_TO ?? null,
+  const command =
+    deps.command ?? payoutDailyCommandFromEnv(deps.env || {});
+  return runPayoutDailyFromCommand({
+    command,
+    router: deps.router,
+    journalStore: deps.journalStore ?? null,
     confirmFn: deps.confirmFn,
     isTty: deps.isTty,
-    journalStore: deps.journalStore ?? null,
   });
-  return dispatchPayoutDaily(action);
 }
 
 module.exports = {

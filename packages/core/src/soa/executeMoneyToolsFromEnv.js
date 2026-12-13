@@ -2,6 +2,11 @@
 
 const { composeSharedSoaServicesFromEnv } = require('./composeSharedSoaServices');
 const {
+  payoutDailyCommandFromEnv,
+  poolChargeCommandFromEnv,
+  activityPayoutCommandFromEnv,
+} = require('./moneyFamilyCommand');
+const {
   registerMoneyToolsMappings,
   assertMoneyToolMapping,
   isMoneyToolContract,
@@ -120,13 +125,20 @@ async function executeMoneyToolsFromEnv(input) {
   /** @type {Record<string, unknown>} */
   let ledger;
   if (contract === PAYOUT_DAILY_CONTRACT) {
-    ledger = await require('./payoutDailyService').runPayoutDailyOp(runDeps);
+    ledger = await require('./payoutDailyService').runPayoutDailyOp({
+      ...runDeps,
+      command: payoutDailyCommandFromEnv(isolatedEnv),
+    });
   } else if (contract === POOL_CHARGE_CONTRACT) {
-    ledger = await require('./poolChargeService').runPoolChargeOp(runDeps);
+    ledger = await require('./poolChargeService').runPoolChargeOp({
+      ...runDeps,
+      command: poolChargeCommandFromEnv(isolatedEnv),
+    });
   } else {
-    ledger = await require('./activityValidatePayoutService').runActivityValidatePayoutOp(
-      runDeps,
-    );
+    ledger = await require('./activityValidatePayoutService').runActivityValidatePayoutOp({
+      ...runDeps,
+      command: activityPayoutCommandFromEnv(isolatedEnv),
+    });
   }
 
   return {
