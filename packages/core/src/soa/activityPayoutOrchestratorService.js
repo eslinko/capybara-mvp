@@ -19,7 +19,9 @@ const {
 const { parseAmountHuman } = require('../charge-pool/splitAllocation');
 const { formatAmountHuman } = require('./lib/formatAmountHuman');
 const { resolveLaunchedBy } = require('../runtimeContext');
-const { AdvanceLedgerAction } = require('../actions/AdvanceLedgerAction');
+const {
+  createAdvanceOrchestratorForActivityEmbedded,
+} = require('./advanceLedgerOrchestratorService');
 const { resolveValidatedBy } = require('../membership/attribution');
 
 const SECTION_TITLE = '🦫 Capybara · Выплаты (activity payout)';
@@ -209,24 +211,25 @@ class ActivityPayoutOrchestrator {
   }
 
   /**
-   * Allowed residual (SOA-14 F-ARCH-02): composes `AdvanceLedgerAction` for payout leg —
-   * not a family-facade `new *Action` wrap; only call site in `soa/*OrchestratorService.js`.
+   * SOA-16 (H4): advance orchestrator for embedded preflight/settle on activity payout leg.
+   * U-emb: callers use `.preflightEmbedded` / `.settleEmbedded` on returned orchestrator.
+   * F-ARCH-01: `confirmFn` / `isTty` forwarded for orch options only — payout confirm runs in `run()`;
+   * embedded leg does not drive payout prompt (DP-G coexist · facade gate stays on MCP path).
    *
    * @param {string} child
    * @param {string} advanceId
-   * @returns {AdvanceLedgerAction}
+   * @returns {import('./advanceLedgerOrchestratorService').AdvanceLedgerOrchestrator}
    */
-  advanceLedger(child, advanceId) {
-    return new AdvanceLedgerAction(this.router, {
+  advanceLedgerOrchestrator(child, advanceId) {
+    return createAdvanceOrchestratorForActivityEmbedded(this.router, {
+      child,
+      advanceId,
       advanceRoot: this.advanceRoot,
       decimals: this.payoutDecimals,
-      env: {
-        CAPYBARA_WALLET: child,
-        CAPYBARA_ADVANCE_ID: advanceId,
-      },
       balanceFn: this.balanceFn,
       confirmFn: this.confirmFn,
       isTty: this.isTty,
+      journalStore: this.journalStore,
     });
   }
 
@@ -323,7 +326,7 @@ class ActivityPayoutOrchestrator {
     let clawbackDisplay = '';
     if (hookAdvance) {
       const balanceRaw = await this.childBalanceRaw(walletKey);
-      const remainder = await this.advanceLedger(walletKey, advanceId).preflightEmbedded(
+      const remainder = await this.advanceLedgerOrchestrator(walletKey, advanceId).preflightEmbedded(
         walletKey,
         advanceId,
         amountTokenRaw,
@@ -435,7 +438,10 @@ class ActivityPayoutOrchestrator {
 
     let settleResult = null;
     if (hookAdvance) {
-      settleResult = await this.advanceLedger(walletKey, advanceId).settleEmbedded(walletKey, advanceId);
+      settleResult = await this.advanceLedgerOrchestrator(walletKey, advanceId).settleEmbedded(
+        walletKey,
+        advanceId,
+      );
     }
 
     return {

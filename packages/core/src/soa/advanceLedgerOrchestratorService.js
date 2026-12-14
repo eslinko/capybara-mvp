@@ -786,6 +786,7 @@ class AdvanceLedgerOrchestrator {
   /**
    * Open remainder for the payout child and this scope. Does not write.
    * The balance rule is balance now plus the payout, not the manual settle rule.
+   * SOA-16 (H4 / U-emb): public advance orch API for activity payout leg — same names as thin Action re-export.
    * @param {string} child
    * @param {string} advanceId
    * @param {bigint} payoutRaw
@@ -807,6 +808,7 @@ class AdvanceLedgerOrchestrator {
 
   /**
    * Clawback after a confirmed payout. Does not confirm and does not apply the manual balance rule.
+   * SOA-16 (H4 / U-emb): activity payout post-journal clawback — caller uses advance orch, not Action ctor in soa.
    * @param {string} child
    * @param {string} advanceId
    * @returns {Promise<object>}
@@ -1014,6 +1016,39 @@ async function dispatchAdvanceOrchestratorMutateMethod(orchestrator, op) {
  *   readReceiptFn?: Function,
  * }} deps
  */
+/**
+ * SOA-16: factory for activity payout embedded advance leg (H4 · no thin Action ctor in soa).
+ * @param {object} router
+ * @param {{
+ *   child: string,
+ *   advanceId: string,
+ *   advanceRoot?: string,
+ *   decimals?: number | null,
+ *   balanceFn?: Function,
+ *   confirmFn?: Function,
+ *   isTty?: boolean,
+ *   journalStore?: object | null,
+ * }} params
+ * F-ARCH-01: optional `confirmFn` is for manual advance mutate parity — activity embedded leg does not invoke payout confirm.
+ * @returns {AdvanceLedgerOrchestrator}
+ */
+function createAdvanceOrchestratorForActivityEmbedded(router, params) {
+  const child = String(params.child ?? '').trim().toLowerCase();
+  const advanceId = String(params.advanceId ?? '').trim();
+  return new AdvanceLedgerOrchestrator(router, {
+    advanceRoot: params.advanceRoot,
+    decimals: params.decimals ?? null,
+    env: {
+      CAPYBARA_WALLET: child,
+      CAPYBARA_ADVANCE_ID: advanceId,
+    },
+    balanceFn: params.balanceFn,
+    confirmFn: params.confirmFn,
+    isTty: params.isTty,
+    journalStore: params.journalStore ?? null,
+  });
+}
+
 async function runAdvanceLedgerMutateFromCommand(deps) {
   const op = String(deps.advanceOp ?? '').trim();
   const orchestrator = new AdvanceLedgerOrchestrator(deps.router, {
@@ -1055,6 +1090,7 @@ async function runAdvanceLedgerOpFromCommand(deps) {
 
 module.exports = {
   AdvanceLedgerOrchestrator,
+  createAdvanceOrchestratorForActivityEmbedded,
   LEDGER_OPS,
   dispatchAdvanceOrchestratorMutateMethod,
   runAdvanceLedgerMutateFromCommand,
