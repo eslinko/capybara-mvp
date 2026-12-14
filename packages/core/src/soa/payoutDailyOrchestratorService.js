@@ -2,6 +2,10 @@
 
 /**
  * SOA-12 — daily payout family orchestrator (U1 · ≠ DailyPaymentsAction wrap).
+ *
+ * DP-G boundary (SOA-14): optional `confirmFn` / `isTty` are CLI reconcile hooks for
+ * `confirmPayment` inside the domain flow — not MCP facade trust gates (those stay
+ * on `host/mcp/actionInvoker.js`).
  */
 
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');

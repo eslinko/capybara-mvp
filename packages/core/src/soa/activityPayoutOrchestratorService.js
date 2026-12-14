@@ -209,6 +209,9 @@ class ActivityPayoutOrchestrator {
   }
 
   /**
+   * Allowed residual (SOA-14 F-ARCH-02): composes `AdvanceLedgerAction` for payout leg —
+   * not a family-facade `new *Action` wrap; only call site in `soa/*OrchestratorService.js`.
+   *
    * @param {string} child
    * @param {string} advanceId
    * @returns {AdvanceLedgerAction}
