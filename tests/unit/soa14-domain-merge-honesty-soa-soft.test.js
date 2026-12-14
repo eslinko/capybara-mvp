@@ -53,7 +53,7 @@ describe('SOA-14 domain merge honesty Soft≠Live', () => {
     }
   });
 
-  it('only documented residual new *Action inside soa orchestrators (t01 honesty)', () => {
+  it('no new *Action ctor inside soa orchestrator modules (t01 / HYGN H4)', () => {
     const hits = [];
     for (const name of fs.readdirSync(SOA_ROOT)) {
       if (!name.endsWith('OrchestratorService.js')) continue;
@@ -61,9 +61,7 @@ describe('SOA-14 domain merge honesty Soft≠Live', () => {
       const matches = src.match(/new \w+Action/g) || [];
       if (matches.length > 0) hits.push({ name, matches });
     }
-    expect(hits).to.have.length(1);
-    expect(hits[0].name).to.equal('activityPayoutOrchestratorService.js');
-    expect(hits[0].matches).to.deep.equal(['new AdvanceLedgerAction']);
+    expect(hits).to.deep.equal([]);
   });
 
   it('orchestrator modules do not host confirm_token / DualAuth (t02 / AC-D05)', () => {
