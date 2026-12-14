@@ -11,7 +11,7 @@ const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { appendTypedLedgerEntry } = require('../daily-payments/ndjsonLogWriter');
 const { allocateShares, parseAmountHuman, parseSplitSpec } = require('../charge-pool/splitAllocation');
 const { resolveLaunchedBy } = require('../runtimeContext');
-const { formatAmountHuman } = require('../actions/SweepToParentAction');
+const { formatAmountHuman } = require('./lib/formatAmountHuman');
 
 const SECTION_TITLE = '🦫 Capybara · Списание в пул';
 

@@ -2,34 +2,17 @@
 
 /**
  * SOA-13 — sweep family orchestrator (U1 · ≠ SweepToParentAction wrap).
+ * SOA-15 (F-ARCH-01): module re-exports `formatAmountHuman` for sweep/CLI ergonomics;
+ * canon implementation lives in `soa/lib/formatAmountHuman.js` (same as thin Action re-export).
  */
 
 const { ethers } = require('ethers');
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
 const { appendTypedLedgerEntry } = require('../daily-payments/ndjsonLogWriter');
 const { resolveLaunchedBy } = require('../runtimeContext');
+const { formatAmountHuman } = require('./lib/formatAmountHuman');
 
 const SECTION_TITLE = '🦫 Capybara · Вывод $CAPY на родителя';
-
-/**
- * @param {bigint|string} units
- * @param {number} decimals
- * @param {string} symbol
- * @returns {string}
- */
-function formatAmountHuman(units, decimals, symbol) {
-  const raw = ethers.formatUnits(units, decimals);
-  const [intPart, fracPart] = raw.split('.');
-  const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  let human = formattedInt;
-  if (fracPart !== undefined) {
-    const trimmedFrac = fracPart.replace(/0+$/, '');
-    if (trimmedFrac.length > 0) {
-      human = `${formattedInt}.${trimmedFrac}`;
-    }
-  }
-  return `${human} ${symbol}`;
-}
 
 /**
  * @param {string} address

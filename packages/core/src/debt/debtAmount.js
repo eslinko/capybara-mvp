@@ -2,7 +2,7 @@
 
 const { ethers } = require('ethers');
 const { parseAmountHuman } = require('../charge-pool/splitAllocation');
-const { formatAmountHuman } = require('../actions/SweepToParentAction');
+const { formatAmountHuman } = require('../soa/lib/formatAmountHuman');
 
 const AMOUNT_UNIT_RAW = 'token_raw';
 

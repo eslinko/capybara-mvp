@@ -17,7 +17,7 @@ const {
   computeAutoPayoutAmount,
 } = require('../family-catalog');
 const { parseAmountHuman } = require('../charge-pool/splitAllocation');
-const { formatAmountHuman } = require('../actions/SweepToParentAction');
+const { formatAmountHuman } = require('./lib/formatAmountHuman');
 const { resolveLaunchedBy } = require('../runtimeContext');
 const { AdvanceLedgerAction } = require('../actions/AdvanceLedgerAction');
 const { resolveValidatedBy } = require('../membership/attribution');

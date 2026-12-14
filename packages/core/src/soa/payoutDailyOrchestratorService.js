@@ -9,7 +9,7 @@
  */
 
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
-const { formatAmountHuman } = require('../actions/SweepToParentAction');
+const { formatAmountHuman } = require('./lib/formatAmountHuman');
 const { resolveLaunchedBy } = require('../runtimeContext');
 const { resolvePeriod } = require('../daily-payments/periodResolver');
 const { readLastLogDate } = require('../daily-payments/ndjsonLogReader');

@@ -3,16 +3,18 @@
 /**
  * Thin action 1 client — delegates to SOA sweep orchestrator (SOA-13 · AC-D04).
  * `runCore` → `SweepOrchestrator.run`; legacy `dispatchSweep` in `sweepSoaService` calls this path.
+ * SOA-15 (F-ARCH-01): `formatAmountHuman` on module exports re-exports `soa/lib/formatAmountHuman`
+ * (intentional triple outward path: lib · sweep orchestrator · Action — not Action implementation).
  */
 
 const {
   SweepOrchestrator,
   runSweepFromCommand,
   SECTION_TITLE,
-  formatAmountHuman,
   buildZeroBalanceMessage,
   buildRequestedZeroAmountMessage,
 } = require('../soa/sweepOrchestratorService');
+const { formatAmountHuman } = require('../soa/lib/formatAmountHuman');
 const { sweepCommandFromEnv } = require('../soa/sweepCommand');
 
 class SweepToParentAction {
