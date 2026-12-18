@@ -11,7 +11,6 @@ const {
   resolveAdvanceEventAmount,
 } = require('../advance/advanceProjection');
 const { formatRawAmount, AMOUNT_UNIT_RAW } = require('../debt/debtAmount');
-const { advanceLedgerCommandToEnvShim } = require('./advanceLedgerCommand');
 
 /**
  * @param {string} message
@@ -170,10 +169,8 @@ async function runAdvanceSummaryRead(deps) {
  */
 async function runAdvanceShowRead(deps) {
   const child = advanceReadChildName(deps);
-  const envBag =
-    deps.env ?? (deps.command ? advanceLedgerCommandToEnvShim(deps.command) : {});
   const advanceId = String(
-    deps.command?.advanceId ?? envBag.CAPYBARA_ADVANCE_ID ?? '',
+    deps.command?.advanceId ?? deps.env?.CAPYBARA_ADVANCE_ID ?? '',
   ).trim();
   if (!advanceId) {
     throw validationError('CAPYBARA_ADVANCE_ID is required');

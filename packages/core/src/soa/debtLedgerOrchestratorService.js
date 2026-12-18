@@ -92,10 +92,7 @@ function hasText(raw) {
   return raw !== undefined && raw !== null && String(raw).trim() !== '';
 }
 
-const {
-  debtLedgerCommandFromEnv,
-  debtLedgerCommandToEnvShim,
-} = require('./debtLedgerCommand');
+const { debtLedgerCommandFromEnv } = require('./debtLedgerCommand');
 const {
   runDebtSummaryRead,
   runDebtShowRead,
@@ -130,10 +127,10 @@ class DebtLedgerOrchestrator {
     this.now = options.now ?? new Date();
     if (options.command) {
       this.command = options.command;
-      this.env = debtLedgerCommandToEnvShim(this.command);
+      this._transportEnv = null;
     } else if (options.env) {
       this.command = debtLedgerCommandFromEnv(options.env);
-      this.env = options.env;
+      this._transportEnv = options.env;
     } else {
       throw Object.assign(new Error('debt orchestrator requires command or env bag'), {
         code: 'ESOA_DEBT_COMMAND',
@@ -146,6 +143,29 @@ class DebtLedgerOrchestrator {
     this.decimals = options.decimals ?? null;
     /** Soft≠Live JCUT-01 — store-first when Present; Absent → file Soft coexistence */
     this.journalStore = options.journalStore ?? null;
+  }
+
+  /**
+   * SOA-17 (F-ARCH-01): legacy keys on `options.env` transport bag only — not the domain command contract.
+   * Used when a field is absent from `debtLedgerCommand.js` but still arrives via env→FromEnv edge (arch-02 coexistence).
+   * Prefer `this.command.*` for all mapped command fields; fallbacks here are transport-only.
+   * @param {string} key
+   * @returns {string}
+   */
+  transportEnvText(key) {
+    const raw = this._transportEnv?.[key];
+    if (raw === undefined || raw === null) {
+      return '';
+    }
+    return String(raw).trim();
+  }
+
+  /**
+   * SOA-17: `CAPY_DEBT_*` limit overlays — transport env only (`debtLimits.js`), not command fields.
+   * @returns {Record<string, string|undefined>}
+   */
+  limitsEnvBag() {
+    return this._transportEnv ?? {};
   }
 
   /**
@@ -165,7 +185,7 @@ class DebtLedgerOrchestrator {
    * @returns {string}
    */
   childName() {
-    const wallet = String(this.env.CAPYBARA_WALLET ?? '').trim().toLowerCase();
+    const wallet = String(this.command.child ?? '').trim().toLowerCase();
     if (wallet !== 'tristan' && wallet !== 'bastian') {
       throw validationError('CAPYBARA_WALLET must be tristan or bastian for action 6');
     }
@@ -221,7 +241,7 @@ class DebtLedgerOrchestrator {
    * @returns {Promise<bigint|undefined>}
    */
   async optionalHumanRaw() {
-    const text = String(this.env.CAPYBARA_DEBT_AMOUNT ?? '').trim();
+    const text = String(this.command.debtAmount ?? '').trim();
     if (!text) {
       return undefined;
     }
@@ -236,8 +256,8 @@ class DebtLedgerOrchestrator {
     return resolveDebtPortion({
       remainder,
       amount: await this.optionalHumanRaw(),
-      percent: this.env.CAPYBARA_DEBT_PERCENT,
-      all: String(this.env.CAPYBARA_DEBT_ALL ?? '').trim() === 'true',
+      percent: this.command.debtPercent,
+      all: String(this.command.debtAll ?? '').trim() === 'true',
     });
   }
 
@@ -248,7 +268,7 @@ class DebtLedgerOrchestrator {
   async scaledLimits(child) {
     const loaded = await loadDebtLimitsFile(this.limitsPath);
     return scaleOutstandingToRaw(
-      resolveChildLimits(loaded, child, this.env),
+      resolveChildLimits(loaded, child, this.limitsEnvBag()),
       await this.tokenDecimals()
     );
   }
@@ -257,7 +277,7 @@ class DebtLedgerOrchestrator {
    * @returns {string}
    */
   requireReason() {
-    const reason = String(this.env.CAPYBARA_DEBT_REASON ?? '').trim();
+    const reason = String(this.command.debtReason ?? '').trim();
     if (!reason) {
       throw validationError('CAPYBARA_DEBT_REASON is required');
     }
@@ -268,7 +288,7 @@ class DebtLedgerOrchestrator {
    * @returns {string}
    */
   requireDebtId() {
-    const debtId = String(this.env.CAPYBARA_DEBT_ID ?? '').trim();
+    const debtId = String(this.command.debtId ?? '').trim();
     if (!debtId) {
       throw validationError('CAPYBARA_DEBT_ID is required');
     }
@@ -399,7 +419,7 @@ class DebtLedgerOrchestrator {
    * @returns {Promise<object>}
    */
   async execute() {
-    const op = String(this.env.CAPYBARA_DEBT_OP ?? '').trim();
+    const op = String(this.command.op ?? '').trim();
     if (!LEDGER_OPS.includes(op)) {
       throw validationError(
         `unknown CAPYBARA_DEBT_OP: ${op || '(empty)'}. Available: ${LEDGER_OPS.join(', ')}`
@@ -449,7 +469,7 @@ class DebtLedgerOrchestrator {
     const debts = ids.map((debtId) => this.cardFor(events, debtId, decimals));
     const outstanding = debts.reduce((sum, card) => sum + BigInt(card.remainder), 0n);
     const loaded = await loadDebtLimitsFile(this.limitsPath);
-    const limits = resolveChildLimits(loaded, child, this.env);
+    const limits = resolveChildLimits(loaded, child, this.limitsEnvBag());
     const gadgets = mergedGadgets(events, tallinnCalendarDate(this.now), limits.gadgetMinutes.toString());
     return {
       ok: true,
@@ -501,7 +521,7 @@ class DebtLedgerOrchestrator {
   async create() {
     const child = this.childName();
     const reason = this.requireReason();
-    if (hasText(this.env.CAPYBARA_DEBT_PERCENT) || String(this.env.CAPYBARA_DEBT_ALL ?? '').trim() === 'true') {
+    if (hasText(this.command.debtPercent) || String(this.command.debtAll ?? '').trim() === 'true') {
       throw validationError('create accepts an amount only');
     }
     const raw = await this.optionalHumanRaw();
@@ -510,11 +530,11 @@ class DebtLedgerOrchestrator {
     }
     const amountText = raw.toString();
     const shown = formatRawAmount(raw, await this.tokenDecimals());
-    const debtId = hasText(this.env.CAPYBARA_DEBT_ID)
-      ? String(this.env.CAPYBARA_DEBT_ID).trim()
+    const debtId = hasText(this.command.debtId)
+      ? String(this.command.debtId).trim()
       : crypto.randomUUID();
-    const clearDue = String(this.env.CAPYBARA_DEBT_DUE_CLEAR ?? '').trim() === 'true';
-    const dueText = String(this.env.CAPYBARA_DEBT_DUE ?? '').trim();
+    const clearDue = this.transportEnvText('CAPYBARA_DEBT_DUE_CLEAR') === 'true';
+    const dueText = String(this.command.due ?? this.transportEnvText('CAPYBARA_DEBT_DUE') ?? '').trim();
     if (clearDue && dueText) {
       throw validationError('CAPYBARA_DEBT_DUE and CAPYBARA_DEBT_DUE_CLEAR conflict');
     }
@@ -535,7 +555,7 @@ class DebtLedgerOrchestrator {
       manualBlock,
       journalStore: this.journalStore,
     });
-    const overrideReason = String(this.env.CAPYBARA_DEBT_OVERRIDE_REASON ?? '').trim();
+    const overrideReason = this.transportEnvText('CAPYBARA_DEBT_OVERRIDE_REASON');
     if (!preview.allowed && !overrideReason) {
       const listed = preview.reasons.map((item) => item.code).join(', ');
       throw validationError(`create denied: ${listed}`);
@@ -650,8 +670,8 @@ class DebtLedgerOrchestrator {
     const child = this.childName();
     const debtId = this.requireDebtId();
     const reason = this.requireReason();
-    const clearDue = String(this.env.CAPYBARA_DEBT_DUE_CLEAR ?? '').trim() === 'true';
-    const dueText = String(this.env.CAPYBARA_DEBT_DUE ?? '').trim();
+    const clearDue = this.transportEnvText('CAPYBARA_DEBT_DUE_CLEAR') === 'true';
+    const dueText = String(this.command.due ?? this.transportEnvText('CAPYBARA_DEBT_DUE') ?? '').trim();
     if (clearDue === (dueText !== '')) {
       throw validationError('set-due needs CAPYBARA_DEBT_DUE or CAPYBARA_DEBT_DUE_CLEAR');
     }
@@ -694,7 +714,7 @@ class DebtLedgerOrchestrator {
     const child = this.childName();
     const debtId = this.requireDebtId();
     const reason = this.requireReason();
-    if (hasText(this.env.CAPYBARA_DEBT_PERCENT) || String(this.env.CAPYBARA_DEBT_ALL ?? '').trim() === 'true') {
+    if (hasText(this.command.debtPercent) || String(this.command.debtAll ?? '').trim() === 'true') {
       throw validationError('fine accepts an amount only');
     }
     const raw = await this.optionalHumanRaw();
@@ -738,7 +758,9 @@ class DebtLedgerOrchestrator {
     const child = this.childName();
     const debtId = this.requireDebtId();
     const reason = this.requireReason();
-    const fineId = String(this.env.CAPYBARA_DEBT_FINE_ID ?? '').trim();
+    const fineId = String(
+      this.command.fineId || this.transportEnvText('CAPYBARA_DEBT_FINE_ID'),
+    ).trim();
     if (!fineId) {
       throw validationError('CAPYBARA_DEBT_FINE_ID is required');
     }
@@ -885,7 +907,7 @@ class DebtLedgerOrchestrator {
   async repay() {
     const child = this.childName();
     const debtId = this.requireDebtId();
-    const comment = String(this.env.CAPYBARA_DEBT_REASON ?? '').trim();
+    const comment = String(this.command.debtReason ?? '').trim();
     const events = await this.eventsFor(child);
     this.assertNoOpenRepay(events, debtId);
     const remainder = projectDebtRemainder(events, debtId);
@@ -985,7 +1007,7 @@ class DebtLedgerOrchestrator {
   async reconcile() {
     const child = this.childName();
     const debtId = this.requireDebtId();
-    const operationId = String(this.env.CAPYBARA_DEBT_OPERATION_ID ?? '').trim();
+    const operationId = this.transportEnvText('CAPYBARA_DEBT_OPERATION_ID');
     if (!operationId) {
       throw validationError('CAPYBARA_DEBT_OPERATION_ID is required');
     }
@@ -1103,7 +1125,7 @@ class DebtLedgerOrchestrator {
    * @returns {Array<{ sanction_id: string, decision: string }>|null}
    */
   explicitDecisions() {
-    return parseDecisionList(this.env.CAPYBARA_DEBT_DECISIONS);
+    return parseDecisionList(this.command.debtDecisions);
   }
 
   /**
@@ -1145,7 +1167,12 @@ class DebtLedgerOrchestrator {
    * @returns {string}
    */
   cancelReason() {
-    return String(this.env.CAPYBARA_DEBT_CANCEL_REASON ?? this.env.CAPYBARA_DEBT_REASON ?? '').trim();
+    return String(
+      this.transportEnvText('CAPYBARA_DEBT_CANCEL_REASON')
+        || this.command.comment
+        || this.command.debtReason
+        || '',
+    ).trim();
   }
 
   /**
@@ -1255,12 +1282,14 @@ class DebtLedgerOrchestrator {
     const child = this.childName();
     const debtId = this.requireDebtId();
     const reason = this.requireReason();
-    const sanctionType = String(this.env.CAPYBARA_DEBT_SANCTION_TYPE ?? '').trim();
+    const sanctionType = String(
+      this.command.sanctionType || this.transportEnvText('CAPYBARA_DEBT_SANCTION_TYPE'),
+    ).trim();
     if (!SANCTION_TYPES.has(sanctionType)) {
       throw validationError('CAPYBARA_DEBT_SANCTION_TYPE must be gadget or block-new-debts');
     }
     const dates = sanctionType === 'gadget'
-      ? this.parseDates(this.env.CAPYBARA_DEBT_DATES)
+      ? this.parseDates(this.command.sanctionDates || this.transportEnvText('CAPYBARA_DEBT_DATES'))
       : [];
     if (sanctionType === 'gadget' && dates.length === 0) {
       throw validationError('a gadget sanction needs at least one date');
@@ -1270,8 +1299,10 @@ class DebtLedgerOrchestrator {
       throw validationError(`debt_id not found: ${debtId}`);
     }
     const loaded = await loadDebtLimitsFile(this.limitsPath);
-    const limits = resolveChildLimits(loaded, child, this.env);
-    const sanctionId = String(this.env.CAPYBARA_DEBT_SANCTION_ID ?? '').trim() || crypto.randomUUID();
+    const limits = resolveChildLimits(loaded, child, this.limitsEnvBag());
+    const sanctionId = String(
+      this.command.sanctionId || this.transportEnvText('CAPYBARA_DEBT_SANCTION_ID'),
+    ).trim() || crypto.randomUUID();
     await this.confirmMutation(`Назначить ${sanctionType} ${sanctionId} по ${debtId} (${reason})`);
     const written = await this.appendDebt({
       child,
@@ -1304,7 +1335,9 @@ class DebtLedgerOrchestrator {
   async sanctionCancel() {
     const child = this.childName();
     const reason = this.requireReason();
-    const sanctionId = String(this.env.CAPYBARA_DEBT_SANCTION_ID ?? '').trim();
+    const sanctionId = String(
+      this.command.sanctionId || this.transportEnvText('CAPYBARA_DEBT_SANCTION_ID'),
+    ).trim();
     if (!sanctionId) {
       throw validationError('CAPYBARA_DEBT_SANCTION_ID is required');
     }

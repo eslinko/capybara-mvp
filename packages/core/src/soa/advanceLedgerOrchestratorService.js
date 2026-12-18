@@ -5,10 +5,7 @@
  */
 
 const crypto = require('crypto');
-const {
-  advanceLedgerCommandFromEnv,
-  advanceLedgerCommandToEnvShim,
-} = require('./advanceLedgerCommand');
+const { advanceLedgerCommandFromEnv } = require('./advanceLedgerCommand');
 const {
   runAdvanceSummaryRead,
   runAdvanceShowRead,
@@ -124,10 +121,10 @@ class AdvanceLedgerOrchestrator {
     this.isTty = options.isTty;
     if (options.command) {
       this.command = options.command;
-      this.env = advanceLedgerCommandToEnvShim(this.command);
+      this._transportEnv = null;
     } else if (options.env) {
       this.command = advanceLedgerCommandFromEnv(options.env);
-      this.env = options.env;
+      this._transportEnv = options.env;
     } else {
       throw Object.assign(new Error('advance orchestrator requires command or env bag'), {
         code: 'ESOA_ADVANCE_COMMAND',
@@ -139,6 +136,27 @@ class AdvanceLedgerOrchestrator {
     this.readReceiptFn = options.readReceiptFn;
     /** Soft≠Live JCUT-01 — store-first when Present; Absent → file Soft coexistence */
     this.journalStore = options.journalStore ?? null;
+  }
+
+  /**
+   * SOA-17 (F-ARCH-01): legacy transport bag keys only — not the advance command domain contract (arch-02).
+   * @param {string} key
+   * @returns {string}
+   */
+  transportEnvText(key) {
+    const raw = this._transportEnv?.[key];
+    if (raw === undefined || raw === null) {
+      return '';
+    }
+    return String(raw).trim();
+  }
+
+  /**
+   * SOA-17: advance limit overlays from transport env only, not `advanceLedgerCommand` fields.
+   * @returns {Record<string, string|undefined>}
+   */
+  limitsEnvBag() {
+    return this._transportEnv ?? {};
   }
 
   /**
@@ -165,7 +183,7 @@ class AdvanceLedgerOrchestrator {
    * @returns {string}
    */
   childName() {
-    const wallet = String(this.env.CAPYBARA_WALLET ?? '').trim().toLowerCase();
+    const wallet = String(this.command.child ?? '').trim().toLowerCase();
     if (wallet !== 'tristan' && wallet !== 'bastian') {
       throw validationError('CAPYBARA_WALLET must be tristan or bastian for action 7');
     }
@@ -311,7 +329,7 @@ class AdvanceLedgerOrchestrator {
    */
   async show() {
     const child = this.childName();
-    const advanceId = String(this.env.CAPYBARA_ADVANCE_ID ?? '').trim();
+    const advanceId = String(this.command.advanceId ?? '').trim();
     if (!advanceId) {
       throw validationError('CAPYBARA_ADVANCE_ID is required');
     }
@@ -409,11 +427,11 @@ class AdvanceLedgerOrchestrator {
    */
   async issue() {
     const child = this.childName();
-    const reason = String(this.env.CAPYBARA_ADVANCE_REASON ?? '').trim();
+    const reason = String(this.command.reason ?? '').trim();
     if (!reason) {
       throw validationError('CAPYBARA_ADVANCE_REASON is required');
     }
-    const amountText = String(this.env.CAPYBARA_ADVANCE_AMOUNT ?? '').trim();
+    const amountText = String(this.command.amount ?? '').trim();
     const decimals = await this.tokenDecimals();
     let amountRaw;
     try {
@@ -422,13 +440,13 @@ class AdvanceLedgerOrchestrator {
       const message = error instanceof Error ? error.message : 'advance amount is invalid';
       throw validationError(message.replaceAll('CAPYBARA_DEBT_AMOUNT', 'CAPYBARA_ADVANCE_AMOUNT'));
     }
-    const advanceId = String(this.env.CAPYBARA_ADVANCE_ID ?? '').trim() || crypto.randomUUID();
+    const advanceId = String(this.command.advanceId ?? '').trim() || crypto.randomUUID();
     const loaded = await loadAdvanceLimitsFile(this.limitsPath);
     const limits = scaleAdvanceOutstandingToRaw(
-      resolveChildAdvanceLimits(loaded, child, this.env),
+      resolveChildAdvanceLimits(loaded, child, this.limitsEnvBag()),
       decimals,
     );
-    const overrideReason = String(this.env.CAPYBARA_ADVANCE_OVERRIDE_REASON ?? '').trim();
+    const overrideReason = String(this.command.overrideReason ?? '').trim();
     const gate = await checkNewAdvance({
       child,
       scope: this.scope(),
@@ -438,7 +456,7 @@ class AdvanceLedgerOrchestrator {
       newAmount: amountRaw,
       limits,
       journalStore: this.journalStore,
-      override: hasText(this.env.CAPYBARA_ADVANCE_OVERRIDE_REASON) ? { reason: overrideReason } : undefined,
+      override: hasText(this.command.overrideReason) ? { reason: overrideReason } : undefined,
     });
     if (!gate.allowed) {
       const detail = gate.reasons.map((reasonRow) => reasonRow.message).join('; ');
@@ -449,8 +467,8 @@ class AdvanceLedgerOrchestrator {
     const txHash = this.isMock()
       ? `mock:${advanceId}`
       : await this.transferPoolToChild(child, amountRaw);
-    const system = String(this.env.CAPYBARA_SYSTEM ?? '').trim();
-    const subject = String(this.env.CAPYBARA_SUBJECT ?? '').trim();
+    const system = String(this.command.system ?? '').trim();
+    const subject = String(this.command.subject ?? '').trim();
     const written = await this.appendAdvance({
       child,
       scope: this.scope(),
@@ -753,11 +771,11 @@ class AdvanceLedgerOrchestrator {
    */
   async settle() {
     const child = this.childName();
-    const advanceId = String(this.env.CAPYBARA_ADVANCE_ID ?? '').trim();
+    const advanceId = String(this.command.advanceId ?? '').trim();
     if (!advanceId) {
       throw validationError('CAPYBARA_ADVANCE_ID is required');
     }
-    const comment = String(this.env.CAPYBARA_ADVANCE_REASON ?? '').trim() || undefined;
+    const comment = String(this.command.reason ?? '').trim() || undefined;
     let events = await this.eventsFor(child);
     let remainder = requireOpenAdvance(events, advanceId);
     const open = findOpenSettleOperation(events, advanceId);
@@ -941,11 +959,11 @@ class AdvanceLedgerOrchestrator {
    */
   async forgive() {
     const child = this.childName();
-    const reason = String(this.env.CAPYBARA_ADVANCE_REASON ?? '').trim();
+    const reason = String(this.command.reason ?? '').trim();
     if (!reason) {
       throw validationError('CAPYBARA_ADVANCE_REASON is required');
     }
-    const advanceId = String(this.env.CAPYBARA_ADVANCE_ID ?? '').trim();
+    const advanceId = String(this.command.advanceId ?? '').trim();
     if (!advanceId) {
       throw validationError('CAPYBARA_ADVANCE_ID is required');
     }
@@ -1038,10 +1056,10 @@ function createAdvanceOrchestratorForActivityEmbedded(router, params) {
   return new AdvanceLedgerOrchestrator(router, {
     advanceRoot: params.advanceRoot,
     decimals: params.decimals ?? null,
-    env: {
+    command: advanceLedgerCommandFromEnv({
       CAPYBARA_WALLET: child,
       CAPYBARA_ADVANCE_ID: advanceId,
-    },
+    }),
     balanceFn: params.balanceFn,
     confirmFn: params.confirmFn,
     isTty: params.isTty,
