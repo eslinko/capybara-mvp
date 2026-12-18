@@ -8,6 +8,7 @@
  * - **CLI thin:** `*Action.js` → `run*FromCommand`
  * - **CLI FromEnv:** `executeMoneyToolsFromEnv.js` / `executeSweepFromEnv.js` → `*Op` facades;
  *   `executeDebtAdvanceReadFromEnv.js` → read `OpFromCommand` where documented
+ * - **SOA-21 internal legs:** `*OrchestratorFromCommand.js` — same-family command wiring, not new entry
  *
  * Ungated-invoke Soft scan: **`packages/core/src` only** (product). `tests/**` may import
  * `run*FromCommand` for behavioral smoke — excluded from allowlist (F-COV-01 · not a new entry surface).
@@ -52,6 +53,8 @@ const ALLOWED_RUN_FROM_COMMAND_CALLER_BASENAMES = Object.freeze([
   'debtLedgerMutateService.js',
   'advanceLedgerMutateService.js',
   'executeDebtAdvanceReadFromEnv.js',
+  'debtLedgerOrchestratorFromCommand.js',
+  'advanceLedgerOrchestratorFromCommand.js',
 ]);
 
 /**

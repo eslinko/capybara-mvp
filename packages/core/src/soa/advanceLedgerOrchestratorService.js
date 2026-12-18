@@ -5,6 +5,23 @@
  */
 
 const crypto = require('crypto');
+const {
+  LEDGER_OPS,
+  EXIT_VALIDATION,
+  EXIT_CANCEL,
+  EXIT_PENDING,
+  validationError,
+  cancelError,
+  pendingError,
+  exitCodeForAdvanceError,
+  hasText,
+  receiptSucceeded,
+} = require('./advanceLedgerOrchestratorSupport');
+const { dispatchAdvanceOrchestratorMutateMethod } = require('./advanceLedgerOrchestratorMutateDispatch');
+const {
+  runAdvanceLedgerMutateFromCommand,
+  runAdvanceLedgerOpFromCommand,
+} = require('./advanceLedgerOrchestratorFromCommand');
 const { advanceLedgerCommandFromEnv } = require('./advanceLedgerCommand');
 const {
   runAdvanceSummaryRead,
@@ -25,74 +42,6 @@ const { findOpenSettleOperation, requireOpenAdvance } = require('../advance/adva
 const { checkNewAdvance } = require('../advance/advanceAvailability');
 const { loadAdvanceLimitsFile, resolveChildAdvanceLimits, scaleAdvanceOutstandingToRaw } = require('../advance/advanceLimits');
 const { parseHumanToRaw, formatRawAmount, AMOUNT_UNIT_RAW } = require('../debt/debtAmount');
-
-const LEDGER_OPS = Object.freeze(['issue', 'forgive', 'settle', 'summary', 'show']);
-
-const EXIT_VALIDATION = 1;
-const EXIT_CANCEL = 2;
-const EXIT_PENDING = 3;
-
-/**
- * @param {string} message
- * @returns {Error}
- */
-function validationError(message) {
-  const error = new Error(message);
-  error.code = 'EADVANCE_VALIDATION';
-  return error;
-}
-
-/**
- * @param {string} [message]
- * @returns {Error}
- */
-function cancelError(message) {
-  const error = new Error(message || 'advance operation cancelled');
-  error.code = 'ECANCEL';
-  return error;
-}
-
-/**
- * @param {string} message
- * @returns {Error}
- */
-function pendingError(message) {
-  const error = new Error(message);
-  error.code = 'EADVANCE_PENDING';
-  return error;
-}
-
-/**
- * @param {unknown} error
- * @returns {number}
- */
-function exitCodeForAdvanceError(error) {
-  if (error?.code === 'ECANCEL' || error?.code === 'TTY_REQUIRED') {
-    return EXIT_CANCEL;
-  }
-  if (error?.code === 'EADVANCE_PENDING') {
-    return EXIT_PENDING;
-  }
-  return EXIT_VALIDATION;
-}
-
-/**
- * @param {unknown} raw
- * @returns {boolean}
- */
-function hasText(raw) {
-  return raw !== undefined && raw !== null && String(raw).trim() !== '';
-}
-
-/**
- * A mined receipt is successful only when its status is 1.
- * @param {unknown} receipt
- * @returns {boolean}
- */
-function receiptSucceeded(receipt) {
-  const status = receipt && typeof receipt === 'object' ? receipt.status : undefined;
-  return status === 1 || status === 1n;
-}
 
 /**
  * Advance family orchestrator. Manual settle claws the full open remainder back to the pool.
@@ -1000,41 +949,6 @@ class AdvanceLedgerOrchestrator {
 }
 
 /**
- * @param {AdvanceLedgerOrchestrator} orchestrator
- * @param {string} op
- */
-async function dispatchAdvanceOrchestratorMutateMethod(orchestrator, op) {
-  switch (op) {
-    case 'issue':
-      return orchestrator.issue();
-    case 'settle':
-      return orchestrator.settle();
-    case 'forgive':
-      return orchestrator.forgive();
-    default:
-      throw Object.assign(new Error(`unsupported advance mutate op: ${op}`), {
-        code: 'ESOA_ADVANCE_MUTATE_OP',
-      });
-  }
-}
-
-/**
- * @param {{
- *   command: object,
- *   router: object,
- *   journalStore?: object | null,
- *   advanceRoot?: string,
- *   limitsPath?: string,
- *   decimals?: number | null,
- *   advanceOp: string,
- *   confirmFn?: (question: string) => Promise<string>,
- *   isTty?: boolean,
- *   transferFn?: Function,
- *   balanceFn?: Function,
- *   readReceiptFn?: Function,
- * }} deps
- */
-/**
  * SOA-16: factory for activity payout embedded advance leg (H4 · no thin Action ctor in soa).
  * @param {object} router
  * @param {{
@@ -1064,45 +978,6 @@ function createAdvanceOrchestratorForActivityEmbedded(router, params) {
     confirmFn: params.confirmFn,
     isTty: params.isTty,
     journalStore: params.journalStore ?? null,
-  });
-}
-
-async function runAdvanceLedgerMutateFromCommand(deps) {
-  const op = String(deps.advanceOp ?? '').trim();
-  const orchestrator = new AdvanceLedgerOrchestrator(deps.router, {
-    command: deps.command,
-    advanceRoot: deps.advanceRoot,
-    limitsPath: deps.limitsPath,
-    confirmFn: deps.confirmFn,
-    isTty: deps.isTty,
-    journalStore: deps.journalStore ?? null,
-    decimals: deps.decimals ?? null,
-    transferFn: deps.transferFn,
-    balanceFn: deps.balanceFn,
-    readReceiptFn: deps.readReceiptFn,
-  });
-  return dispatchAdvanceOrchestratorMutateMethod(orchestrator, op);
-}
-
-/**
- * Fold read+write public orchestrator API (AC-D02).
- */
-async function runAdvanceLedgerOpFromCommand(deps) {
-  const op = String(deps.command?.op ?? '').trim();
-  if (!LEDGER_OPS.includes(op)) {
-    throw validationError(
-      `unknown CAPYBARA_ADVANCE_OP: ${op || '(empty)'}. Available: ${LEDGER_OPS.join(', ')}`,
-    );
-  }
-  if (op === 'summary') {
-    return runAdvanceSummaryRead(deps);
-  }
-  if (op === 'show') {
-    return runAdvanceShowRead(deps);
-  }
-  return runAdvanceLedgerMutateFromCommand({
-    ...deps,
-    advanceOp: op,
   });
 }
 
