@@ -31,6 +31,16 @@ Limits honesty is **downstream** of Bearer. A `401` / `EAUTH_*` on MCP is **not*
 
 **Honesty lock:** **Present Soft via bake** closes ENOENT for default loader paths in the **built host image** ≠ invent **Live limits enforcement Pass** on mutating journal ops ≠ **REQ-15 Accept**. Example JSON in image is not operator-customized limits QA on Live. Read-only summaries (MHARD-01 carve-out) and mutating ops still need Bearer first (order table above). Railway volume / per-env limits override — out of MHARD-06 scope.
 
+## Mock e2e revalidate after bake (MHARD-08 · Soft≠Live)
+
+| Item | SSOT |
+|------|------|
+| Operator checklist | [`MCP-MOCK-E2E-REVALIDATE-AFTER-BAKE-OPERATOR-CHECKLIST.md`](./MCP-MOCK-E2E-REVALIDATE-AFTER-BAKE-OPERATOR-CHECKLIST.md) — temporary `CAPY_MODE=mock` window after MHARD-06 deploy |
+| Evidence template | [`evidence/mhard08-mock-e2e-revalidate-template.md`](./evidence/mhard08-mock-e2e-revalidate-template.md) — pass/fail table only · **≠ Live Pass** |
+| Locks | **Restore `CAPY_MODE=gfl_reality`** mandatory · **mock-only** mutators during window · `payout.daily` orphan → MHARD-09 |
+
+Bearer first (order table). Filled template ≠ REQ-15 Accept.
+
 ## Journal numbers path (Soft≠Live)
 
 Live debt/advance **figures** for operator reports inherit MCP-10 compose: two read tools · wallet `tristan` · [`MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](./MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). Under the hood, journal amounts may flow via Actions → store/list → blob / `amounts.amount` Soft≠Live; column `amount_raw` is **not** SSOT until soft JNORM-11 Accept — do not overclaim column-primary list Pass from this residual note.

@@ -61,6 +61,15 @@ Pass matrix (minimum): family.check · debt.summary (no token) · debt mutate Ph
 
 Operator SSOT: [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) · inventory: MHARD-07 t01 artifact.
 
+## Mock e2e revalidate after bake (MHARD-08 · Soft≠Live)
+
+| Item | Rule |
+|------|------|
+| When | After MHARD-06 redeploy · operator mock window on Railway host |
+| SSOT | [`../../manuals/MCP-MOCK-E2E-REVALIDATE-AFTER-BAKE-OPERATOR-CHECKLIST.md`](../../manuals/MCP-MOCK-E2E-REVALIDATE-AFTER-BAKE-OPERATOR-CHECKLIST.md) |
+| Evidence | [`../../manuals/evidence/mhard08-mock-e2e-revalidate-template.md`](../../manuals/evidence/mhard08-mock-e2e-revalidate-template.md) — **≠ invent Live Pass** |
+| Locks | Restore `gfl_reality` · mock-only mutators · MHARD-09 orphan footnote |
+
 ## Explicit not Done
 
 Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package · Live limits enforcement Pass from docs alone
