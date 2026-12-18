@@ -15,7 +15,9 @@ cli
 scripts
 # Host requires ../packages/core (auth, membership, roleGate). Do NOT exclude packages/.
 packages/*/node_modules
-config
+# MHARD-06: allow catalog + example limits in build context; never send working limits.
+config/debt-limits.json
+config/advance-limits.json
 docs
 hardhat.config.js
 LICENSE

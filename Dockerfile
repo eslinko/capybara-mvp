@@ -17,6 +17,12 @@ COPY packages/core/package.json ./packages/core/
 COPY packages/core/src/ ./packages/core/src/
 COPY host/ ./host/
 
+# MHARD-06 Soft: catalog + example limits baked as runtime paths (≠ secrets; working
+# limits stay gitignored in Git — image uses committed examples only).
+COPY config/family-catalog/ ./config/family-catalog/
+COPY config/debt-limits.example.json ./config/debt-limits.json
+COPY config/advance-limits.example.json ./config/advance-limits.json
+
 # Install @capybara/core production deps (ethers, dotenv, @supabase/supabase-js,
 # @modelcontextprotocol/sdk for host/mcp Soft — MCP-01 packaging HOST-02 class).
 # Do not COPY .env — credentials stay Railway/env-only (SBPORT-03 t03).
