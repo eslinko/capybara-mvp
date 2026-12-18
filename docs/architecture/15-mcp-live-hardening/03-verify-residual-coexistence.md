@@ -51,6 +51,16 @@ Pass matrix (minimum): family.check · debt.summary (no token) · debt mutate Ph
 | Operator SSOT | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) |
 | Honesty | **Present Soft via bake** **≠ invent Live limits Pass** · **≠ REQ-15 Accept** |
 
+## debt.summary limits read fail-soft (MHARD-07 · Soft≠Live)
+
+| Path | Rule |
+|------|------|
+| `debt.summary` read | Missing/unreadable `debt-limits.json` → **ok Soft** (journal debts/outstanding); gadget minutes **START_*** default — align with MHARD-01 read-only carve-out |
+| Debt mutate | Still **fail-closed** `EDEBT_LIMITS` without limits file |
+| Honesty | **≠ invent Live limits Pass** · bake (MHARD-06) preferred for host image ENOENT |
+
+Operator SSOT: [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) · inventory: MHARD-07 t01 artifact.
+
 ## Explicit not Done
 
 Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package · Live limits enforcement Pass from docs alone
