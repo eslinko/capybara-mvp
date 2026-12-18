@@ -2,10 +2,16 @@
 
 /**
  * SOA-12 — activity payout family orchestrator (U1 · ≠ ActivityPayoutAction wrap).
+ *
+ * DP-4 / SOA-19 H2: CLI `confirmFn`/`isTty` via `confirmCliCollaboratorBeforeMoneyTransfer`
+ * (mock may skip interactive confirm — explicit; gfl_reality requires TTY confirm).
+ * MCP facade trust gates remain on `host/mcp/*` only (AC-H08).
  */
 
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
-const { confirmPayment } = require('../daily-payments/confirmPayment');
+const {
+  confirmCliCollaboratorBeforeMoneyTransfer,
+} = require('./soaDualPlaneConfirm');
 const { stageAndCommitActivityJournal } = require('../daily-payments/activityJournal');
 const {
   enrichJournalAppendParams,
@@ -335,12 +341,14 @@ class ActivityPayoutOrchestrator {
       clawbackDisplay = formatAmountHuman(remainder, decimals, symbol);
     }
 
-    if (wantsPayout && !isMockMode) {
+    if (wantsPayout) {
       const amountDisplay = formatAmountHuman(amountTokenRaw, decimals, symbol);
       const question = hookAdvance
         ? `❓ Подтвердить выплату ${amountDisplay} → ${displayWalletName(walletKey)} и возврат ${clawbackDisplay} в пул? (да/нет) `
         : `❓ Подтвердить выплату ${amountDisplay} → ${displayWalletName(walletKey)}? (да/нет) `;
-      const confirmed = await confirmPayment({
+      const confirmed = await confirmCliCollaboratorBeforeMoneyTransfer({
+        isMockMode,
+        allowMockSkipInteractiveConfirm: true,
         owedTotalDisplay: amountDisplay,
         walletName: displayWalletName(walletKey),
         confirmFn: this.confirmFn,
