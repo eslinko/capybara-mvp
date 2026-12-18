@@ -70,6 +70,16 @@ Operator SSOT: [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-H
 | Evidence | [`../../manuals/evidence/mhard08-mock-e2e-revalidate-template.md`](../../manuals/evidence/mhard08-mock-e2e-revalidate-template.md) — **≠ invent Live Pass** |
 | Locks | Restore `gfl_reality` · mock-only mutators · MHARD-09 orphan footnote |
 
+## Daily orphan journal residual (MHARD-09 · Soft≠Live)
+
+| Item | Rule |
+|------|------|
+| Symptom | `payout.daily` Phase B → `EJOURNAL_PERSIST_FAILED` · `LPOST-02: orphan day with positive debt` |
+| Inventory SSOT | [`../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md`](../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md) |
+| Residual note | [`../../manuals/evidence/mhard09-daily-orphan-journal-residual-note.md`](../../manuals/evidence/mhard09-daily-orphan-journal-residual-note.md) — data vs code · **≠ invent Pass** |
+| Locks | Bake (MHARD-06) **OOS** · Live Pass **OOS** · no silent LPOST-02 disable |
+| Code gate | `ledgerJsonMigratePlan.js` orphan day + owed > 0 — intentional LPOST-02 |
+
 ## Explicit not Done
 
 Phase 4 ROADMAP Done · invent durable Bearer · invent durable confirm DB · REQ-14 SQL/import in this package · Live limits enforcement Pass from docs alone

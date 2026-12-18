@@ -41,6 +41,14 @@ Limits honesty is **downstream** of Bearer. A `401` / `EAUTH_*` on MCP is **not*
 
 Bearer first (order table). Filled template ≠ REQ-15 Accept.
 
+## Daily orphan journal residual (MHARD-09 · Soft≠Live)
+
+| Item | SSOT |
+|------|------|
+| Code-path inventory | [`MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md`](./MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md) |
+| Residual note (data vs code) | [`evidence/mhard09-daily-orphan-journal-residual-note.md`](./evidence/mhard09-daily-orphan-journal-residual-note.md) · **≠ invent Pass** |
+| Locks | MHARD-06 bake **OOS** · Live Pass **OOS** · LPOST-02 gate **not** disabled in docs |
+
 ## Journal numbers path (Soft≠Live)
 
 Live debt/advance **figures** for operator reports inherit MCP-10 compose: two read tools · wallet `tristan` · [`MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](./MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). Under the hood, journal amounts may flow via Actions → store/list → blob / `amounts.amount` Soft≠Live; column `amount_raw` is **not** SSOT until soft JNORM-11 Accept — do not overclaim column-primary list Pass from this residual note.
