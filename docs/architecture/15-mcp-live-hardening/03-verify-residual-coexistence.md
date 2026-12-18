@@ -41,14 +41,15 @@ Pass matrix (minimum): family.check · debt.summary (no token) · debt mutate Ph
 | Journals | Local NDJSON Soft residual until JCUT Live cutover |
 | Confirm store | Soft RAM TTL — Live multi-instance residual unchanged (MCP-05) |
 
-## Live debt/advance limits Absent (MHARD-05 · G-OPS-01)
+## Live debt/advance limits — Present Soft via bake (MHARD-06 · G-OPS-01 product)
 
 | Item | Rule |
 |------|------|
-| Live image | `debt-limits.json` / `advance-limits.json` under `capybara/config/` **may be Absent** on Railway disk → mutating ops that call `load*LimitsFile` fail-closed (`EDEBT_LIMITS` class) — **not** the same signal as `EMCP_CONFIG_MONEY` (doc 02). |
+| Live image | Host [`../../../../Dockerfile`](../../../../Dockerfile) **Present Soft** · `config/family-catalog/` + `*-limits.example.json` baked as runtime `debt-limits.json` / `advance-limits.json` under `/app/config/` — default loader paths **Present Soft** after deploy · **≠** operator-customized Live limits Pass |
+| Prior (MHARD-05) | Pre-bake honesty: limits **may be Absent** — superseded for **built image** path by MHARD-06 bake; evidence [`../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md`](../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md) remains historical |
 | Order | Close **G-AUTH-01** / MCP-08 Bearer **before** attributing journal/limit failures to limits residual. |
-| Operator SSOT | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) · evidence [`../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md`](../../manuals/evidence/mhard05-limits-soft-ne-live-residual.md) |
-| Honesty | Documenting limits Absent residual **≠ invent Live limits Pass** · **≠ REQ-15 Accept** |
+| Operator SSOT | [`../../manuals/MCP-RAILWAY-HOST.md`](../../manuals/MCP-RAILWAY-HOST.md) |
+| Honesty | **Present Soft via bake** **≠ invent Live limits Pass** · **≠ REQ-15 Accept** |
 
 ## Explicit not Done
 

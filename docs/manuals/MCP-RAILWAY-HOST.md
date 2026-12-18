@@ -1,6 +1,6 @@
 # MCP Railway host — debt/advance limits residual (Soft≠Live)
 
-**Story:** STORY-SCR-CAPY-MHARD-05 · closes gap **G-OPS-01** (docs note) Soft≠Live.  
+**Story:** STORY-SCR-CAPY-MHARD-05 · **MHARD-06** image bake · closes gap **G-OPS-01** (docs + product bake) Soft≠Live.  
 **≠ invent** Live limits Pass · **≠ invent** REQ-15 Accepted / Done from this manual alone.
 
 ## Role
@@ -17,17 +17,18 @@ Operator SSOT for the **Railway family host** surface (`REQ-07`) when closing th
 
 Limits honesty is **downstream** of Bearer. A `401` / `EAUTH_*` on MCP is **not** a limits-file defect.
 
-## Live limits — Absent residual
+## Live limits — Present Soft via bake (MHARD-06)
 
-| Layer | Soft local | Live Railway image (typical) |
-|-------|------------|----------------------------|
-| Debt limits file | `capybara/config/debt-limits.json` (gitignore; example `debt-limits.example.json`) | **May be Absent** on disk in container |
-| Advance limits file | `capybara/config/advance-limits.json` (gitignore; example `advance-limits.example.json`) — see [`USER-MANUAL.md`](./USER-MANUAL.md) § advance limits | **May be Absent** on disk in container |
+| Layer | Soft local | Live Railway image (host Dockerfile MHARD-06) |
+|-------|------------|-----------------------------------------------|
+| Family catalog | `capybara/config/family-catalog/systems.json` (Git) | **Present Soft via bake** — `COPY config/family-catalog/` → `/app/config/family-catalog/` |
+| Debt limits file | `capybara/config/debt-limits.json` (gitignore locally; example `debt-limits.example.json`) | **Present Soft via bake** — example copied as `config/debt-limits.json` in image · Git working file remains gitignored |
+| Advance limits file | `capybara/config/advance-limits.json` (gitignore; example `advance-limits.example.json`) — see [`USER-MANUAL.md`](./USER-MANUAL.md) § advance limits | **Present Soft via bake** — example copied as runtime path in image |
 | MCP wire | [`../../host/mcp/actionInvoker.js`](../../host/mcp/actionInvoker.js) passes optional `limitsPath` into action 6 / 7 ctors **when caller supplies it** | Host MCP invoke path may **omit** `limitsPath` → core defaults to `CAPYBARA_ROOT/config/*-limits.json` |
 | Mutating ops needing limits | `loadDebtLimitsFile` / advance loader — `ENOENT` → `EDEBT_LIMITS` class (fail-closed) | Same code path on Live — missing file ≠ “limits passed QA” |
 | Money env miss | — | **`EMCP_CONFIG_MONEY`** (MHARD-03) — **distinct** from limits-file residual |
 
-**Honesty lock:** documenting that limits **may be Absent** on Live ≠ claiming Live journal mutators with limits enforcement **Pass**. Read-only `debt.summary` / `advance.summary` (MHARD-01 carve-out) may still be useful after Bearer even when limits files are missing; **mutating** journal ops that load limits remain **Blocked** or fail-closed until operator supplies limits (product/volume story — name ≠ create here).
+**Honesty lock:** **Present Soft via bake** closes ENOENT for default loader paths in the **built host image** ≠ invent **Live limits enforcement Pass** on mutating journal ops ≠ **REQ-15 Accept**. Example JSON in image is not operator-customized limits QA on Live. Read-only summaries (MHARD-01 carve-out) and mutating ops still need Bearer first (order table above). Railway volume / per-env limits override — out of MHARD-06 scope.
 
 ## Journal numbers path (Soft≠Live)
 
