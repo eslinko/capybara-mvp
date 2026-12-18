@@ -170,7 +170,8 @@ function serializeTypedLedgerEntry(entry) {
 }
 
 /**
- * Append a single typed ledger row (charge, sweep, etc.) to per-wallet NDJSON.
+ * Append a single typed ledger row (charge, sweep, etc.) via journalStore durable path.
+ * SOA-18 H3: runtime SoT = journalStore; no per-wallet NDJSON file write on this path.
  * @param {{
  *   wallet: string,
  *   entry: object,
@@ -217,10 +218,9 @@ async function appendTypedLedgerEntry(params) {
 }
 
 /**
- * Append one or more typed ledger rows in a single durable `appendFile`
- * (atomic pair: activity_validated + payout cannot half-land).
- * PGDUR-04: when `journalStore` Present → Postgres/memory **primary**;
- * NDJSON file write skipped (archive residual; not sole SoT). Soft≠Live.
+ * Append one or more typed ledger rows via `journalStore.appendActivity` (SOA-18 H3).
+ * Runtime SoT = journalStore only; no per-wallet NDJSON file write on this path.
+ * Absent `journalStore` → fail-closed (`throwJournalStoreRequired`). Soft≠Live.
  * @param {{
  *   wallet: string,
  *   entries: object[],

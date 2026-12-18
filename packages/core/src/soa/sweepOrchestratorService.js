@@ -9,6 +9,7 @@
 const { ethers } = require('ethers');
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
 const { appendTypedLedgerEntry } = require('../daily-payments/ndjsonLogWriter');
+const { assertJournalStoreForDurableMoneyWrite } = require('./soaJournalDurableWrite');
 const { resolveLaunchedBy } = require('../runtimeContext');
 const { formatAmountHuman } = require('./lib/formatAmountHuman');
 
@@ -299,6 +300,9 @@ class SweepOrchestrator {
   async _writeSweepJournal(params) {
     const { walletKey, childAddress, parentAddress, amountRaw, txHash, block, capyMode, isMockMode } =
       params;
+    assertJournalStoreForDurableMoneyWrite(this.journalStore, {
+      context: 'sweep journal',
+    });
     await appendTypedLedgerEntry({
       wallet: walletKey,
       entry: {

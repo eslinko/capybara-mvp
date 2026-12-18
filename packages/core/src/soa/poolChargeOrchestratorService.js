@@ -9,6 +9,7 @@ const { ethers } = require('ethers');
 const RateLimitHelpers = require('../lib/infrastructure/RateLimitHelpers');
 const { confirmPayment } = require('../daily-payments/confirmPayment');
 const { appendTypedLedgerEntry } = require('../daily-payments/ndjsonLogWriter');
+const { assertJournalStoreForDurableMoneyWrite } = require('./soaJournalDurableWrite');
 const { allocateShares, parseAmountHuman, parseSplitSpec } = require('../charge-pool/splitAllocation');
 const { resolveLaunchedBy } = require('../runtimeContext');
 const { formatAmountHuman } = require('./lib/formatAmountHuman');
@@ -405,6 +406,9 @@ class PoolChargeOrchestrator {
    */
   async _writeChargeJournal(params) {
     const { walletKey, entry, mode } = params;
+    assertJournalStoreForDurableMoneyWrite(this.journalStore, {
+      context: 'pool charge journal',
+    });
     await appendTypedLedgerEntry({
       wallet: walletKey,
       entry,
