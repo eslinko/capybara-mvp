@@ -202,9 +202,19 @@ async function runDebtSummaryRead(deps) {
   const now = deps.now ?? new Date();
   const debts = ids.map((debtId) => debtCardFor(events, debtId, decimals, now));
   const outstanding = debts.reduce((sum, card) => sum + BigInt(card.remainder), 0n);
-  const loaded = await loadDebtLimitsFile(deps.limitsPath);
-  const limits = resolveChildLimits(loaded, child, limitsEnv);
-  const gadgets = mergedGadgets(events, tallinnCalendarDate(now), limits.gadgetMinutes.toString());
+  /** START_GADGET_MINUTES — debtLimits.js fail-soft default when limits file absent (MHARD-07). */
+  const FAILSOFT_GADGET_MINUTES = '60';
+  let gadgetMinutes = FAILSOFT_GADGET_MINUTES;
+  try {
+    const loaded = await loadDebtLimitsFile(deps.limitsPath);
+    const limits = resolveChildLimits(loaded, child, limitsEnv);
+    gadgetMinutes = limits.gadgetMinutes.toString();
+  } catch (error) {
+    if (error?.code !== 'EDEBT_LIMITS') {
+      throw error;
+    }
+  }
+  const gadgets = mergedGadgets(events, tallinnCalendarDate(now), gadgetMinutes);
   return {
     ok: true,
     action: 6,
