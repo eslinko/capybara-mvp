@@ -1,0 +1,26 @@
+# Capybara local Supabase — MHARD-12 contour (≠ Amanita 54321).
+# SSOT: STORY-SCR-CAPY-MHARD-12 · arch 15-mcp-live-hardening/04 local e2e seam.
+project_id = "capybara"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[studio]
+enabled = true
+port = 55323
+
+[inbucket]
+enabled = true
+port = 55324
+
+[analytics]
+enabled = false

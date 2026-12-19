@@ -1,14 +1,17 @@
 -- Soft≠Live LPOST-05 — v_child_ledger_columns reads posting (REQ-17 §2).
 -- Soft≠Live · ≠ invent Live Pass / REQ-17 Done · jnorm13 history file unchanged.
+-- Fresh local apply: jnorm13 view column `id` is text; replace requires drop (42P16).
 
-create or replace view public.v_child_ledger_columns as
+drop view if exists public.v_child_ledger_columns;
+
+create view public.v_child_ledger_columns as
 select
   case
     when p.purpose in ('daily_payout', 'activity_payout', 'sweep', 'pool_charge') then 'activity'::text
     when p.purpose = 'debt_repay' then 'debt'::text
     when p.purpose in ('advance_issue', 'advance_settle') then 'advance'::text
   end as journal,
-  p.id,
+  p.id::text as id,
   p.mode,
   lower(m.address) as address,
   m.role,
@@ -25,7 +28,7 @@ select
   case
     when p.purpose = 'activity_payout' then asm.id::text
     when p.purpose = 'debt_repay' then de.debt_id
-    when p.purpose in ('advance_issue', 'advance_settle') then adv.id
+    when p.purpose in ('advance_issue', 'advance_settle') then adv.id::text
     else null::text
   end as subject_id,
   null::text as remainder_before,
