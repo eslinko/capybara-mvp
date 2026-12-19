@@ -32,6 +32,7 @@
 | `--dry-run` на живых файлах и `payload` | Счётчики и список пропусков. Это прогон оператора, не автоматическая выкладка |
 | Сверка внутри `--apply` | Число проводок равно числу JSON-событий с переводом по правилам REQ §7 |
 | Модульный разбор JSON без базы | Что правило шкалы, ключа и пробного адреса срабатывает на фикстуре. Живую базу не заменяет |
+| MCP `payout.daily` persist | Host journal write consumes LPOST-02. Unit `buildLedgerMigratePlan` fixture ≠ MCP persist. Orphan day + owed > 0 is an intentional gate. Disposition data vs code: [`../15-mcp-live-hardening/04-runtime-image-host-e2e-orphan-disposition.md`](../15-mcp-live-hardening/04-runtime-image-host-e2e-orphan-disposition.md) Soft≠Live |
 | Повторный `--apply` | Вторая строка с тем же ключом не появляется |
 
 Успех модульных тестов сам по себе не означает, что живые таблицы перенесены.

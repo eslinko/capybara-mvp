@@ -79,7 +79,7 @@ P3 matrix `2026-12-19T13:39:15Z`: local `supabase start` (capybara **55321** · 
 
 MCP `payout.daily` Phase B persist consumes LPOST-02. Gate [`ledgerJsonMigratePlan.js`](../../../packages/core/src/journals/ledgerJsonMigratePlan.js) L851–870: orphan `day` with `owed > 0` and no matching payment day → `LPOST-02: orphan day with positive debt`. Writer wraps plan fail as `EJOURNAL_PERSIST_FAILED` ([`ledgerWriterFromJournalPayload.js`](../../../packages/core/src/journals/ledgerWriterFromJournalPayload.js)).
 
-Path inventory: [`../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md`](../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md). Residual note classifies likely **data** vs code; root-cause journal inventory is MHARD-13, not MHARD-09 docs AC.
+Path inventory: [`../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md`](../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md). Residual note classifies likely **data** vs code; root-cause journal inventory is MHARD-13, not MHARD-09 docs AC. P3 evidence: [`../../manuals/evidence/mhard13-daily-orphan-root-cause-disposition-evidence.md`](../../manuals/evidence/mhard13-daily-orphan-root-cause-disposition-evidence.md) · probe [`../../../scripts/mhard13-probe-journal-inventory.js`](../../../scripts/mhard13-probe-journal-inventory.js).
 
 [`lpost02-json-mapper-soft.test.js`](../../../tests/unit/lpost02-json-mapper-soft.test.js) «orphan day with debt stops plan» is a pure `buildLedgerMigratePlan` fixture. It is not MCP persist coverage.
 
