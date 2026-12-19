@@ -58,7 +58,9 @@ MCP read path: [`actionInvoker.js`](../../../host/mcp/actionInvoker.js) L456–4
 
 MHARD-07 unit injects a missing `limitsPath` on `MemoryJournalStore`. That does not prove default `WORKING_LIMITS_PATH` on host FS, nor MCP HTTP. Workstation files `config/debt-limits.json` / catalog Present locally ≠ container `/app/config`.
 
-`DebtLedgerOrchestrator.summary()` L403–417 still calls `loadDebtLimitsFile` fail-closed. MCP/CLI summary execute path is `runDebtSummaryRead`. Do not treat the leftover method as the MCP seam without a caller.
+MHARD-11 unit [`mhard11-host-fs-limits-catalog-regression-soft.test.js`](../../../tests/unit/mhard11-host-fs-limits-catalog-regression-soft.test.js) + helper [`mhard11-isolated-host-fs-soft.js`](../../../tests/unit/helpers/mhard11-isolated-host-fs-soft.js): isolated host root with default-shaped `config/debt-limits.json` / `config/family-catalog/systems.json` Absent · summary fail-soft · mutate fail-closed including `debt.sanction_add` · catalog cannot-read when missing · **≠** Live Pass / REQ-15 Accept.
+
+`DebtLedgerOrchestrator.summary()` L403–417 still calls `loadDebtLimitsFile` fail-closed. MCP/CLI summary execute path is `runDebtSummaryRead` ([`actionInvoker.js`](../../../host/mcp/actionInvoker.js) → [`executeDebtAdvanceReadFromEnv.js`](../../../packages/core/src/soa/executeDebtAdvanceReadFromEnv.js) → [`runDebtLedgerOpFromCommand`](../../../packages/core/src/soa/debtLedgerOrchestratorFromCommand.js) → [`runDebtSummaryRead`](../../../packages/core/src/soa/debtLedgerReadService.js)). Do not treat the leftover `summary()` as the MCP seam without a caller.
 
 ## Local MCP e2e seam (MHARD-12)
 
