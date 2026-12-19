@@ -121,6 +121,7 @@ async function appendDailyPaymentsLog(params) {
           bind,
         }
       : {};
+    const activityAppends = [];
     for (const row of dayRows) {
       const dayAppend = prepareColumnsPrimaryJournalAppend({
         kind: 'activity',
@@ -130,7 +131,7 @@ async function appendDailyPaymentsLog(params) {
         ...bindFields,
       });
       if (!dayAppend.payload) dayAppend.payload = row;
-      await Promise.resolve(journalStore.appendActivity(dayAppend));
+      activityAppends.push(dayAppend);
     }
     if (paymentRow) {
       const payAppend = prepareColumnsPrimaryJournalAppend({
@@ -141,7 +142,14 @@ async function appendDailyPaymentsLog(params) {
         ...bindFields,
       });
       if (!payAppend.payload) payAppend.payload = paymentRow;
-      await Promise.resolve(journalStore.appendActivity(payAppend));
+      activityAppends.push(payAppend);
+    }
+    if (typeof journalStore.appendActivityBatch === 'function') {
+      await Promise.resolve(journalStore.appendActivityBatch(activityAppends));
+    } else {
+      for (const append of activityAppends) {
+        await Promise.resolve(journalStore.appendActivity(append));
+      }
     }
     return `postgres:ledger:${wallet}:daily`;
   }

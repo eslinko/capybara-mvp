@@ -75,6 +75,55 @@ async function writeActivityJournalPayload(client, input) {
   };
 }
 
+/**
+ * Activity payloads from one runtime action (e.g. action 2 day rows + payment) → single LPOST plan.
+ * @param {import('@supabase/supabase-js').SupabaseClient|null} client
+ * @param {{ mode?: unknown, entries: Array<{ mode?: unknown, payload: object, id?: string }> }} input
+ */
+async function writeActivityJournalPayloadBatch(client, input) {
+  const entries = Array.isArray(input.entries) ? input.entries : [];
+  if (entries.length === 0) {
+    const err = new Error('LPOST-04: activity batch requires entries Soft≠Live');
+    err.code = 'EJOURNAL_BAD_PAYLOAD';
+    throw err;
+  }
+  const defaultMode = input.mode != null ? assertJournalMode(input.mode) : null;
+  const events = [];
+  for (const entry of entries) {
+    const entryMode = assertJournalMode(entry.mode ?? defaultMode ?? entry.payload?.mode);
+    const payload = { ...entry.payload, mode: payloadModeOr(entry.payload, entryMode) };
+    const wallet = childWalletFromPayload(payload);
+    events.push({
+      json: payload,
+      fileBasename: `${wallet}.ndjson`,
+    });
+  }
+  const plan = buildLedgerMigratePlan(events);
+  if (!plan.ok) {
+    const err = new Error(plan.error || 'LPOST-04: activity batch ledger plan failed');
+    err.code = 'EJOURNAL_PERSIST_FAILED';
+    throw err;
+  }
+  const store = ledgerStoreForClient(client);
+  await applyLedgerMigratePlan(plan, store);
+  return entries.map((entry, index) => {
+    const payload = events[index].json;
+    const mode = assertJournalMode(payload.mode);
+    const type = lower(payload.type);
+    let table = 'ledger';
+    if (type === 'day') table = 'allowance_line';
+    else if (type === 'payment') table = 'allowance';
+    else if (type === 'sweep' || type === 'charge' || type === 'payout') table = 'posting';
+    else if (type === 'activity_validated') table = 'assessment';
+    return {
+      id: entry.id || payload.submission_id || payload.event_id || `ledger-${type}`,
+      mode,
+      payload,
+      table,
+    };
+  });
+}
+
 function payloadModeOr(payload, mode) {
   if (payload && payload.mode != null && String(payload.mode).trim()) {
     return assertJournalMode(payload.mode);
@@ -270,6 +319,7 @@ async function writeAdvanceJournalPayload(client, input) {
 
 module.exports = {
   writeActivityJournalPayload,
+  writeActivityJournalPayloadBatch,
   writeDebtJournalPayload,
   writeAdvanceJournalPayload,
   membershipIdForChildWallet,

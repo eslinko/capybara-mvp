@@ -153,6 +153,7 @@ const {
 } = require('./ledgerMigrateDropOld');
 const {
   writeActivityJournalPayload,
+  writeActivityJournalPayloadBatch,
   writeDebtJournalPayload,
   writeAdvanceJournalPayload,
 } = require('./ledgerWriterFromJournalPayload');
@@ -270,6 +271,7 @@ module.exports = {
   createSupabaseLedgerDropOldStore,
   runLedgerDropOld,
   writeActivityJournalPayload,
+  writeActivityJournalPayloadBatch,
   writeDebtJournalPayload,
   writeAdvanceJournalPayload,
 };

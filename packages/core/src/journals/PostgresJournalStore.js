@@ -170,6 +170,46 @@ class PostgresJournalStore {
   }
 
   /**
+   * One LPOST plan for multiple activity appends (e.g. daily payout action 2).
+   * @param {Array<{
+   *   id?: string,
+   *   mode: unknown,
+   *   payload: object,
+   *   user_id?: unknown,
+   *   family_id?: unknown,
+   *   bind?: { user_id?: unknown, family_id?: unknown },
+   *   columns?: object,
+   *   legacyUnbound?: boolean,
+   * }>} inputs
+   * @returns {Promise<object[]>}
+   */
+  appendActivityBatch(inputs) {
+    const {
+      writeActivityJournalPayloadBatch,
+    } = require('./ledgerWriterFromJournalPayload');
+    if (!Array.isArray(inputs) || inputs.length === 0) {
+      const err = new Error('LPOST-04: activity batch append requires inputs Soft≠Live');
+      err.code = 'EJOURNAL_BAD_PAYLOAD';
+      throw err;
+    }
+    const entries = inputs.map((input) => {
+      let payload = input?.payload;
+      if (!payload || typeof payload !== 'object') {
+        const resolved = resolveColumnsPrimaryWrite(input);
+        payload = resolved.payload;
+      }
+      if (!payload || typeof payload !== 'object') {
+        const err = new Error('LPOST-04: activity batch append requires payload Soft≠Live');
+        err.code = 'EJOURNAL_BAD_PAYLOAD';
+        throw err;
+      }
+      return { ...input, payload };
+    });
+    const mode = entries[0]?.mode;
+    return writeActivityJournalPayloadBatch(this._client, { mode, entries });
+  }
+
+  /**
    * @param {{
    *   id?: string,
    *   mode: unknown,
