@@ -73,7 +73,7 @@ MHARD-11 unit [`mhard11-host-fs-limits-catalog-regression-soft.test.js`](../../.
 | `npm test` | [`package.json`](../../../package.json) runs `tests/unit/**/*.test.js` only · `tests/integration` Absent |
 | mcp01 | [`mcp01-host-mcp-compose-enable-packaging.test.js`](../../../tests/unit/mcp01-host-mcp-compose-enable-packaging.test.js) proves initialize/health, not the family tools/call cycle |
 
-QA audit `2026-12-19`: `capybara/supabase/config.toml` Absent · `.env.local-e2e` Absent · local e2e Absent. Do not invent PASS.
+P3 matrix `2026-12-19T13:39:15Z`: local `supabase start` (capybara **55321** · Amanita untouched) + host **:18080** with gitignored `.env.local-e2e` → Runthrough **43/43** on evidence · P0 **6/6** · **E24 residual** `EJOURNAL_PERSIST_FAILED` (MHARD-09 class). Runners [`scripts/mhard12-probe-local-contour.js`](../../../scripts/mhard12-probe-local-contour.js) · [`scripts/mhard12-matrix-e2e.js`](../../../scripts/mhard12-matrix-e2e.js) · [`scripts/mhard12-local-auth-mint.js`](../../../scripts/mhard12-local-auth-mint.js). Fresh migrate: `drop view` in `20261210171324_lpost05_*` (jnorm13→lpost05 id type). **Overall BLOCKED (E24)** · execute AC recorded · **≠** product Pass · **≠** Live Pass / REQ-15 Accept.
 
 ## Orphan persist seam (MHARD-13)
 
