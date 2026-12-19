@@ -49,6 +49,17 @@ Bearer first (order table). Filled template ≠ REQ-15 Accept.
 | Residual note (data vs code) | [`evidence/mhard09-daily-orphan-journal-residual-note.md`](./evidence/mhard09-daily-orphan-journal-residual-note.md) · **≠ invent Pass** |
 | Locks | MHARD-06 bake **OOS** · Live Pass **OOS** · LPOST-02 gate **not** disabled in docs |
 
+## Image bake runtime proof (MHARD-10 · Soft≠Live)
+
+| Item | SSOT |
+|------|------|
+| Recorded `docker build` + image inspect | [`evidence/mhard10-image-bake-runtime-proof-evidence.md`](./evidence/mhard10-image-bake-runtime-proof-evidence.md) — `/app/config/family-catalog/systems.json` · `/app/config/debt-limits.json` · `/app/config/advance-limits.json` Present in **built** image · `.env` Absent |
+| Unit | [`../../tests/unit/mhard10-image-bake-runtime-proof-soft.test.js`](../../tests/unit/mhard10-image-bake-runtime-proof-soft.test.js) — **≠** substitute for MHARD-06 Dockerfile grep alone |
+| SHA honesty | Git bake (`0d8edad` on local HEAD) **≠** Railway SUCCESS commit `3b31d63` until OP redeploy — fact-only in evidence · **≠ invent Live Pass** · **≠ REQ-15 Accept** |
+| Arch seam | [`../architecture/15-mcp-live-hardening/04-runtime-image-host-e2e-orphan-disposition.md`](../architecture/15-mcp-live-hardening/04-runtime-image-host-e2e-orphan-disposition.md) § Image seam |
+
+Railway redeploy **OOS** (OP). MHARD-06 grep PASS does not close MHARD-10.
+
 ## Journal numbers path (Soft≠Live)
 
 Live debt/advance **figures** for operator reports inherit MCP-10 compose: two read tools · wallet `tristan` · [`MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md`](./MCP-DEBT-ADVANCE-COMPOSE-OPERATOR-SSOT.md). Under the hood, journal amounts may flow via Actions → store/list → blob / `amounts.amount` Soft≠Live; column `amount_raw` is **not** SSOT until soft JNORM-11 Accept — do not overclaim column-primary list Pass from this residual note.
