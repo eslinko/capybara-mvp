@@ -1,9 +1,23 @@
 'use strict';
 
 /**
- * SOA-10 — structured debt family command (U2 from as-is env keys · Soft≠Live).
+ * SOA-10 / SOA-22 — structured debt family command (FromEnv env keys · Soft≠Live).
  * Mapping layer (FromEnv / thin Action) builds this; orchestrator must not read process.env.
  */
+
+/**
+ * @param {Record<string, string | undefined>} bag
+ * @param {string} debtKey
+ * @param {string} legacyKey
+ * @returns {string}
+ */
+function envTextDebtFirst(bag, debtKey, legacyKey) {
+  const debt = String(bag[debtKey] ?? '').trim();
+  if (debt) {
+    return debt;
+  }
+  return String(bag[legacyKey] ?? '').trim();
+}
 
 /**
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
@@ -21,6 +35,7 @@
  *   sanctionDates: string,
  *   fineId: string,
  *   sanctionId: string,
+ *   operationId: string,
  *   comment: string,
  * }}
  */
@@ -36,10 +51,11 @@ function debtLedgerCommandFromEnv(env = {}) {
     debtReason: String(bag.CAPYBARA_DEBT_REASON ?? '').trim(),
     due: String(bag.CAPYBARA_DUE ?? '').trim(),
     debtDecisions: String(bag.CAPYBARA_DEBT_DECISIONS ?? '').trim(),
-    sanctionType: String(bag.CAPYBARA_SANCTION_TYPE ?? '').trim(),
-    sanctionDates: String(bag.CAPYBARA_SANCTION_DATES ?? '').trim(),
-    fineId: String(bag.CAPYBARA_FINE_ID ?? '').trim(),
-    sanctionId: String(bag.CAPYBARA_SANCTION_ID ?? '').trim(),
+    sanctionType: envTextDebtFirst(bag, 'CAPYBARA_DEBT_SANCTION_TYPE', 'CAPYBARA_SANCTION_TYPE'),
+    sanctionDates: envTextDebtFirst(bag, 'CAPYBARA_DEBT_DATES', 'CAPYBARA_SANCTION_DATES'),
+    fineId: envTextDebtFirst(bag, 'CAPYBARA_DEBT_FINE_ID', 'CAPYBARA_FINE_ID'),
+    sanctionId: envTextDebtFirst(bag, 'CAPYBARA_DEBT_SANCTION_ID', 'CAPYBARA_SANCTION_ID'),
+    operationId: String(bag.CAPYBARA_DEBT_OPERATION_ID ?? '').trim(),
     comment: String(bag.CAPYBARA_DEBT_COMMENT ?? bag.CAPYBARA_COMMENT ?? '').trim(),
   };
 }
@@ -64,6 +80,7 @@ function debtLedgerCommandToEnvShim(command) {
     CAPYBARA_SANCTION_DATES: c.sanctionDates || undefined,
     CAPYBARA_FINE_ID: c.fineId || undefined,
     CAPYBARA_SANCTION_ID: c.sanctionId || undefined,
+    CAPYBARA_DEBT_OPERATION_ID: c.operationId || undefined,
     CAPYBARA_DEBT_COMMENT: c.comment || undefined,
     CAPYBARA_COMMENT: c.comment || undefined,
   };

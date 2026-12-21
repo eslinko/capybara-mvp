@@ -953,7 +953,9 @@ class DebtLedgerOrchestrator {
   async reconcile() {
     const child = this.childName();
     const debtId = this.requireDebtId();
-    const operationId = this.transportEnvText('CAPYBARA_DEBT_OPERATION_ID');
+    const operationId = String(
+      this.command.operationId || this.transportEnvText('CAPYBARA_DEBT_OPERATION_ID')
+    ).trim();
     if (!operationId) {
       throw validationError('CAPYBARA_DEBT_OPERATION_ID is required');
     }
