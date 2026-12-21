@@ -4,7 +4,7 @@
 > **Legacy archive:** [`backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md`](backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md)
 > **Story registry (historical + Done):** [`backlog-stories/INDEX.md`](backlog-stories/INDEX.md)
 > **Bullrun tip (CLI waves):** [`bullrun-launch-index.md`](bullrun-launch-index.md)
-> **Updated:** `2026-12-21T11:45:28Z` · **Last change:** honesty recount LPOST-14/15 · MHARD-10…15 · SOA-15…21 Soft≠Live · matrix gap [`../analysis/gap-local-mock-mcp-matrix-vs-target-2026-12-21.md`](../analysis/gap-local-mock-mcp-matrix-vs-target-2026-12-21.md) · **≠** lifecycle DONE · §Now остаётся REQ-08 ACL
+> **Updated:** `2026-12-21T13:35:17Z` · **Last change:** recount **DEBT-10** Product Done Soft≠Live · §Now остаётся REQ-08 ACL · **≠** lifecycle DONE · ≠ Live Pass
 
 ---
 
@@ -201,6 +201,7 @@ Address rebind / recovery · Phase 5 pilot · deep Skill sibling REQ.
 | **Target Phase 2** | **In progress** | next REQ-08 ACL |
 | **Target Phase 3** | Soft≠Live Residual | PGDUR · JCUT Soft≠Live · JNORM Soft Done Soft≠Live (tip pkg-000135) · Live remigrate/view/DROP residual Soft≠Live |
 | **EPIC-SCR-CAPY-DMRG** | Soft Done Soft≠Live Residual | REQ-20 Draft Soft≠Live · SOA-10…14 Product Done Soft≠Live · ≠ Accept/Live |
+| **EPIC-SCR-CAPY-DEBT** | Product Done Soft≠Live (tip) | REQ-01 Draft · Phase J · DEBT-01…09 Done · **DEBT-10** Product Done Soft≠Live (unit) · **4** mocha · tip **pkg-000220** · gap OPEN **0** · ≠ Accept/Live · §Now REQ-08 |
 | **EPIC-SCR-CAPY-HYGN** | Product Done Soft≠Live | REQ-21 · Phase 4 · SOA-15…22 Product Done Soft≠Live (unit) · **SOA-22** P7 OPEN **0** · tip **pkg-000218** · ≠ Accept/Live · §Now REQ-08 |
 | **Target Phase 4** | Soft≠Live Residual | MCP/MHARD Present · hygiene Soft Done Soft≠Live · Live Pass Absent |
 

@@ -3,7 +3,8 @@
 ## Актуальная точка (Builder Queue)
 
 - **Now (MHARD-15):** Product Done Soft≠Live · P7 r2 PASS · OPEN gaps **0** · P8 `e5831da` `a2c3e59` `e9d622b` · [p6 r2 summary](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) · honesty `2026-12-21T11:43:17Z` · **≠** lifecycle DONE · **≠** Live Pass · MHARD-12/13 **BLOCKED**
-- **Queue (SOA-22):** P6 gap closed `2026-12-21T13:10:09Z` · OPEN P4 gaps **0** · **pkg-000218** tip · [p6 gap summary](run-reports/run-summary-20261221-1310-capy-soa-22-p6-gap.md) · await **P7** · §Now REQ-08 · MHARD-12/13 **BLOCKED** · ≠ lifecycle DONE
+- **Queue (DEBT-10):** P7 r2 PASS strict SSOT `2026-12-21T13:32:58Z` · OPEN **0** · tip **pkg-000220** · **pkg-000222** none · [p7 r2](../analysis/capybara-debt-10-fine-event-id-on-fine-and-show-p7-reaudit-r2.md) · §Now REQ-08 · MHARD-12/13 **BLOCKED** · ≠ lifecycle DONE
+- **Prior (SOA-22):** P6 gap closed · P8 `9f29308` `a879cfe` `de80b96` · **pkg-000218** `activation: none` · **pkg-000219** none · await P7 as needed · OPEN P4 gaps **0**
 - **Prior (LPOST-15):** P6/P7 gap closed · P8 `c5acebd` `ede9dd3` `637f6f5` · **pkg-000213** superseded (`activation: none`) · **pkg-000214** none · gate **7** unit
 - **Prior (MHARD-14):** Product Done Soft≠Live · P8 `becc304` `ac01f69` `f5539c9` · **pkg-000210** superseded (`activation: none`) · OPEN gaps **0** · **≠** lifecycle DONE
 - **Prior (LPOST-14):** P6 gap **Done** `2026-12-19T15:16:06Z` · **pkg-000208** superseded · **pkg-000209** none · gate PASS (unit) · [run-summary](run-reports/run-summary-20261219-1516-capy-lpost-14-p6-gap.md)
@@ -184,7 +185,7 @@
 | EPIC-SCR-CAPY-TKN | Contract deploy (51) + mint (52) (Phase G) | Active (TKN-05 Done) | pkg-000022-20261013-capy-tkn-05-journal-manual-tests |
 | EPIC-SCR-CAPY-EVM | Multi-EVM network portability (Phase H) | Active (EVM-06 Done) | pkg-000028-20261014-capy-evm-06-tests-and-smoke |
 | EPIC-SCR-CAPY-REC | Reconcile journal-trust (Phase I) | Active (REC-04 Done) | pkg-000034-20261020-capy-rec-04-tests-and-manual |
-| EPIC-SCR-CAPY-DEBT | Child debt accounting (Phase J) | Active (DEBT-09 Done) | pkg-000043-20261109-capy-debt-09-human-readable-debt-summary |
+| EPIC-SCR-CAPY-DEBT | Child debt accounting (Phase J) | Active (DEBT-10 scaffold) | pkg-000220-20261221-capy-debt-10-fine-event-id-on-fine-and-show |
 | EPIC-SCR-CAPY-ADV | Activity payout advance (Phase K) | Active (ADV-06 Done) | pkg-000049-20261110-capy-adv-06-tests-and-manual |
 | EPIC-SCR-CAPY-ROLE | Family roles & access (Phase L) | Done (ROLE-01…04) | pkg-000053-20261119-capy-role-04-wallet-registry-adapter |
 | EPIC-SCR-CAPY-AUTH | Dual auth wallet → Supabase Auth | Active (AUTH-01…07 Done Soft≠Live) | pkg-000103-20261127-capy-auth-07-bootstrap-require-verified-proof |
@@ -606,6 +607,12 @@
 | 2026-12-11 | P7 reaudit STORY-SCR-CAPY-LPOST-11 Soft≠Live | Validate | [reaudit-…-2026-12-11.md](../analysis/reaudit-STORY-SCR-CAPY-LPOST-11-child-from-transfer-side-2026-12-11.md) **PASS** · wave complete · OPEN **0** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · await OP **P8** · ≠ DONE |
 | 2026-12-11T12:34:06Z | P5 PLAN_APPLY LPOST-11 gap scaffold Soft≠Live | Plan | safe-override `capylpost11_dec11_audit_followup` · t08 **F-COV-01** · t09 **F-DOC-01** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · [p5-lpost11-gap-decision-20261211.md](run-reports/p5-lpost11-gap-decision-20261211.md) · pkg-000155 unchanged · await OP **P6** |
 | 2026-12-11T12:29:57Z | P1 PLAN_APPLY STORY-SCR-CAPY-LPOST-11 Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-LPOST · pkg-000155 active · pkg-000154 activation none · t01–t07 Todo · gate OPEN · javascript-pro · Depends LPOST-02 · await OP P2 Soft≠Live |
+| 2026-12-21T13:30:17Z | P5 PLAN_APPLY r2 STORY-SCR-CAPY-DEBT-10 gap F-DOC-05 Soft≠Live | Plan | t07 · **pkg-000222** none · tip **pkg-000220** · `capydebt10_dec21_p5_gap_r2` · [decision](run-reports/p5-debt10-gap-r2-decision-20261221.md) · await **P6** · ≠ DONE |
+| 2026-12-21T13:31:56Z | P6 r2 STORY-SCR-CAPY-DEBT-10 gap t07 doc sync Soft≠Live | Execute | F-DOC-05 closed · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1331-capy-debt-10-p6-r2-gap.md) · tip **pkg-000220** · ≠ DONE |
+| 2026-12-21T13:25:18Z | P6 gap STORY-SCR-CAPY-DEBT-10 Soft≠Live | Execute | `capydebt10_dec21_p5_gap` · t05–t06 Done · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1325-capy-debt-10-p6-gap.md) · await **P7** · ≠ DONE |
+| 2026-12-21T13:23:17Z | P5 PLAN_APPLY STORY-SCR-CAPY-DEBT-10 gap scaffold Soft≠Live | Plan | t05–t06 · **pkg-000221** none · tip **pkg-000220** · `capydebt10_dec21_p5_gap` · [decision](run-reports/p5-debt10-gap-decision-20261221.md) · await **P6** · ≠ DONE |
+| 2026-12-21T13:19:36Z | P3 Execute STORY-SCR-CAPY-DEBT-10 fine event_id Soft≠Live | Code | t01→t04 · **4** mocha · gate PASS (unit) · [run-summary](run-reports/run-summary-20261221-1319-capy-debt-10-p3.md) · await **P4** · ≠ lifecycle DONE |
+| 2026-12-21T13:16:28Z | P1 PLAN_APPLY STORY-SCR-CAPY-DEBT-10 fine event_id Soft≠Live | Plan | REUSE **EPIC-SCR-CAPY-DEBT** · **pkg-000220** active · t01–t04 Todo · gate OPEN · **pkg-000218** `activation: none` · §Now REQ-08 · await OP P2 · ≠ Live Pass |
 | 2026-12-21T13:10:09Z | P6 gap STORY-SCR-CAPY-SOA-22 Soft≠Live | Execute | `capysoa22_dec21_p5_gap` · t06–t07 Done · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1310-capy-soa-22-p6-gap.md) · await **P7** · ≠ DONE |
 | 2026-12-21T13:08:19Z | P5 PLAN_APPLY SOA-22 gap scaffold Soft≠Live | Plan | t06–t07 · **pkg-000219** none · capysoa22_dec21_p5_gap · tip **pkg-000218** · [decision](run-reports/p5-soa22-gap-decision-20261221.md) · WAIVED F-INFO-01 · await **P6** |
 | 2026-12-21T13:03:57Z | P3 Execute STORY-SCR-CAPY-SOA-22 FromEnv DEBT_* keys Soft≠Live | Code | t01→t05 · **9** mocha · gate PASS (unit) · [run-summary](run-reports/run-summary-20261221-1303-capy-soa-22-p3.md) · await **P4** · ≠ lifecycle DONE |
@@ -1272,6 +1279,19 @@
 | t03 | task | […/task-scr-capybara-t03-cli-stderr-emit/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t03-cli-stderr-emit/) | done | pkg-000043 | stderr |
 | t04 | task | […/task-scr-capybara-t04-docs-stderr-stdout/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t04-docs-stderr-stdout/) | done | pkg-000043 | USER-MANUAL |
 | t05 | task | […/task-scr-capybara-t05-tests-and-story-gate/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-09-human-readable-debt-summary/task-scr-capybara-t05-tests-and-story-gate/) | done | pkg-000043 | story gate |
+
+## STORY-SCR-CAPY-DEBT-10 — fine event_id on fine() / debt.show card Soft≠Live
+
+| ID | Type | Path | Status | Pkg | Note |
+|----|------|------|--------|-----|------|
+| STORY-SCR-CAPY-DEBT-10 | story | [epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/) | 🟢 P7 r2 PASS (strict SSOT) | **pkg-000220** · **pkg-000222** none | [reaudit r2](../analysis/capybara-debt-10-fine-event-id-on-fine-and-show-p7-reaudit-r2.md) · OPEN **0** |
+| t01 | task | […/task-scr-capybara-t01-fine-returns-event-id/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t01-fine-returns-event-id/) | 🟢 P4 confirmed | pkg-000220 | fine() `fineId` |
+| t02 | task | […/task-scr-capybara-t02-show-card-fine-id/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t02-show-card-fine-id/) | 🟢 P4 confirmed | pkg-000220 | `activeFines` |
+| t03 | task | […/task-scr-capybara-t03-unit-harvest-payload-shape/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t03-unit-harvest-payload-shape/) | 🟢 P6 Done | pkg-000220 | F-COV-01 closed t06 |
+| t04 | task | […/task-scr-capybara-t04-story-acceptance-verification/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t04-story-acceptance-verification/) | 🟢 P4 confirmed | pkg-000220 | gate PASS |
+| t05 | task | […/task-scr-capybara-t05-backlog-pipeline-ssot-sync/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t05-backlog-pipeline-ssot-sync/) | 🟢 P6 Done | pkg-000221 none | F-DOC closed |
+| t06 | task | […/task-scr-capybara-t06-harvest-fine-id-contract-verify/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t06-harvest-fine-id-contract-verify/) | 🟢 P6 Done | pkg-000221 none | harvestFineId |
+| t07 | task | […/task-scr-capybara-t07-pipeline-technical-solution-sync/](epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t07-pipeline-technical-solution-sync/) | 🟢 P6 r2 Done | pkg-000222 none | F-DOC-05 closed |
 
 ## STORY-SCR-CAPY-ADV-01 — Advance journal + remainder projection
 

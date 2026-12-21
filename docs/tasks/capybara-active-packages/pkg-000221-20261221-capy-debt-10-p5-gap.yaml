@@ -1,0 +1,14 @@
+schema_version: 1
+package_sequence: 221
+created_at: "2026-12-21T13:23:17Z"
+label: capy-debt-10-p5-gap
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/EPIC-SCR-CAPY-DEBT.md
+decision_ref: capybara/docs/analysis/capybara-debt-10-fine-event-id-on-fine-and-show-p4-audit.md
+story_groups:
+- story_key: STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t05-backlog-pipeline-ssot-sync/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-DEBT/stories/STORY-SCR-CAPY-DEBT-10-fine-event-id-on-fine-and-show/task-scr-capybara-t06-harvest-fine-id-contract-verify/README.md
+activation: none
