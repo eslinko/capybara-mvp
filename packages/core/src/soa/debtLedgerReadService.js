@@ -124,6 +124,41 @@ function debtReadJournalFile(deps, child) {
 /**
  * @param {Array<Record<string, unknown>>} events
  * @param {string} debtId
+ * @returns {Array<{ fineId: string, amount: string, reason: string }>}
+ */
+function activeFinesOnCard(events, debtId) {
+  const cancelledIds = new Set();
+  for (const event of events) {
+    if (event?.debt_id !== debtId || event.type !== 'cancel-fine') {
+      continue;
+    }
+    if (event.operation_id != null && String(event.operation_id).trim()) {
+      cancelledIds.add(String(event.operation_id).trim());
+    }
+  }
+  const fines = [];
+  for (const event of events) {
+    if (event?.debt_id !== debtId || event.type !== 'fine') {
+      continue;
+    }
+    const fineId = String(event.event_id ?? '').trim();
+    if (!fineId || cancelledIds.has(fineId)) {
+      continue;
+    }
+    const raw = resolveDebtEventAmount(event);
+    const amount = typeof raw === 'string' ? raw : String(raw ?? '0');
+    fines.push({
+      fineId,
+      amount,
+      reason: typeof event.comment === 'string' ? event.comment : '',
+    });
+  }
+  return fines;
+}
+
+/**
+ * @param {Array<Record<string, unknown>>} events
+ * @param {string} debtId
  * @param {number} decimals
  * @param {Date} now
  */
@@ -180,6 +215,7 @@ function debtCardFor(events, debtId, decimals, now) {
       reason: event.comment ?? '',
       dates: event.dates ?? [],
     })),
+    activeFines: activeFinesOnCard(events, debtId),
   };
 }
 

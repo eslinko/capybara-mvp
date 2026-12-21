@@ -692,6 +692,7 @@ class DebtLedgerOrchestrator {
       confirmed: true,
       child,
       debtId,
+      fineId: written.event.event_id,
       remainder: written.event.remainder_after,
       onChainBalanceChanged: false,
     };
