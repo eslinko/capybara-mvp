@@ -131,6 +131,28 @@ function latestFineEventId(showPayload) {
   return '';
 }
 
+function firstNonEmpty(...vals) {
+  for (const v of vals) {
+    const s = v == null ? '' : String(v).trim();
+    if (s) return s;
+  }
+  return '';
+}
+
+function harvestFineId(finePayload, showPayload) {
+  const fineRes = invokeResult(finePayload);
+  const showRes = invokeResult(showPayload);
+  return firstNonEmpty(
+    fineRes?.fineId,
+    fineRes?.id,
+    deepFind(fineRes, 'fineId'),
+    deepFind(fineRes, 'event_id'),
+    latestFineEventId(showPayload),
+    deepFind(showRes, 'fineId'),
+    deepFind(showRes, 'event_id'),
+  );
+}
+
 /**
  * @typedef {{ id: string, result: string, note: string, raw?: string }} MatrixRow
  */
@@ -1142,4 +1164,9 @@ async function runFullMatrix(pre) {
   };
 }
 
-module.exports = { runFullMatrix, parseToolPayload, HOST_DEFAULT };
+module.exports = {
+  runFullMatrix,
+  parseToolPayload,
+  HOST_DEFAULT,
+  harvestFineId,
+};
