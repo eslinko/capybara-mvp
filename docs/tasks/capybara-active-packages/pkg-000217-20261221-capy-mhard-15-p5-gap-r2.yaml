@@ -1,0 +1,13 @@
+schema_version: 1
+package_sequence: 217
+created_at: "2026-12-21T11:17:51Z"
+label: capy-mhard-15-p5-gap-r2
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/analysis/capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t10-backlog-nested-t-mapper-sync/README.md
+activation: none

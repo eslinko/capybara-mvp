@@ -1,0 +1,18 @@
+schema_version: 1
+package_sequence: 215
+created_at: "2026-12-21T11:00:53Z"
+label: capy-mhard-15-local-mock-debt-repay-journal-revalidate
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t01-local-mock-repay-amount-backfill/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t02-debt-summary-bastian-tristan-after-seam/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t03-full-matrix-evidence-new-file/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t04-matrix-skip-fail-honesty-e32-e71/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t05-mhard12-13-tip-lock-prod-untouched/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t06-story-acceptance-verification/README.md
+activation: active

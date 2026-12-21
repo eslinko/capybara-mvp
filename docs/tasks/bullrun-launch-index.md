@@ -2,9 +2,9 @@
 
 ## Актуальная точка (Builder Queue)
 
-- **Now (LPOST-15):** P6/P7 gap closed Soft≠Live · P7 PASS `2026-12-21T10:56:43Z` · **pkg-000213** active · **pkg-000214** none · OPEN TASKED **0** · gate **7** unit · await **OP P8** lifecycle · **≠** lifecycle DONE · [run-summary](run-reports/run-summary-20261221-1056-capy-lpost-15-gap-followup.md) · [p7 reaudit](../analysis/capybara-lpost-15-repay-settled-amount-kind-roundtrip-p7-reaudit.md) · [decision](run-reports/p5-lpost15-gap-decision-20261221.md)
+- **Now (MHARD-15):** P6 r2 gap closed `2026-12-21T11:18:47Z` · OPEN gaps **0** · **pkg-000215** tip · await **P8** lifecycle · [p6 r2 summary](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) · **≠** Live Pass · MHARD-12/13 **BLOCKED**
+- **Prior (LPOST-15):** P6/P7 gap closed · P8 `c5acebd` `ede9dd3` `637f6f5` · **pkg-000213** superseded (`activation: none`) · **pkg-000214** none · gate **7** unit
 - **Prior (MHARD-14):** Product Done Soft≠Live · P8 `becc304` `ac01f69` `f5539c9` · **pkg-000210** superseded (`activation: none`) · OPEN gaps **0** · **≠** lifecycle DONE
-- **Backlog next Soft≠Live:** MHARD-15 after LPOST-15 execute · [MHARD-15](backlog-stories/capybara-mcp-live-hardening/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md) · pkg Absent · name≠create
 - **Prior (LPOST-14):** P6 gap **Done** `2026-12-19T15:16:06Z` · **pkg-000208** superseded · **pkg-000209** none · gate PASS (unit) · [run-summary](run-reports/run-summary-20261219-1516-capy-lpost-14-p6-gap.md)
 - **Prior (MHARD-13):** P6 gap closed `2026-12-19T13:57:35Z` · **pkg-000205** · pkg-000207 none
 - **Prior (MHARD-12):** P6 gap doc `2026-12-19T13:45:19Z` · gate **BLOCKED (E24)** · **pkg-000204** · **pkg-000206** none
@@ -605,6 +605,14 @@
 | 2026-12-11 | P7 reaudit STORY-SCR-CAPY-LPOST-11 Soft≠Live | Validate | [reaudit-…-2026-12-11.md](../analysis/reaudit-STORY-SCR-CAPY-LPOST-11-child-from-transfer-side-2026-12-11.md) **PASS** · wave complete · OPEN **0** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · await OP **P8** · ≠ DONE |
 | 2026-12-11T12:34:06Z | P5 PLAN_APPLY LPOST-11 gap scaffold Soft≠Live | Plan | safe-override `capylpost11_dec11_audit_followup` · t08 **F-COV-01** · t09 **F-DOC-01** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · [p5-lpost11-gap-decision-20261211.md](run-reports/p5-lpost11-gap-decision-20261211.md) · pkg-000155 unchanged · await OP **P6** |
 | 2026-12-11T12:29:57Z | P1 PLAN_APPLY STORY-SCR-CAPY-LPOST-11 Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-LPOST · pkg-000155 active · pkg-000154 activation none · t01–t07 Todo · gate OPEN · javascript-pro · Depends LPOST-02 · await OP P2 Soft≠Live |
+| 2026-12-21T11:18:47Z | [run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) | Execute | P6 r2 Done · F-DOC-01 closed · OPEN **0** · **≠** DONE |
+| 2026-12-21T11:17:51Z | P5 PLAN_APPLY MHARD-15 gap r2 scaffold Soft≠Live | Plan | t10 · **pkg-000217** · capymhard15_dec21_p5_gap_r2 · tip **pkg-000215** |
+| 2026-12-21T11:15:51Z | [capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit.md](../analysis/capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit.md) | Re-audit | P7 FAIL · OPEN F-DOC-01 |
+| 2026-12-21T11:14:31Z | [run-summary-20261221-1114-capy-mhard-15-p6-gap.md](run-reports/run-summary-20261221-1114-capy-mhard-15-p6-gap.md) | Execute | P6 Done · E32–E40 9/9 · **≠** DONE |
+| 2026-12-21T11:11:35Z | P5 PLAN_APPLY MHARD-15 gap scaffold Soft≠Live | Plan | t07–t09 · **pkg-000216** activation none · capymhard15_dec21_p5_gap · tip **pkg-000215** |
+| 2026-12-21T11:08:09Z | [capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p4-audit.md](../analysis/capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p4-audit.md) | Audit | P4 PASS Soft≠Live · 7 gaps · **≠** DONE |
+| 2026-12-21T11:05:42Z | [run-summary-20261221-1105-capy-mhard-15-p3.md](run-reports/run-summary-20261221-1105-capy-mhard-15-p3.md) Soft≠Live | Execute | P3 Done · matrix 43/43 · E10/E11 pass · t01 no-op · **≠** DONE · await P4 |
+| 2026-12-21T11:00:53Z | P1 PLAN_APPLY STORY-SCR-CAPY-MHARD-15 local mock debt repay revalidate Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-MHARD · **pkg-000215** active · t01–t06 Todo · gate OPEN · **pkg-000213** `activation: none` · tip no flip MHARD-12/13 · await OP P2 · ≠ Live Pass |
 | 2026-12-21T10:56:30Z | [run-summary-20261221-1056-capy-lpost-15-gap-followup.md](run-reports/run-summary-20261221-1056-capy-lpost-15-gap-followup.md) Soft≠Live | Execute | P6 gap · t08–t09 CLOSED · F-DOC-01/02/03 · F-COV-01 · F-INFO-02 · **7** LPOST-15 · OPEN **0** · await P7 · ≠ DONE |
 | 2026-12-21T10:53:27Z | P5 PLAN_APPLY STORY-SCR-CAPY-LPOST-15 gap Soft≠Live | Plan | t08–t09 scaffold · **pkg-000214** none · pointer **pkg-000213** · `capylpost15_dec21_p5_gap` · OPEN F-DOC-01/02/03 · F-COV-01 · F-INFO-02 · WAIVED F-INFO-01 · [decision](run-reports/p5-lpost15-gap-decision-20261221.md) · await P6 |
 | 2026-12-21T10:48:58Z | [run-summary-20261221-1048-capy-lpost-15-p3.md](run-reports/run-summary-20261221-1048-capy-lpost-15-p3.md) Soft≠Live | Execute | P3 Done · t01–t07 CLOSED · gate PASS unit · **6** LPOST-15 · await P4 · ≠ story DONE |
@@ -1690,6 +1698,23 @@
 | t08 | task | […/task-scr-capybara-t08-backlog-pipeline-gate-ssot-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-14-payout-daily-phase-b-persist/task-scr-capybara-t08-backlog-pipeline-gate-ssot-sync/) | ✅ P6 CLOSED Soft≠Live | pkg-000211 none | F-DOC-01/02 · F-INFO-01 |
 | t09 | task | […/task-scr-capybara-t09-runtime-probe-recheck-doc/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-14-payout-daily-phase-b-persist/task-scr-capybara-t09-runtime-probe-recheck-doc/) | ✅ P6 CLOSED `2026-12-19T19:16:01Z` | pkg-000211 none | F-RUNTIME-01 · F-COV-01 |
 | t10 | task | […/task-scr-capybara-t10-backlog-meta-p6-complete-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-14-payout-daily-phase-b-persist/task-scr-capybara-t10-backlog-meta-p6-complete-sync/) | ✅ P6 r2 CLOSED `2026-12-19T19:19:50Z` | pkg-000212 none | F-DOC-02 |
+
+## STORY-SCR-CAPY-MHARD-15 — local mock debt repay journal revalidate Soft≠Live
+
+| Key | Type | Path | Status | Input package | Notes |
+|---|---|---|---|---|---|
+| STORY-SCR-CAPY-MHARD-15 | story | […/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/) | P6 r2 gap closed | **pkg-000215** tip | OPEN gaps 0 · await P8 |
+| GATE | gate | […/story-acceptance-gate-STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/story-acceptance-gate-STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md) | ✅ PASS local | pkg-000215 | Verified `2026-12-21T11:05:42Z` |
+| t01 | task | […/task-scr-capybara-t01-local-mock-repay-amount-backfill/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t01-local-mock-repay-amount-backfill/) | 🟢 P3 Done | pkg-000215 | AC-H15-01 no-op |
+| t02 | task | […/task-scr-capybara-t02-debt-summary-bastian-tristan-after-seam/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t02-debt-summary-bastian-tristan-after-seam/) | 🟢 P3 Done | pkg-000215 | E10/E11 |
+| t03 | task | […/task-scr-capybara-t03-full-matrix-evidence-new-file/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t03-full-matrix-evidence-new-file/) | 🟢 P3 Done | pkg-000215 | 43/43 |
+| t04 | task | […/task-scr-capybara-t04-matrix-skip-fail-honesty-e32-e71/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t04-matrix-skip-fail-honesty-e32-e71/) | 🟢 P3 Done | pkg-000215 | skip honesty |
+| t05 | task | […/task-scr-capybara-t05-mhard12-13-tip-lock-prod-untouched/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t05-mhard12-13-tip-lock-prod-untouched/) | 🟢 P3 Done | pkg-000215 | BLOCKED lock |
+| t06 | task | […/task-scr-capybara-t06-story-acceptance-verification/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t06-story-acceptance-verification/) | 🟢 P3 Done | pkg-000215 | gate |
+| t07 | task | […/task-scr-capybara-t07-backlog-dashboard-ssot-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t07-backlog-dashboard-ssot-sync/) | 🟢 P6 Done | pkg-000216 | F-DOC closed |
+| t08 | task | […/task-scr-capybara-t08-matrix-e32-e40-preconditions/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t08-matrix-e32-e40-preconditions/) | 🟢 P6 Done | pkg-000216 | E32–E40 9/9 |
+| t09 | task | […/task-scr-capybara-t09-evidence-hygiene-auth-wording/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t09-evidence-hygiene-auth-wording/) | 🟢 P6 Done | pkg-000216 | F-REG/EVID |
+| t10 | task | […/task-scr-capybara-t10-backlog-nested-t-mapper-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t10-backlog-nested-t-mapper-sync/) | 🟢 P6 r2 Done | pkg-000217 | F-DOC-01 closed |
 
 ## STORY-SCR-CAPY-MHARD-03 — Money config preflight EMCP_CONFIG_MONEY Soft≠Live
 

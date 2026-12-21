@@ -7,7 +7,7 @@
 - delivery: `subagent`
 - overnight: `on`
 - created: `2026-12-21T10:42:21Z`
-- Updated: `2026-12-21T10:56:43Z`
+- Updated: `2026-12-21T11:19:47Z`
 - status: `running` · queue=2
 - working plan: `.cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md`
 - process: `capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md`
@@ -31,8 +31,8 @@
 
 | # | story path | status | current phase | blocked_reason |
 |---|------------|--------|---------------|----------------|
-| 1 | `…/STORY-SCR-CAPY-LPOST-15-repay-settled-amount-kind-roundtrip.md` | IN_PROGRESS | P8 | — |
-| 2 | `…/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md` | QUEUED | — | hard LPOST-15 Soft≠Live |
+| 1 | `…/STORY-SCR-CAPY-LPOST-15-repay-settled-amount-kind-roundtrip.md` | DONE Soft≠Live | P8 | P7 PASS Soft≠Live · commits c5acebd/ede9dd3/637f6f5 Soft≠Live · no push Soft≠Live · ahead 20 Soft≠Live · ≠ LPOST Pass / Live Pass · ≠ lifecycle DONE in pipeline Meta Soft≠Live |
+| 2 | `…/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate.md` | IN_PROGRESS | P8 | — |
 
 ## Per-story checklist
 
@@ -45,10 +45,20 @@
 - [x] P5a · P5b t08/t09 scaffold Soft≠Live · pkg-000214 activation none Soft≠Live · pointer pkg-000213 Soft≠Live
 - [x] P6 t08/t09 Done Soft≠Live · OP mocha **7 passing** Soft≠Live · listDebtPayloads test Present Soft≠Live · dashboard Updated still `10:48:58Z` / 6 tests Soft≠Live
 - [x] P7 `capybara-lpost-15-repay-settled-amount-kind-roundtrip-p7-reaudit.md` Soft≠Live · PASS Soft≠Live · OPEN 0 Soft≠Live
-- [ ] P8…
+- [x] P8 no-push · c5acebd/ede9dd3/637f6f5 Soft≠Live · dashboard Updated `2026-12-21T10:58:13Z` Soft≠Live · DONE Soft≠Live
 
 ### 2 — MHARD-15
-- [ ] after LPOST-15 Soft≠Live · P1.3a · P1.3b · P2 · P3 · P4…
+- [x] P1.3a `.cursor/plans/p1_capy_mhard15_scaffold_20261221T105954Z.plan.md` Soft≠Live
+- [x] P1.3b pkg-000215 Soft≠Live · t01–t06 Present Soft≠Live · pointer pkg-000215 Soft≠Live
+- [x] P2 `--verify` ok 6 paths Soft≠Live · window MHARD-15 Soft≠Live
+- [x] P3 t01 no-op Soft≠Live · E10/E11 pass Soft≠Live · new evidence Present Soft≠Live · E36/E39 fail Soft≠Live · E35/E37/E40/E41/E71 skip Soft≠Live · MHARD-12/13 BLOCKED Soft≠Live
+- [x] P4 audit `capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p4-audit.md` Soft≠Live · PASS Soft≠Live · F-DOC-01/02/03 · F-SCOPE-01 · F-REG-01 · F-EVID-01 · F-INFO-01 Soft≠Live
+- [x] P5a · P5b t07–t09 scaffold Soft≠Live · pkg-000216 activation none Soft≠Live · pointer pkg-000215 Soft≠Live
+- [x] P6 t07–t09 Done Soft≠Live · P6 dump `/tmp/mhard15-matrix-2026-12-21T111418640Z.json` Present Soft≠Live · E32–E40 skip 0 Soft≠Live · Bearer lexicon gone from MHARD-15 evidence Soft≠Live
+- [x] P7 FAIL Soft≠Live · OPEN 1 F-DOC-01 Nested T t02 mapper L68 Soft≠Live · UTC `2026-12-21T11:15:51Z` Soft≠Live
+- [x] P5 r2 scaffold t10 pkg-000217 Soft≠Live · P6 r2 F-DOC-01 Nested T L70 `repay-settled` L17–18 Soft≠Live · t10 Done `11:18:47Z` Soft≠Live
+- [x] P7 r2 `capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit-r2.md` Soft≠Live · PASS Soft≠Live · OPEN 0 Soft≠Live · UTC `2026-12-21T11:19:27Z` Soft≠Live
+- [ ] P8…
 
 ## Handoff log
 
@@ -65,6 +75,21 @@
 | 2026-12-21T10:53:27Z | LPOST-15 | P5b | BLD | t08/t09 README Present Soft≠Live · pkg-000214 activation none Soft≠Live · pointer pkg-000213 Soft≠Live · OP `--verify` ok 7 paths Soft≠Live · `--check-dates` ok Soft≠Live · run_mode capylpost15_dec21_p5_gap Soft≠Live |
 | 2026-12-21T10:56:23Z | LPOST-15 | P6 | BLD+OP | t08/t09 CLOSED Soft≠Live · mocha **7 passing** Soft≠Live · F-COV-01 `listDebtPayloads` L158–165 Present Soft≠Live · backlog Validation Gate `[x]` Soft≠Live · INDEX footer P6 closed Soft≠Live · pointer pkg-000213 Soft≠Live · dashboard still 6 tests Soft≠Live |
 | 2026-12-21T10:56:43Z | LPOST-15 | P7 | VAL | reaudit Present Soft≠Live · PASS Soft≠Live · OPEN 0 Soft≠Live · F-INFO-01 WAIVED Soft≠Live · dashboard lag noted not wave OPEN Soft≠Live |
+| 2026-12-21T10:58:13Z | LPOST-15 | P8 | BLD | commits c5acebd/ede9dd3/637f6f5 Soft≠Live · dashboard Updated 10:58:13Z Soft≠Live · 7 tests Soft≠Live · no push Soft≠Live · ahead 20 Soft≠Live · DONE Soft≠Live · mapper `repay` Present Soft≠Live |
+| 2026-12-21T10:59:54Z | MHARD-15 | P1.3a | BLD | PLAN_DRAFT only Soft≠Live · pipeline/pkg still Absent Soft≠Live · pointer pkg-000213 Soft≠Live |
+| 2026-12-21T11:00:53Z | MHARD-15 | P1.3b | BLD | pipeline t01–t06 Present Soft≠Live · pkg-000215 created_at 11:00:53Z Soft≠Live · pointer active Soft≠Live · gate OPEN Soft≠Live |
+| 2026-12-21T11:02:58Z | MHARD-15 | P2 | OP | `--verify` ok 6 paths pkg-000215 Soft≠Live · `--check-dates` ok Soft≠Live · write-build-window story-key MHARD-15 Soft≠Live · health 200 Soft≠Live · 55321/55322 open Soft≠Live |
+| 2026-12-21T11:05:42Z | MHARD-15 | P3 | BLD | evidence `mhard15-local-mock-debt-repay-journal-revalidate-evidence.md` Present Soft≠Live · script `mhard15-execute-local-revalidate.js` Present Soft≠Live · dump `/tmp/mhard15-matrix-2026-12-21T110529368Z.json` Present Soft≠Live · backfill no-op Soft≠Live · E10/E11 pass Soft≠Live · gate PASS local Soft≠Live · MHARD-12/13 BLOCKED Soft≠Live · Bearer not logged Soft≠Live |
+| 2026-12-21T11:07:40Z | MHARD-15 | P3-verify | OP | `--verify --check-dates` ok 6 paths Soft≠Live · dump Present Soft≠Live · rerun MHARD-12 file unchanged vs HEAD Soft≠Live · historical execute-evidence dirty is MHARD-14 leftover Soft≠Live · dashboard epic row still MHARD-15 Todo Soft≠Live · backlog Meta pipeline still “gate OPEN” Soft≠Live |
+| 2026-12-21T11:08:09Z | MHARD-15 | P4 | VAL | audit Present Soft≠Live · PASS Soft≠Live · Med+ OPEN 0 Soft≠Live · F-DOC-01/02/03 · F-SCOPE-01 · F-REG-01 · F-EVID-01 · F-INFO-01 Soft≠Live · ≠ lifecycle DONE Soft≠Live |
+| 2026-12-21T11:10:03Z | MHARD-15 | P5a | BLD | PLAN_DRAFT Soft≠Live · t07–t09 preview Soft≠Live · OP disk t07 Absent · pkg-000216 Absent · pointer pkg-000215 Soft≠Live |
+| 2026-12-21T11:11:35Z | MHARD-15 | P5b | BLD | t07–t09 README Present Soft≠Live · pkg-000216 activation none Soft≠Live · pointer pkg-000215 Soft≠Live · OP `--verify` ok 6 paths Soft≠Live · `--check-dates` ok Soft≠Live · run_mode capymhard15_dec21_p5_gap Soft≠Live |
+| 2026-12-21T11:14:31Z | MHARD-15 | P6 | BLD | t07–t09 CLOSED Soft≠Live · dump T111418640Z Present Soft≠Live · E32–E40 9/9 pass/fail Soft≠Live · evidence dual-auth wording Soft≠Live · dashboard L200 Product Done Soft≠Live · `--verify --check-dates` ok Soft≠Live · gate Verified still 11:05:42Z Soft≠Live · Nested T t02 still cites mapper L68 type repay Soft≠Live |
+| 2026-12-21T11:15:51Z | MHARD-15 | P7 | VAL | P7 FAIL Soft≠Live · OPEN 1 F-DOC-01 Nested T L70 Soft≠Live · F-DOC-02/03 F-SCOPE-01 F-REG-01 F-EVID-01 CLOSED Soft≠Live · F-INFO-01 WAIVED Soft≠Live · OP disk Nested T L70 `mapper L68 type repay` Present Soft≠Live · mapper code L18 `repay-settled` Soft≠Live · next P5 r2 Soft≠Live |
+| 2026-12-21T11:17:11Z | MHARD-15 | P5a r2 | BLD | PLAN_DRAFT `p5_capy_mhard15_gap_r2_20261221T111711Z.plan.md` Soft≠Live · t10 Absent Soft≠Live · pkg-000217 Absent Soft≠Live · `$planFile` r2 section Absent Soft≠Live · pointer pkg-000215 Soft≠Live · overnight GATE auto-approve Soft≠Live |
+| 2026-12-21T11:18:23Z | MHARD-15 | P5b r2 | BLD | t10 README Present Soft≠Live · pkg-000217 activation none Soft≠Live · run_mode capymhard15_dec21_p5_gap_r2 Soft≠Live · pointer pkg-000215 Soft≠Live · OP `--verify --check-dates` ok 6 paths Soft≠Live · Nested T L70 still stale Soft≠Live · TASKED=1 → P6 Soft≠Live |
+| 2026-12-21T11:19:05Z | MHARD-15 | P6 r2 | BLD | t10 Done `11:18:47Z` Soft≠Live · Nested T L70 `repay` → `repay-settled` L17–18 Soft≠Live · `mapper L68` Absent Soft≠Live · pkg-000215 unchanged Soft≠Live · OP `--verify --check-dates` ok Soft≠Live · MHARD-12/13 BLOCKED Soft≠Live |
+| 2026-12-21T11:19:27Z | MHARD-15 | P7 r2 | VAL | reaudit-r2 Present Soft≠Live · PASS Soft≠Live · OPEN 0 Soft≠Live · F-DOC-01 CLOSED Soft≠Live · F-INFO-01 WAIVED Soft≠Live · OP Nested T L70 `repay-settled` Present Soft≠Live · next P8 Soft≠Live |
 
 ## Stop-rules
 

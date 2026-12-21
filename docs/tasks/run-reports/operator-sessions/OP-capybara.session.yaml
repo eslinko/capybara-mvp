@@ -2,20 +2,22 @@ builder_project: capybara
 op_chat_title: OP-capybara
 builder_chat_title: BLD-capybara
 validator_chat_title: VAL-capybara
-builder_agent_id: 1d4f6b4f-3fd5-43f4-9173-d6702cd2953c
-validator_agent_id: f26211f8-aa04-4d53-90d5-dd25d595148b
+builder_agent_id: 1971a416-9894-49ba-a027-29c067872c1e
+validator_agent_id: daef3b6e-f741-4055-98a2-c7e71ae93835
 bind_mode: task
 delivery: subagent
 process_file: capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md
-working_plan: .cursor/plans/OP-capybara-jnorm08-13-20261208.plan.md
+working_plan: .cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md
 overnight: on
 pause_after_story: false
 auto_approve_plan: true
 stop_only_on: explicit operator стоп|stop|pause|halt
-status: ready
-queue: JNORM-08,JNORM-09,JNORM-10,JNORM-11,JNORM-12,JNORM-13
-Updated: 2026-12-08T13:55:22Z
+status: running
+queue: LPOST-15,MHARD-15
+Updated: 2026-12-21T10:42:21Z
 status_note: >-
-  wave jnorm08-13 bootstrap Soft≠Live · tip pkg-000129 ·
-  Nested T 08…13 Absent Soft → P1.3 required ·
-  Soft≠Live · ≠ invent Live Pass / REQ-16 Done
+  wave lpost15-mhard15 Soft≠Live · $queueSpec paste LPOST-15 then MHARD-15 Soft≠Live ·
+  execute LPOST-15 → MHARD-15 Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live ·
+  tip pkg-000210 Soft≠Live · agent ids live Soft≠Live ·
+  MHARD-12/13 leftover OOS Soft≠Live ·
+  ≠ invent Live Pass / REQ-15 Accept Soft≠Live

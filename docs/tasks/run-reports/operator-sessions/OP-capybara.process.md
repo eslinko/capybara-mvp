@@ -1,60 +1,53 @@
-# OP-capybara.process — JNORM-08…13
+# OP-capybara.process — mirror
 
-Mirror of working plan (no agent ids).
-**Working plan:** [`.cursor/plans/OP-capybara-jnorm08-13-20261208.plan.md`](../../../../../.cursor/plans/OP-capybara-jnorm08-13-20261208.plan.md)
-**Updated:** `2026-12-08T13:55:22Z`
+**Working plan:** [`.cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md`](../../../../../.cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md)  
+**Runtime SSOT:** `docs/methodology/Zeya888-builder-queue/guides/orchestrator-builder-reference.md`  
+**NO agent ids in this file.**
 
 ## Model
 
-- OP orchestrate only · delivery=subagent · overnight=on
-- Exactly 2 agents: BLD-capybara + VAL-capybara
-- Verbatim fences · ROLE_LOCK each phase · no operator paste
-- Agent ids **only** in `OP-capybara.session.yaml`
+- delivery=`subagent` · overnight=`on` · pause_after_story=`false` · auto_approve_plan=`true`
+- Titles: OP-capybara / BLD-capybara / VAL-capybara
+- Fences verbatim · ROLE_LOCK every Task · OP no product code · no invent AC · P8 no-push
 
 ## Overnight
 
-| Rule | Behavior |
-|------|----------|
-| Stop | only `стоп`/`stop`/`pause`/`halt` |
-| P1.3b / P5b GATE | auto-approve |
-| After P8/DONE/BLOCKED | next story immediately |
-| P8 | local no-push |
+| Правило | Поведение |
+|---------|-----------|
+| Стоп | стоп\|stop\|pause\|halt only |
+| GATE P1.3b/P5b | auto-approve |
+| After P8/DONE/BLOCKED | next QUEUED immediately |
+| P8 | local · no push |
 
 ## Constants
 
-| Var | Value |
-|-----|-------|
+| Variable | Value |
+|----------|-------|
 | `$builderProject` | `capybara` |
 | `$tasksRoot` | `capybara/docs/tasks` |
 | `$planFile` | `.cursor/plans/Capybara_builder.plan.md` |
 | `$verifyCmd` | `python3 docs/methodology/Zeya888-builder-queue/cli/builder_resolve_queue.py --project capybara --verify` |
 | contract | `docs/methodology/Zeya888-builder-queue/contracts/capybara-operator-contract.md` |
 | dashboard | `capybara/docs/tasks/capybara-backlog-dashboard.md` |
-| `$backlogIndex` | `capybara/docs/tasks/backlog-stories/INDEX.md` |
-| `$p13Appendix` | contract §7 naming (`task-scr-capybara-tNN-*`) |
-| hasUxPipeline | false → clean P1.3/P3/P4 |
-| tip pre-wave | `pkg-000129` |
-| epic | `EPIC-SCR-CAPY-JNORM` Present → reuse |
-| skill | story Meta `javascript-pro` |
+| skill | story Meta `javascript-pro` Soft≠Live |
+| hasUxPipeline | false |
+| tip | `pkg-000210` Soft≠Live · LPOST-15/MHARD-15 pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live |
+| epic | LPOST + MHARD REUSE Soft≠Live |
 
-## Queue (6)
+## Queue
 
-1. JNORM-08 … remigrate-mapper-amounts-timestamps-tx
-2. JNORM-09 … attrs-residual-population
-3. JNORM-10 … payload-nullable-columns-primary-write
-4. JNORM-11 … list-projections-columns-primary
-5. JNORM-12 … residual-unbound-activity-bind
-6. JNORM-13 … child-ledger-view-and-payload-drop-gate
-
-**mode:** sequential · Soft≠Live · Nested T Absent → P1.3 required each
+`$queueSpec` paste: LPOST-15 · MHARD-15  
+Execute: **LPOST-15 → MHARD-15** Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live  
+MHARD-12/13 leftover body: OOS this queue Soft≠Live
 
 ## Plan-sim + ROLE_LOCK
 
-P1.3a/P5a PLAN_DRAFT → auto GATE → PLAN_APPLY.
-ROLE_LOCK prepend every Task fence. Fixed `$planFile` @attach only.
+P1.3a/P5a PLAN_DRAFT → auto GATE → P1.3b/P5b PLAN_APPLY  
+ROLE_LOCK prepend every Task · ephemeral `p1_*`/`p5_*` only · `$planFile` @attach only
 
 ## Phase script
 
 ```text
-P1.3a → auto → P1.3b → P2 → P3 → P4 → [gaps] P5… → P8 no-push → next
+P1.3a → auto → P1.3b → P2 → P3 → P4
+→ [gaps] P5a → auto → P5b → (P6 if TASKED>0) → P7 → P8 no-push → next
 ```
