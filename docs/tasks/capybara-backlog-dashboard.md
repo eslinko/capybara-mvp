@@ -4,7 +4,7 @@
 > **Legacy archive:** [`backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md`](backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md)
 > **Story registry (historical + Done):** [`backlog-stories/INDEX.md`](backlog-stories/INDEX.md)
 > **Bullrun tip (CLI waves):** [`bullrun-launch-index.md`](bullrun-launch-index.md)
-> **Updated:** `2026-12-21T14:02:44Z` · **Last change:** recount **MHARD-16** Product Done Soft≠Live · P7 r1 OPEN **0** · tip **pkg-000223** · P8 pending · §Now остаётся REQ-08 ACL · **≠** lifecycle DONE · ≠ Live Pass / REQ-15 Accept
+> **Updated:** `2026-12-21T14:05:19Z` · **Last change:** recount **MHARD-16** Product Done Soft≠Live · P7 r1 OPEN **0** · P8 `ba7b8ef` `cfe6d23` · tip **pkg-000223** · §Now остаётся REQ-08 ACL · **≠** lifecycle DONE · ≠ Live Pass / REQ-15 Accept
 
 ---
 
@@ -16,7 +16,7 @@
 | 1 | Railway host | **Done** (REQ-07 Accepted; HOST-01…03 Done on disk; remote health OK) |
 | 2 | Identity runtime | **In progress** (EDGE+SBPORT Done · WPROOF-01…10 Done Soft≠Live · WPROOF-11 Open local Connector URL · REQ-09/10 Accepted · REQ-08 ACL residual) |
 | 3 | Postgres durability (identity + journals) | **Todo** (REQ-12 Draft · REQ-14 JCUT Soft≠Live · REQ-16 Draft · JNORM-01…13 Done Soft≠Live · tip pkg-000135 Soft≠Live · Live residual Soft≠Live) |
-| 4 | MCP + Skill | **Residual** (MCP-01…11 Done Soft≠Live · MHARD-05…11 Product Done Soft≠Live · MHARD-12 Execute BLOCKED · MHARD-13 BLOCKED overall · MHARD-14·15 Product Done Soft≠Live · открыты MCP-07 и MHARD-04 · REQ-18 SOA Soft≠Live · REQ-19 SOA-05…09 Soft≠Live · REQ-20 SOA-10…14 Soft≠Live · REQ-21 SOA-15…21 Product Done Soft≠Live · Live Pass Absent) |
+| 4 | MCP + Skill | **Residual** (MCP-01…11 Done Soft≠Live · MHARD-05…11 Product Done Soft≠Live · MHARD-12 Execute BLOCKED · MHARD-13 BLOCKED overall · MHARD-14·15·16 Product Done Soft≠Live · открыты MCP-07 и MHARD-04 · REQ-18 SOA Soft≠Live · REQ-19 SOA-05…09 Soft≠Live · REQ-20 SOA-10…14 Soft≠Live · REQ-21 SOA-15…21 Product Done Soft≠Live · Live Pass Absent) |
 | 5 | Family pilot | Todo |
 
 | Metric | Value |
@@ -37,7 +37,7 @@
 ## §Now
 
 **REQ-08** live ACL / unauth deny gate — Phase 2 focus.
-Phase 3 JNORM Soft Done Soft≠Live (01…13 · tip pkg-000135 Soft≠Live · Live remigrate/view/DROP residual Soft≠Live) · LPOST-15 / MHARD-15 Product Done Soft≠Live — **not §Now** · JCUT-06 Confirm Soft≠Live · Phase 4 MCP-01…11 Done Soft≠Live, открытый остаток MCP-07 и MHARD-04 · REQ-18 SOA Soft≠Live · REQ-19 SOA-05…09 Soft≠Live · REQ-20 SOA Soft≠Live · REQ-21 SOA-15…21 Product Done Soft≠Live — **not §Now** until OP shifts.
+Phase 3 JNORM Soft Done Soft≠Live (01…13 · tip pkg-000135 Soft≠Live · Live remigrate/view/DROP residual Soft≠Live) · LPOST-15 / MHARD-15 / MHARD-16 Product Done Soft≠Live — **not §Now** · JCUT-06 Confirm Soft≠Live · Phase 4 MCP-01…11 Done Soft≠Live, открытый остаток MCP-07 и MHARD-04 · REQ-18 SOA Soft≠Live · REQ-19 SOA-05…09 Soft≠Live · REQ-20 SOA Soft≠Live · REQ-21 SOA-15…21 Product Done Soft≠Live — **not §Now** until OP shifts.
 
 ---
 
@@ -92,7 +92,7 @@ Phase 3 JNORM Soft Done Soft≠Live (01…13 · tip pkg-000135 Soft≠Live · Li
 | [capybara-journal-normalize-user-bind-remigration](backlog-stories/capybara-journal-normalize-user-bind-remigration/) | 18 | 13 Done Soft≠Live | 5 | JNORM-01…13 Done Soft≠Live · JNORM-14…18 Todo Soft≠Live · tip pkg-000135 Soft≠Live · REQ-16 Draft Soft≠Live |
 | [capybara-ledger-postings-and-documents](backlog-stories/capybara-ledger-postings-and-documents/) | 15 | LPOST-01…05 Done · LPOST-07…09/11…15 follow-on Soft≠Live | LPOST-06 Todo · LPOST-10 Todo | package INDEX Soft≠Live · REQ-17 Draft · LPOST-14 Done · LPOST-15 Product Done |
 | [capybara-mcp-family-tools-and-skill](backlog-stories/capybara-mcp-family-tools-and-skill/) | 11 | 11 | 0 | Done Soft≠Live · MCP-01…11 Done · queue exhausted Soft≠Live |
-| [capybara-mcp-live-hardening](backlog-stories/capybara-mcp-live-hardening/) | 15 | MHARD-01…03,05…11,14,15 Product Done Soft≠Live · MHARD-04 Residual | MHARD-12 BLOCKED · MHARD-13 BLOCKED | REQ-15 Draft · tip pkg-000215 · tip no flip MHARD-12/13 |
+| [capybara-mcp-live-hardening](backlog-stories/capybara-mcp-live-hardening/) | 16 | MHARD-01…03,05…11,14,15,16 Product Done Soft≠Live · MHARD-04 Residual | MHARD-12 BLOCKED · MHARD-13 BLOCKED | REQ-15 Draft · tip **pkg-000223** · tip no flip MHARD-12/13 |
 | [capybara-parent-soa-statement-wave](backlog-stories/capybara-parent-soa-statement-wave/) | 4 | 0 | 4 | SOA-01…04 package INDEX Todo Soft≠Live · REQ-18 · `░░░░░░░░░░░░` |
 | [capybara-parent-money-journal-soa-strangler](backlog-stories/capybara-parent-money-journal-soa-strangler/) | 5 | 0 | 5 | SOA-05…09 Todo Soft≠Live · REQ-19 · `░░░░░░░░░░░░` |
 | [capybara-parent-soa-domain-merge](backlog-stories/capybara-parent-soa-domain-merge/) | 5 | 5 Soft Done Soft≠Live | 0 | SOA-10…14 Product Done Soft≠Live · REQ-20 Draft Soft≠Live · ≠ Accept/Live |
@@ -169,7 +169,7 @@ Phase 3 JNORM Soft Done Soft≠Live (01…13 · tip pkg-000135 Soft≠Live · Li
 | MHARD-14 | **Product Done Soft≠Live** · P7 r2 PASS · P8 `becc304` `ac01f69` `f5539c9` · gate PASS execute · OPEN **0** · MHARD-12/13 stay BLOCKED · **≠** §Now / Live Pass |
 | LPOST-15 | **Product Done Soft≠Live** · P6/P7 gap closed Soft≠Live · gate PASS unit · **pkg-000213** · **7** tests · OPEN **0** · feeds MHARD-15 · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-17 Accept |
 | MHARD-15 | **Product Done Soft≠Live** · P7 r2 PASS · OPEN **0** · P6 matrix `2026-12-21T11:14:31Z` · P8 `e5831da` `a2c3e59` `e9d622b` · **pkg-000215** · MHARD-12/13 stay BLOCKED · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-15 Accept |
-| MHARD-16 | **Product Done Soft≠Live** · P7 r1 PASS · OPEN **0** · P3 continuation `2026-12-21T13:49:30Z` · evidence Present · gate PASS · **pkg-000223** · **pkg-000224** none · MHARD-12/13 stay BLOCKED · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-15 Accept |
+| MHARD-16 | **Product Done Soft≠Live** · P7 r1 PASS · OPEN **0** · P3 continuation `2026-12-21T13:49:30Z` · P8 `ba7b8ef` `cfe6d23` · evidence Present · gate PASS · **pkg-000223** · **pkg-000224** none · MHARD-12/13 stay BLOCKED · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-15 Accept |
 | MCP Live Pass (full) | Residual · владелец MHARD-04 · `live-mcp-hardening-pass-result.md` отсутствует |
 | Operator accept REQ-13 AC | Pending |
 | REQ-20 domain merge | **Draft** Present · arch-20 Present · SOA-10…14 Soft≠Live · Soft wire |
@@ -198,7 +198,7 @@ Address rebind / recovery · Phase 5 pilot · deep Skill sibling REQ.
 | **EPIC-SCR-CAPY-JNORM** | Active Soft≠Live | REQ-16 · Phase 3 · JNORM-01…13 Done Soft≠Live · JNORM-14…18 Todo Soft≠Live · tip pkg-000135 Soft≠Live · Live residual Soft≠Live |
 | **EPIC-SCR-CAPY-LPOST** | Soft≠Live Residual | REQ-17 · Phase 3 · LPOST-01…05 Done Soft≠Live · LPOST-06 Todo · **LPOST-15** Product Done Soft≠Live · **7** tests · **LPOST-14** Done Soft≠Live · §Now не сдвинут |
 | **EPIC-SCR-CAPY-MCP** | Done Soft≠Live Residual | REQ-13 · Phase 4 · MCP-01…11 Done · открыт residual MCP-07 |
-| **EPIC-SCR-CAPY-MHARD** | Soft≠Live Residual | REQ-15 · Phase 4 · MHARD-12 BLOCKED Soft≠Live (historical E24; later E24 pass; Status not flipped) · MHARD-13 BLOCKED overall · MHARD-14 Product Done Soft≠Live · **MHARD-15** Product Done Soft≠Live P8 `e5831da` `a2c3e59` `e9d622b` · **MHARD-16** Product Done Soft≠Live P7 OPEN **0** · tip **pkg-000223** · MHARD-04 Residual owner |
+| **EPIC-SCR-CAPY-MHARD** | Soft≠Live Residual | REQ-15 · Phase 4 · MHARD-12 BLOCKED Soft≠Live (historical E24; later E24 pass; Status not flipped) · MHARD-13 BLOCKED overall · MHARD-14 Product Done Soft≠Live · **MHARD-15** Product Done Soft≠Live P8 `e5831da` `a2c3e59` `e9d622b` · **MHARD-16** Product Done Soft≠Live P7 OPEN **0** P8 `ba7b8ef` `cfe6d23` · tip **pkg-000223** · MHARD-04 Residual owner |
 | **Target Phase 2** | **In progress** | next REQ-08 ACL |
 | **Target Phase 3** | Soft≠Live Residual | PGDUR · JCUT Soft≠Live · JNORM Soft Done Soft≠Live (tip pkg-000135) · Live remigrate/view/DROP residual Soft≠Live |
 | **EPIC-SCR-CAPY-DMRG** | Soft Done Soft≠Live Residual | REQ-20 Draft Soft≠Live · SOA-10…14 Product Done Soft≠Live · ≠ Accept/Live |
