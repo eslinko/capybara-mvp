@@ -113,6 +113,24 @@ function deepFind(root, key) {
   return '';
 }
 
+/** Latest fine `event_id` from debt.show journal (mock E35 preconditions). */
+function latestFineEventId(showPayload) {
+  const res = invokeResult(showPayload) || showPayload;
+  const buckets = [res?.journal, res?.events, res?.lines, res?.section4?.lines];
+  for (const sec of buckets) {
+    if (!Array.isArray(sec)) continue;
+    for (let i = sec.length - 1; i >= 0; i--) {
+      const e = sec[i];
+      const t = String(e?.type || e?.kind || '');
+      if (t === 'fine' || t === 'debt.fine') {
+        const id = e?.event_id || e?.eventId || e?.id;
+        if (id) return String(id);
+      }
+    }
+  }
+  return '';
+}
+
 /**
  * @typedef {{ id: string, result: string, note: string, raw?: string }} MatrixRow
  */
@@ -598,6 +616,7 @@ class MatrixRunner {
             });
             const showRes = invokeResult(afterFine);
             const alt =
+              latestFineEventId(afterFine) ||
               deepFind(showRes, 'fineId') ||
               deepFind(showRes, 'event_id') ||
               deepFind(showRes, 'operation_id');
@@ -630,10 +649,16 @@ class MatrixRunner {
           );
           this.record('E35', cfB.ok ? 'pass' : 'fail', cfB.ok ? 'cancel_fine' : errCode(cfB));
         } else {
-          this.record('E35', 'skip', 'no fineId phase A');
+          this.record('E35', 'fail', errCode(cfA) || 'cancel_fine Phase A failed');
         }
       } else {
-        this.record('E35', 'skip', 'no fineId');
+        const cfA = await this.phaseA('debt.cancel_fine', {
+          wallet: debtWallet,
+          debtId: this.state.debtId,
+          fineId: '00000000-0000-0000-0000-000000000000',
+          reason: 'e2e-honest-precondition',
+        });
+        this.record('E35', 'fail', errCode(cfA) || 'no fineId after E34');
       }
 
       const sanA = await this.phaseA('debt.sanction_add', {
@@ -690,10 +715,18 @@ class MatrixRunner {
           );
           this.record('E37', scB.ok ? 'pass' : 'fail', scB.ok ? 'sanction_cancel' : errCode(scB));
         } else {
-          this.record('E37', 'skip', 'sanction cancel A');
+          this.record('E37', 'fail', errCode(scA) || 'sanction_cancel Phase A failed');
         }
       } else {
-        this.record('E37', 'skip', 'no sanctionId');
+        const scA = await this.phaseA('debt.sanction_cancel', {
+          wallet: debtWallet,
+          debtId: this.state.debtId,
+          sanctionId: '00000000-0000-0000-0000-000000000000',
+          reason: 'e2e-honest-precondition',
+        });
+        const pre = this.rows.find((r) => r.id === 'E36');
+        const preNote = pre?.result === 'fail' ? `E36=${pre.note}` : 'no sanctionId';
+        this.record('E37', 'fail', errCode(scA) || preNote);
       }
 
       const repA = await this.phaseA('debt.repay', {
@@ -721,6 +754,16 @@ class MatrixRunner {
             deepFind(repRes, 'operationId') ||
             deepFind(repRes, 'operation_id');
           if (opId) this.state.operationId = String(opId);
+          if (!this.state.operationId) {
+            const afterRepay = await this.call('debt.show', {
+              wallet: debtWallet,
+              debtId: this.state.debtId,
+            });
+            const opAlt =
+              deepFind(invokeResult(afterRepay), 'operationId') ||
+              deepFind(invokeResult(afterRepay), 'operation_id');
+            if (opAlt) this.state.operationId = String(opAlt);
+          }
         } else {
           this.record('E38', 'fail', errCode(repB), repB);
         }
@@ -796,18 +839,21 @@ class MatrixRunner {
           this.record('E40', 'pass', 'reconcile');
         } else {
           const rc = errCode(recB);
-          this.record(
-            'E40',
-            rc.includes('VALIDATION') || rc.includes('PENDING') ? 'skip' : 'fail',
-            recB.ok ? 'reconcile' : `${rc || 'no pending reconcile'}`,
-            recB.ok ? undefined : recB,
-          );
+          this.record('E40', 'fail', rc || 'reconcile failed', recB);
         }
       } else {
-        this.record('E40', 'skip', 'reconcile needs op');
+        this.record('E40', 'fail', errCode(recA) || 'reconcile Phase A failed');
       }
+    } else if (this.state.debtId) {
+      const recA = await this.phaseA('debt.reconcile', {
+        wallet: this.state.debtWallet || debtWallet,
+        debtId: this.state.debtId,
+        operationId: '00000000-0000-0000-0000-000000000000',
+        reason: 'e2e-honest-precondition',
+      });
+      this.record('E40', 'fail', errCode(recA) || 'no operationId from repay');
     } else {
-      this.record('E40', 'skip', 'no operationId from repay');
+      this.record('E40', 'fail', 'no debtId for reconcile');
     }
 
     this.record('E41', 'skip', 'no pending closure state in runner');
@@ -1003,7 +1049,7 @@ class MatrixRunner {
       }
     }
 
-    this.record('E71', 'skip', 'no child Bearer (not invented)');
+    this.record('E71', 'skip', 'no child dual-auth token (not invented)');
   }
 }
 
