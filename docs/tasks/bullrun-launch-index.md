@@ -3,7 +3,8 @@
 ## Актуальная точка (Builder Queue)
 
 - **Now (MHARD-15):** Product Done Soft≠Live · P7 r2 PASS · OPEN gaps **0** · P8 `e5831da` `a2c3e59` `e9d622b` · [p6 r2 summary](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) · honesty `2026-12-21T11:43:17Z` · **≠** lifecycle DONE · **≠** Live Pass · MHARD-12/13 **BLOCKED**
-- **Queue (DEBT-10):** P7 r2 PASS strict SSOT `2026-12-21T13:32:58Z` · OPEN **0** · tip **pkg-000220** · **pkg-000222** none · [p7 r2](../analysis/capybara-debt-10-fine-event-id-on-fine-and-show-p7-reaudit-r2.md) · §Now REQ-08 · MHARD-12/13 **BLOCKED** · ≠ lifecycle DONE
+- **Queue (MHARD-16):** P6 gap **Done** `2026-12-21T13:58:24Z` · OPEN gaps **0** · tip **pkg-000223** · **pkg-000224** none · [p6 summary](run-reports/run-summary-20261221-1358-capy-mhard-16-p6-gap.md) · §Now REQ-08 · MHARD-12/13 **BLOCKED** · **≠** lifecycle DONE
+- **Prior (DEBT-10):** P7 r2 PASS · tip **pkg-000220** (superseded pointer) · OPEN **0** · [p7 r2](../analysis/capybara-debt-10-fine-event-id-on-fine-and-show-p7-reaudit-r2.md)
 - **Prior (SOA-22):** P6 gap closed · P8 `9f29308` `a879cfe` `de80b96` · **pkg-000218** `activation: none` · **pkg-000219** none · await P7 as needed · OPEN P4 gaps **0**
 - **Prior (LPOST-15):** P6/P7 gap closed · P8 `c5acebd` `ede9dd3` `637f6f5` · **pkg-000213** superseded (`activation: none`) · **pkg-000214** none · gate **7** unit
 - **Prior (MHARD-14):** Product Done Soft≠Live · P8 `becc304` `ac01f69` `f5539c9` · **pkg-000210** superseded (`activation: none`) · OPEN gaps **0** · **≠** lifecycle DONE
@@ -607,6 +608,12 @@
 | 2026-12-11 | P7 reaudit STORY-SCR-CAPY-LPOST-11 Soft≠Live | Validate | [reaudit-…-2026-12-11.md](../analysis/reaudit-STORY-SCR-CAPY-LPOST-11-child-from-transfer-side-2026-12-11.md) **PASS** · wave complete · OPEN **0** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · await OP **P8** · ≠ DONE |
 | 2026-12-11T12:34:06Z | P5 PLAN_APPLY LPOST-11 gap scaffold Soft≠Live | Plan | safe-override `capylpost11_dec11_audit_followup` · t08 **F-COV-01** · t09 **F-DOC-01** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · [p5-lpost11-gap-decision-20261211.md](run-reports/p5-lpost11-gap-decision-20261211.md) · pkg-000155 unchanged · await OP **P6** |
 | 2026-12-11T12:29:57Z | P1 PLAN_APPLY STORY-SCR-CAPY-LPOST-11 Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-LPOST · pkg-000155 active · pkg-000154 activation none · t01–t07 Todo · gate OPEN · javascript-pro · Depends LPOST-02 · await OP P2 Soft≠Live |
+| 2026-12-21T13:58:24Z | P6 gap STORY-SCR-CAPY-MHARD-16 doc sync Soft≠Live | Execute | `capymhard16_dec21_p5_gap` · t06–t08 Done · F-DOC-* closed · OPEN **0** · [summary](run-reports/run-summary-20261221-1358-capy-mhard-16-p6-gap.md) · ≠ DONE |
+| 2026-12-21T13:56:40Z | P5 PLAN_APPLY STORY-SCR-CAPY-MHARD-16 gap scaffold Soft≠Live | Plan | t06–t08 · **pkg-000224** none · tip **pkg-000223** · `capymhard16_dec21_p5_gap` · [decision](run-reports/p5-mhard16-gap-decision-20261221.md) · await **P6** · ≠ DONE |
+| 2026-12-21T13:54:19Z | P4 VAL STORY-SCR-CAPY-MHARD-16 matrix AC Soft≠Live | Validate | gate PASS · F-DOC-* open · [audit](../analysis/capybara-mhard-16-local-mock-matrix-args-closure-coverage-p4-audit.md) · ≠ DONE |
+| 2026-12-21T13:49:30Z | P3 continuation STORY-SCR-CAPY-MHARD-16 artifacts + matrix Soft≠Live | Code | E39/E54 pass · E41 skip honest · evidence 43 · gate PASS · t01–t05 P3 Done · [summary](run-reports/run-summary-20261221-1349-capy-mhard-16-p3-continuation.md) · ≠ DONE |
+| 2026-12-21T13:42:40Z | P3 Execute STORY-SCR-CAPY-MHARD-16 runner args Soft≠Live | Code | E39/E54 pass · E41 fail honest · evidence 43 · gate OPEN · [summary](run-reports/run-summary-20261221-1342-capy-mhard-16-p3.md) · ≠ DONE |
+| 2026-12-21T13:38:11Z | P1 PLAN_APPLY STORY-SCR-CAPY-MHARD-16 matrix args closure Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-MHARD · **pkg-000223** active · t01–t05 Todo · gate OPEN · §Now REQ-08 · MHARD-12/13 **BLOCKED** · await OP P2 · ≠ Live Pass |
 | 2026-12-21T13:30:17Z | P5 PLAN_APPLY r2 STORY-SCR-CAPY-DEBT-10 gap F-DOC-05 Soft≠Live | Plan | t07 · **pkg-000222** none · tip **pkg-000220** · `capydebt10_dec21_p5_gap_r2` · [decision](run-reports/p5-debt10-gap-r2-decision-20261221.md) · await **P6** · ≠ DONE |
 | 2026-12-21T13:31:56Z | P6 r2 STORY-SCR-CAPY-DEBT-10 gap t07 doc sync Soft≠Live | Execute | F-DOC-05 closed · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1331-capy-debt-10-p6-r2-gap.md) · tip **pkg-000220** · ≠ DONE |
 | 2026-12-21T13:25:18Z | P6 gap STORY-SCR-CAPY-DEBT-10 Soft≠Live | Execute | `capydebt10_dec21_p5_gap` · t05–t06 Done · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1325-capy-debt-10-p6-gap.md) · await **P7** · ≠ DONE |
@@ -1740,6 +1747,21 @@
 | t08 | task | […/task-scr-capybara-t08-matrix-e32-e40-preconditions/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t08-matrix-e32-e40-preconditions/) | 🟢 P6 Done | pkg-000216 | E32–E40 9/9 |
 | t09 | task | […/task-scr-capybara-t09-evidence-hygiene-auth-wording/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t09-evidence-hygiene-auth-wording/) | 🟢 P6 Done | pkg-000216 | F-REG/EVID |
 | t10 | task | […/task-scr-capybara-t10-backlog-nested-t-mapper-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t10-backlog-nested-t-mapper-sync/) | 🟢 P6 r2 Done | pkg-000217 | F-DOC-01 closed |
+
+## STORY-SCR-CAPY-MHARD-16 — local mock matrix args and closure coverage Soft≠Live
+
+| ID | Type | Path | Status | Pkg | Note |
+|----|------|------|--------|-----|------|
+| STORY-SCR-CAPY-MHARD-16 | story | [epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/) | 🟢 P6 gap Done · OPEN **0** | **pkg-000223** | [p6 summary](run-reports/run-summary-20261221-1358-capy-mhard-16-p6-gap.md) |
+| GATE | gate | […/story-acceptance-gate-STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage.md](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/story-acceptance-gate-STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage.md) | PASS retained | pkg-000223 | F-DOC-* closed P6 |
+| t01 | task | […/task-scr-capybara-t01-e39-debt-forgive-portion-args/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t01-e39-debt-forgive-portion-args/) | 🟢 P4 confirmed | pkg-000223 | E39 pass |
+| t02 | task | […/task-scr-capybara-t02-e54-advance-forgive-reason-arg/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t02-e54-advance-forgive-reason-arg/) | 🟢 P4 confirmed | pkg-000223 | E54 pass |
+| t03 | task | […/task-scr-capybara-t03-e41-pending-resolve-closure-cycle/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t03-e41-pending-resolve-closure-cycle/) | 🟢 P4 confirmed | pkg-000223 | E41 skip honest |
+| t04 | task | […/task-scr-capybara-t04-local-mock-evidence-revalidate/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t04-local-mock-evidence-revalidate/) | 🟢 P4 confirmed | pkg-000223 | evidence 43 |
+| t05 | task | […/task-scr-capybara-t05-story-acceptance-verification/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t05-story-acceptance-verification/) | 🟢 P4 confirmed | pkg-000223 | gate trace |
+| t06 | task | […/task-scr-capybara-t06-backlog-verified-ssot-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t06-backlog-verified-ssot-sync/) | 🟢 P6 Done | pkg-000224 | F-DOC-02 closed |
+| t07 | task | […/task-scr-capybara-t07-pipeline-verified-ssot-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t07-pipeline-verified-ssot-sync/) | 🟢 P6 Done | pkg-000224 | F-DOC-03 closed |
+| t08 | task | […/task-scr-capybara-t08-pipeline-technical-solution-evidence-sync/](epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t08-pipeline-technical-solution-evidence-sync/) | 🟢 P6 Done | pkg-000224 | F-DOC-04 closed |
 
 ## STORY-SCR-CAPY-MHARD-03 — Money config preflight EMCP_CONFIG_MONEY Soft≠Live
 

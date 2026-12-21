@@ -1,0 +1,15 @@
+schema_version: 1
+package_sequence: 224
+created_at: "2026-12-21T13:56:40Z"
+label: capy-mhard-16-p5-gap
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/EPIC-SCR-CAPY-MHARD.md
+decision_ref: capybara/docs/analysis/capybara-mhard-16-local-mock-matrix-args-closure-coverage-p4-audit.md
+story_groups:
+- story_key: STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t06-backlog-verified-ssot-sync/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t07-pipeline-verified-ssot-sync/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-16-local-mock-matrix-args-closure-coverage/task-scr-capybara-t08-pipeline-technical-solution-evidence-sync/README.md
+activation: none

@@ -4,7 +4,7 @@
 > **Legacy archive:** [`backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md`](backlog-stories/ROADMAP-archive-2026-10-legacy-68-stories.md)
 > **Story registry (historical + Done):** [`backlog-stories/INDEX.md`](backlog-stories/INDEX.md)
 > **Bullrun tip (CLI waves):** [`bullrun-launch-index.md`](bullrun-launch-index.md)
-> **Updated:** `2026-12-21T13:35:17Z` · **Last change:** recount **DEBT-10** Product Done Soft≠Live · §Now остаётся REQ-08 ACL · **≠** lifecycle DONE · ≠ Live Pass
+> **Updated:** `2026-12-21T14:02:44Z` · **Last change:** recount **MHARD-16** Product Done Soft≠Live · P7 r1 OPEN **0** · tip **pkg-000223** · P8 pending · §Now остаётся REQ-08 ACL · **≠** lifecycle DONE · ≠ Live Pass / REQ-15 Accept
 
 ---
 
@@ -169,6 +169,7 @@ Phase 3 JNORM Soft Done Soft≠Live (01…13 · tip pkg-000135 Soft≠Live · Li
 | MHARD-14 | **Product Done Soft≠Live** · P7 r2 PASS · P8 `becc304` `ac01f69` `f5539c9` · gate PASS execute · OPEN **0** · MHARD-12/13 stay BLOCKED · **≠** §Now / Live Pass |
 | LPOST-15 | **Product Done Soft≠Live** · P6/P7 gap closed Soft≠Live · gate PASS unit · **pkg-000213** · **7** tests · OPEN **0** · feeds MHARD-15 · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-17 Accept |
 | MHARD-15 | **Product Done Soft≠Live** · P7 r2 PASS · OPEN **0** · P6 matrix `2026-12-21T11:14:31Z` · P8 `e5831da` `a2c3e59` `e9d622b` · **pkg-000215** · MHARD-12/13 stay BLOCKED · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-15 Accept |
+| MHARD-16 | **Product Done Soft≠Live** · P7 r1 PASS · OPEN **0** · P3 continuation `2026-12-21T13:49:30Z` · evidence Present · gate PASS · **pkg-000223** · **pkg-000224** none · MHARD-12/13 stay BLOCKED · **≠** lifecycle DONE · **≠** §Now / Live Pass / REQ-15 Accept |
 | MCP Live Pass (full) | Residual · владелец MHARD-04 · `live-mcp-hardening-pass-result.md` отсутствует |
 | Operator accept REQ-13 AC | Pending |
 | REQ-20 domain merge | **Draft** Present · arch-20 Present · SOA-10…14 Soft≠Live · Soft wire |
@@ -197,7 +198,7 @@ Address rebind / recovery · Phase 5 pilot · deep Skill sibling REQ.
 | **EPIC-SCR-CAPY-JNORM** | Active Soft≠Live | REQ-16 · Phase 3 · JNORM-01…13 Done Soft≠Live · JNORM-14…18 Todo Soft≠Live · tip pkg-000135 Soft≠Live · Live residual Soft≠Live |
 | **EPIC-SCR-CAPY-LPOST** | Soft≠Live Residual | REQ-17 · Phase 3 · LPOST-01…05 Done Soft≠Live · LPOST-06 Todo · **LPOST-15** Product Done Soft≠Live · **7** tests · **LPOST-14** Done Soft≠Live · §Now не сдвинут |
 | **EPIC-SCR-CAPY-MCP** | Done Soft≠Live Residual | REQ-13 · Phase 4 · MCP-01…11 Done · открыт residual MCP-07 |
-| **EPIC-SCR-CAPY-MHARD** | Soft≠Live Residual | REQ-15 · Phase 4 · MHARD-12 BLOCKED Soft≠Live (historical E24; later E24 pass; Status not flipped) · MHARD-13 BLOCKED overall · MHARD-14 Product Done Soft≠Live · **MHARD-15** Product Done Soft≠Live P8 `e5831da` `a2c3e59` `e9d622b` · MHARD-04 Residual owner |
+| **EPIC-SCR-CAPY-MHARD** | Soft≠Live Residual | REQ-15 · Phase 4 · MHARD-12 BLOCKED Soft≠Live (historical E24; later E24 pass; Status not flipped) · MHARD-13 BLOCKED overall · MHARD-14 Product Done Soft≠Live · **MHARD-15** Product Done Soft≠Live P8 `e5831da` `a2c3e59` `e9d622b` · **MHARD-16** Product Done Soft≠Live P7 OPEN **0** · tip **pkg-000223** · MHARD-04 Residual owner |
 | **Target Phase 2** | **In progress** | next REQ-08 ACL |
 | **Target Phase 3** | Soft≠Live Residual | PGDUR · JCUT Soft≠Live · JNORM Soft Done Soft≠Live (tip pkg-000135) · Live remigrate/view/DROP residual Soft≠Live |
 | **EPIC-SCR-CAPY-DMRG** | Soft Done Soft≠Live Residual | REQ-20 Draft Soft≠Live · SOA-10…14 Product Done Soft≠Live · ≠ Accept/Live |
