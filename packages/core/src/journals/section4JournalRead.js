@@ -15,6 +15,7 @@ const DEBT_TYPE_BY_KIND = Object.freeze({
   sanction_cancel: 'sanction-cancel',
   closure_resolve: 'closure-resolve',
   repay_settled: 'repay-settled',
+  repay: 'repay-settled',
 });
 
 /**

@@ -737,7 +737,9 @@ function buildLedgerMigratePlan(events) {
         );
       }
       const amountPart =
-        json.amounts?.amount != null ? parseTokenRawString(json.amounts.amount).toString() : null;
+        json.amounts?.amount != null || json.amount != null
+          ? parseTokenRawString(json.amounts?.amount ?? json.amount).toString()
+          : null;
       debtEvents.push({
         _key: entry._key,
         debt_id: json.debt_id,
