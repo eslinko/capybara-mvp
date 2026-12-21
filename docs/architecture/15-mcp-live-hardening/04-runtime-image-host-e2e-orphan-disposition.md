@@ -3,7 +3,8 @@
 **UTC:** `2026-12-19T12:17:06Z` · slug `15-mcp-live-hardening` · Soft≠Live  
 **Package:** [`00-overview.md`](./00-overview.md)  
 **Follow-on of:** [`03-verify-residual-coexistence.md`](./03-verify-residual-coexistence.md) MHARD-06…09  
-**Stories (backlog, name≠create pipeline):** MHARD-10…13 · [`../../tasks/backlog-stories/capybara-mcp-live-hardening/INDEX.md`](../../tasks/backlog-stories/capybara-mcp-live-hardening/INDEX.md)
+**Stories (backlog, name≠create pipeline):** MHARD-10…13 · [`../../tasks/backlog-stories/capybara-mcp-live-hardening/INDEX.md`](../../tasks/backlog-stories/capybara-mcp-live-hardening/INDEX.md)  
+**Follow-on Soft≠Live:** MHARD-15 local mock debt repay journal revalidate after LPOST-15 · [`../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md`](../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md)
 
 Nested tech for the runtime/coverage close wave. Requirements live in STORY Scope/AC, not a second REQ.
 
@@ -75,6 +76,10 @@ MHARD-11 unit [`mhard11-host-fs-limits-catalog-regression-soft.test.js`](../../.
 
 P3 matrix `2026-12-19T13:39:15Z`: local `supabase start` (capybara **55321** · Amanita untouched) + host **:18080** with gitignored `.env.local-e2e` → Runthrough **43/43** on evidence · P0 **6/6** · **E24 residual** `EJOURNAL_PERSIST_FAILED` (MHARD-09 class). Runners [`scripts/mhard12-probe-local-contour.js`](../../../scripts/mhard12-probe-local-contour.js) · [`scripts/mhard12-matrix-e2e.js`](../../../scripts/mhard12-matrix-e2e.js) · [`scripts/mhard12-local-auth-mint.js`](../../../scripts/mhard12-local-auth-mint.js). Fresh migrate: `drop view` in `20261210171324_lpost05_*` (jnorm13→lpost05 id type). **Overall BLOCKED (E24)** · execute AC recorded · **≠** product Pass · **≠** Live Pass / REQ-15 Accept.
 
+Follow-on persist-plan owner Soft≠Live: LPOST-14 / MHARD-14 · [`05-daily-payout-persist-lpost-plan.md`](./05-daily-payout-persist-lpost-plan.md). Residual E24 ≠ Pass. MHARD-12 Status stays BLOCKED until a later execute re-gate.
+
+Follow-on repay-settled owner Soft≠Live: LPOST-15 then MHARD-15 · [`../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md`](../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md). Rerun after LPOST-14: FAIL E10/E11/E31 `EDEBT_CORRUPT` · evidence [`../../manuals/evidence/mhard12-local-mock-mcp-e2e-rerun-after-lpost14.md`](../../manuals/evidence/mhard12-local-mock-mcp-e2e-rerun-after-lpost14.md). Residual/`EDEBT_CORRUPT` ≠ Pass. MHARD-12/13 Status stay BLOCKED in materialize. Historical MHARD-12 files stay.
+
 ## Orphan persist seam (MHARD-13)
 
 MCP `payout.daily` Phase B persist consumes LPOST-02. Gate [`ledgerJsonMigratePlan.js`](../../../packages/core/src/journals/ledgerJsonMigratePlan.js) L851–870: orphan `day` with `owed > 0` and no matching payment day → `LPOST-02: orphan day with positive debt`. Writer wraps plan fail as `EJOURNAL_PERSIST_FAILED` ([`ledgerWriterFromJournalPayload.js`](../../../packages/core/src/journals/ledgerWriterFromJournalPayload.js)).
@@ -84,6 +89,8 @@ Path inventory: [`../../manuals/MCP-MHARD-09-DAILY-ORPHAN-CODE-PATH-INVENTORY.md
 [`lpost02-json-mapper-soft.test.js`](../../../tests/unit/lpost02-json-mapper-soft.test.js) «orphan day with debt stops plan» is a pure `buildLedgerMigratePlan` fixture. It is not MCP persist coverage.
 
 Silent disable of LPOST-02 is forbidden. Code fix only after disposition says the root is code.
+
+Persist-plan follow-on Soft≠Live: [`05-daily-payout-persist-lpost-plan.md`](./05-daily-payout-persist-lpost-plan.md). Runtime `writeActivityJournalPayload` feeds one event; batch migrate feeds all file events. MHARD-13 disposition **data** remains the recorded MHARD-13 row. E24 residual owner after this sibling: LPOST-14 (persist contract) then MHARD-14 (MCP Phase B / E24 honesty).
 
 ## Honesty
 

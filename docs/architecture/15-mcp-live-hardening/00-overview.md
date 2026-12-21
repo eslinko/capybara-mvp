@@ -75,6 +75,9 @@ flowchart TD
 | [`01-confirm-wire-and-read-only-carveout.md`](./01-confirm-wire-and-read-only-carveout.md) | Phase A/B · debtOp carve-out · schema |
 | [`02-catalog-stubs-money-preflight.md`](./02-catalog-stubs-money-preflight.md) | Advance alias · stub retire · `EMCP_CONFIG_MONEY` |
 | [`03-verify-residual-coexistence.md`](./03-verify-residual-coexistence.md) | JCUT depend · Bearer · evidence · Soft≠Live |
+| [`04-runtime-image-host-e2e-orphan-disposition.md`](./04-runtime-image-host-e2e-orphan-disposition.md) | Image inspect · host FS · local MCP e2e · orphan disposition · Soft≠Live |
+| [`05-daily-payout-persist-lpost-plan.md`](./05-daily-payout-persist-lpost-plan.md) | Batch migrate plan vs runtime single-event persist · LPOST-02 lock · Soft≠Live |
+| [`../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md`](../17-ledger-postings-and-documents/05-repay-settled-amount-kind-roundtrip.md) | repay-settled amount/kind roundtrip · LPOST-15 code seam · MHARD-15 local mock revalidate · Soft≠Live |
 
 ## Explicit not in this doc
 
