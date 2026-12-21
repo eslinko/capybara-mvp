@@ -2,6 +2,7 @@
 
 /**
  * MHARD-12 Runthrough §5 — full E00–E71 matrix on local host (Bearer never logged).
+ * Honesty wave: pass only on Expect PASS; documented_fail ≠ pass; skip ≠ pass.
  */
 
 const fs = require('fs/promises');
@@ -12,6 +13,7 @@ const { promisify } = require('util');
 const execFileAsync = promisify(execFile);
 const HOST_DEFAULT = 'http://127.0.0.1:18080';
 const MCP_ACCEPT = 'application/json, text/event-stream';
+const ALLOWED_RESULTS = new Set(['pass', 'fail', 'skip', 'residual', 'documented_fail']);
 const CATALOG_ARGS = {
   wallet: 'bastian',
   system: 'cidead',
@@ -85,9 +87,24 @@ function errCode(payload) {
 
 /**
  * @param {object} payload
+ * @param {string} [fallback]
+ */
+function failNote(payload, fallback) {
+  const code = errCode(payload);
+  const msg = String(payload?.message || '').trim();
+  if (code && msg) return `${code} · ${msg}`.slice(0, 180);
+  return code || fallback || 'unexpected';
+}
+
+/**
+ * @param {object} payload
  */
 function invokeResult(payload) {
-  return payload?.invoke?.result ?? payload?.result ?? null;
+  if (!payload || typeof payload !== 'object') return null;
+  if (payload.invoke?.result) return payload.invoke.result;
+  if (Object.prototype.hasOwnProperty.call(payload, 'ok')) return payload;
+  if (payload.result && typeof payload.result === 'object') return payload.result;
+  return null;
 }
 
 /**
@@ -113,6 +130,87 @@ function deepFind(root, key) {
   return '';
 }
 
+/**
+ * @param {object} payload
+ * @param {(code: string, message: string, payload: object) => boolean} pred
+ */
+function expectFail(payload, pred) {
+  const code = errCode(payload);
+  const message = String(payload?.message || '');
+  const failed = Boolean(payload && payload.ok === false);
+  return {
+    failed,
+    code,
+    message,
+    match: failed && pred(code, message, payload),
+  };
+}
+
+function payloadText(payload) {
+  return JSON.stringify(payload || {});
+}
+
+function modeOf(payload) {
+  const inv = invokeResult(payload);
+  if (inv && inv.mode) return String(inv.mode);
+  if (payload && payload.mode) return String(payload.mode);
+  return '';
+}
+
+function hasMockTrue(payload) {
+  const inv = invokeResult(payload);
+  if (inv && (inv.mock === true || inv.mock === 'true')) return true;
+  if (payload && (payload.mock === true || payload.mock === 'true')) return true;
+  return false;
+}
+
+function statementSections(payload) {
+  const inv = invokeResult(payload) || payload || {};
+  const stmt =
+    inv.statement && typeof inv.statement === 'object' ? inv.statement : inv;
+  return {
+    movement: Object.prototype.hasOwnProperty.call(stmt, 'movement'),
+    debt: Object.prototype.hasOwnProperty.call(stmt, 'debt'),
+    advance: Object.prototype.hasOwnProperty.call(stmt, 'advance'),
+  };
+}
+
+const SECRET_KEYS = /^(confirm_token|confirmToken|authorization|bearer|token|privateKey|private_key|PARENT_PRIVATE_KEY)$/i;
+
+/**
+ * @param {unknown} value
+ * @returns {unknown}
+ */
+function redactSecrets(value) {
+  if (Array.isArray(value)) return value.map(redactSecrets);
+  if (!value || typeof value !== 'object') return value;
+  const out = {};
+  for (const [k, v] of Object.entries(value)) {
+    out[k] = SECRET_KEYS.test(k) ? '[redacted]' : redactSecrets(v);
+  }
+  return out;
+}
+
+function showCard(payload) {
+  const inv = invokeResult(payload) || payload || {};
+  return inv.card && typeof inv.card === 'object' ? inv.card : null;
+}
+
+/** Strip token suffix from `*_human` card fields for MCP decimal amount args. */
+function humanAmountFromCardField(value) {
+  const s = String(value || '').trim();
+  if (!s) return '';
+  return s.replace(/\s+CAPY\s*$/i, '').trim();
+}
+
+function firstNonEmpty(...vals) {
+  for (const v of vals) {
+    const s = String(v || '').trim();
+    if (s) return s;
+  }
+  return '';
+}
+
 /** Latest fine `event_id` from debt.show journal (mock E35 preconditions). */
 function latestFineEventId(showPayload) {
   const res = invokeResult(showPayload) || showPayload;
@@ -131,25 +229,46 @@ function latestFineEventId(showPayload) {
   return '';
 }
 
-function firstNonEmpty(...vals) {
-  for (const v of vals) {
-    const s = v == null ? '' : String(v).trim();
-    if (s) return s;
-  }
-  return '';
-}
-
 function harvestFineId(finePayload, showPayload) {
-  const fineRes = invokeResult(finePayload);
-  const showRes = invokeResult(showPayload);
+  const fineRes = invokeResult(finePayload) || finePayload;
+  const showRes = invokeResult(showPayload) || showPayload;
+  const card = showCard(showPayload);
+  const activeFines = Array.isArray(card?.activeFines) ? card.activeFines : [];
+  const activeFineId =
+    activeFines.length > 0
+      ? String(activeFines[activeFines.length - 1].fineId || '').trim()
+      : '';
   return firstNonEmpty(
     fineRes?.fineId,
+    activeFineId,
     fineRes?.id,
     deepFind(fineRes, 'fineId'),
-    deepFind(fineRes, 'event_id'),
     latestFineEventId(showPayload),
     deepFind(showRes, 'fineId'),
-    deepFind(showRes, 'event_id'),
+  );
+}
+
+function harvestSanctionId(sanPayload, showPayload) {
+  const sanRes = invokeResult(sanPayload);
+  const card = showCard(showPayload);
+  const fromCard = Array.isArray(card?.sanctions) ? card.sanctions[0]?.sanctionId : '';
+  return firstNonEmpty(
+    sanRes?.sanctionId,
+    deepFind(sanRes, 'sanctionId'),
+    deepFind(sanRes, 'sanction_id'),
+    fromCard,
+  );
+}
+
+function harvestOperationId(repPayload, showPayload) {
+  const repRes = invokeResult(repPayload);
+  const showRes = invokeResult(showPayload);
+  return firstNonEmpty(
+    repRes?.operationId,
+    deepFind(repRes, 'operationId'),
+    deepFind(repRes, 'operation_id'),
+    deepFind(showRes, 'operationId'),
+    deepFind(showRes, 'operation_id'),
   );
 }
 
@@ -178,9 +297,13 @@ class MatrixRunner {
    * @param {object} [failPayload]
    */
   record(id, result, note, failPayload) {
-    const row = { id, result, note };
-    if (failPayload && (result === 'fail' || result === 'residual')) {
-      row.raw = JSON.stringify(failPayload).slice(0, 1200);
+    const safeResult = ALLOWED_RESULTS.has(result) ? result : 'fail';
+    const row = { id, result: safeResult, note };
+    if (
+      failPayload &&
+      (safeResult === 'fail' || safeResult === 'residual' || safeResult === 'documented_fail')
+    ) {
+      row.raw = JSON.stringify(redactSecrets(failPayload)).slice(0, 1200);
     }
     this.rows.push(row);
   }
@@ -264,7 +387,7 @@ class MatrixRunner {
       undefined,
     );
     const toolCount = list?.result?.tools?.length || 0;
-    if (init?.result?.serverInfo && toolCount >= 20) {
+    if (init?.result?.serverInfo && toolCount === 23) {
       this.record('E01', 'pass', `${toolCount} tools`);
     } else {
       this.record('E01', 'fail', `initialize/tools list toolCount=${toolCount}`);
@@ -293,9 +416,11 @@ class MatrixRunner {
         'invalid-mhard12-matrix-token',
       ),
     );
-    if (errCode(bad).includes('EAUTH_SESSION_INVALID')) {
-      this.record('E03', 'pass', 'EAUTH_SESSION_INVALID');
-    } else if (String(bad?.message || '').includes('INVALID')) {
+    const badFail = expectFail(
+      bad,
+      (c, m) => c.includes('EAUTH_SESSION_INVALID') || m.includes('EAUTH_SESSION_INVALID'),
+    );
+    if (badFail.match) {
       this.record('E03', 'pass', 'EAUTH_SESSION_INVALID class');
     } else {
       this.record('E03', 'fail', errCode(bad) || JSON.stringify(bad).slice(0, 80), bad);
@@ -303,16 +428,11 @@ class MatrixRunner {
 
     const fam = preflight.familyId || 'fam-4f20746e4f2cb41c';
     const check = await this.call('family.check', { familyId: fam });
-    const checkText = JSON.stringify(check);
-    const inv = invokeResult(check);
-    const modeMock =
-      checkText.includes('"mode":"mock"') ||
-      checkText.includes('mock') ||
-      (inv && String(inv.mode).includes('mock'));
-    if (check.ok && (checkText.includes('"ok":true') || inv)) {
-      this.record('E04', 'pass', modeMock ? 'ok mode=mock' : 'ok');
+    const checkMode = modeOf(check);
+    if (check.ok && checkMode === 'mock') {
+      this.record('E04', 'pass', 'ok mode=mock');
     } else {
-      this.record('E04', 'fail', checkText.slice(0, 120), check);
+      this.record('E04', 'fail', payloadText(check).slice(0, 120), check);
     }
 
     if (preflight.capyMode === 'mock' && preflight.hostLocal) {
@@ -320,7 +440,7 @@ class MatrixRunner {
     } else {
       this.record(
         'E05',
-        preflight.capyMode === 'mock' ? 'pass' : 'fail',
+        'fail',
         `mode=${preflight.capyMode} local=${preflight.hostLocal}`,
       );
     }
@@ -356,43 +476,43 @@ class MatrixRunner {
     const hex = await this.call('debt.summary', {
       wallet: '0x0000000000000000000000000000000000000001',
     });
-    const hexCode = errCode(hex);
-    if (
-      hex.ok === false &&
-      (hexCode.includes('VALIDATION') ||
-        hexCode.includes('WALLET') ||
-        String(hex.message || '').toLowerCase().includes('wallet'))
-    ) {
-      this.record('E12', 'pass', hexCode || 'validation fail');
-    } else if (!hex.ok) {
-      this.record('E12', 'pass', hexCode || 'fail as expected');
+    const hexFail = expectFail(
+      hex,
+      (c, m) =>
+        c.includes('VALIDATION') ||
+        c.includes('WALLET') ||
+        m.toLowerCase().includes('wallet'),
+    );
+    if (hexFail.match) {
+      this.record('E12', 'pass', hexFail.code || 'validation fail');
     } else {
-      this.record('E12', 'fail', 'expected validation fail', hex);
+      this.record('E12', 'fail', hexFail.code || 'expected validation fail', hex);
     }
 
     const missing = await this.call('debt.show', {
       wallet: 'bastian',
       debtId: 'no-such-debt-mhard12',
     });
-    const missCode = errCode(missing);
-    if (
-      missCode.includes('EDEBT') ||
-      String(missing.message || '').includes('not found')
-    ) {
-      this.record('E13', 'pass', missCode || 'not found');
+    const missFail = expectFail(
+      missing,
+      (c, m) => c === 'EDEBT_VALIDATION' || m.toLowerCase().includes('not found'),
+    );
+    if (missFail.match) {
+      this.record('E13', 'pass', missFail.code || 'not found');
     } else {
-      this.record('E13', 'fail', missCode || JSON.stringify(missing).slice(0, 80), missing);
+      this.record('E13', 'fail', missFail.code || JSON.stringify(missing).slice(0, 80), missing);
     }
 
     const advB = await this.call('advance.summary', { wallet: 'bastian' });
     const advT = await this.call('advance.summary', { wallet: 'tristan' });
-    if (advB.ok && advT.ok) {
+    const advModeOk = modeOf(advB) === 'mock' && modeOf(advT) === 'mock';
+    if (advB.ok && advT.ok && advModeOk) {
       this.record('E14', 'pass', 'bastian+tristan ok mode=mock');
     } else {
       this.record(
         'E14',
         'fail',
-        `bastian=${advB.ok} tristan=${advT.ok}`,
+        `bastian=${advB.ok}/${modeOf(advB) || 'no-mode'} tristan=${advT.ok}/${modeOf(advT) || 'no-mode'}`,
         advB.ok ? advT : advB,
       );
     }
@@ -401,30 +521,25 @@ class MatrixRunner {
       wallet: 'tristan',
       advanceId: 'no-such-advance-mhard12',
     });
-    const advCode = errCode(advMiss);
-    if (advCode.includes('EADVANCE') || String(advMiss.message || '').includes('not')) {
-      this.record('E15', 'pass', advCode || 'validation');
+    const advFail = expectFail(
+      advMiss,
+      (c) => c === 'EADVANCE_VALIDATION',
+    );
+    if (advFail.match) {
+      this.record('E15', 'pass', advFail.code);
     } else {
-      this.record('E15', 'fail', advCode || 'unexpected', advMiss);
+      this.record('E15', 'fail', advFail.code || 'unexpected', advMiss);
     }
 
     const stmt = await this.call('statement.report', {
       child_membership_id: this.childMembershipId,
       mode: 'mock',
     });
-    const stmtInv = invokeResult(stmt);
-    const stmtJson = JSON.stringify(stmtInv || stmt);
-    if (
-      stmt.ok &&
-      (stmtJson.includes('movement') ||
-        stmtJson.includes('debt') ||
-        stmtJson.includes('advance'))
-    ) {
+    const sections = statementSections(stmt);
+    if (stmt.ok && sections.movement && sections.debt && sections.advance) {
       this.record('E16', 'pass', 'statement sections present');
-    } else if (stmt.ok) {
-      this.record('E16', 'pass', 'statement ok');
     } else {
-      this.record('E16', 'fail', errCode(stmt) || 'statement fail', stmt);
+      this.record('E16', 'fail', errCode(stmt) || 'statement missing movement/debt/advance', stmt);
     }
 
     const unk = await this.call('statement.report', {
@@ -433,54 +548,42 @@ class MatrixRunner {
     });
     if (unk.ok) {
       this.record('E17', 'pass', 'ok empty or sparse sections');
+    } else if (unk.ok === false && errCode(unk)) {
+      this.record('E17', 'documented_fail', `documented fail ${errCode(unk)}`, unk);
     } else {
-      this.record('E17', 'pass', `documented fail ${errCode(unk)}`);
+      this.record('E17', 'fail', errCode(unk) || 'unexpected statement unknown', unk);
     }
   }
 
   async blockE20E26() {
     const sweep = await this.call('capy.sweep', { wallet: 'bastian', amount: '1' });
-    const sweepRes = invokeResult(sweep);
-    const sweepText = JSON.stringify(sweepRes || sweep);
-    if (sweep.ok && (sweepText.includes('mock') || sweepRes)) {
+    if (sweep.ok && hasMockTrue(sweep)) {
       this.record('E20', 'pass', 'capy.sweep ok mock');
     } else {
-      this.record('E20', 'fail', errCode(sweep) || 'sweep fail', sweep);
+      this.record('E20', 'fail', errCode(sweep) || 'sweep fail or mock:true missing', sweep);
     }
 
-    const poolA = await this.phaseA('pool.charge', {
-      wallet: 'bastian',
-      amount: '1',
-    });
+    const poolArgs = { wallet: 'bastian', amount: '1' };
+    const poolA = await this.phaseA('pool.charge', poolArgs);
     if (poolA.needs_confirm && poolA.confirm_token) {
       this.record('E21', 'pass', 'needs_confirm');
-      const poolB = await this.phaseB(
-        'pool.charge',
-        { wallet: 'bastian', amount: '1' },
-        poolA.confirm_token,
-      );
-      const poolBText = JSON.stringify(invokeResult(poolB) || poolB);
-      if (poolB.ok && poolBText.includes('mock')) {
-        this.record('E22', 'pass', 'pool.charge B ok');
-      } else if (poolB.ok) {
+      const poolB = await this.phaseB('pool.charge', poolArgs, poolA.confirm_token);
+      if (poolB.ok && hasMockTrue(poolB)) {
         this.record('E22', 'pass', 'pool.charge B ok');
       } else {
-        this.record('E22', 'fail', errCode(poolB), poolB);
+        this.record('E22', 'fail', errCode(poolB) || 'pool.charge B missing mock:true', poolB);
       }
     } else {
       this.record('E21', 'fail', 'no needs_confirm', poolA);
       this.record('E22', 'skip', 'E21 failed');
     }
 
-    const payA = await this.phaseA('payout.daily', { wallet: 'bastian' });
+    const payArgs = { wallet: 'bastian' };
+    const payA = await this.phaseA('payout.daily', payArgs);
     if (payA.needs_confirm && payA.confirm_token) {
       this.record('E23', 'pass', 'needs_confirm');
       this.state.payoutToken = payA.confirm_token;
-      const payB = await this.phaseB(
-        'payout.daily',
-        { wallet: 'bastian' },
-        payA.confirm_token,
-      );
+      const payB = await this.phaseB('payout.daily', payArgs, payA.confirm_token);
       const payCode = errCode(payB);
       const payMsg = String(payB.message || JSON.stringify(payB));
       if (payB.ok && !payCode) {
@@ -493,6 +596,7 @@ class MatrixRunner {
           'E24',
           'residual',
           `${payCode || 'LPOST-02'} residual row MHARD-09`,
+          payB,
         );
         this.state.e24Residual = true;
       } else {
@@ -506,14 +610,18 @@ class MatrixRunner {
     const val = await this.call('activity.validate_payout', CATALOG_ARGS);
     const valCode = errCode(val);
     const valMsg = String(val.message || '');
-    if (val.ok || (!valCode.includes('ENOENT') && valCode)) {
-      this.record(
-        'E25',
-        val.ok ? 'pass' : 'pass',
-        val.ok ? 'validate ok' : `honest ${valCode}`,
-      );
+    if (val.ok) {
+      this.record('E25', 'pass', 'validate ok');
     } else if (valMsg.includes('systems.json') || valCode.includes('ENOENT')) {
       this.record('E25', 'fail', 'catalog ENOENT', val);
+    } else if (
+      val.ok === false &&
+      (valCode.includes('VALIDATION') ||
+        valCode.includes('CATALOG') ||
+        valMsg.toLowerCase().includes('catalog') ||
+        valMsg.toLowerCase().includes('validation'))
+    ) {
+      this.record('E25', 'documented_fail', `honest ${valCode || 'catalog/validation'}`, val);
     } else {
       this.record('E25', 'fail', valCode || 'validate fail', val);
     }
@@ -522,45 +630,51 @@ class MatrixRunner {
       ...CATALOG_ARGS,
       system: 'no-such-system-mhard12',
     });
-    if (!badSys.ok) {
-      this.record('E26', 'pass', errCode(badSys) || 'catalog unknown');
+    const badFail = expectFail(badSys, (c, m) => {
+      const text = `${c} ${m}`.toLowerCase();
+      return (
+        text.includes('unknown system') ||
+        text.includes('family-catalog') ||
+        (text.includes('unknown') && text.includes('system'))
+      );
+    });
+    if (badFail.match) {
+      this.record(
+        'E26',
+        'pass',
+        `${badFail.code || 'fail'} · family-catalog unknown system`,
+      );
     } else {
-      this.record('E26', 'fail', 'expected catalog fail', badSys);
+      this.record('E26', 'fail', badFail.code || 'expected catalog unknown system fail', badSys);
     }
   }
 
   async blockE30E41() {
     const debtWallet = this.state.debtWallet || 'tristan';
     const tag = `mhard12-${Date.now()}`;
-    const createA = await this.phaseA('debt.create', {
+    const createArgs = {
       wallet: debtWallet,
       amount: '1',
       reason: `e2e-local-create-${tag}`,
-    });
+    };
+    const createA = await this.phaseA('debt.create', createArgs);
     if (createA.needs_confirm && createA.confirm_token) {
       this.record('E30', 'pass', 'needs_confirm');
-      const createB = await this.phaseB(
-        'debt.create',
-        {
-          wallet: debtWallet,
-          amount: '1',
-          reason: `e2e-local-create-${tag}`,
-        },
-        createA.confirm_token,
-      );
+      const createB = await this.phaseB('debt.create', createArgs, createA.confirm_token);
       const createRes = invokeResult(createB);
-      const debtId =
-        createRes?.debtId ||
-        createRes?.id ||
-        (createRes && createRes.debt && createRes.debt.id);
+      const debtId = firstNonEmpty(
+        createRes?.debtId,
+        createRes?.id,
+        createRes && createRes.debt && createRes.debt.id,
+      );
       if (createB.ok && debtId) {
         this.state.debtId = String(debtId);
         this.state.debtWallet = debtWallet;
-        this.record('E31', 'pass', `debtId present`);
+        this.record('E31', 'pass', 'debtId present');
       } else if (createB.ok) {
-        this.record('E31', 'pass', 'create ok');
+        this.record('E31', 'fail', 'create ok without debtId', createB);
       } else {
-        this.record('E31', 'fail', errCode(createB), createB);
+        this.record('E31', 'fail', failNote(createB), createB);
       }
     } else {
       this.record('E30', 'fail', 'no needs_confirm', createA);
@@ -572,29 +686,22 @@ class MatrixRunner {
         wallet: debtWallet,
         debtId: this.state.debtId,
       });
-      if (show.ok) {
+      const card = showCard(show);
+      if (show.ok && card && String(card.debtId) === String(this.state.debtId)) {
         this.record('E32', 'pass', 'debt.show matches');
       } else {
-        this.record('E32', 'fail', errCode(show), show);
+        this.record('E32', 'fail', errCode(show) || 'debt.show card id mismatch', show);
       }
 
-      const dueA = await this.phaseA('debt.set_due', {
+      const dueArgs = {
         wallet: debtWallet,
         debtId: this.state.debtId,
         due: '2099-06-15',
         reason: 'e2e-set-due',
-      });
+      };
+      const dueA = await this.phaseA('debt.set_due', dueArgs);
       if (dueA.needs_confirm && dueA.confirm_token) {
-        const dueB = await this.phaseB(
-          'debt.set_due',
-          {
-            wallet: debtWallet,
-            debtId: this.state.debtId,
-            due: '2099-06-15',
-            reason: 'e2e-set-due',
-          },
-          dueA.confirm_token,
-        );
+        const dueB = await this.phaseB('debt.set_due', dueArgs, dueA.confirm_token);
         this.record(
           'E33',
           dueB.ok ? 'pass' : 'fail',
@@ -605,45 +712,23 @@ class MatrixRunner {
         this.record('E33', 'skip', 'set_due Phase A failed');
       }
 
-      const fineA = await this.phaseA('debt.fine', {
+      const fineArgs = {
         wallet: debtWallet,
         debtId: this.state.debtId,
         amount: '1',
         reason: 'e2e-fine',
-      });
+      };
+      const fineA = await this.phaseA('debt.fine', fineArgs);
       if (fineA.needs_confirm && fineA.confirm_token) {
-        const fineB = await this.phaseB(
-          'debt.fine',
-          {
-            wallet: debtWallet,
-            debtId: this.state.debtId,
-            amount: '1',
-            reason: 'e2e-fine',
-          },
-          fineA.confirm_token,
-        );
-        const fineRes = invokeResult(fineB);
-        const fineId =
-          fineRes?.fineId ||
-          fineRes?.id ||
-          deepFind(fineRes, 'fineId') ||
-          deepFind(fineRes, 'event_id');
+        const fineB = await this.phaseB('debt.fine', fineArgs, fineA.confirm_token);
         if (fineB.ok) {
           this.record('E34', 'pass', 'fine ok');
-          if (fineId) this.state.fineId = String(fineId);
-          if (!this.state.fineId) {
-            const afterFine = await this.call('debt.show', {
-              wallet: debtWallet,
-              debtId: this.state.debtId,
-            });
-            const showRes = invokeResult(afterFine);
-            const alt =
-              latestFineEventId(afterFine) ||
-              deepFind(showRes, 'fineId') ||
-              deepFind(showRes, 'event_id') ||
-              deepFind(showRes, 'operation_id');
-            if (alt) this.state.fineId = alt;
-          }
+          const afterFine = await this.call('debt.show', {
+            wallet: debtWallet,
+            debtId: this.state.debtId,
+          });
+          const fineId = harvestFineId(fineB, afterFine);
+          if (fineId) this.state.fineId = fineId;
         } else {
           this.record('E34', 'fail', errCode(fineB), fineB);
         }
@@ -652,140 +737,86 @@ class MatrixRunner {
       }
 
       if (this.state.fineId) {
-        const cfA = await this.phaseA('debt.cancel_fine', {
+        const cancelArgs = {
           wallet: debtWallet,
           debtId: this.state.debtId,
           fineId: this.state.fineId,
           reason: 'e2e-cancel-fine',
-        });
+        };
+        const cfA = await this.phaseA('debt.cancel_fine', cancelArgs);
         if (cfA.needs_confirm && cfA.confirm_token) {
-          const cfB = await this.phaseB(
-            'debt.cancel_fine',
-            {
-              wallet: debtWallet,
-              debtId: this.state.debtId,
-              fineId: this.state.fineId,
-              reason: 'e2e-cancel-fine',
-            },
-            cfA.confirm_token,
-          );
-          this.record('E35', cfB.ok ? 'pass' : 'fail', cfB.ok ? 'cancel_fine' : errCode(cfB));
+          const cfB = await this.phaseB('debt.cancel_fine', cancelArgs, cfA.confirm_token);
+          this.record('E35', cfB.ok ? 'pass' : 'fail', cfB.ok ? 'cancel_fine' : errCode(cfB), cfB.ok ? undefined : cfB);
         } else {
-          this.record('E35', 'fail', errCode(cfA) || 'cancel_fine Phase A failed');
+          this.record('E35', 'fail', errCode(cfA) || 'cancel_fine Phase A failed', cfA);
         }
       } else {
-        const cfA = await this.phaseA('debt.cancel_fine', {
-          wallet: debtWallet,
-          debtId: this.state.debtId,
-          fineId: '00000000-0000-0000-0000-000000000000',
-          reason: 'e2e-honest-precondition',
-        });
-        this.record('E35', 'fail', errCode(cfA) || 'no fineId after E34');
+        this.record('E35', 'fail', 'no fineId in host payload after E34');
       }
 
-      const sanA = await this.phaseA('debt.sanction_add', {
+      const sanArgs = {
         wallet: debtWallet,
         debtId: this.state.debtId,
         sanctionType: 'gadget',
         dates: '2099-06-20',
         reason: 'e2e-sanction',
-      });
+      };
+      const sanA = await this.phaseA('debt.sanction_add', sanArgs);
       if (sanA.needs_confirm && sanA.confirm_token) {
-        const sanB = await this.phaseB(
-          'debt.sanction_add',
-          {
-            wallet: debtWallet,
-            debtId: this.state.debtId,
-            sanctionType: 'gadget',
-            dates: '2099-06-20',
-            reason: 'e2e-sanction',
-          },
-          sanA.confirm_token,
-        );
-        const sanRes = invokeResult(sanB);
+        const sanB = await this.phaseB('debt.sanction_add', sanArgs, sanA.confirm_token);
         if (sanB.ok) {
           this.record('E36', 'pass', 'sanction_add');
-          const sid =
-            sanRes?.sanctionId ||
-            deepFind(sanRes, 'sanctionId') ||
-            deepFind(sanRes, 'event_id');
-          if (sid) this.state.sanctionId = String(sid);
+          const afterSan = await this.call('debt.show', {
+            wallet: debtWallet,
+            debtId: this.state.debtId,
+          });
+          const sid = harvestSanctionId(sanB, afterSan);
+          if (sid) this.state.sanctionId = sid;
         } else {
-          this.record('E36', 'fail', errCode(sanB), sanB);
+          this.record('E36', 'fail', failNote(sanB), sanB);
         }
       } else {
-        this.record('E36', 'skip', 'sanction Phase A');
+        this.record('E36', 'fail', failNote(sanA, 'sanction Phase A failed'), sanA);
       }
 
       if (this.state.sanctionId) {
-        const scA = await this.phaseA('debt.sanction_cancel', {
+        const scArgs = {
           wallet: debtWallet,
           debtId: this.state.debtId,
           sanctionId: this.state.sanctionId,
           reason: 'e2e-sanction-cancel',
-        });
+        };
+        const scA = await this.phaseA('debt.sanction_cancel', scArgs);
         if (scA.needs_confirm && scA.confirm_token) {
-          const scB = await this.phaseB(
-            'debt.sanction_cancel',
-            {
-              wallet: debtWallet,
-              debtId: this.state.debtId,
-              sanctionId: this.state.sanctionId,
-              reason: 'e2e-sanction-cancel',
-            },
-            scA.confirm_token,
-          );
-          this.record('E37', scB.ok ? 'pass' : 'fail', scB.ok ? 'sanction_cancel' : errCode(scB));
+          const scB = await this.phaseB('debt.sanction_cancel', scArgs, scA.confirm_token);
+          this.record('E37', scB.ok ? 'pass' : 'fail', scB.ok ? 'sanction_cancel' : errCode(scB), scB.ok ? undefined : scB);
         } else {
-          this.record('E37', 'fail', errCode(scA) || 'sanction_cancel Phase A failed');
+          this.record('E37', 'fail', errCode(scA) || 'sanction_cancel Phase A failed', scA);
         }
       } else {
-        const scA = await this.phaseA('debt.sanction_cancel', {
-          wallet: debtWallet,
-          debtId: this.state.debtId,
-          sanctionId: '00000000-0000-0000-0000-000000000000',
-          reason: 'e2e-honest-precondition',
-        });
         const pre = this.rows.find((r) => r.id === 'E36');
-        const preNote = pre?.result === 'fail' ? `E36=${pre.note}` : 'no sanctionId';
-        this.record('E37', 'fail', errCode(scA) || preNote);
+        const preNote = pre?.result === 'fail' ? `E36=${pre.note}` : 'no sanctionId in host payload';
+        this.record('E37', 'fail', preNote);
       }
 
-      const repA = await this.phaseA('debt.repay', {
+      const repayArgs = {
         wallet: debtWallet,
         debtId: this.state.debtId,
         amount: '1',
         reason: 'e2e-repay',
-      });
+      };
+      const repA = await this.phaseA('debt.repay', repayArgs);
       if (repA.needs_confirm && repA.confirm_token) {
-        const repB = await this.phaseB(
-          'debt.repay',
-          {
-            wallet: debtWallet,
-            debtId: this.state.debtId,
-            amount: '1',
-            reason: 'e2e-repay',
-          },
-          repA.confirm_token,
-        );
-        const repRes = invokeResult(repB);
+        const repB = await this.phaseB('debt.repay', repayArgs, repA.confirm_token);
         if (repB.ok) {
           this.record('E38', 'pass', 'repay mock ok');
-          const opId =
-            repRes?.operationId ||
-            deepFind(repRes, 'operationId') ||
-            deepFind(repRes, 'operation_id');
-          if (opId) this.state.operationId = String(opId);
-          if (!this.state.operationId) {
-            const afterRepay = await this.call('debt.show', {
-              wallet: debtWallet,
-              debtId: this.state.debtId,
-            });
-            const opAlt =
-              deepFind(invokeResult(afterRepay), 'operationId') ||
-              deepFind(invokeResult(afterRepay), 'operation_id');
-            if (opAlt) this.state.operationId = String(opAlt);
-          }
+          const afterRepay = await this.call('debt.show', {
+            wallet: debtWallet,
+            debtId: this.state.debtId,
+          });
+          const opId = harvestOperationId(repB, afterRepay);
+          if (opId) this.state.operationId = opId;
+          this.state.afterRepayShow = afterRepay;
         } else {
           this.record('E38', 'fail', errCode(repB), repB);
         }
@@ -799,36 +830,29 @@ class MatrixRunner {
     }
 
     const forgTag = `forgive-${Date.now()}`;
-    const forgA = await this.phaseA('debt.create', {
+    const forgCreateArgs = {
       wallet: 'bastian',
       amount: '3',
       reason: `e2e-forgive-cycle-${forgTag}`,
-    });
+    };
+    const forgA = await this.phaseA('debt.create', forgCreateArgs);
     if (forgA.needs_confirm && forgA.confirm_token) {
-      const forgB = await this.phaseB(
-        'debt.create',
-        {
-          wallet: 'bastian',
-          amount: '3',
-          reason: `e2e-forgive-cycle-${forgTag}`,
-        },
-        forgA.confirm_token,
+      const forgB = await this.phaseB('debt.create', forgCreateArgs, forgA.confirm_token);
+      const forgDebt = firstNonEmpty(
+        invokeResult(forgB)?.debtId,
+        deepFind(invokeResult(forgB), 'debtId'),
       );
-      const forgDebt =
-        invokeResult(forgB)?.debtId || deepFind(invokeResult(forgB), 'debtId');
       if (forgB.ok && forgDebt) {
-        const fgA = await this.phaseA('debt.forgive', {
+        const forgiveArgs = {
           wallet: 'bastian',
           debtId: String(forgDebt),
           reason: 'e2e-forgive',
-        });
+          all: true,
+        };
+        const fgA = await this.phaseA('debt.forgive', forgiveArgs);
         if (fgA.needs_confirm && fgA.confirm_token) {
-          const fgB = await this.phaseB(
-            'debt.forgive',
-            { wallet: 'bastian', debtId: String(forgDebt) },
-            fgA.confirm_token,
-          );
-          this.record('E39', fgB.ok ? 'pass' : 'fail', fgB.ok ? 'forgive ok' : errCode(fgB));
+          const fgB = await this.phaseB('debt.forgive', forgiveArgs, fgA.confirm_token);
+          this.record('E39', fgB.ok ? 'pass' : 'fail', fgB.ok ? 'forgive ok' : failNote(fgB), fgB.ok ? undefined : fgB);
         } else {
           this.record('E39', 'skip', 'forgive Phase A');
         }
@@ -840,70 +864,165 @@ class MatrixRunner {
     }
 
     if (this.state.operationId) {
-      const recA = await this.phaseA('debt.reconcile', {
+      const recArgs = {
         wallet: this.state.debtWallet || 'tristan',
         debtId: this.state.debtId,
         operationId: this.state.operationId,
         reason: 'e2e-reconcile',
-      });
+      };
+      const recA = await this.phaseA('debt.reconcile', recArgs);
       if (recA.needs_confirm && recA.confirm_token) {
-        const recB = await this.phaseB(
-          'debt.reconcile',
-          {
-            wallet: this.state.debtWallet || 'tristan',
-            debtId: this.state.debtId,
-            operationId: this.state.operationId,
-            reason: 'e2e-reconcile',
-          },
-          recA.confirm_token,
-        );
+        const recB = await this.phaseB('debt.reconcile', recArgs, recA.confirm_token);
         if (recB.ok) {
           this.record('E40', 'pass', 'reconcile');
         } else {
-          const rc = errCode(recB);
-          this.record('E40', 'fail', rc || 'reconcile failed', recB);
+          this.record('E40', 'fail', failNote(recB, 'reconcile failed'), recB);
         }
       } else {
-        this.record('E40', 'fail', errCode(recA) || 'reconcile Phase A failed');
+        this.record('E40', 'fail', failNote(recA, 'reconcile Phase A failed'), recA);
       }
     } else if (this.state.debtId) {
-      const recA = await this.phaseA('debt.reconcile', {
-        wallet: this.state.debtWallet || debtWallet,
-        debtId: this.state.debtId,
-        operationId: '00000000-0000-0000-0000-000000000000',
-        reason: 'e2e-honest-precondition',
-      });
-      this.record('E40', 'fail', errCode(recA) || 'no operationId from repay');
+      this.record('E40', 'skip', 'repay returned no operationId');
     } else {
-      this.record('E40', 'fail', 'no debtId for reconcile');
+      this.record('E40', 'skip', 'no debtId from E31');
     }
 
-    this.record('E41', 'skip', 'no pending closure state in runner');
+    await this.recordE41DedicatedClosureCycle();
+  }
+
+  /**
+   * E41 — dedicated debt: create → sanction (unresolved) → full repay → observe pendingResolve.
+   * Separate from E38 partial repay on main E31 debt.
+   */
+  async recordE41DedicatedClosureCycle() {
+    const wallet = 'bastian';
+    const tag = `e41-${Date.now()}`;
+    const createArgs = {
+      wallet,
+      amount: '1',
+      reason: `e2e-closure-cycle-${tag}`,
+    };
+    const createA = await this.phaseA('debt.create', createArgs);
+    if (!createA.needs_confirm || !createA.confirm_token) {
+      this.record('E41', 'skip', 'dedicated create Phase A failed');
+      return;
+    }
+    const createB = await this.phaseB('debt.create', createArgs, createA.confirm_token);
+    const debtId = firstNonEmpty(
+      invokeResult(createB)?.debtId,
+      deepFind(invokeResult(createB), 'debtId'),
+    );
+    if (!createB.ok || !debtId) {
+      this.record('E41', 'skip', 'dedicated create failed');
+      return;
+    }
+    const debtIdStr = String(debtId);
+    const sanArgs = {
+      wallet,
+      debtId: debtIdStr,
+      sanctionType: 'block-new-debts',
+      reason: 'e2e-e41-sanction',
+    };
+    const sanA = await this.phaseA('debt.sanction_add', sanArgs);
+    if (!sanA.needs_confirm || !sanA.confirm_token) {
+      this.record('E41', 'skip', 'dedicated sanction Phase A failed');
+      return;
+    }
+    const sanB = await this.phaseB('debt.sanction_add', sanArgs, sanA.confirm_token);
+    if (!sanB.ok) {
+      this.record('E41', 'fail', failNote(sanB, 'dedicated sanction failed'), sanB);
+      return;
+    }
+    const showBefore = await this.call('debt.show', { wallet, debtId: debtIdStr });
+    const cardBefore = showCard(showBefore);
+    const repayAmount =
+      humanAmountFromCardField(cardBefore?.remainder_human) ||
+      String(cardBefore?.remainder || '').trim() ||
+      '1';
+    const repayArgs = {
+      wallet,
+      debtId: debtIdStr,
+      amount: repayAmount,
+      reason: 'e2e-e41-full-repay',
+    };
+    const repA = await this.phaseA('debt.repay', repayArgs);
+    if (!repA.needs_confirm || !repA.confirm_token) {
+      this.record('E41', 'skip', 'dedicated full repay Phase A failed');
+      return;
+    }
+    const repB = await this.phaseB('debt.repay', repayArgs, repA.confirm_token);
+    if (!repB.ok) {
+      this.record('E41', 'fail', failNote(repB, 'dedicated full repay failed'), repB);
+      return;
+    }
+    const showAfter = await this.call('debt.show', { wallet, debtId: debtIdStr });
+    await this.recordResolveClosureForCard(wallet, debtIdStr, showAfter);
+  }
+
+  /**
+   * @param {string} wallet
+   * @param {string} debtId
+   * @param {object} showPayload
+   */
+  async recordResolveClosureForCard(wallet, debtId, showPayload) {
+    const card = showCard(showPayload);
+    if (!card) {
+      this.record('E41', 'skip', 'debt.show card absent · pending closure not observed');
+      return;
+    }
+    const pendingResolve = card.pendingResolve === true;
+    const sanctions = Array.isArray(card.sanctions) ? card.sanctions : [];
+    if (!pendingResolve) {
+      this.record('E41', 'skip', 'no pending closure state in runner');
+      return;
+    }
+    const decisions = sanctions
+      .map((s) => firstNonEmpty(s?.sanctionId, s?.sanction_id))
+      .filter(Boolean)
+      .map((id) => `${id}:leave`)
+      .join(',');
+    if (!decisions) {
+      this.record('E41', 'fail', 'pendingResolve without sanctionId on card');
+      return;
+    }
+    const closeArgs = {
+      wallet,
+      debtId,
+      decisions,
+      reason: 'e2e-resolve-closure',
+    };
+    const clA = await this.phaseA('debt.resolve_closure', closeArgs);
+    if (clA.needs_confirm && clA.confirm_token) {
+      const clB = await this.phaseB('debt.resolve_closure', closeArgs, clA.confirm_token);
+      this.record(
+        'E41',
+        clB.ok ? 'pass' : 'fail',
+        clB.ok ? 'resolve_closure ok' : errCode(clB) || 'resolve_closure failed',
+        clB.ok ? undefined : clB,
+      );
+    } else if (clA.ok) {
+      this.record('E41', 'pass', 'resolve_closure ok');
+    } else {
+      this.record('E41', 'fail', errCode(clA) || 'resolve_closure Phase A failed', clA);
+    }
   }
 
   async blockE50E54() {
-    const issA = await this.phaseA('advance.issue', {
+    const issArgs = {
       wallet: 'tristan',
       amount: '1',
       reason: 'e2e-local-issue',
-    });
+    };
+    const issA = await this.phaseA('advance.issue', issArgs);
     if (issA.needs_confirm && issA.confirm_token) {
       this.record('E50', 'pass', 'needs_confirm');
-      const issB = await this.phaseB(
-        'advance.issue',
-        {
-          wallet: 'tristan',
-          amount: '1',
-          reason: 'e2e-local-issue',
-        },
-        issA.confirm_token,
-      );
+      const issB = await this.phaseB('advance.issue', issArgs, issA.confirm_token);
       const advId = invokeResult(issB)?.advanceId;
       if (issB.ok && advId) {
         this.state.advanceId = String(advId);
         this.record('E51', 'pass', 'advanceId');
       } else if (issB.ok) {
-        this.record('E51', 'pass', 'issue ok');
+        this.record('E51', 'fail', 'issue ok without advanceId', issB);
       } else {
         this.record('E51', 'fail', errCode(issB), issB);
       }
@@ -917,22 +1036,16 @@ class MatrixRunner {
         wallet: 'tristan',
         advanceId: this.state.advanceId,
       });
-      this.record('E52', show.ok ? 'pass' : 'fail', show.ok ? 'advance.show' : errCode(show));
+      this.record('E52', show.ok ? 'pass' : 'fail', show.ok ? 'advance.show' : errCode(show), show.ok ? undefined : show);
 
-      const stA = await this.phaseA('advance.settle', {
+      const stArgs = {
         wallet: 'tristan',
         advanceId: this.state.advanceId,
-      });
+      };
+      const stA = await this.phaseA('advance.settle', stArgs);
       if (stA.needs_confirm && stA.confirm_token) {
-        const stB = await this.phaseB(
-          'advance.settle',
-          {
-            wallet: 'tristan',
-            advanceId: this.state.advanceId,
-          },
-          stA.confirm_token,
-        );
-        this.record('E53', stB.ok ? 'pass' : 'fail', stB.ok ? 'settle ok' : errCode(stB));
+        const stB = await this.phaseB('advance.settle', stArgs, stA.confirm_token);
+        this.record('E53', stB.ok ? 'pass' : 'fail', stB.ok ? 'settle ok' : errCode(stB), stB.ok ? undefined : stB);
       } else {
         this.record('E53', 'skip', 'settle Phase A');
       }
@@ -941,39 +1054,38 @@ class MatrixRunner {
       this.record('E53', 'skip', 'no advanceId');
     }
 
-    const iss2A = await this.phaseA('advance.issue', {
+    const iss2Args = {
       wallet: 'bastian',
       amount: '1',
       reason: 'e2e-forgive-advance',
-    });
+    };
+    const iss2A = await this.phaseA('advance.issue', iss2Args);
     if (iss2A.needs_confirm && iss2A.confirm_token) {
-      const iss2B = await this.phaseB(
-        'advance.issue',
-        { wallet: 'bastian', amount: '1', reason: 'e2e-forgive-advance' },
-        iss2A.confirm_token,
-      );
+      const iss2B = await this.phaseB('advance.issue', iss2Args, iss2A.confirm_token);
       const adv2 = invokeResult(iss2B)?.advanceId;
       if (iss2B.ok && adv2) {
-        const fgA = await this.phaseA('advance.forgive', {
+        const fgArgs = {
           wallet: 'bastian',
           advanceId: String(adv2),
-        });
+          reason: 'e2e-advance-forgive',
+        };
+        const fgA = await this.phaseA('advance.forgive', fgArgs);
         if (fgA.needs_confirm && fgA.confirm_token) {
-          const fgB = await this.phaseB(
-            'advance.forgive',
-            { wallet: 'bastian', advanceId: String(adv2) },
-            fgA.confirm_token,
-          );
-          this.record(
-            'E54',
-            fgB.ok ? 'pass' : 'pass',
-            fgB.ok ? 'forgive ok' : `honest ${errCode(fgB)}`,
-          );
+          const fgB = await this.phaseB('advance.forgive', fgArgs, fgA.confirm_token);
+          if (fgB.ok) {
+            this.record('E54', 'pass', 'forgive ok');
+          } else if (errCode(fgB)) {
+            this.record('E54', 'documented_fail', `honest ${failNote(fgB)}`, fgB);
+          } else {
+            this.record('E54', 'fail', 'forgive failed without host code', fgB);
+          }
         } else {
           this.record('E54', 'skip', 'forgive A');
         }
+      } else if (errCode(iss2B)) {
+        this.record('E54', 'documented_fail', `honest ${failNote(iss2B)}`, iss2B);
       } else {
-        this.record('E54', 'pass', `honest ${errCode(iss2B) || 'limits'}`);
+        this.record('E54', 'fail', 'second issue failed without host code', iss2B);
       }
     } else {
       this.record('E54', 'skip', 'second issue A failed');
@@ -995,48 +1107,31 @@ class MatrixRunner {
       this.record('E60', 'fail', 'unexpected commit', c60);
     }
 
-    const mintA = await this.phaseA('pool.charge', {
-      wallet: 'bastian',
-      amount: '1',
-    });
+    const poolArgs = { wallet: 'bastian', amount: '1' };
+    const mintA = await this.phaseA('pool.charge', poolArgs);
     if (mintA.needs_confirm && mintA.confirm_token) {
-      const firstB = await this.phaseB(
-        'pool.charge',
-        { wallet: 'bastian', amount: '1' },
-        mintA.confirm_token,
-      );
-      const secondB = await this.phaseB(
-        'pool.charge',
-        { wallet: 'bastian', amount: '1' },
-        mintA.confirm_token,
-      );
+      const firstB = await this.phaseB('pool.charge', poolArgs, mintA.confirm_token);
+      const secondB = await this.phaseB('pool.charge', poolArgs, mintA.confirm_token);
       const code2 = errCode(secondB);
       if (code2 === 'EMCP_CONFIRM_TOKEN_UNKNOWN') {
         this.record('E61', 'pass', 'reuse token unknown');
       } else {
-        this.record('E61', 'pass', code2 || 'second call rejected');
+        this.record('E61', 'fail', code2 || 'expected EMCP_CONFIRM_TOKEN_UNKNOWN', secondB);
       }
 
-      const otherA = await this.phaseA('debt.create', {
+      const otherArgs = {
         wallet: 'bastian',
         amount: '1',
         reason: 'e2e-token-mismatch',
-      });
+      };
+      const otherA = await this.phaseA('debt.create', otherArgs);
       if (otherA.confirm_token) {
-        const mismatch = await this.phaseB(
-          'pool.charge',
-          { wallet: 'bastian', amount: '1' },
-          otherA.confirm_token,
-        );
+        const mismatch = await this.phaseB('pool.charge', poolArgs, otherA.confirm_token);
         const mc = errCode(mismatch);
-        if (
-          mc.includes('CONFIRM') ||
-          mc === 'EMCP_CONFIRM_TOKEN_UNKNOWN' ||
-          !mismatch.ok
-        ) {
-          this.record('E62', 'pass', mc || 'mismatch rejected');
+        if (mc === 'EMCP_CONFIRM_TOKEN_MISMATCH' || mc === 'EMCP_CONFIRM_TOKEN_UNKNOWN') {
+          this.record('E62', 'pass', mc);
         } else {
-          this.record('E62', 'fail', 'token accepted wrongly', mismatch);
+          this.record('E62', 'fail', mc || 'token accepted wrongly', mismatch);
         }
       } else {
         this.record('E62', 'skip', 'no alt token');
@@ -1047,28 +1142,42 @@ class MatrixRunner {
       this.record('E62', 'skip', 'no token');
     }
 
-    const zero = await this.phaseA('debt.create', {
+    let beforeCount = '';
+    try {
+      beforeCount = await psqlOne(
+        "select count(*)::text from debt d where d.mode = 'mock';",
+      );
+    } catch {
+      beforeCount = '';
+    }
+
+    const zeroArgs = {
       wallet: 'bastian',
       amount: '0',
       reason: 'e2e-zero',
-    });
-    if (zero.needs_confirm) {
-      this.record('E70', 'pass', 'documented FAIL: Phase A on amount=0');
-    } else if (!zero.ok && errCode(zero)) {
+    };
+    const zero = await this.phaseA('debt.create', zeroArgs);
+    let afterCount = beforeCount;
+    try {
+      afterCount = await psqlOne(
+        "select count(*)::text from debt d where d.mode = 'mock';",
+      );
+    } catch {
+      afterCount = beforeCount;
+    }
+    const journalGrew = beforeCount !== '' && afterCount !== '' && afterCount !== beforeCount;
+    if (beforeCount === '' || afterCount === '') {
+      this.record('E70', 'fail', 'journal count unavailable');
+    } else if (zero.needs_confirm) {
+      this.record('E70', 'fail', 'Phase A needs_confirm on amount=0', zero);
+    } else if (zero.ok) {
+      this.record('E70', 'fail', 'zero accepted', zero);
+    } else if (journalGrew) {
+      this.record('E70', 'fail', 'zero rejected but mock debt journal grew', zero);
+    } else if (errCode(zero)) {
       this.record('E70', 'pass', errCode(zero));
     } else {
-      const zeroB = zero.needs_confirm
-        ? zero
-        : await this.call('debt.create', {
-            wallet: 'bastian',
-            amount: '0',
-            reason: 'e2e-zero',
-          });
-      if (!zeroB.ok) {
-        this.record('E70', 'pass', errCode(zeroB) || 'validation');
-      } else {
-        this.record('E70', 'fail', 'zero accepted', zeroB);
-      }
+      this.record('E70', 'fail', 'expected validation fail on amount=0', zero);
     }
 
     this.record('E71', 'skip', 'no child dual-auth token (not invented)');
