@@ -1,0 +1,14 @@
+schema_version: 1
+package_sequence: 214
+created_at: "2026-12-21T10:53:27Z"
+label: capy-lpost-15-p5-gap
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-LPOST/EPIC-SCR-CAPY-LPOST.md
+decision_ref: capybara/docs/analysis/capybara-lpost-15-repay-settled-amount-kind-roundtrip-p4-audit.md
+story_groups:
+- story_key: STORY-SCR-CAPY-LPOST-15-repay-settled-amount-kind-roundtrip
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-LPOST/stories/STORY-SCR-CAPY-LPOST-15-repay-settled-amount-kind-roundtrip/task-scr-capybara-t08-backlog-pipeline-gate-ssot-sync/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-LPOST/stories/STORY-SCR-CAPY-LPOST-15-repay-settled-amount-kind-roundtrip/task-scr-capybara-t09-audit-f-cov-01-list-debt-payloads-roundtrip/README.md
+activation: none

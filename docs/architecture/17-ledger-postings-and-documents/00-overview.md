@@ -85,6 +85,10 @@ flowchart LR
 | [`02-logical-schema.md`](./02-logical-schema.md) | Контракт таблиц по REQ §4 |
 | [`03-migration-cli.md`](./03-migration-cli.md) | Порядок переноса и отдельное удаление |
 | [`04-runtime-packaging-verify-residual.md`](./04-runtime-packaging-verify-residual.md) | Ноутбук, образ, проверка, соседство |
+| [`05-repay-settled-amount-kind-roundtrip.md`](./05-repay-settled-amount-kind-roundtrip.md) | Запись суммы `repay-settled`, чтение kind `repay`, remainder · LPOST-15 · не второй REQ |
+
+Related persist follow-on Soft≠Live: [`../15-mcp-live-hardening/05-daily-payout-persist-lpost-plan.md`](../15-mcp-live-hardening/05-daily-payout-persist-lpost-plan.md) · LPOST-14 backlog · не второй REQ.  
+Related repay-settled follow-on Soft≠Live: [`05-repay-settled-amount-kind-roundtrip.md`](./05-repay-settled-amount-kind-roundtrip.md) · LPOST-15 / MHARD-15 backlog · не второй REQ.
 
 ## Удаляется
 
