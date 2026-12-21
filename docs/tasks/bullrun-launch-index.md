@@ -2,7 +2,8 @@
 
 ## Актуальная точка (Builder Queue)
 
-- **Now (MHARD-15):** P6 r2 gap closed `2026-12-21T11:18:47Z` · OPEN gaps **0** · **pkg-000215** tip · await **P8** lifecycle · [p6 r2 summary](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) · **≠** Live Pass · MHARD-12/13 **BLOCKED**
+- **Now (MHARD-15):** Product Done Soft≠Live · P7 r2 PASS · OPEN gaps **0** · P8 `e5831da` `a2c3e59` `e9d622b` · [p6 r2 summary](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) · honesty `2026-12-21T11:43:17Z` · **≠** lifecycle DONE · **≠** Live Pass · MHARD-12/13 **BLOCKED**
+- **Queue (SOA-22):** P6 gap closed `2026-12-21T13:10:09Z` · OPEN P4 gaps **0** · **pkg-000218** tip · [p6 gap summary](run-reports/run-summary-20261221-1310-capy-soa-22-p6-gap.md) · await **P7** · §Now REQ-08 · MHARD-12/13 **BLOCKED** · ≠ lifecycle DONE
 - **Prior (LPOST-15):** P6/P7 gap closed · P8 `c5acebd` `ede9dd3` `637f6f5` · **pkg-000213** superseded (`activation: none`) · **pkg-000214** none · gate **7** unit
 - **Prior (MHARD-14):** Product Done Soft≠Live · P8 `becc304` `ac01f69` `f5539c9` · **pkg-000210** superseded (`activation: none`) · OPEN gaps **0** · **≠** lifecycle DONE
 - **Prior (LPOST-14):** P6 gap **Done** `2026-12-19T15:16:06Z` · **pkg-000208** superseded · **pkg-000209** none · gate PASS (unit) · [run-summary](run-reports/run-summary-20261219-1516-capy-lpost-14-p6-gap.md)
@@ -605,6 +606,10 @@
 | 2026-12-11 | P7 reaudit STORY-SCR-CAPY-LPOST-11 Soft≠Live | Validate | [reaudit-…-2026-12-11.md](../analysis/reaudit-STORY-SCR-CAPY-LPOST-11-child-from-transfer-side-2026-12-11.md) **PASS** · wave complete · OPEN **0** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · await OP **P8** · ≠ DONE |
 | 2026-12-11T12:34:06Z | P5 PLAN_APPLY LPOST-11 gap scaffold Soft≠Live | Plan | safe-override `capylpost11_dec11_audit_followup` · t08 **F-COV-01** · t09 **F-DOC-01** · WAIVED F-COV-02 · F-INFO-01→LPOST-10 · [p5-lpost11-gap-decision-20261211.md](run-reports/p5-lpost11-gap-decision-20261211.md) · pkg-000155 unchanged · await OP **P6** |
 | 2026-12-11T12:29:57Z | P1 PLAN_APPLY STORY-SCR-CAPY-LPOST-11 Soft≠Live | Plan | REUSE EPIC-SCR-CAPY-LPOST · pkg-000155 active · pkg-000154 activation none · t01–t07 Todo · gate OPEN · javascript-pro · Depends LPOST-02 · await OP P2 Soft≠Live |
+| 2026-12-21T13:10:09Z | P6 gap STORY-SCR-CAPY-SOA-22 Soft≠Live | Execute | `capysoa22_dec21_p5_gap` · t06–t07 Done · OPEN **0** · [run-summary](run-reports/run-summary-20261221-1310-capy-soa-22-p6-gap.md) · await **P7** · ≠ DONE |
+| 2026-12-21T13:08:19Z | P5 PLAN_APPLY SOA-22 gap scaffold Soft≠Live | Plan | t06–t07 · **pkg-000219** none · capysoa22_dec21_p5_gap · tip **pkg-000218** · [decision](run-reports/p5-soa22-gap-decision-20261221.md) · WAIVED F-INFO-01 · await **P6** |
+| 2026-12-21T13:03:57Z | P3 Execute STORY-SCR-CAPY-SOA-22 FromEnv DEBT_* keys Soft≠Live | Code | t01→t05 · **9** mocha · gate PASS (unit) · [run-summary](run-reports/run-summary-20261221-1303-capy-soa-22-p3.md) · await **P4** · ≠ lifecycle DONE |
+| 2026-12-21T12:59:43Z | P1 PLAN_APPLY STORY-SCR-CAPY-SOA-22 FromEnv DEBT_* keys Soft≠Live | Plan | REUSE **EPIC-SCR-CAPY-HYGN** · **pkg-000218** active · t01–t05 Todo · gate OPEN · **pkg-000215** `activation: none` · tip no flip MHARD-12/13 · await OP P2 · ≠ Live Pass |
 | 2026-12-21T11:18:47Z | [run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md](run-reports/run-summary-20261221-1118-capy-mhard-15-p6-r2-gap.md) | Execute | P6 r2 Done · F-DOC-01 closed · OPEN **0** · **≠** DONE |
 | 2026-12-21T11:17:51Z | P5 PLAN_APPLY MHARD-15 gap r2 scaffold Soft≠Live | Plan | t10 · **pkg-000217** · capymhard15_dec21_p5_gap_r2 · tip **pkg-000215** |
 | 2026-12-21T11:15:51Z | [capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit.md](../analysis/capybara-mhard-15-local-mock-debt-repay-journal-revalidate-p7-reaudit.md) | Re-audit | P7 FAIL · OPEN F-DOC-01 |
@@ -2297,6 +2302,20 @@
 | t05 | task | […/task-scr-capybara-t05-story-acceptance-verification/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-19-confirm-dual-plane-reality/task-scr-capybara-t05-story-acceptance-verification/) | 🟢 P4 confirmed Soft≠Live | pkg-000186 | gate PASS |
 | t06 | task | […/task-scr-capybara-t06-activity-confirm-behavioral-soft-smoke/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-19-confirm-dual-plane-reality/task-scr-capybara-t06-activity-confirm-behavioral-soft-smoke/) | ✅ P7 CLOSED Soft≠Live | pkg-000187 none | **F-COV-01** · **13** grep |
 | t07 | task | […/task-scr-capybara-t07-reconcile-t02-readme-dual-plane-helper/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-19-confirm-dual-plane-reality/task-scr-capybara-t07-reconcile-t02-readme-dual-plane-helper/) | ✅ P7 CLOSED Soft≠Live | pkg-000187 none | **F-DOC-01** |
+
+## STORY-SCR-CAPY-SOA-22 — FromEnv DEBT_* sanction/fine/operation keys Soft≠Live
+
+| Key | Type | Path | Status | Input package | Notes |
+|-----|------|------|--------|---------------|-------|
+| STORY-SCR-CAPY-SOA-22 | story | […/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/) | 🟢 P6 gap closed | **pkg-000218** active · **pkg-000219** none | P6 `2026-12-21T13:10:09Z` · OPEN **0** · await P7 · ≠ DONE |
+| GATE | gate | […/story-acceptance-gate-STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys.md](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/story-acceptance-gate-STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys.md) | 🟢 PASS (unit) | pkg-000218 | Verified `2026-12-21T13:03:57Z` |
+| t01 | task | […/task-scr-capybara-t01-fromenv-debt-keys-fallback/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t01-fromenv-debt-keys-fallback/) | 🟢 P4 confirmed | pkg-000218 | FromEnv DEBT_ + fallback |
+| t02 | task | […/task-scr-capybara-t02-operationid-shim-reconcile/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t02-operationid-shim-reconcile/) | 🟢 P4 confirmed | pkg-000218 | reconcile command.operationId |
+| t03 | task | […/task-scr-capybara-t03-unit-fromenv-isolated-env/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t03-unit-fromenv-isolated-env/) | 🟢 P4 confirmed | pkg-000218 | **9** unit |
+| t04 | task | […/task-scr-capybara-t04-command-only-mutate-regression/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t04-command-only-mutate-regression/) | 🟢 P4 confirmed | pkg-000218 | command-only · F-COV-01 partial |
+| t05 | task | […/task-scr-capybara-t05-story-acceptance-verification/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t05-story-acceptance-verification/) | 🟢 P4 confirmed | pkg-000218 | gate PASS (unit) |
+| t06 | task | […/task-scr-capybara-t06-backlog-pipeline-ssot-sync/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t06-backlog-pipeline-ssot-sync/) | 🟢 P6 Done | pkg-000219 none | F-DOC closed |
+| t07 | task | […/task-scr-capybara-t07-mhard11-spot-regression-verify/](epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t07-mhard11-spot-regression-verify/) | 🟢 P6 Done | pkg-000219 none | F-COV-01 · 6/1/1 honest |
 
 ## STORY-SCR-CAPY-SOA-21 — godclass debt/advance split (H5) Soft≠Live
 

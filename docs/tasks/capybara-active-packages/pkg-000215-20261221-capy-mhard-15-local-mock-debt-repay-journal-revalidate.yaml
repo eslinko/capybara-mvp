@@ -15,4 +15,4 @@ story_groups:
   - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t04-matrix-skip-fail-honesty-e32-e71/README.md
   - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t05-mhard12-13-tip-lock-prod-untouched/README.md
   - capybara/docs/tasks/epics/EPIC-SCR-CAPY-MHARD/stories/STORY-SCR-CAPY-MHARD-15-local-mock-debt-repay-journal-revalidate/task-scr-capybara-t06-story-acceptance-verification/README.md
-activation: active
+activation: none

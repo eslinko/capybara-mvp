@@ -1,6 +1,6 @@
 # OP-capybara.process — mirror
 
-**Working plan:** [`.cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md`](../../../../../.cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md)  
+**Working plan:** [`.cursor/plans/OP-capybara-soa22-debt10-mhard16-20261221.plan.md`](../../../../../.cursor/plans/OP-capybara-soa22-debt10-mhard16-20261221.plan.md)  
 **Runtime SSOT:** `docs/methodology/Zeya888-builder-queue/guides/orchestrator-builder-reference.md`  
 **NO agent ids in this file.**
 
@@ -31,13 +31,13 @@
 | dashboard | `capybara/docs/tasks/capybara-backlog-dashboard.md` |
 | skill | story Meta `javascript-pro` Soft≠Live |
 | hasUxPipeline | false |
-| tip | `pkg-000210` Soft≠Live · LPOST-15/MHARD-15 pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live |
-| epic | LPOST + MHARD REUSE Soft≠Live |
+| tip | `pkg-000215` Soft≠Live · SOA-22/DEBT-10/MHARD-16 pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live |
+| epic | HYGN + DEBT + MHARD REUSE Soft≠Live |
 
 ## Queue
 
-`$queueSpec` paste: LPOST-15 · MHARD-15  
-Execute: **LPOST-15 → MHARD-15** Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live  
+`$queueSpec` paste: SOA-22 · DEBT-10 · MHARD-16  
+Execute: **SOA-22 → DEBT-10 → MHARD-16** Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live  
 MHARD-12/13 leftover body: OOS this queue Soft≠Live
 
 ## Plan-sim + ROLE_LOCK

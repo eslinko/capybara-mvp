@@ -1,0 +1,17 @@
+schema_version: 1
+package_sequence: 218
+created_at: "2026-12-21T12:59:43Z"
+label: capy-soa-22-fromenv-debt-sanction-fine-operation-keys
+input_kind: epic_story_tree
+tasks_root: capybara/docs/tasks/
+epic_file: capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/EPIC-SCR-CAPY-HYGN.md
+decision_ref: capybara/docs/tasks/backlog-stories/capybara-parent-soa-domain-hygiene/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys.md
+story_groups:
+- story_key: STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys
+  paths:
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t01-fromenv-debt-keys-fallback/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t02-operationid-shim-reconcile/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t03-unit-fromenv-isolated-env/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t04-command-only-mutate-regression/README.md
+  - capybara/docs/tasks/epics/EPIC-SCR-CAPY-HYGN/stories/STORY-SCR-CAPY-SOA-22-fromenv-debt-sanction-fine-operation-keys/task-scr-capybara-t05-story-acceptance-verification/README.md
+activation: active

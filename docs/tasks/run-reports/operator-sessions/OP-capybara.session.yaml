@@ -7,17 +7,17 @@ validator_agent_id: daef3b6e-f741-4055-98a2-c7e71ae93835
 bind_mode: task
 delivery: subagent
 process_file: capybara/docs/tasks/run-reports/operator-sessions/OP-capybara.process.md
-working_plan: .cursor/plans/OP-capybara-lpost15-mhard15-20261221.plan.md
+working_plan: .cursor/plans/OP-capybara-soa22-debt10-mhard16-20261221.plan.md
 overnight: on
 pause_after_story: false
 auto_approve_plan: true
 stop_only_on: explicit operator стоп|stop|pause|halt
 status: running
-queue: LPOST-15,MHARD-15
-Updated: 2026-12-21T10:42:21Z
+queue: SOA-22,DEBT-10,MHARD-16
+Updated: 2026-12-21T12:57:21Z
 status_note: >-
-  wave lpost15-mhard15 Soft≠Live · $queueSpec paste LPOST-15 then MHARD-15 Soft≠Live ·
-  execute LPOST-15 → MHARD-15 Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live ·
-  tip pkg-000210 Soft≠Live · agent ids live Soft≠Live ·
+  wave soa22-debt10-mhard16 Soft≠Live · $queueSpec paste SOA-22 then DEBT-10 then MHARD-16 Soft≠Live ·
+  execute SOA-22 → DEBT-10 → MHARD-16 Soft≠Live · pkg/pipeline Absent Soft≠Live → P1.3 Soft≠Live ·
+  tip pkg-000215 Soft≠Live · agent ids live Soft≠Live ·
   MHARD-12/13 leftover OOS Soft≠Live ·
   ≠ invent Live Pass / REQ-15 Accept Soft≠Live
